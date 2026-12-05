@@ -1,0 +1,20 @@
+Launching 15 benchmark runs...
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p1 | WC=[9.495, 10.705] | err=0.15 | pass=False (62.89s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p1 | WC=[11.18, 13.02] | err=0.0 | pass=True (80.77s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (84.24s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (65.03s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p1 | WC=[9.655, 11.145] | err=0.0 | pass=True (66.88s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (74.0s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (60.86s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (72.32s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (68.89s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (76.32s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p3 | WC=[9.344, 10.856] | err=0.001 | pass=True (74.37s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (68.36s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (59.39s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (60.65s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (63.24s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2_opus_high/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2_opus_high/frontier_summary.md
+API errors (rerun to retry): 0

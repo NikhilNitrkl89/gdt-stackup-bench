@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 9.72,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Underspecified stack path: the horizontal location of Part 3 tip surface relative to Part 2 pin/axis is not dimensioned, and Part 3 datum feature F is improperly/ambiguously defined from a center plane/axis while the perpendicularity control applies to a side surface. Therefore Gap G cannot be solved exactly per ASME Y14.5-2018.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Gap G at H = 75 mm requires a complete 1D stack from Part 1 wall S1 to the actual left tip surface of Part 3 through the assembly interfaces. Part 1 provides 45.00 from wall S1 to hole axis and a perpendicularity control of the hole to datum A. Part 2 provides 15.00 \u00b10.10 from pin axis to the left tower stop shoulder plus pin size/location orientation to datum C. Part 3 provides overall width 20.00 \u00b10.12 and a perpendicularity control of one side surface to datum F, but datum F is shown on the bottom face while the FCF leader targets a side face, leaving the controlling datum scheme for the tip surface unclear. More critically, no basic or toleranced dimension locates the left tip surface of Part 3 from the mating stop shoulder/center plane/axis, so the tower can shift laterally relative to Part 2 without a defined exact offset. Under ASME Y14.5-2018, an exact worst-case stack-up cannot be computed from incomplete datum-feature relationships and missing locating dimensions."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Underspecified stack path: the horizontal location of Part 3 tip surface relative to Part 2 pin/axis is not dimensioned, and Part 3 datum feature F is improperly/ambiguously defined from a center plane/axis while the perpendicularity control applies to a side surface. Therefore Gap G cannot be solved exactly per ASME Y14.5-2018.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Gap G at H = 75 mm requires a complete 1D stack from Part 1 wall S1 to the actual left tip surface of Part 3 through the assembly interfaces. Part 1 provides 45.00 from wall S1 to hole axis and a perpendicularity control of the hole to datum A. Part 2 provides 15.00 \u00b10.10 from pin axis to the left tower stop shoulder plus pin size/location orientation to datum C. Part 3 provides overall width 20.00 \u00b10.12 and a perpendicularity control of one side surface to datum F, but datum F is shown on the bottom face while the FCF leader targets a side face, leaving the controlling datum scheme for the tip surface unclear. More critically, no basic or toleranced dimension locates the left tip surface of Part 3 from the mating stop shoulder/center plane/axis, so the tower can shift laterally relative to Part 2 without a defined exact offset. Under ASME Y14.5-2018, an exact worst-case stack-up cannot be computed from incomplete datum-feature relationships and missing locating dimensions.\"\n}"
+  }
+}

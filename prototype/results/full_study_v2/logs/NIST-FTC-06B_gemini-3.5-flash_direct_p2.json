@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 10.73,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.73
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole MMC size limit",
+          "neg_mm": 0.008,
+          "pos_mm": 0.0,
+          "rule": "Minimum hole diameter (MMC) = 0.562 - 0.008 = 0.554"
+        },
+        {
+          "link": "Hole LMC size limit",
+          "neg_mm": 0.0,
+          "pos_mm": 0.008,
+          "rule": "Maximum hole diameter (LMC) = 0.562 + 0.008 = 0.570"
+        },
+        {
+          "link": "Position Tolerance (RFS)",
+          "neg_mm": 0.015,
+          "pos_mm": 0.015,
+          "rule": "Position tolerance of 0.015 applied at RFS per ASME Y14.5M-1994"
+        }
+      ],
+      "notes": "For the \u00d8.562 \u00b1.008 thru hole, the MMC is 0.554 and LMC is 0.570. Applied position tolerance is 0.015 RFS. The worst-case inner boundary is MMC - Position Tolerance = 0.554 - 0.015 = 0.539 inches. The worst-case outer boundary is LMC + Position Tolerance = 0.570 + 0.015 = 0.585 inches."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Hole MMC size limit\",\n      \"neg_mm\": 0.008,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Minimum hole diameter (MMC) = 0.562 - 0.008 = 0.554\"\n    },\n    {\n      \"link\": \"Hole LMC size limit\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.008,\n      \"rule\": \"Maximum hole diameter (LMC) = 0.562 + 0.008 = 0.570\"\n    },\n    {\n      \"link\": \"Position Tolerance (RFS)\",\n      \"neg_mm\": 0.015,\n      \"pos_mm\": 0.015,\n      \"rule\": \"Position tolerance of 0.015 applied at RFS per ASME Y14.5M-1994\"\n    }\n  ],\n  \"notes\": \"For the \u00d8.562 \u00b1.008 thru hole, the MMC is 0.554 and LMC is 0.570. Applied position tolerance is 0.015 RFS. The worst-case inner boundary is MMC - Position Tolerance = 0.554 - 0.015 = 0.539 inches. The worst-case outer boundary is LMC + Position Tolerance = 0.570 + 0.015 = 0.585 inches.\"\n}"
+  }
+}

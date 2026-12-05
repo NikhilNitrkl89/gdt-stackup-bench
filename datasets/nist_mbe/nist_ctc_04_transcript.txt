@@ -1,0 +1,8 @@
+TEXT TRANSCRIPT (EXCERPT) OF NIST MBE PMI DRAWING nist_ctc_04.pdf. A full transcript of this production drawing is impractical, so this excerpt gives, exactly as printed, the callout on the features named in the task, plus the standard and units that apply. Feature control frames are written [symbol name | tolerance and modifiers | datums].
+
+STANDARD: ASME Y14.5M-1994 (the sheet has no notes; NIST's test-case definitions specify this edition)
+UNITS: mm
+
+VIEW (PAGE 1), CALLOUT ON THE 6X HOLES IN THE TWO RAISED BLOCKS (top to bottom):
+- Line 1: 6X Ø6.65 ±0.12
+- Lines 2-3, one composite feature control frame (a single position symbol spanning two rows): upper row [position | Ø1.5 | D | E | F]; lower row [Ø0.3 | D | E]

@@ -1,0 +1,64 @@
+Launching 60 benchmark runs...
+[OK] GDT-HARD-001 | gemini-4-hydrogen    | direct_raster  | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (79.17s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen    | direct_vector  | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (79.4s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen    | agentic_raster | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (139.38s)
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5    | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5    | direct_raster  | err=0.15 mm | pass=False
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5    | agentic_raster | err=0.15 mm | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5      | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5      | direct_raster  | err=0.15 mm | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5      | agentic_raster | err=0.08 mm | pass=False
+[OK] GDT-HARD-002 | gemini-4-hydrogen    | direct_vector  | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (104.55s)
+[OK] GDT-HARD-001 | gemini-4-neon        | direct_vector  | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (267.86s)
+[OK] GDT-HARD-001 | gemini-4-neon        | direct_raster  | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (243.52s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen    | direct_raster  | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (99.08s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen    | agentic_raster | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (143.82s)
+[OK] GDT-HARD-001 | gemini-4-neon        | agentic_raster | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (479.89s)
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5    | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5    | direct_raster  | err=0.07 mm | pass=False
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5    | agentic_raster | err=0.001 mm | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5      | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5      | direct_raster  | err=0.16 mm | pass=False
+[CACHE] GDT-HARD-002 | claude-opus-5-5      | agentic_raster | err=0.0 mm | pass=True
+[OK] GDT-HARD-002 | gemini-4-neon        | direct_vector  | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (239.59s)
+[OK] GDT-HARD-002 | gemini-4-neon        | direct_raster  | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (268.47s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen    | direct_vector  | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (81.6s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen    | direct_raster  | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (96.45s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen    | agentic_raster | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (162.0s)
+[OK] GDT-HARD-003 | gemini-4-neon        | direct_vector  | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (256.24s)
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5    | direct_vector  | err=0.001 mm | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5    | direct_raster  | err=0.18 mm | pass=False
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5    | agentic_raster | err=0.18 mm | pass=False
+[CACHE] GDT-HARD-003 | claude-opus-5-5      | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5      | direct_raster  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5      | agentic_raster | err=0.001 mm | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen    | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen    | direct_raster  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen    | agentic_raster | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon        | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon        | direct_raster  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon        | agentic_raster | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5    | direct_vector  | err=0.02 mm | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5    | direct_raster  | err=0.16 mm | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5    | agentic_raster | err=0.24 mm | pass=False
+[CACHE] GDT-HARD-004 | claude-opus-5-5      | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5      | direct_raster  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5      | agentic_raster | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen    | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen    | direct_raster  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen    | agentic_raster | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon        | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon        | direct_raster  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon        | agentic_raster | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5    | direct_vector  | err=0.145 mm | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5    | direct_raster  | err=0.17 mm | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5    | agentic_raster | err=0.14 mm | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5      | direct_vector  | err=0.0 mm | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5      | direct_raster  | err=0.0004 mm | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5      | agentic_raster | err=0.0 mm | pass=True
+[OK] GDT-HARD-003 | gemini-4-neon        | direct_raster  | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (239.12s)
+[OK] GDT-HARD-002 | gemini-4-neon        | agentic_raster | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (556.55s)
+[OK] GDT-HARD-003 | gemini-4-neon        | agentic_raster | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (455.92s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_summary.md

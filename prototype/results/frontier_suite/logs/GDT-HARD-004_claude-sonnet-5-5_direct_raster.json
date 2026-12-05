@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 59.51,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.05,
+    "pred_max": 14.15,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.05,
+      "wc_max_gap": 14.15,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.36 U 0.08 to A, B(M). The U value is taken as the 0.08 outside the material, which leaves 0.28 inside the material.",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile zone (U modifier). Wall moving toward the tower reduces G; moving into material increases G."
+        },
+        {
+          "link": "58.00 basic, wall to datum B axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension (boxed), no tolerance. Location is carried by the profile zone."
+        },
+        {
+          "link": "Datum B shift, hole \u00d816.00\u00b10.08 with perpendicularity \u00d80.04 at MMC",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Datum feature at MMB. The simulator is the virtual condition, 15.92 \u2212 0.04 = 15.88. Shift = (16.08 \u2212 15.88)/2."
+        },
+        {
+          "link": "Pin \u00d815.80\u00b10.04 floating in hole, worst-case radial clearance",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Clearance is (16.08 \u2212 15.76)/2, taken at hole LMC and pin LMC."
+        },
+        {
+          "link": "21.00\u00b10.15, pin axis to stop shoulder",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance. A larger value makes G smaller (G = 58 \u2212 21 \u2212 24)."
+        },
+        {
+          "link": "24.00\u00b10.14, tower width, clamped flush to the stop shoulder",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Plus/minus size tolerance, Rule #1 envelope. A wider tower reduces G."
+        },
+        {
+          "link": "Pad parallelism 0.08 to C, tower tilt amplified to H = 96 over pad W = 32",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Orientation zone gives a tilt of 0.08/32 per mm. Multiplied by 96 mm this is 0.24 at the tower tip. The tower is clamped on the pad, so it takes this tilt."
+        },
+        {
+          "link": "Tower left face perpendicularity 0.08 to F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The full 0.08 orientation zone can show up at the tip, in either direction."
+        }
+      ],
+      "notes": "G = 58.00 \u2212 21.00 \u2212 24.00 = 13.00 nominal, which matches the reference dimension (13.00). Worst case is the arithmetic sum of all contributors, with no RSS. Total negative variation is 0.95 and total positive variation is 1.15. This gives Gmin = 13.00 \u2212 0.95 = 12.05 and Gmax = 13.00 + 1.15 = 14.15. Gmin of 12.05 is below the 12.10 requirement (G \u2265 12.10 mm WC), so the design fails the worst-case check by 0.05 mm. Interpretation choices: 58.00 is basic, so only the profile zone contributes. The U 0.08 value is read as the outside-material portion of the zone. Datum B shift uses the virtual condition 15.88. The tilt of the tower is taken from the pad parallelism over the pad width. If the U value were read the other way, the margin would be worse and the result would still be a fail."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.05,\n  \"wc_max_gap\": 14.15,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.36 U 0.08 to A, B(M). The U value is taken as the 0.08 outside the material, which leaves 0.28 inside the material.\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Unequally disposed profile zone (U modifier). Wall moving toward the tower reduces G; moving into material increases G.\"},\n    {\"link\": \"58.00 basic, wall to datum B axis\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension (boxed), no tolerance. Location is carried by the profile zone.\"},\n    {\"link\": \"Datum B shift, hole \u00d816.00\u00b10.08 with perpendicularity \u00d80.04 at MMC\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Datum feature at MMB. The simulator is the virtual condition, 15.92 \u2212 0.04 = 15.88. Shift = (16.08 \u2212 15.88)/2.\"},\n    {\"link\": \"Pin \u00d815.80\u00b10.04 floating in hole, worst-case radial clearance\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Clearance is (16.08 \u2212 15.76)/2, taken at hole LMC and pin LMC.\"},\n    {\"link\": \"21.00\u00b10.15, pin axis to stop shoulder\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance. A larger value makes G smaller (G = 58 \u2212 21 \u2212 24).\"},\n    {\"link\": \"24.00\u00b10.14, tower width, clamped flush to the stop shoulder\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Plus/minus size tolerance, Rule #1 envelope. A wider tower reduces G.\"},\n    {\"link\": \"Pad parallelism 0.08 to C, tower tilt amplified to H = 96 over pad W = 32\", \"neg_mm\": 0.24, \"pos_mm\": 0.24, \"rule\": \"Orientation zone gives a tilt of 0.08/32 per mm. Multiplied by 96 mm this is 0.24 at the tower tip. The tower is clamped on the pad, so it takes this tilt.\"},\n    {\"link\": \"Tower left face perpendicularity 0.08 to F\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The full 0.08 orientation zone can show up at the tip, in either direction.\"}\n  ],\n  \"notes\": \"G = 58.00 \u2212 21.00 \u2212 24.00 = 13.00 nominal, which matches the reference dimension (13.00). Worst case is the arithmetic sum of all contributors, with no RSS. Total negative variation is 0.95 and total positive variation is 1.15. This gives Gmin = 13.00 \u2212 0.95 = 12.05 and Gmax = 13.00 + 1.15 = 14.15. Gmin of 12.05 is below the 12.10 requirement (G \u2265 12.10 mm WC), so the design fails the worst-case check by 0.05 mm. Interpretation choices: 58.00 is basic, so only the profile zone contributes. The U 0.08 value is read as the outside-material portion of the zone. Datum B shift uses the virtual condition 15.88. The tilt of the tower is taken from the pad parallelism over the pad width. If the U value were read the other way, the margin would be worse and the result would still be a fail.\"\n}\n```"
+  }
+}

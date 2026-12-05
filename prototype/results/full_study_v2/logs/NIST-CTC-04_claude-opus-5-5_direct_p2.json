@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-04",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 13.0,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.03,
+    "gt_max": 8.27,
+    "pred_min": 5.03,
+    "pred_max": 8.27,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.0
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_04.pdf, units: mm; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 6X \u00d86.65 holes. Using their size tolerance and the composite positional tolerance applied to them on the drawing, compute the worst-case inner boundary (wc_min_gap) and the worst-case outer boundary (wc_max_gap) of each hole with respect to the datum reference frame D | E | F, in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.65,
+      "wc_min_gap": 5.03,
+      "wc_max_gap": 8.27,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size \u00d86.65 \u00b10.12 (MMC 6.53 / LMC 6.77)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Limits of size; Rule #1 envelope at MMC"
+        },
+        {
+          "link": "Composite position, upper segment (PLTZF) \u00d81.5 RFS to D|E|F",
+          "neg_mm": 1.5,
+          "pos_mm": 1.5,
+          "rule": "ASME Y14.5M-1994 Rule #3 (RFS default); inner boundary = MMC - tol, outer boundary = LMC + tol"
+        },
+        {
+          "link": "Composite position, lower segment (FRTZF) \u00d80.3 RFS to D|E",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refinement of hole-to-hole location and orientation only; it lies within the PLTZF, so it does not change the boundaries relative to D|E|F"
+        }
+      ],
+      "notes": "This assumes the 6X \u00d86.65 callout has no MMC/LMC modifier. I read it as \u00d81.5 D|E|F over \u00d80.3 D|E, and the M12 callout on the same sheet shows its modifier explicitly. Under Y14.5M-1994 Rule #3 the tolerances therefore apply RFS. Relative to the full datum reference frame D|E|F, the upper segment of the composite frame (the pattern-locating tolerance zone framework) controls. Inner boundary = 6.53 - 1.5 = 5.03 mm. Outer boundary = 6.77 + 1.5 = 8.27 mm. The lower segment (\u00d80.3, D|E) only refines feature-to-feature spacing and orientation within the pattern. The callout is legal under Y14.5M-1994."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.65,\n  \"wc_min_gap\": 5.03,\n  \"wc_max_gap\": 8.27,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole size \u00d86.65 \u00b10.12 (MMC 6.53 / LMC 6.77)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Limits of size; Rule #1 envelope at MMC\"},\n    {\"link\": \"Composite position, upper segment (PLTZF) \u00d81.5 RFS to D|E|F\", \"neg_mm\": 1.5, \"pos_mm\": 1.5, \"rule\": \"ASME Y14.5M-1994 Rule #3 (RFS default); inner boundary = MMC - tol, outer boundary = LMC + tol\"},\n    {\"link\": \"Composite position, lower segment (FRTZF) \u00d80.3 RFS to D|E\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refinement of hole-to-hole location and orientation only; it lies within the PLTZF, so it does not change the boundaries relative to D|E|F\"}\n  ],\n  \"notes\": \"This assumes the 6X \u00d86.65 callout has no MMC/LMC modifier. I read it as \u00d81.5 D|E|F over \u00d80.3 D|E, and the M12 callout on the same sheet shows its modifier explicitly. Under Y14.5M-1994 Rule #3 the tolerances therefore apply RFS. Relative to the full datum reference frame D|E|F, the upper segment of the composite frame (the pattern-locating tolerance zone framework) controls. Inner boundary = 6.53 - 1.5 = 5.03 mm. Outer boundary = 6.77 + 1.5 = 8.27 mm. The lower segment (\u00d80.3, D|E) only refines feature-to-feature spacing and orientation within the pattern. The callout is legal under Y14.5M-1994.\"\n}\n```"
+  }
+}

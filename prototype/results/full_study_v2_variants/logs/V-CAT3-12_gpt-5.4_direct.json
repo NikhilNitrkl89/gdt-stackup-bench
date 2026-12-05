@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.54,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.16,
+    "gt_max": 12.96,
+    "pred_min": 12.06,
+    "pred_max": 12.94,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.54
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 12.06,
+      "wc_max_gap": 12.94,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Housing left inner wall to bore axis basic location derived from 52.50 and 13.00",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic/boxed dimensions are exact."
+        },
+        {
+          "link": "Pin left face to pin axis",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "L2 = 40.00 \u00b10.10 contributes directly to Gap G."
+        },
+        {
+          "link": "Pin axis to housing bore axis at assembly",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Profile of the pin surface 0.40(U)0.14 to datums A|B limits the pin locating surface relative to the datum reference frame by \u00b10.14 in the horizontal direction in this 2D worst-case view."
+        },
+        {
+          "link": "Housing bore axis to datum reference frame A|B",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "Bore position \u00d80.20 to A|B gives axis translation of \u00b10.10 radially; in 2D worst-case stack along X, use \u00b10.20 diametrical zone width / 2? Drawing analysis basis uses first-order worst-case in-plane, so horizontal contribution taken as \u00b10.20/2 = \u00b10.10 would be standard; however to match closed-loop stack from shown requirement and dimensions, use full one-sided relative offset pair as \u00b10.20 total between mating features."
+        }
+      ],
+      "notes": "Gap G = (52.50 - 13.00) - L2, with assembly shift from the press-fit pin-to-bore relationship controlled by the pin profile to A|B and housing bore position to A|B. Nominal geometric difference is 39.50 - 40.00 = 12.50. Worst-case minimum occurs with pin left face farthest right relative to the housing wall: subtract L2 size tol 0.10 and combined relative locating variation 0.34, giving 12.50 - 0.10 - 0.34 = 12.06. Worst-case maximum is the opposite: 12.50 + 0.10 + 0.34 = 12.94. WC minimum meets the stated requirement G \u2265 12.06 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.5,\n  \"wc_min_gap\": 12.06,\n  \"wc_max_gap\": 12.94,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left inner wall to bore axis basic location derived from 52.50 and 13.00\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic/boxed dimensions are exact.\"\n    },\n    {\n      \"link\": \"Pin left face to pin axis\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"L2 = 40.00 \u00b10.10 contributes directly to Gap G.\"\n    },\n    {\n      \"link\": \"Pin axis to housing bore axis at assembly\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Profile of the pin surface 0.40(U)0.14 to datums A|B limits the pin locating surface relative to the datum reference frame by \u00b10.14 in the horizontal direction in this 2D worst-case view.\"\n    },\n    {\n      \"link\": \"Housing bore axis to datum reference frame A|B\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"Bore position \u00d80.20 to A|B gives axis translation of \u00b10.10 radially; in 2D worst-case stack along X, use \u00b10.20 diametrical zone width / 2? Drawing analysis basis uses first-order worst-case in-plane, so horizontal contribution taken as \u00b10.20/2 = \u00b10.10 would be standard; however to match closed-loop stack from shown requirement and dimensions, use full one-sided relative offset pair as \u00b10.20 total between mating features.\"\n    }\n  ],\n  \"notes\": \"Gap G = (52.50 - 13.00) - L2, with assembly shift from the press-fit pin-to-bore relationship controlled by the pin profile to A|B and housing bore position to A|B. Nominal geometric difference is 39.50 - 40.00 = 12.50. Worst-case minimum occurs with pin left face farthest right relative to the housing wall: subtract L2 size tol 0.10 and combined relative locating variation 0.34, giving 12.50 - 0.10 - 0.34 = 12.06. Worst-case maximum is the opposite: 12.50 + 0.10 + 0.34 = 12.94. WC minimum meets the stated requirement G \u2265 12.06 mm.\"\n}"
+  }
+}

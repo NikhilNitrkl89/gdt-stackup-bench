@@ -1,0 +1,9 @@
+TEXT TRANSCRIPT (EXCERPT) OF NIST MBE PMI DRAWING nist_ctc_03.pdf. A full transcript of this production drawing is impractical, so this excerpt gives, exactly as printed, the callout on the features named in the task, plus the standard and units that apply. Feature control frames are written [symbol name | tolerance and modifiers | datums].
+
+STANDARD: ASME Y14.5M-1994 (the sheet has no notes; NIST's test-case definitions specify this edition)
+UNITS: inches
+
+VIEW (PAGE 1), CALLOUT ON THE 4X HOLES IN THE WEB (top to bottom):
+- Line 1: 4X Ø.625 ±.005
+- Line 2: [position | Ø.05 Ⓜ | D | B | C]
+- Line 3: SWITCH MOUNTING LOCATIONS

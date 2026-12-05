@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 50.16,
+    "wall_s": 50.16,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.795,
+    "pred_max": 11.005,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.795,
+      "wc_max_gap": 11.005,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face: basic 44.50 to datum B axis, profile 0.30 U 0.25 |A|B(M)|",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2): 0.25 toward added material (into the gap), 0.05 away. Basic dimension carries no tolerance."
+        },
+        {
+          "link": "Part 1 datum B datum feature shift (\u00d812.50\u00b10.06 hole, \u22a5 \u00d80.06(M) to A)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "B referenced at MMB. MMB = virtual condition relative to A = 12.44 - 0.06 = 12.38. Shift = (LMC 12.56 - MMB 12.38)/2 = \u00b10.09."
+        },
+        {
+          "link": "Part 2 pin \u00d812.30\u00b10.03 floating in Part 1 hole",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Clearance fit, radial float = (hole LMC 12.56 - pin LMC 12.27)/2 = \u00b10.145."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder 14.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Directly toleranced linear dimension."
+        },
+        {
+          "link": "Part 3 width 20.00\u00b10.12 (right face on shoulder to left face at tip)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size limits. Local two-point size at the tip lies within 19.88-20.12. Right face has no orientation control, so per Note 6 it is perfect, and \u22a50.08 on the left face is a refinement within size that adds nothing."
+        }
+      ],
+      "notes": "Nominal G = 44.50 - 14.00 - 20.00 = 10.50, which matches the reference (10.50). Worst case: min = 10.50 - (0.25+0.09+0.145+0.10+0.12) = 9.795; max = 10.50 + (0.05+0.09+0.145+0.10+0.12) = 11.005. Since 9.795 < 9.80 (Note 4), the design fails worst case by 0.005. The datum shift on B(M) and the pin/hole float are separate, simultaneously achievable contributors: a hole at LMC 12.56 can hold the 12.38 MMB simulator against one side while the pin sits against the opposite side. Non-contributors: //0.04 to C (vertical only), the 70.00/H heights, base and adapter thicknesses, pad width W, overall L, the 0.50 shoulder height, and edge breaks. With rigid parts and perfect orientation of uncontrolled surfaces (Note 6), none of these affects the horizontal gap in this 2D first-order stack."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.795,\n  \"wc_max_gap\": 11.005,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face: basic 44.50 to datum B axis, profile 0.30 U 0.25 |A|B(M)|\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2): 0.25 toward added material (into the gap), 0.05 away. Basic dimension carries no tolerance.\"},\n    {\"link\": \"Part 1 datum B datum feature shift (\u00d812.50\u00b10.06 hole, \u22a5 \u00d80.06(M) to A)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"B referenced at MMB. MMB = virtual condition relative to A = 12.44 - 0.06 = 12.38. Shift = (LMC 12.56 - MMB 12.38)/2 = \u00b10.09.\"},\n    {\"link\": \"Part 2 pin \u00d812.30\u00b10.03 floating in Part 1 hole\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Clearance fit, radial float = (hole LMC 12.56 - pin LMC 12.27)/2 = \u00b10.145.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder 14.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Directly toleranced linear dimension.\"},\n    {\"link\": \"Part 3 width 20.00\u00b10.12 (right face on shoulder to left face at tip)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size limits. Local two-point size at the tip lies within 19.88-20.12. Right face has no orientation control, so per Note 6 it is perfect, and \u22a50.08 on the left face is a refinement within size that adds nothing.\"}\n  ],\n  \"notes\": \"Nominal G = 44.50 - 14.00 - 20.00 = 10.50, which matches the reference (10.50). Worst case: min = 10.50 - (0.25+0.09+0.145+0.10+0.12) = 9.795; max = 10.50 + (0.05+0.09+0.145+0.10+0.12) = 11.005. Since 9.795 < 9.80 (Note 4), the design fails worst case by 0.005. The datum shift on B(M) and the pin/hole float are separate, simultaneously achievable contributors: a hole at LMC 12.56 can hold the 12.38 MMB simulator against one side while the pin sits against the opposite side. Non-contributors: //0.04 to C (vertical only), the 70.00/H heights, base and adapter thicknesses, pad width W, overall L, the 0.50 shoulder height, and edge breaks. With rigid parts and perfect orientation of uncontrolled surfaces (Note 6), none of these affects the horizontal gap in this 2D first-order stack.\"\n}\n```"
+  }
+}

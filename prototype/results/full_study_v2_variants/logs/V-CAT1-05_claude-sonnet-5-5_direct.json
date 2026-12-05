@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 7.7,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.07,
+    "gt_max": 8.93,
+    "pred_min": 8.07,
+    "pred_max": 8.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.7
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.07,
+      "wc_max_gap": 8.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A cavity width 52.00 \u00b10.15 (positive loop direction)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Worst case: full tolerance. A larger cavity increases the gap."
+        },
+        {
+          "link": "B spacer 11.00 \u00b10.10 (negative direction)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Worst case: full tolerance. A larger B reduces the gap."
+        },
+        {
+          "link": "C gear 20.50 \u00b10.10 (negative direction)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Worst case: full tolerance. A larger C reduces the gap."
+        },
+        {
+          "link": "D part 4 12.00 \u00b10.08 (negative direction)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Worst case: full tolerance. A larger D reduces the gap."
+        }
+      ],
+      "notes": "The loop is G = A - B - C - D, because parts 2, 3 and 4 sit flush against the left wall (zero gap, note 2). Nominal G = 52.00 - 11.00 - 20.50 - 12.00 = 8.50, which matches the 8.50 REF in note 4. The worst-case tolerance sum is 0.15 + 0.10 + 0.10 + 0.08 = 0.43. WC min G = (52.00 - 0.15) - (11.10 + 20.60 + 12.08) = 51.85 - 43.78 = 8.07 mm. WC max G = (52.00 + 0.15) - (10.90 + 20.40 + 11.92) = 52.15 - 43.22 = 8.93 mm. The minimum of 8.07 mm is at least the 8.05 mm requirement, so the stack passes with 0.02 mm margin. There is no interference, since the minimum gap is positive. The overall 72.00 \u00b10.50 dimension and the housing height are not in the loop and were excluded. No GD&T callouts are present, so by the drawing's analysis basis form and orientation are treated as perfect."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.07,\n  \"wc_max_gap\": 8.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A cavity width 52.00 \u00b10.15 (positive loop direction)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Worst case: full tolerance. A larger cavity increases the gap.\"},\n    {\"link\": \"B spacer 11.00 \u00b10.10 (negative direction)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Worst case: full tolerance. A larger B reduces the gap.\"},\n    {\"link\": \"C gear 20.50 \u00b10.10 (negative direction)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Worst case: full tolerance. A larger C reduces the gap.\"},\n    {\"link\": \"D part 4 12.00 \u00b10.08 (negative direction)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Worst case: full tolerance. A larger D reduces the gap.\"}\n  ],\n  \"notes\": \"The loop is G = A - B - C - D, because parts 2, 3 and 4 sit flush against the left wall (zero gap, note 2). Nominal G = 52.00 - 11.00 - 20.50 - 12.00 = 8.50, which matches the 8.50 REF in note 4. The worst-case tolerance sum is 0.15 + 0.10 + 0.10 + 0.08 = 0.43. WC min G = (52.00 - 0.15) - (11.10 + 20.60 + 12.08) = 51.85 - 43.78 = 8.07 mm. WC max G = (52.00 + 0.15) - (10.90 + 20.40 + 11.92) = 52.15 - 43.22 = 8.93 mm. The minimum of 8.07 mm is at least the 8.05 mm requirement, so the stack passes with 0.02 mm margin. There is no interference, since the minimum gap is positive. The overall 72.00 \u00b10.50 dimension and the housing height are not in the loop and were excluded. No GD&T callouts are present, so by the drawing's analysis basis form and orientation are treated as perfect.\"\n}\n```"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 14.75,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 14.75
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Counterbore diameter size tolerance (\u00d8.625 \u00b1.020)",
+          "neg_mm": -0.02,
+          "pos_mm": 0.02,
+          "rule": "Size limits .605 (MMC) to .645 (LMC). Rule #1 form/size envelope applies."
+        },
+        {
+          "link": "Position \u00d8.025 at MMC to A|B|C (zone, as a radial/diametral allowance)",
+          "neg_mm": -0.025,
+          "pos_mm": 0.025,
+          "rule": "Inner boundary is the virtual condition: MMC \u2212 position tolerance = .605 \u2212 .025 = .580. Outer boundary adds the full tolerance zone."
+        },
+        {
+          "link": "MMC bonus tolerance (.645 \u2212 .605)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.04,
+          "rule": "Bonus is gained only as the counterbore departs from MMC toward LMC. It enlarges the outer boundary, not the inner."
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994 the counterbore \u00d8.625 \u00b1.020 has MMC = .605 (smallest internal feature) and LMC = .645. I took the single \u00d8.025 \u24c2 | A | B | C frame beneath the whole callout to govern the counterbore as well as the thru hole. The worst-case inner boundary is the virtual condition: .605 \u2212 .025 = .580 in. The worst-case outer boundary is the resultant condition: LMC .645 + .025 position + .040 bonus = .710 in. Nominal is .625 in. This assumes the \u24c2 applies to the counterbore. If the position were treated as RFS for the counterbore, the outer boundary would be .670 in and the inner boundary would still be .580 in. No functional requirement was given, so passes_wc is set to true. The neg_mm/pos_mm fields are in inches."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.580,\n  \"wc_max_gap\": 0.710,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Counterbore diameter size tolerance (\u00d8.625 \u00b1.020)\", \"neg_mm\": -0.020, \"pos_mm\": 0.020, \"rule\": \"Size limits .605 (MMC) to .645 (LMC). Rule #1 form/size envelope applies.\"},\n    {\"link\": \"Position \u00d8.025 at MMC to A|B|C (zone, as a radial/diametral allowance)\", \"neg_mm\": -0.025, \"pos_mm\": 0.025, \"rule\": \"Inner boundary is the virtual condition: MMC \u2212 position tolerance = .605 \u2212 .025 = .580. Outer boundary adds the full tolerance zone.\"},\n    {\"link\": \"MMC bonus tolerance (.645 \u2212 .605)\", \"neg_mm\": 0.0, \"pos_mm\": 0.040, \"rule\": \"Bonus is gained only as the counterbore departs from MMC toward LMC. It enlarges the outer boundary, not the inner.\"}\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994 the counterbore \u00d8.625 \u00b1.020 has MMC = .605 (smallest internal feature) and LMC = .645. I took the single \u00d8.025 \u24c2 | A | B | C frame beneath the whole callout to govern the counterbore as well as the thru hole. The worst-case inner boundary is the virtual condition: .605 \u2212 .025 = .580 in. The worst-case outer boundary is the resultant condition: LMC .645 + .025 position + .040 bonus = .710 in. Nominal is .625 in. This assumes the \u24c2 applies to the counterbore. If the position were treated as RFS for the counterbore, the outer boundary would be .670 in and the inner boundary would still be .580 in. No functional requirement was given, so passes_wc is set to true. The neg_mm/pos_mm fields are in inches.\"\n}\n```"
+  }
+}

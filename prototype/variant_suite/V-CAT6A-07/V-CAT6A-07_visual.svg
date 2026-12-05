@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <style>
+      .border { fill: #ffffff; stroke: #0f172a; stroke-width: 2.5; }
+      .inner { fill: none; stroke: #0f172a; stroke-width: 1; }
+      .p1 { fill: #e2e8f0; stroke: #0f172a; stroke-width: 2; }
+      .p2 { fill: #dbeafe; stroke: #1e3a8a; stroke-width: 2; }
+      .p3 { fill: #fef3c7; stroke: #92400e; stroke-width: 2; }
+      .p4 { fill: #dcfce7; stroke: #166534; stroke-width: 2; }
+      .hole { fill: #ffffff; stroke: #0f172a; stroke-width: 1.8; }
+      .cl { stroke: #475569; stroke-width: 1; stroke-dasharray: 10 4 2 4; }
+      .dim { stroke: #111; stroke-width: 1.2; }
+      .ext { stroke: #334155; stroke-width: 0.9; }
+      .gap { stroke: #b91c1c; stroke-width: 1.8; }
+      .title { font-family: Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .txt { font-family: Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .gap-txt { font-family: Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #b91c1c; }
+      .note { font-family: Arial, sans-serif; font-size: 11px; fill: #1e293b; }
+      .fcf { fill: #ffffff; stroke: #0f172a; stroke-width: 1.3; }
+      .fcf-t { font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="1080" height="700" class="border"/>
+  <rect x="18" y="18" width="1064" height="684" class="inner"/>
+
+  <text x="34" y="45" class="title">ENGINEERING ASSEMBLY DRAWING — V-CAT6A-07: 3-PART AXIAL STACK-UP</text>
+  <line x1="18" y1="56" x2="1082" y2="56" stroke="#0f172a" stroke-width="1"/>
+  <text x="34" y="82" class="sub">ASSEMBLED SECTION VIEW — FIND AXIAL CLEARANCE GAP G (mm)</text>
+
+  <path d="M 120 160 L 170 160 L 170 310 L 620 310 L 620 160 L 670 160 L 670 360 L 120 360 Z" class="p1"/>
+  <rect x="170" y="190" width="180" height="120" class="p2"/>
+  <text x="260" y="255" text-anchor="middle" class="txt">PART 2: SPACER</text>
+  <rect x="350" y="185" width="210" height="125" class="p3"/>
+  <text x="455" y="255" text-anchor="middle" class="txt">PART 3: GEAR</text>
+
+  <line x1="560" y1="185" x2="560" y2="120" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="620" y1="160" x2="620" y2="120" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="562" y1="132" x2="618" y2="132" class="gap" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+  <text x="590" y="122" text-anchor="middle" class="gap-txt">GAP G</text>
+
+  <line x1="170" y1="360" x2="170" y2="415" class="ext"/>
+  <line x1="620" y1="360" x2="620" y2="415" class="ext"/>
+  <line x1="172" y1="405" x2="618" y2="405" class="dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="395" y="398" text-anchor="middle" class="txt">CAVITY = 69.50 ±0.10</text>
+
+  <line x1="350" y1="185" x2="350" y2="135" class="ext"/>
+  <line x1="560" y1="185" x2="560" y2="135" class="ext"/>
+  <line x1="352" y1="145" x2="558" y2="145" class="dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="455" y="138" text-anchor="middle" class="txt">GEAR WIDTH = 19.50 ±0.05</text>
+
+  <rect x="720" y="130" width="330" height="150" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="735" y="156" class="sub">GENERAL NOTES:</text>
+  <text x="735" y="180" class="note">1. INTERPRET PER ASME Y14.5-2018. UNITS: mm.</text>
+  <text x="735" y="202" class="note">2. SPEC: WC MIN GAP G ≥ 3.50 mm.</text>
+  <text x="735" y="224" class="note">3. HOUSING OVERALL LENGTH = 89.50 ±0.40.</text>
+
+  <line x1="18" y1="635" x2="1082" y2="635" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="34" y="665" class="txt">DWG NO: V-CAT6A-07  |  ASME Y14.5-2018  |  UNITS: mm</text>
+  <text x="34" y="592" class="note" font-size="10">ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID.</text>
+  <text x="34" y="606" class="note" font-size="10">OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN.</text>
+  <text x="34" y="620" class="note" font-size="10">SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.</text>
+</svg>

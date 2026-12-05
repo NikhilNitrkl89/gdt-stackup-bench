@@ -1,0 +1,50 @@
+Launching 45 benchmark runs...
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[OK] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p1 | WC=[9.455, 10.545] | err=0.31 | pass=False (537.76s)
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[OK] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p1 | WC=[11.13, 12.87] | err=0.15 | pass=False (738.95s)
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[OK] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p2 | WC=[9.455, 10.545] | err=0.31 | pass=False (669.59s)
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[NOANS] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p2 | timeout: TimeoutError: The read operation timed out
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[OK] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p3 | WC=[9.455, 10.545] | err=0.31 | pass=False (604.85s)
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[OK] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p3 | WC=[11.13, 12.87] | err=0.15 | pass=False (681.47s)
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_summary.md
+API errors (rerun to retry): 0

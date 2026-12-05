@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 42.31,
+    "wall_s": 42.31,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to bore datum axis B, basic 53.00 (positive loop direction)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension carries no tolerance of its own. The variation comes from the profile and datum shift lines below."
+        },
+        {
+          "link": "Wall S1 profile 0.44 \u24ca 0.32 | A | B(M): unequal bilateral zone",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Per Y14.5-2018 the \u24ca value (0.32) is the part of the 0.44 total zone lying outside the material. Outside material is toward the gap, so the face can move up to 0.32 toward Part 3 and up to 0.12 into the wall."
+        },
+        {
+          "link": "Datum B at MMB: datum shift of the wall zone relative to the bore",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "MMB is the virtual condition of the bore, 9.95 \u2212 0.05 = 9.90. With the bore at its LMC of 10.05, the shift is (10.05 \u2212 9.90)/2 = \u00b10.075."
+        },
+        {
+          "link": "Pin \u00d89.82 \u00b10.03 floating in bore \u00d810.00 \u00b10.05: radial clearance",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case fit of the smallest pin (9.79) in the largest bore (10.05) gives (10.05 \u2212 9.79)/2 = \u00b10.13 of pin-centre offset in the plane of the view."
+        },
+        {
+          "link": "Pin centre to shoulder step face, 16.00 \u00b10.08 (negative loop direction)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size tolerance, taken as worst case."
+        },
+        {
+          "link": "Part 3 width 24.00 \u00b10.10, which bears on the step face (negative loop direction)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, taken as worst case. The perpendicularity of the left face (0.06 | F) refines orientation inside the size limits, so it adds nothing."
+        }
+      ],
+      "notes": "Loop: G = 53.00 (wall to bore axis) \u2212 16.00 (pin centre to shoulder step face) \u2212 24.00 (width of Part 3, whose right face bears on the step face) = 13.00. This matches the reference (13.00). Worst-case min = 13.00 \u2212 (0.32 + 0.075 + 0.13 + 0.08 + 0.10) = 12.295. Worst-case max = 13.00 + (0.12 + 0.075 + 0.13 + 0.08 + 0.10) = 13.505. The minimum of 12.295 is at least 12.20, so the stack passes with about 0.095 mm margin. Items left out of the horizontal loop: the 72.00 height, the 24.00 pad width, the pad parallelism, the 0.50 max shoulder height, the base and plate thicknesses, and the overall length. They act in the vertical direction or are not in the loop. Per note 6, surfaces with no form or orientation control (shoulder step face, Part 2 underside, Part 1 top) are perfect. The bore perpendicularity \u00d80.05 (M) and its bonus tolerance are absorbed by the 9.90 virtual-condition datum simulator, because the pin's 9.85 maximum is smaller than 9.90 and the perpendicular pin fits without added tilt. Part 3 left-face perpendicularity (0.06 | F) lies inside the 23.90\u201324.10 size envelope, so it is not added."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to bore datum axis B, basic 53.00 (positive loop direction)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension carries no tolerance of its own. The variation comes from the profile and datum shift lines below.\"},\n    {\"link\": \"Wall S1 profile 0.44 \u24ca 0.32 | A | B(M): unequal bilateral zone\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Per Y14.5-2018 the \u24ca value (0.32) is the part of the 0.44 total zone lying outside the material. Outside material is toward the gap, so the face can move up to 0.32 toward Part 3 and up to 0.12 into the wall.\"},\n    {\"link\": \"Datum B at MMB: datum shift of the wall zone relative to the bore\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"MMB is the virtual condition of the bore, 9.95 \u2212 0.05 = 9.90. With the bore at its LMC of 10.05, the shift is (10.05 \u2212 9.90)/2 = \u00b10.075.\"},\n    {\"link\": \"Pin \u00d89.82 \u00b10.03 floating in bore \u00d810.00 \u00b10.05: radial clearance\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Worst-case fit of the smallest pin (9.79) in the largest bore (10.05) gives (10.05 \u2212 9.79)/2 = \u00b10.13 of pin-centre offset in the plane of the view.\"},\n    {\"link\": \"Pin centre to shoulder step face, 16.00 \u00b10.08 (negative loop direction)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size tolerance, taken as worst case.\"},\n    {\"link\": \"Part 3 width 24.00 \u00b10.10, which bears on the step face (negative loop direction)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, taken as worst case. The perpendicularity of the left face (0.06 | F) refines orientation inside the size limits, so it adds nothing.\"}\n  ],\n  \"notes\": \"Loop: G = 53.00 (wall to bore axis) \u2212 16.00 (pin centre to shoulder step face) \u2212 24.00 (width of Part 3, whose right face bears on the step face) = 13.00. This matches the reference (13.00). Worst-case min = 13.00 \u2212 (0.32 + 0.075 + 0.13 + 0.08 + 0.10) = 12.295. Worst-case max = 13.00 + (0.12 + 0.075 + 0.13 + 0.08 + 0.10) = 13.505. The minimum of 12.295 is at least 12.20, so the stack passes with about 0.095 mm margin. Items left out of the horizontal loop: the 72.00 height, the 24.00 pad width, the pad parallelism, the 0.50 max shoulder height, the base and plate thicknesses, and the overall length. They act in the vertical direction or are not in the loop. Per note 6, surfaces with no form or orientation control (shoulder step face, Part 2 underside, Part 1 top) are perfect. The bore perpendicularity \u00d80.05 (M) and its bonus tolerance are absorbed by the 9.90 virtual-condition datum simulator, because the pin's 9.85 maximum is smaller than 9.90 and the perpendicular pin fits without added tilt. Part 3 left-face perpendicularity (0.06 | F) lies inside the 23.90\u201324.10 size envelope, so it is not added.\"\n}\n```"
+  }
+}

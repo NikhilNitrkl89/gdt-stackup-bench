@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT3-01--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 8.18,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.68,
+    "pred_max": 14.52,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.18
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.68,
+      "wc_max_gap": 14.52,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Bore axis position",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The diametrical 0.20 position tolerance at RFS permits a horizontal axis offset of \u00b10.10 mm, with no size bonus."
+        },
+        {
+          "link": "Pin axis to Part 2 left face (L2)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "L2 is subtracted from the wall-to-axis distance, so increasing L2 reduces the gap."
+        },
+        {
+          "link": "Housing wall profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "In the 0.40 U 0.10 profile zone, 0.10 mm is on the added-material side and reduces the gap; the remaining 0.30 mm is on the opposite side and increases the gap."
+        }
+      ],
+      "notes": "The nominal gap is 40.00 \u2212 26.00 = 14.00 mm. The stipulated zero-clearance fit makes the pin follow the bore axis, so bore size adds no lateral play. The worst-case minimum is 0.02 mm below the 13.70 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.00,\n  \"wc_min_gap\": 13.68,\n  \"wc_max_gap\": 14.52,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Bore axis position\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"The diametrical 0.20 position tolerance at RFS permits a horizontal axis offset of \u00b10.10 mm, with no size bonus.\"\n    },\n    {\n      \"link\": \"Pin axis to Part 2 left face (L2)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"L2 is subtracted from the wall-to-axis distance, so increasing L2 reduces the gap.\"\n    },\n    {\n      \"link\": \"Housing wall profile\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"In the 0.40 U 0.10 profile zone, 0.10 mm is on the added-material side and reduces the gap; the remaining 0.30 mm is on the opposite side and increases the gap.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 40.00 \u2212 26.00 = 14.00 mm. The stipulated zero-clearance fit makes the pin follow the bore axis, so bore size adds no lateral play. The worst-case minimum is 0.02 mm below the 13.70 mm requirement.\"\n}"
+  }
+}

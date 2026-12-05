@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-18",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 17.63,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.26,
+    "gt_max": 13.78,
+    "pred_min": 13.26,
+    "pred_max": 13.78,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 17.63
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-18. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.5,
+      "wc_min_gap": 13.26,
+      "wc_max_gap": 13.78,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Basic 45.50 (wall true profile to bore true position, both related to A|B)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; no tolerance of its own. Variation is carried by the profile and position zones."
+        },
+        {
+          "link": "Wall face profile of a surface 0.24 U 0.10 A B",
+          "neg_mm": 0.1,
+          "pos_mm": 0.14,
+          "rule": "Unequally disposed profile (U): 0.10 lies toward the material-added side, so the face moves into the gap and reduces G. The remaining 0.14 lies toward the material-removed side and increases G."
+        },
+        {
+          "link": "Bore position \u00d80.12 A B (RFS)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "\u00d80.12 cylindrical zone with no modifier (RFS) gives \u00b10.06 axis shift along the stack. The zero-clearance press fit makes the pin axis coincide with the bore axis, so bore size (\u00b10.05) adds no shift."
+        },
+        {
+          "link": "Pin L2 = 32.00 \u00b10.08 (pin face to pin axis)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced linear dimension, \u00b10.08."
+        }
+      ],
+      "notes": "Loop: G = 45.50 (basic, wall face to bore axis) - 32.00 (pin L2) = 13.50 nominal, matching 13.50 REF. Under ASME Y14.5-2018 the U modifier value (0.10) is the portion of the 0.24 zone in the direction that adds material to the wall. That moves the wall face toward the pin, so it reduces the gap by 0.10, and 0.14 is available to open the gap. The bore position has no modifier, so it applies RFS: \u00b10.06. Because the press fit has zero clearance, the pin axis follows the bore axis, and neither bore size nor pin size contributes. WC min = 13.50 - 0.10 - 0.06 - 0.08 = 13.26 mm. WC max = 13.50 + 0.14 + 0.06 + 0.08 = 13.78 mm. 13.26 \u2265 13.11 required, so the gap passes and there is no interference."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.50,\n  \"wc_min_gap\": 13.26,\n  \"wc_max_gap\": 13.78,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Basic 45.50 (wall true profile to bore true position, both related to A|B)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; no tolerance of its own. Variation is carried by the profile and position zones.\"},\n    {\"link\": \"Wall face profile of a surface 0.24 U 0.10 A B\", \"neg_mm\": 0.10, \"pos_mm\": 0.14, \"rule\": \"Unequally disposed profile (U): 0.10 lies toward the material-added side, so the face moves into the gap and reduces G. The remaining 0.14 lies toward the material-removed side and increases G.\"},\n    {\"link\": \"Bore position \u00d80.12 A B (RFS)\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"\u00d80.12 cylindrical zone with no modifier (RFS) gives \u00b10.06 axis shift along the stack. The zero-clearance press fit makes the pin axis coincide with the bore axis, so bore size (\u00b10.05) adds no shift.\"},\n    {\"link\": \"Pin L2 = 32.00 \u00b10.08 (pin face to pin axis)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced linear dimension, \u00b10.08.\"}\n  ],\n  \"notes\": \"Loop: G = 45.50 (basic, wall face to bore axis) - 32.00 (pin L2) = 13.50 nominal, matching 13.50 REF. Under ASME Y14.5-2018 the U modifier value (0.10) is the portion of the 0.24 zone in the direction that adds material to the wall. That moves the wall face toward the pin, so it reduces the gap by 0.10, and 0.14 is available to open the gap. The bore position has no modifier, so it applies RFS: \u00b10.06. Because the press fit has zero clearance, the pin axis follows the bore axis, and neither bore size nor pin size contributes. WC min = 13.50 - 0.10 - 0.06 - 0.08 = 13.26 mm. WC max = 13.50 + 0.14 + 0.06 + 0.08 = 13.78 mm. 13.26 \u2265 13.11 required, so the gap passes and there is no interference.\"\n}"
+  }
+}

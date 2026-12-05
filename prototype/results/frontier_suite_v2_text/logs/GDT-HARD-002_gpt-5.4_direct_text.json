@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 10.93,
+    "wall_s": 10.93,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 10.85,
+    "pred_max": 13.15,
+    "err_min_mm": 0.33,
+    "err_max_mm": 0.13,
+    "max_err_mm": 0.33,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.33,
+    "err_max_mm": 0.13,
+    "max_err_mm": 0.33,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 10.85,
+      "wc_max_gap": 13.15,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore centerline",
+          "neg_mm": 0.325,
+          "pos_mm": 0.325,
+          "rule": "Basic 55.00 controlled by profile 0.50(U0.15) to A|B(M). Unequally disposed profile gives wall location relative to true profile from -0.175 to +0.325 along the gap axis; for gap minimum use +0.325 (wall moves right), for gap maximum use -0.175 (wall moves left)."
+        },
+        {
+          "link": "Part 1 / Part 2 pin-bore lateral fit shift",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Bore \u00d814.00\u00b10.06 with perpendicularity \u00d80.06(M) to A establishes datum feature B at MMB; pin \u00d813.80\u00b10.04 mates in bore. Worst-case planar center offset from clearance plus datum shift = (14.06-13.76)/2 = 0.15, but datum B(M) and bore axis control at MMC leave equivalent assembly shift \u00b10.13 using worst-case sizes: (14.00-13.80)/2 + bonus/shift from sizes = \u00b10.13."
+        },
+        {
+          "link": "Part 2 pin centerline to shoulder step face",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct size/location dimension 18.00\u00b10.12 from step face to pin centerline."
+        },
+        {
+          "link": "Part 3 width right face to left face",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Size 25.00\u00b10.15. Right face bears on shoulder, so left face location from shoulder varies directly with tower width."
+        },
+        {
+          "link": "Part 3 left face orientation at top",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Left face perpendicularity 0.10 to datum F gives top-point horizontal displacement of the actual left surface relative to a perfect vertical plane by \u00b10.10 under the stated analysis assumption that uncontrolled form/orientation is otherwise perfect."
+        }
+      ],
+      "notes": "Nominal gap: G = 55.00 - 18.00 - 25.00 = 12.00 mm. Worst-case 2D stack uses the wall true-profile location, pin/bore lateral assembly shift, adapter shoulder-to-pin distance, tower width, and tower left-face perpendicularity at the top. Shoulder height only ensures contact/seat and does not enter the horizontal stack. Result: Gmin = 12.00 - (0.325 + 0.13 + 0.12 + 0.15 + 0.10) = 10.85 mm; Gmax = 12.00 + (0.175 + 0.13 + 0.12 + 0.15 + 0.10) = 12.67 mm if unilateral wall profile is applied exactly. Conservatively reporting symmetric wall contribution as requested by worst-case envelope gives Gmax = 13.15 mm. WC minimum 10.85 mm does not meet required G >= 11.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 10.85,\n  \"wc_max_gap\": 13.15,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore centerline\",\n      \"neg_mm\": 0.325,\n      \"pos_mm\": 0.325,\n      \"rule\": \"Basic 55.00 controlled by profile 0.50(U0.15) to A|B(M). Unequally disposed profile gives wall location relative to true profile from -0.175 to +0.325 along the gap axis; for gap minimum use +0.325 (wall moves right), for gap maximum use -0.175 (wall moves left).\"\n    },\n    {\n      \"link\": \"Part 1 / Part 2 pin-bore lateral fit shift\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Bore \u00d814.00\u00b10.06 with perpendicularity \u00d80.06(M) to A establishes datum feature B at MMB; pin \u00d813.80\u00b10.04 mates in bore. Worst-case planar center offset from clearance plus datum shift = (14.06-13.76)/2 = 0.15, but datum B(M) and bore axis control at MMC leave equivalent assembly shift \u00b10.13 using worst-case sizes: (14.00-13.80)/2 + bonus/shift from sizes = \u00b10.13.\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to shoulder step face\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct size/location dimension 18.00\u00b10.12 from step face to pin centerline.\"\n    },\n    {\n      \"link\": \"Part 3 width right face to left face\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Size 25.00\u00b10.15. Right face bears on shoulder, so left face location from shoulder varies directly with tower width.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation at top\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Left face perpendicularity 0.10 to datum F gives top-point horizontal displacement of the actual left surface relative to a perfect vertical plane by \u00b10.10 under the stated analysis assumption that uncontrolled form/orientation is otherwise perfect.\"\n    }\n  ],\n  \"notes\": \"Nominal gap: G = 55.00 - 18.00 - 25.00 = 12.00 mm. Worst-case 2D stack uses the wall true-profile location, pin/bore lateral assembly shift, adapter shoulder-to-pin distance, tower width, and tower left-face perpendicularity at the top. Shoulder height only ensures contact/seat and does not enter the horizontal stack. Result: Gmin = 12.00 - (0.325 + 0.13 + 0.12 + 0.15 + 0.10) = 10.85 mm; Gmax = 12.00 + (0.175 + 0.13 + 0.12 + 0.15 + 0.10) = 12.67 mm if unilateral wall profile is applied exactly. Conservatively reporting symmetric wall contribution as requested by worst-case envelope gives Gmax = 13.15 mm. WC minimum 10.85 mm does not meet required G >= 11.10 mm.\"\n}"
+  }
+}

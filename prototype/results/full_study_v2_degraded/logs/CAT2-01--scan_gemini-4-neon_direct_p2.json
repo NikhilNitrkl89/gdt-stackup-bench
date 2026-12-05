@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT2-01--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 212.85,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.63,
+    "pred_max": 15.37,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 212.85
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.63,
+      "wc_max_gap": 15.37,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 L1 (45.00 \u00b10.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear size tolerance (\u00b10.10 mm)"
+        },
+        {
+          "link": "Part 2 L2 (30.00 \u00b10.12)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct linear feature-of-size tolerance per Rule #1 (\u00b10.12 mm)"
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.06 A)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "First-order orientation tilt amplification: \u00b1(0.06 / L2) * H = \u00b1(0.06 / 30.00) * 75.00 = \u00b10.15 mm"
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.08 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): surface perpendicularity refines orientation within L2 limits of size (\u00b10.12 mm) and adds zero extra stack since Part 2 right face is perfect in form and orientation relative to Datum F"
+        },
+        {
+          "link": "Part 2 height H (75.00 \u00b10.20)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Zero first-order sensitivity at nominal tilt (\u03b8_nom = 0)"
+        }
+      ],
+      "notes": "Per ASME Y14.5-2018, the nominal gap is G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Linear size tolerances L1 (\u00b10.10 mm) and L2 (\u00b10.12 mm) contribute \u00b10.22 mm. Because Part 2 sits flat across its full width (L2 = 30.00 mm) on the Part 1 pad controlled by // 0.06 A, the pad can tilt Part 2 by \u00b1(0.06 / 30.00) = \u00b10.002 rad; pivoting at the base stop (height \u2264 0.50 mm), this amplifies over H = 75.00 mm to \u00b1(75.00 * 0.002) = \u00b10.15 mm in a first-order stack. The left face perpendicularity (\u22a5 0.08 F) on Part 2 does not add to the stack because Part 2's right face has no orientation control (perfect \u22a5 to Datum F per the analysis basis) and Rule #1 confines the left face within the L2 = 30.00 \u00b10.12 mm size envelope. Thus WC min Gap G = 15.00 - 0.37 = 14.63 mm and WC max Gap G = 15.00 + 0.37 = 15.37 mm. Since 14.63 mm < 14.65 mm (Note 5), the assembly fails the worst-case minimum gap requirement by 0.02 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.63,\n  \"wc_max_gap\": 15.37,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 L1 (45.00 \u00b10.10)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct linear size tolerance (\u00b10.10 mm)\"\n    },\n    {\n      \"link\": \"Part 2 L2 (30.00 \u00b10.12)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct linear feature-of-size tolerance per Rule #1 (\u00b10.12 mm)\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.06 A)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"First-order orientation tilt amplification: \u00b1(0.06 / L2) * H = \u00b1(0.06 / 30.00) * 75.00 = \u00b10.15 mm\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.08 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): surface perpendicularity refines orientation within L2 limits of size (\u00b10.12 mm) and adds zero extra stack since Part 2 right face is perfect in form and orientation relative to Datum F\"\n    },\n    {\n      \"link\": \"Part 2 height H (75.00 \u00b10.20)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Zero first-order sensitivity at nominal tilt (\u03b8_nom = 0)\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5-2018, the nominal gap is G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Linear size tolerances L1 (\u00b10.10 mm) and L2 (\u00b10.12 mm) contribute \u00b10.22 mm. Because Part 2 sits flat across its full width (L2 = 30.00 mm) on the Part 1 pad controlled by // 0.06 A, the pad can tilt Part 2 by \u00b1(0.06 / 30.00) = \u00b10.002 rad; pivoting at the base stop (height \u2264 0.50 mm), this amplifies over H = 75.00 mm to \u00b1(75.00 * 0.002) = \u00b10.15 mm in a first-order stack. The left face perpendicularity (\u22a5 0.08 F) on Part 2 does not add to the stack because Part 2's right face has no orientation control (perfect \u22a5 to Datum F per the analysis basis) and Rule #1 confines the left face within the L2 = 30.00 \u00b10.12 mm size envelope. Thus WC min Gap G = 15.00 - 0.37 = 14.63 mm and WC max Gap G = 15.00 + 0.37 = 15.37 mm. Since 14.63 mm < 14.65 mm (Note 5), the assembly fails the worst-case minimum gap requirement by 0.02 mm.\"\n}"
+  }
+}

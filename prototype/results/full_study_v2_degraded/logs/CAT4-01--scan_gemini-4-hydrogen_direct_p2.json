@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT4-01--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 38.36,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 38.36
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 basic distance Datum B to Hole axis (45.00 BSC)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 basic dimension (exact)"
+        },
+        {
+          "link": "Part 1 Hole position tolerance at MMC (\u00d80.20 (M) | A | B)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 positional tolerance at MMC (radial half of \u00d80.20)"
+        },
+        {
+          "link": "Part 1 Hole position bonus tolerance at LMC (\u00d810.30 - \u00d810.10 = 0.20)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 MMC modifier bonus tolerance at LMC (radial half of 0.20)"
+        },
+        {
+          "link": "Nominal pin-to-hole radial clearance ((\u00d810.20 - \u00d89.75)/2)",
+          "neg_mm": -0.225,
+          "pos_mm": 0.225,
+          "rule": "Clearance fit float between hole and integral pin"
+        },
+        {
+          "link": "Part 1 Hole size variation on radial clearance (\u00b10.10 / 2)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Hole at LMC (\u00d810.30) maximizes clearance float"
+        },
+        {
+          "link": "Part 2 Integral Pin size variation on radial clearance (\u00b10.04 / 2)",
+          "neg_mm": -0.02,
+          "pos_mm": 0.02,
+          "rule": "Pin at LMC (\u00d89.71) maximizes clearance float"
+        },
+        {
+          "link": "Part 2 length L2 from Pin axis to left edge (30.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 linear plus/minus tolerance"
+        }
+      ],
+      "notes": "Nominal Gap G = 45.00 - 30.00 = 15.00 mm. Minimum clearance between hole MMC (\u00d810.10) and pin MMC (\u00d89.79) is 0.31 mm, so no interference occurs. Worst-case pin axis shift relative to Datum B occurs when both the hole (\u00d810.30) and pin (\u00d89.71) are at LMC: the hole gains 0.20 mm diametral bonus tolerance (total \u00d80.40, or \u00b10.20 mm) and radial clearance is (10.30 - 9.71)/2 = \u00b10.295 mm, yielding \u00b10.495 mm total shift (matching the hole resultant boundary \u00d810.70 against \u00d89.71 pin). Combined with L2 tolerance (\u00b10.15 mm), total stack is \u00b10.645 mm, giving WC min = 14.355 mm and WC max = 15.645 mm. Because 14.355 mm < 14.40 mm, the design fails the worst-case minimum gap requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 basic distance Datum B to Hole axis (45.00 BSC)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 basic dimension (exact)\"\n    },\n    {\n      \"link\": \"Part 1 Hole position tolerance at MMC (\u00d80.20 (M) | A | B)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 positional tolerance at MMC (radial half of \u00d80.20)\"\n    },\n    {\n      \"link\": \"Part 1 Hole position bonus tolerance at LMC (\u00d810.30 - \u00d810.10 = 0.20)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 MMC modifier bonus tolerance at LMC (radial half of 0.20)\"\n    },\n    {\n      \"link\": \"Nominal pin-to-hole radial clearance ((\u00d810.20 - \u00d89.75)/2)\",\n      \"neg_mm\": -0.225,\n      \"pos_mm\": 0.225,\n      \"rule\": \"Clearance fit float between hole and integral pin\"\n    },\n    {\n      \"link\": \"Part 1 Hole size variation on radial clearance (\u00b10.10 / 2)\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Hole at LMC (\u00d810.30) maximizes clearance float\"\n    },\n    {\n      \"link\": \"Part 2 Integral Pin size variation on radial clearance (\u00b10.04 / 2)\",\n      \"neg_mm\": -0.02,\n      \"pos_mm\": 0.02,\n      \"rule\": \"Pin at LMC (\u00d89.71) maximizes clearance float\"\n    },\n    {\n      \"link\": \"Part 2 length L2 from Pin axis to left edge (30.00 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 linear plus/minus tolerance\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 45.00 - 30.00 = 15.00 mm. Minimum clearance between hole MMC (\u00d810.10) and pin MMC (\u00d89.79) is 0.31 mm, so no interference occurs. Worst-case pin axis shift relative to Datum B occurs when both the hole (\u00d810.30) and pin (\u00d89.71) are at LMC: the hole gains 0.20 mm diametral bonus tolerance (total \u00d80.40, or \u00b10.20 mm) and radial clearance is (10.30 - 9.71)/2 = \u00b10.295 mm, yielding \u00b10.495 mm total shift (matching the hole resultant boundary \u00d810.70 against \u00d89.71 pin). Combined with L2 tolerance (\u00b10.15 mm), total stack is \u00b10.645 mm, giving WC min = 14.355 mm and WC max = 15.645 mm. Because 14.355 mm < 14.40 mm, the design fails the worst-case minimum gap requirement.\"\n}"
+  }
+}

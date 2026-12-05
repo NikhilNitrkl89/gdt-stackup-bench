@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-09",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 24.34,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.96,
+    "gt_max": 11.04,
+    "pred_min": 9.9083,
+    "pred_max": 11.0917,
+    "max_err_mm": 0.0517,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 24.34
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-09. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.9083,
+      "wc_max_gap": 11.0917,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "L1 adds to G; its minimum closes the gap."
+        },
+        {
+          "link": "L2: block width",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "L2 subtracts from G; its maximum closes the gap."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": 0.2417,
+          "pos_mm": 0.2417,
+          "rule": "Full-width seating bounds the slope by 0.08/29.85. The maximum tip lever arm from the low stop is 90.20 mm."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "The top can deviate from the base by the full 0.05 mm zone width in either direction."
+        }
+      ],
+      "notes": "The nominal gap is 40.50 \u2212 30.00 = 10.50 mm. The conservative first-order arithmetic stack gives a minimum 0.0483 mm above the 9.86 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.9083,\n  \"wc_max_gap\": 11.0917,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"L1 adds to G; its minimum closes the gap.\"},\n    {\"link\": \"L2: block width\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"L2 subtracts from G; its maximum closes the gap.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": 0.2417, \"pos_mm\": 0.2417, \"rule\": \"Full-width seating bounds the slope by 0.08/29.85. The maximum tip lever arm from the low stop is 90.20 mm.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"The top can deviate from the base by the full 0.05 mm zone width in either direction.\"}\n  ],\n  \"notes\": \"The nominal gap is 40.50 \u2212 30.00 = 10.50 mm. The conservative first-order arithmetic stack gives a minimum 0.0483 mm above the 9.86 mm requirement.\"\n}"
+  }
+}

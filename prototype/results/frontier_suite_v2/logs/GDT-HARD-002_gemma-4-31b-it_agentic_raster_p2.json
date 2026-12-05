@@ -1,0 +1,27 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemma-4-31b-it",
+    "methodology": "agentic_raster",
+    "modality": "png",
+    "mode": "agentic",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": null,
+    "wall_s": 8022.16,
+    "attempts": 2,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": null,
+    "pred_max": null,
+    "err_min_mm": null,
+    "err_max_mm": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "timeout",
+    "error": "TimeoutError: The read operation timed out"
+  },
+  "result": null
+}

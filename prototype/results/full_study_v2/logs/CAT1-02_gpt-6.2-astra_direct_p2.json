@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 6.62,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.62
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Add cavity width; minimum A gives minimum gap."
+        },
+        {
+          "link": "B",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtract spacer width; maximum B gives minimum gap."
+        },
+        {
+          "link": "C",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Subtract gear width; maximum C gives minimum gap."
+        },
+        {
+          "link": "D",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtract part 4 width; maximum D gives minimum gap."
+        }
+      ],
+      "notes": "The flush axial stack closes as G = A - B - C - D. The bilateral tolerances sum arithmetically to \u00b10.53 mm at worst case. The minimum gap exceeds the 7.40 mm requirement by 0.07 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A\", \"neg_mm\": -0.20, \"pos_mm\": 0.20, \"rule\": \"Add cavity width; minimum A gives minimum gap.\"},\n    {\"link\": \"B\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Subtract spacer width; maximum B gives minimum gap.\"},\n    {\"link\": \"C\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Subtract gear width; maximum C gives minimum gap.\"},\n    {\"link\": \"D\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Subtract part 4 width; maximum D gives minimum gap.\"}\n  ],\n  \"notes\": \"The flush axial stack closes as G = A - B - C - D. The bilateral tolerances sum arithmetically to \u00b10.53 mm at worst case. The minimum gap exceeds the 7.40 mm requirement by 0.07 mm.\"\n}"
+  }
+}

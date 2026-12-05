@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 538.45,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.44 U 0.32 | A | B M)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5-2018 Unequally Disposed Profile: 0.32 mm adds material (reduces gap); 0.44 - 0.32 = 0.12 mm removes material (increases gap)."
+        },
+        {
+          "link": "Part 1 Datum B (M) Datum Shift",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum B bore MMB = MMC (9.95) - perp tol (0.05) = 9.90 mm. At LMC (10.05 mm), radial datum shift = (10.05 - 9.90) / 2 = +/-0.075 mm."
+        },
+        {
+          "link": "Part 1 Bore to Part 2 Dowel Pin Clearance",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Max radial assembly float occurs simultaneously at bore LMC (10.05 mm) and pin LMC (9.79 mm): (10.05 - 9.79) / 2 = +/-0.130 mm."
+        },
+        {
+          "link": "Part 2 Pin-to-Stop Shoulder (16.00 +/-0.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear tolerance between Part 2 dowel pin axis and stop shoulder."
+        },
+        {
+          "link": "Part 2 Top Pad Parallelism Tilt (// 0.06 | C over W = 24.00 at H = 72.00)",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Angular tilt of pad plane (0.06 / 24.00 = 0.0025 rad) amplified to tower tip H = 72.00 mm: +/-0.06 * (72.00 / 24.00) = +/-0.180 mm."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width (19.00 +/-0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Feature of Size linear tolerance (+/-0.10 mm); governs MMC (19.10 mm) and LMC (18.90 mm) bounds."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (perp 0.06 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): with Datum G flush to the vertical stop shoulder, 0.06 perp refines orientation within the 19.00 +/-0.10 FOS limits and adds 0.00 mm."
+        }
+      ],
+      "notes": "Nominal Gap G = 48.00 - 16.00 - 19.00 = 13.00 mm. Worst-case negative stack = 0.32 + 0.075 + 0.130 + 0.08 + 0.18 + 0.10 + 0.00 = 0.885 mm, giving WC Min Gap = 12.115 mm, which FAILS the >= 12.20 mm requirement. Worst-case positive stack = 0.12 + 0.075 + 0.130 + 0.08 + 0.18 + 0.10 + 0.00 = 0.685 mm, giving WC Max Gap = 13.685 mm. Both Datum B MMB shift (+/-0.075 mm) and pin-to-bore radial clearance (+/-0.130 mm) occur simultaneously at bore LMC (10.05 mm) without double-counting because the 9.90 mm MMB gage simulator and 9.79 mm mating pin can contact opposite sides of the bore. Part 3 left face perpendicularity (0.06) is contained within the 19.00 +/-0.10 Rule #1 envelope. Base L (110.0), Base T (22.0), and Adapter T (14.0) are non-contributing distractors."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.44 U 0.32 | A | B M)\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5-2018 Unequally Disposed Profile: 0.32 mm adds material (reduces gap); 0.44 - 0.32 = 0.12 mm removes material (increases gap).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (M) Datum Shift\",\n      \"neg_mm\": 0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Datum B bore MMB = MMC (9.95) - perp tol (0.05) = 9.90 mm. At LMC (10.05 mm), radial datum shift = (10.05 - 9.90) / 2 = +/-0.075 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Bore to Part 2 Dowel Pin Clearance\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Max radial assembly float occurs simultaneously at bore LMC (10.05 mm) and pin LMC (9.79 mm): (10.05 - 9.79) / 2 = +/-0.130 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin-to-Stop Shoulder (16.00 +/-0.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear tolerance between Part 2 dowel pin axis and stop shoulder.\"\n    },\n    {\n      \"link\": \"Part 2 Top Pad Parallelism Tilt (// 0.06 | C over W = 24.00 at H = 72.00)\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Angular tilt of pad plane (0.06 / 24.00 = 0.0025 rad) amplified to tower tip H = 72.00 mm: +/-0.06 * (72.00 / 24.00) = +/-0.180 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width (19.00 +/-0.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Feature of Size linear tolerance (+/-0.10 mm); governs MMC (19.10 mm) and LMC (18.90 mm) bounds.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (perp 0.06 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): with Datum G flush to the vertical stop shoulder, 0.06 perp refines orientation within the 19.00 +/-0.10 FOS limits and adds 0.00 mm.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 48.00 - 16.00 - 19.00 = 13.00 mm. Worst-case negative stack = 0.32 + 0.075 + 0.130 + 0.08 + 0.18 + 0.10 + 0.00 = 0.885 mm, giving WC Min Gap = 12.115 mm, which FAILS the >= 12.20 mm requirement. Worst-case positive stack = 0.12 + 0.075 + 0.130 + 0.08 + 0.18 + 0.10 + 0.00 = 0.685 mm, giving WC Max Gap = 13.685 mm. Both Datum B MMB shift (+/-0.075 mm) and pin-to-bore radial clearance (+/-0.130 mm) occur simultaneously at bore LMC (10.05 mm) without double-counting because the 9.90 mm MMB gage simulator and 9.79 mm mating pin can contact opposite sides of the bore. Part 3 left face perpendicularity (0.06) is contained within the 19.00 +/-0.10 Rule #1 envelope. Base L (110.0), Base T (22.0), and Adapter T (14.0) are non-contributing distractors.\"\n}"
+  }
+}

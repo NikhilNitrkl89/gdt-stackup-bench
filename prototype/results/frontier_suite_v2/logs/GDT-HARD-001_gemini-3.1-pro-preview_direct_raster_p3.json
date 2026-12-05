@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 132.41,
+    "wall_s": 132.41,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 39.495,
+    "pred_max": 40.705,
+    "err_min_mm": 30.15,
+    "err_max_mm": 29.85,
+    "max_err_mm": 30.15,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 30.15,
+    "err_max_mm": 29.85,
+    "max_err_mm": 30.15,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 40.0,
+      "wc_min_gap": 39.495,
+      "wc_max_gap": 40.705,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "0.40 (U) 0.10 relative to A, B(M)"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "MMB shift: (Hole LMC 12.05 - MMB 11.91) / 2"
+        },
+        {
+          "link": "Assembly Shift",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Clearance: (Hole LMC 12.05 - Pin LMC 11.82) / 2"
+        },
+        {
+          "link": "Part 2 Shoulder Location",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "\u00b10.10 location tolerance"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "\u00b10.12 size tolerance"
+        }
+      ],
+      "notes": "Stack path: Part 1 Wall S1 -> Hole B -> Part 2 Pin -> Shoulder -> Part 3 Right Face -> Part 3 Left Face. Wall S1 profile (U) 0.10 adds material (moves right, decreasing gap). Datum B MMB is 11.91 (MMC 11.95 - Perp 0.04). Assembly shift based on LMC clearance. Part 3 right face perfectly contacts Part 2 shoulder. Perpendicularity and parallelism tolerances are refinements that do not expand the worst-case boundaries beyond the size/location limits."
+    },
+    "raw": "{\n  \"nominal_gap\": 40.0,\n  \"wc_min_gap\": 39.495,\n  \"wc_max_gap\": 40.705,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"0.40 (U) 0.10 relative to A, B(M)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": 0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"MMB shift: (Hole LMC 12.05 - MMB 11.91) / 2\"\n    },\n    {\n      \"link\": \"Assembly Shift\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Clearance: (Hole LMC 12.05 - Pin LMC 11.82) / 2\"\n    },\n    {\n      \"link\": \"Part 2 Shoulder Location\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"\u00b10.10 location tolerance\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"\u00b10.12 size tolerance\"\n    }\n  ],\n  \"notes\": \"Stack path: Part 1 Wall S1 -> Hole B -> Part 2 Pin -> Shoulder -> Part 3 Right Face -> Part 3 Left Face. Wall S1 profile (U) 0.10 adds material (moves right, decreasing gap). Datum B MMB is 11.91 (MMC 11.95 - Perp 0.04). Assembly shift based on LMC clearance. Part 3 right face perfectly contacts Part 2 shoulder. Perpendicularity and parallelism tolerances are refinements that do not expand the worst-case boundaries beyond the size/location limits.\"\n}"
+  }
+}

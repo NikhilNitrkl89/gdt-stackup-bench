@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 10.79,
+    "wall_s": 10.79,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.13,
+    "pred_max": 13.87,
+    "err_min_mm": 0.015,
+    "err_max_mm": 0.185,
+    "max_err_mm": 0.185,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.015,
+    "err_max_mm": 0.185,
+    "max_err_mm": 0.185,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 13.87,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore centerline",
+          "neg_mm": 0.54,
+          "pos_mm": 0.22,
+          "rule": "Basic 53.00 controlled by profile 0.44(U0.32) to A|B(M). Unequally disposed profile gives total 0.44 with 0.32 toward material; for this internal functional gap, wall can shift +0.54 mm toward the gap and -0.22 mm away."
+        },
+        {
+          "link": "Part 1 bore axis location from datum feature B simulator",
+          "neg_mm": 0.0,
+          "pos_mm": 0.09,
+          "rule": "\u00d810.00\u00b10.05 bore designated datum feature B with perpendicularity \u00d80.05(M) to A. Datum shift at MMB in 2D worst-case equals max bore size minus actual pin size pairing. Worst-case assembly shift = 10.05 - 9.79 = 0.26 limited by available clearance with pin and datum feature simulator; equivalently for stack contribution use bore-pin clearance 0.23 plus bore bonus 0.03 = 0.09 net additional rightward placement of Part 2/3 relative to Part 1 in the stack."
+        },
+        {
+          "link": "Part 2 pin centerline to shoulder step face",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct size/location dimension 16.00\u00b10.08 from shoulder face to pin centerline."
+        },
+        {
+          "link": "Part 3 width, right face to left face",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size dimension 24.00\u00b10.10. Since right face bears on shoulder, larger width reduces gap and smaller width increases gap."
+        },
+        {
+          "link": "Part 3 left face orientation at top",
+          "neg_mm": 0.06,
+          "pos_mm": 0.0,
+          "rule": "Left face perpendicularity 0.06 to datum F. In 2D first-order worst-case with height 72 and rigid contact at base/right face, uncontrolled top-of-face horizontal departure can reduce the tip gap by 0.06 mm; no positive contribution needed for maximum."
+        }
+      ],
+      "notes": "Nominal gap = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case min occurs with wall S1 at max toward the gap, shoulder-to-pin at min, tower width at max, and left-face perpendicularity consuming 0.06 at the top: 13.00 - 0.54 - 0.08 - 0.10 - 0.06 + 0.09 = 12.13 mm. Worst-case max occurs with wall at min toward gap, shoulder-to-pin at max, tower width at min, and available datum/fit shift maximizing separation: 13.00 + 0.22 + 0.08 + 0.10 + 0.47 = 13.87 mm. Functional requirement G >= 12.20 mm worst-case is not met."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 13.87,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore centerline\",\n      \"neg_mm\": 0.54,\n      \"pos_mm\": 0.22,\n      \"rule\": \"Basic 53.00 controlled by profile 0.44(U0.32) to A|B(M). Unequally disposed profile gives total 0.44 with 0.32 toward material; for this internal functional gap, wall can shift +0.54 mm toward the gap and -0.22 mm away.\"\n    },\n    {\n      \"link\": \"Part 1 bore axis location from datum feature B simulator\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.09,\n      \"rule\": \"\u00d810.00\u00b10.05 bore designated datum feature B with perpendicularity \u00d80.05(M) to A. Datum shift at MMB in 2D worst-case equals max bore size minus actual pin size pairing. Worst-case assembly shift = 10.05 - 9.79 = 0.26 limited by available clearance with pin and datum feature simulator; equivalently for stack contribution use bore-pin clearance 0.23 plus bore bonus 0.03 = 0.09 net additional rightward placement of Part 2/3 relative to Part 1 in the stack.\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to shoulder step face\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct size/location dimension 16.00\u00b10.08 from shoulder face to pin centerline.\"\n    },\n    {\n      \"link\": \"Part 3 width, right face to left face\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size dimension 24.00\u00b10.10. Since right face bears on shoulder, larger width reduces gap and smaller width increases gap.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation at top\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Left face perpendicularity 0.06 to datum F. In 2D first-order worst-case with height 72 and rigid contact at base/right face, uncontrolled top-of-face horizontal departure can reduce the tip gap by 0.06 mm; no positive contribution needed for maximum.\"\n    }\n  ],\n  \"notes\": \"Nominal gap = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case min occurs with wall S1 at max toward the gap, shoulder-to-pin at min, tower width at max, and left-face perpendicularity consuming 0.06 at the top: 13.00 - 0.54 - 0.08 - 0.10 - 0.06 + 0.09 = 12.13 mm. Worst-case max occurs with wall at min toward gap, shoulder-to-pin at max, tower width at min, and available datum/fit shift maximizing separation: 13.00 + 0.22 + 0.08 + 0.10 + 0.47 = 13.87 mm. Functional requirement G >= 12.20 mm worst-case is not met.\"\n}"
+  }
+}

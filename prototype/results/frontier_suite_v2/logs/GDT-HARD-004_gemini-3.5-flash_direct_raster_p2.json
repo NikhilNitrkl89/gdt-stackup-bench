@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 90.21,
+    "wall_s": 90.21,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.15,
+    "pred_max": 14.05,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.15,
+      "wc_max_gap": 14.05,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Inner Face Profile Tolerance",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Profile 0.36 (U) 0.08: 0.08 mm adds material (towards gap), 0.28 mm removes material (away from gap)"
+        },
+        {
+          "link": "Part 1 Hole / Part 2 Pin Radial Clearance Shift",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Max radial shift = (Hole_max - Pin_min) / 2 = (16.08 - 15.76) / 2 = 0.16 mm"
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder Distance",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Linear dimension tolerance 21.00 \u00b10.15 mm"
+        },
+        {
+          "link": "Part 2 Pad W Parallelism Tilt (Amplified at Height H=96 mm)",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Pad parallelism 0.08 mm over width 32.00 mm yields angular tilt horizontal shift of 0.08 * (96.00 / 32.00) = 0.24 mm at top of tower"
+        },
+        {
+          "link": "Part 3 Tower Width",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Linear dimension tolerance 32.00 \u00b10.14 mm"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity to Datum F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity tolerance zone width of 0.08 mm relative to Datum F"
+        }
+      ],
+      "notes": "1D/2D first-order worst-case stack per ASME Y14.5-2018. Nominal gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. Total negative variation = 0.08 + 0.16 + 0.15 + 0.24 + 0.14 + 0.08 = 0.85 mm, giving WC min gap = 12.15 mm. Since 12.15 mm \u2265 12.10 mm functional requirement, the design passes worst-case analysis."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.15,\n  \"wc_max_gap\": 14.05,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Inner Face Profile Tolerance\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Profile 0.36 (U) 0.08: 0.08 mm adds material (towards gap), 0.28 mm removes material (away from gap)\"\n    },\n    {\n      \"link\": \"Part 1 Hole / Part 2 Pin Radial Clearance Shift\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Max radial shift = (Hole_max - Pin_min) / 2 = (16.08 - 15.76) / 2 = 0.16 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder Distance\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Linear dimension tolerance 21.00 \u00b10.15 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pad W Parallelism Tilt (Amplified at Height H=96 mm)\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Pad parallelism 0.08 mm over width 32.00 mm yields angular tilt horizontal shift of 0.08 * (96.00 / 32.00) = 0.24 mm at top of tower\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Linear dimension tolerance 32.00 \u00b10.14 mm\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity to Datum F\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity tolerance zone width of 0.08 mm relative to Datum F\"\n    }\n  ],\n  \"notes\": \"1D/2D first-order worst-case stack per ASME Y14.5-2018. Nominal gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. Total negative variation = 0.08 + 0.16 + 0.15 + 0.24 + 0.14 + 0.08 = 0.85 mm, giving WC min gap = 12.15 mm. Since 12.15 mm \u2265 12.10 mm functional requirement, the design passes worst-case analysis.\"\n}"
+  }
+}

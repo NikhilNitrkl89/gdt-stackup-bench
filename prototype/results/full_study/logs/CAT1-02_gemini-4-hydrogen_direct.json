@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 5.76,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "notes": "1D linear stack-up: G = A - (B + C + D) = 85.00 - (22.50 + 36.00 + 18.50) = 8.00 mm nominal. Total worst-case bilateral tolerance = \u00b1(0.20 + 0.10 + 0.15 + 0.08) = \u00b10.53 mm. WC Min Gap = 8.00 - 0.53 = 7.47 mm (>= 7.40 mm spec, passes). WC Max Gap = 8.00 + 0.53 = 8.53 mm. Overall housing width and height do not enter the axial end-play loop."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"notes\": \"1D linear stack-up: G = A - (B + C + D) = 85.00 - (22.50 + 36.00 + 18.50) = 8.00 mm nominal. Total worst-case bilateral tolerance = \u00b1(0.20 + 0.10 + 0.15 + 0.08) = \u00b10.53 mm. WC Min Gap = 8.00 - 0.53 = 7.47 mm (>= 7.40 mm spec, passes). WC Max Gap = 8.00 + 0.53 = 8.53 mm. Overall housing width and height do not enter the axial end-play loop.\"\n}"
+  }
+}

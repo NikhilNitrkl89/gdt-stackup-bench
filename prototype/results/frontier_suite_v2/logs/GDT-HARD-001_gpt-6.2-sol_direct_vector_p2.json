@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 35.94,
+    "wall_s": 35.94,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The 0.40 U 0.10 profile zone permits 0.10 toward added material, closing the gap, and 0.30 toward removed material, opening it."
+        },
+        {
+          "link": "Part 1 datum B displacement at MMB",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "The internal MMB is 11.95 - 0.04 = 11.91 mm because the hole perpendicularity references primary datum A. A perfect 12.05 mm hole permits (12.05 - 11.91)/2 = 0.07 mm of radial datum displacement."
+        },
+        {
+          "link": "Part 2 pin clearance in Part 1 hole",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Maximum radial assembly clearance is (12.05 - 11.82)/2 = 0.115 mm. The pin and the datum simulator can occupy opposite limiting locations in the same hole."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b10.10 mm offset transfers directly to the gap."
+        },
+        {
+          "link": "Part 3 width, including left-face perpendicularity",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "With the right face bearing on the stop, the local width at the tip is bounded by 29.88 and 30.12 mm. The 0.08 mm perpendicularity control does not extend those size limits."
+        },
+        {
+          "link": "Part 2 pad parallelism projected to the tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The 0.06 mm parallelism zone over the nominal 30.00 mm pad span gives a first-order tip displacement of 75.00 \u00d7 0.06/30.00 = 0.15 mm. No reduction in the lever arm is guaranteed because the shoulder height has only a maximum specified."
+        }
+      ],
+      "notes": "The nominal gap is 55.00 - 15.00 - 30.00 = 10.00 mm. The drawing's first-order model uses nominal lever dimensions and omits products of tolerances. The worst-case minimum falls 0.055 mm below the 9.40 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 profile\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"The 0.40 U 0.10 profile zone permits 0.10 toward added material, closing the gap, and 0.30 toward removed material, opening it.\"\n    },\n    {\n      \"link\": \"Part 1 datum B displacement at MMB\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"The internal MMB is 11.95 - 0.04 = 11.91 mm because the hole perpendicularity references primary datum A. A perfect 12.05 mm hole permits (12.05 - 11.91)/2 = 0.07 mm of radial datum displacement.\"\n    },\n    {\n      \"link\": \"Part 2 pin clearance in Part 1 hole\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Maximum radial assembly clearance is (12.05 - 11.82)/2 = 0.115 mm. The pin and the datum simulator can occupy opposite limiting locations in the same hole.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 15.00 \u00b10.10 mm offset transfers directly to the gap.\"\n    },\n    {\n      \"link\": \"Part 3 width, including left-face perpendicularity\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"With the right face bearing on the stop, the local width at the tip is bounded by 29.88 and 30.12 mm. The 0.08 mm perpendicularity control does not extend those size limits.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism projected to the tip\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The 0.06 mm parallelism zone over the nominal 30.00 mm pad span gives a first-order tip displacement of 75.00 \u00d7 0.06/30.00 = 0.15 mm. No reduction in the lever arm is guaranteed because the shoulder height has only a maximum specified.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 55.00 - 15.00 - 30.00 = 10.00 mm. The drawing's first-order model uses nominal lever dimensions and omits products of tolerances. The worst-case minimum falls 0.055 mm below the 9.40 mm requirement.\"\n}"
+  }
+}

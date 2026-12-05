@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 3649.21,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "(1) Guaranteed or possible interference: the hole is \u00d89.95\u201310.15 and the integral pin is \u00d810.05\u201310.15. The pin's max size (10.15) exceeds the hole's min size (9.95), and the hole's virtual condition is 9.95 \u2212 0.20 = 9.75, which is smaller than the pin's max size. The 'clearance fit required' note cannot be met. (2) Illegal callout: the flatness 0.05 on the planar bottom face carries an MMC modifier, but a planar surface is not a feature of size, so no material-condition modifier is allowed. (3) The position callout references datum B, which is not defined or identified anywhere on the drawing. (4) The 40.00 dimension has no tolerance and no general tolerance block, so its tolerance is unspecified. L2 is also ambiguous: it is placed at the centerline and appears to be the half-width of the head, not a full dimension.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Per ASME Y14.5-2018 the drawing cannot be solved as written. The nominal gap is G = 40.00 \u2212 25.00 = 15.00 mm. If 40.00 were treated as exact and L2 (\u00b10.10) as the head half-width, G would be 14.90 to 15.10 mm, which would meet the 14.00 minimum. That result depends on assumptions the drawing does not support, so the stack-up is not valid. The pin/hole fit also violates note 2: with a 10.15 pin in a 9.95 hole there is up to 0.20 mm of size interference before position tolerance is added. The flatness MMC modifier is illegal and datum B is undefined. The drawing must be corrected before a worst-case gap can be certified."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"(1) Guaranteed or possible interference: the hole is \u00d89.95\u201310.15 and the integral pin is \u00d810.05\u201310.15. The pin's max size (10.15) exceeds the hole's min size (9.95), and the hole's virtual condition is 9.95 \u2212 0.20 = 9.75, which is smaller than the pin's max size. The 'clearance fit required' note cannot be met. (2) Illegal callout: the flatness 0.05 on the planar bottom face carries an MMC modifier, but a planar surface is not a feature of size, so no material-condition modifier is allowed. (3) The position callout references datum B, which is not defined or identified anywhere on the drawing. (4) The 40.00 dimension has no tolerance and no general tolerance block, so its tolerance is unspecified. L2 is also ambiguous: it is placed at the centerline and appears to be the half-width of the head, not a full dimension.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Per ASME Y14.5-2018 the drawing cannot be solved as written. The nominal gap is G = 40.00 \u2212 25.00 = 15.00 mm. If 40.00 were treated as exact and L2 (\u00b10.10) as the head half-width, G would be 14.90 to 15.10 mm, which would meet the 14.00 minimum. That result depends on assumptions the drawing does not support, so the stack-up is not valid. The pin/hole fit also violates note 2: with a 10.15 pin in a 9.95 hole there is up to 0.20 mm of size interference before position tolerance is added. The flatness MMC modifier is illegal and datum B is undefined. The drawing must be corrected before a worst-case gap can be certified.\"\n}\n```"
+  }
+}

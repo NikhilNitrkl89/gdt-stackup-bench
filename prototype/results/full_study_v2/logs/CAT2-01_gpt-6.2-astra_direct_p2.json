@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 33.26,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.63,
+    "pred_max": 15.37,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 33.26
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.63,
+      "wc_max_gap": 15.37,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "G increases with L1."
+        },
+        {
+          "link": "L2: block width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "G decreases with L2. The opposed faces must satisfy the width limits at the tip."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Full-width seating converts pad slope into tip displacement. The first-order contribution is (0.06/30.00) \u00d7 75.00 mm; the low stop gives no guaranteed reduction in lever arm."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 mm zone limits face variation; it does not permit the tip width to exceed the L2 size limits. Adding it separately would double-count width variation."
+        }
+      ],
+      "notes": "The right face is perpendicular to F under the drawing's perfect-orientation assumption. Thus only pad tilt shifts the tip independently of local width. The first-order minimum is 0.02 mm below the 14.65 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 14.63,\n  \"wc_max_gap\": 15.37,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"G increases with L1.\"},\n    {\"link\": \"L2: block width at the tip\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"G decreases with L2. The opposed faces must satisfy the width limits at the tip.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Full-width seating converts pad slope into tip displacement. The first-order contribution is (0.06/30.00) \u00d7 75.00 mm; the low stop gives no guaranteed reduction in lever arm.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"The 0.08 mm zone limits face variation; it does not permit the tip width to exceed the L2 size limits. Adding it separately would double-count width variation.\"}\n  ],\n  \"notes\": \"The right face is perpendicular to F under the drawing's perfect-orientation assumption. Thus only pad tilt shifts the tip independently of local width. The first-order minimum is 0.02 mm below the 14.65 mm requirement.\"\n}"
+  }
+}

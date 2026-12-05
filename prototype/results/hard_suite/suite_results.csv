@@ -1,0 +1,100 @@
+problem_id,model,methodology,modality,mode,elapsed_s,gt_min,gt_max,pred_min,pred_max,err_min_mm,err_max_mm,max_err_mm,exact_pass,verdict_match,error
+GDT-HARD-001,gemini-3.1-pro-preview,agentic_raster,png,agentic,312.44,9.345,10.855,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50257->172.217.117.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-001,gemini-3.1-pro-preview,direct_raster,png,direct,312.44,9.345,10.855,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50254->172.217.117.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-001,gemini-3.1-pro-preview,direct_vector,svg,direct,316.99,9.345,10.855,9.285,10.915,0.06,0.06,0.06,False,True,
+GDT-HARD-001,gemini-3.5-flash,agentic_raster,png,agentic,1525.96,9.345,10.855,39.285,40.915,29.94,30.06,30.06,False,False,
+GDT-HARD-001,gemini-3.5-flash,direct_raster,png,direct,108.55,9.345,10.855,9.265,10.935,0.08,0.08,0.08,False,True,
+GDT-HARD-001,gemini-3.5-flash,direct_vector,svg,direct,91.61,9.345,10.855,9.265,10.935,0.08,0.08,0.08,False,True,
+GDT-HARD-001,gemini-3.5-flash-lite,agentic_raster,png,agentic,11.11,9.345,10.855,9.55,10.68,0.205,0.175,0.205,False,False,
+GDT-HARD-001,gemini-3.5-flash-lite,direct_raster,png,direct,2.49,9.345,10.855,9.47,10.53,0.125,0.325,0.325,False,False,
+GDT-HARD-001,gemini-3.5-flash-lite,direct_vector,svg,direct,1.59,9.345,10.855,9.45,10.55,0.105,0.305,0.305,False,False,
+GDT-HARD-001,gemma-4-31b-it,agentic_raster,png,agentic,0.1,9.345,10.855,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: net/http: cannot rewind body after connection loss (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-001,gemma-4-31b-it,direct_raster,png,direct,1123.92,9.345,10.855,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50260->172.217.117.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-001,gemma-4-31b-it,direct_vector,svg,direct,700.12,9.345,10.855,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50258->172.217.117.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-002,gemini-3.1-pro-preview,agentic_raster,png,agentic,903.35,11.18,13.02,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50420->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-002,gemini-3.1-pro-preview,direct_raster,png,direct,218.11,11.18,13.02,11.08,13.12,0.1,0.1,0.1,False,False,
+GDT-HARD-002,gemini-3.1-pro-preview,direct_vector,svg,direct,1121.07,11.18,13.02,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50409->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-002,gemini-3.5-flash,agentic_raster,png,agentic,1122.94,11.18,13.02,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50405->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-002,gemini-3.5-flash,direct_raster,png,direct,78.1,11.18,13.02,47.11,49.09,35.93,36.07,36.07,False,True,
+GDT-HARD-002,gemini-3.5-flash,direct_vector,svg,direct,98.83,11.18,13.02,11.27,13.03,0.09,0.01,0.09,False,True,
+GDT-HARD-002,gemini-3.5-flash-lite,agentic_raster,png,agentic,10.18,11.18,13.02,11.1,12.9,0.08,0.12,0.12,False,True,
+GDT-HARD-002,gemini-3.5-flash-lite,direct_raster,png,direct,2.77,11.18,13.02,11.1,12.9,0.08,0.12,0.12,False,True,
+GDT-HARD-002,gemini-3.5-flash-lite,direct_vector,svg,direct,1.42,11.18,13.02,11.23,18.77,0.05,5.75,5.75,False,True,
+GDT-HARD-002,gemma-4-31b-it,agentic_raster,png,agentic,1212.69,11.18,13.02,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50422->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-002,gemma-4-31b-it,direct_raster,png,direct,700.1,11.18,13.02,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50259->172.217.117.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-002,gemma-4-31b-it,direct_vector,svg,direct,309.31,11.18,13.02,11.23,12.57,0.05,0.45,0.45,False,True,
+GDT-HARD-003,gemini-3.1-pro-preview,agentic_raster,png,agentic,1846.88,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50534->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.1-pro-preview,direct_raster,png,direct,0.07,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: net/http: cannot rewind body after connection loss (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.1-pro-preview,direct_vector,svg,direct,1379.24,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50443->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.5-flash,agentic_raster,png,agentic,397.35,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50445->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.5-flash,direct_raster,png,direct,509.97,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50424->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.5-flash,direct_vector,svg,direct,512.5,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50416->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.5-flash-lite,agentic_raster,png,agentic,512.54,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash-lite: Backend error: read tcp 192.168.1.27:50426->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.5-flash-lite,direct_raster,png,direct,0.06,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash-lite: Backend error: net/http: cannot rewind body after connection loss (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemini-3.5-flash-lite,direct_vector,svg,direct,809.62,12.115,13.685,13.82,16.18,1.705,2.495,2.495,False,False,
+GDT-HARD-003,gemma-4-31b-it,agentic_raster,png,agentic,895.68,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50400->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemma-4-31b-it,direct_raster,png,direct,900.22,12.115,13.685,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50411->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-003,gemma-4-31b-it,direct_vector,svg,direct,390.25,12.115,13.685,13.01,14.07,0.895,0.385,0.895,False,False,
+GDT-HARD-004,gemini-3.1-pro-preview,agentic_raster,png,agentic,1721.27,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50531->172.217.114.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemini-3.1-pro-preview,direct_raster,png,direct,293.63,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50512->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemini-3.1-pro-preview,direct_vector,svg,direct,1289.6,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50505->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemini-3.5-flash,agentic_raster,png,agentic,1290.55,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50481->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemini-3.5-flash,direct_raster,png,direct,125.25,12.13,14.07,12.15,14.05,0.02,0.02,0.02,False,True,
+GDT-HARD-004,gemini-3.5-flash,direct_vector,svg,direct,314.65,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50463->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemini-3.5-flash-lite,agentic_raster,png,agentic,13.22,12.13,14.07,12.1,13.9,0.03,0.17,0.17,False,True,
+GDT-HARD-004,gemini-3.5-flash-lite,direct_raster,png,direct,3.58,12.13,14.07,11.23,14.77,0.9,0.7,0.9,False,False,
+GDT-HARD-004,gemini-3.5-flash-lite,direct_vector,svg,direct,1.67,12.13,14.07,13.91,16.09,1.78,2.02,2.02,False,True,
+GDT-HARD-004,gemma-4-31b-it,agentic_raster,png,agentic,1846.86,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50452->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemma-4-31b-it,direct_raster,png,direct,1846.87,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50459->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-004,gemma-4-31b-it,direct_vector,svg,direct,1846.87,12.13,14.07,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50464->172.217.116.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.1-pro-preview,agentic_raster,png,agentic,1079.42,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50610->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.1-pro-preview,direct_raster,png,direct,1079.42,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50614->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.1-pro-preview,direct_vector,svg,direct,1079.68,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.1-pro-preview: Backend error: read tcp 192.168.1.27:50609->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.5-flash,agentic_raster,png,agentic,1079.68,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50608->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.5-flash,direct_raster,png,direct,550.82,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50596->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.5-flash,direct_vector,svg,direct,551.2,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash: Backend error: read tcp 192.168.1.27:50590->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.5-flash-lite,agentic_raster,png,agentic,553.66,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash-lite: Backend error: read tcp 192.168.1.27:50600->172.217.112.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemini-3.5-flash-lite,direct_raster,png,direct,3.43,9.655,11.145,10.995,12.505,1.34,1.36,1.36,False,False,
+GDT-HARD-005,gemini-3.5-flash-lite,direct_vector,svg,direct,1532.17,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemini-3.5-flash-lite: Backend error: read tcp 192.168.1.27:50568->172.217.115.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemma-4-31b-it,agentic_raster,png,agentic,1533.55,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50566->172.217.115.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemma-4-31b-it,direct_raster,png,direct,1538.26,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50556->172.217.115.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"
+GDT-HARD-005,gemma-4-31b-it,direct_vector,svg,direct,1539.73,9.655,11.145,,,,,,False,False,"Gemini API HTTP 502 for gemma-4-31b-it: Backend error: read tcp 192.168.1.27:50546->172.217.115.4:443: read: connection reset by peer (tunnel generativelanguage.googleapis.com:443)
+"

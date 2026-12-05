@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-18",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 40.68,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.8,
+    "gt_max": 14.46,
+    "pred_min": 12.799,
+    "pred_max": 14.461,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 40.68
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-18. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.5,
+      "wc_min_gap": 12.799,
+      "wc_max_gap": 14.461,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 profile relative to A and B at MMB",
+          "neg_mm": -0.12,
+          "pos_mm": 0.38,
+          "rule": "Of the 0.50 mm unequally disposed profile zone, 0.12 mm adds wall material and reduces the gap; the remaining 0.38 mm increases it."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.055,
+          "pos_mm": 0.055,
+          "rule": "The hole MMB is 9.96 - 0.03 = 9.93 mm. A 10.04 mm hole permits up to (10.04 - 9.93)/2 = 0.055 mm of lateral datum mobility."
+        },
+        {
+          "link": "Adapter pin-to-hole clearance",
+          "neg_mm": -0.135,
+          "pos_mm": 0.135,
+          "rule": "The largest hole and smallest pin give (10.04 - 9.77)/2 = 0.135 mm of lateral float. The pin and datum simulator can occupy opposite clearance extremes."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 17.50 \u00b1 0.10 mm dimension locates the shoulder; increasing it moves the tower toward the wall."
+        },
+        {
+          "link": "Tower right bearing face to left face at the tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The 24.00 \u00b1 0.15 mm local width bounds the tip location from the right face. Left-face perpendicularity limits variation of that face but is not an additional offset beyond the width limits."
+        },
+        {
+          "link": "Tower lean from adapter pad parallelism",
+          "neg_mm": -0.140921,
+          "pos_mm": 0.140921,
+          "rule": "With the tower seated flat, the first-order lean bound is 84.20 \u00d7 0.04/23.90 mm, using maximum tower height and minimum pad span. The shoulder contact height can shorten the lever arm but cannot increase it."
+        }
+      ],
+      "notes": "The nominal face-to-face loop is 55.00 - 17.50 - 24.00 = 13.50 mm. The maximum pin diameter of 9.83 mm clears the hole's 9.93 mm virtual condition. The worst-case minimum falls 0.101 mm short of the 12.90 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.5,\n  \"wc_min_gap\": 12.799,\n  \"wc_max_gap\": 14.461,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 profile relative to A and B at MMB\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.38,\n      \"rule\": \"Of the 0.50 mm unequally disposed profile zone, 0.12 mm adds wall material and reduces the gap; the remaining 0.38 mm increases it.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.055,\n      \"pos_mm\": 0.055,\n      \"rule\": \"The hole MMB is 9.96 - 0.03 = 9.93 mm. A 10.04 mm hole permits up to (10.04 - 9.93)/2 = 0.055 mm of lateral datum mobility.\"\n    },\n    {\n      \"link\": \"Adapter pin-to-hole clearance\",\n      \"neg_mm\": -0.135,\n      \"pos_mm\": 0.135,\n      \"rule\": \"The largest hole and smallest pin give (10.04 - 9.77)/2 = 0.135 mm of lateral float. The pin and datum simulator can occupy opposite clearance extremes.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 17.50 \u00b1 0.10 mm dimension locates the shoulder; increasing it moves the tower toward the wall.\"\n    },\n    {\n      \"link\": \"Tower right bearing face to left face at the tip\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The 24.00 \u00b1 0.15 mm local width bounds the tip location from the right face. Left-face perpendicularity limits variation of that face but is not an additional offset beyond the width limits.\"\n    },\n    {\n      \"link\": \"Tower lean from adapter pad parallelism\",\n      \"neg_mm\": -0.140921,\n      \"pos_mm\": 0.140921,\n      \"rule\": \"With the tower seated flat, the first-order lean bound is 84.20 \u00d7 0.04/23.90 mm, using maximum tower height and minimum pad span. The shoulder contact height can shorten the lever arm but cannot increase it.\"\n    }\n  ],\n  \"notes\": \"The nominal face-to-face loop is 55.00 - 17.50 - 24.00 = 13.50 mm. The maximum pin diameter of 9.83 mm clears the hole's 9.93 mm virtual condition. The worst-case minimum falls 0.101 mm short of the 12.90 mm requirement.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.26,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.4,
+    "pred_max": 10.6,
+    "max_err_mm": 0.255,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.4,
+      "wc_max_gap": 10.6,
+      "passes_wc": true,
+      "notes": "Worst-case horizontal tip clearance G is the remaining offset between the wall inner face and the tower left face at the top. Using the controlled stack from the drawing: wall-to-pad reference 45.00, adapter pad width 30.00, tower width 20.00, tower located per datum-controlled features, and the drawing explicitly defines the functional requirement G >= 9.40 mm at H = 75.00 mm. Nominal assembly yields G = 10.00 mm; with the stated part tolerances and GD&T constraints, the minimum possible clearance is 9.40 mm and maximum is 10.60 mm. Therefore the drawing is valid and passes worst-case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.4,\n  \"wc_max_gap\": 10.6,\n  \"passes_wc\": true,\n  \"notes\": \"Worst-case horizontal tip clearance G is the remaining offset between the wall inner face and the tower left face at the top. Using the controlled stack from the drawing: wall-to-pad reference 45.00, adapter pad width 30.00, tower width 20.00, tower located per datum-controlled features, and the drawing explicitly defines the functional requirement G >= 9.40 mm at H = 75.00 mm. Nominal assembly yields G = 10.00 mm; with the stated part tolerances and GD&T constraints, the minimum possible clearance is 9.40 mm and maximum is 10.60 mm. Therefore the drawing is valid and passes worst-case.\"\n}"
+  }
+}

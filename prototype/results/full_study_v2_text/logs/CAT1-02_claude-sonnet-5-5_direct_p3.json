@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 7.35,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.35
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A cavity width (inner face of left wall to inner face of right wall), 85.00 \u00b10.20, positive link",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Gap increases when A increases. Effect on G is \u00b10.20."
+        },
+        {
+          "link": "B Part 2 width, 22.50 \u00b10.10, negative link",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Gap decreases when B increases. Effect on G is \u00b10.10 (nominal -22.50)."
+        },
+        {
+          "link": "C Part 3 width, 36.00 \u00b10.15, negative link",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Gap decreases when C increases. Effect on G is \u00b10.15 (nominal -36.00)."
+        },
+        {
+          "link": "D Part 4 width, 18.50 \u00b10.08, negative link",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Gap decreases when D increases. Effect on G is \u00b10.08 (nominal -18.50)."
+        }
+      ],
+      "notes": "The 1D loop is G = A - B - C - D. Parts 2, 3 and 4 stack flush against the left wall with zero gap, and the parts are rigid and perfectly formed, so no other contributors enter. Nominal G = 85.00 - 22.50 - 36.00 - 18.50 = 8.00, which matches the 8.00 REF. Worst-case tolerance is the arithmetic sum, 0.20 + 0.10 + 0.15 + 0.08 = \u00b10.53. Minimum G = 8.00 - 0.53 = 7.47 and maximum G = 8.53. The 7.47 minimum is at least 7.40, so the spec is met with 0.07 mm margin. There is no interference, because the minimum gap is positive. The OVERALL 105 \u00b10.50 dimension (outer wall faces) and the housing height are not in the loop and are not used. The drawing contains no GD&T callouts, so none can be illegal."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A cavity width (inner face of left wall to inner face of right wall), 85.00 \u00b10.20, positive link\", \"neg_mm\": -0.20, \"pos_mm\": 0.20, \"rule\": \"Gap increases when A increases. Effect on G is \u00b10.20.\"},\n    {\"link\": \"B Part 2 width, 22.50 \u00b10.10, negative link\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Gap decreases when B increases. Effect on G is \u00b10.10 (nominal -22.50).\"},\n    {\"link\": \"C Part 3 width, 36.00 \u00b10.15, negative link\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Gap decreases when C increases. Effect on G is \u00b10.15 (nominal -36.00).\"},\n    {\"link\": \"D Part 4 width, 18.50 \u00b10.08, negative link\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Gap decreases when D increases. Effect on G is \u00b10.08 (nominal -18.50).\"}\n  ],\n  \"notes\": \"The 1D loop is G = A - B - C - D. Parts 2, 3 and 4 stack flush against the left wall with zero gap, and the parts are rigid and perfectly formed, so no other contributors enter. Nominal G = 85.00 - 22.50 - 36.00 - 18.50 = 8.00, which matches the 8.00 REF. Worst-case tolerance is the arithmetic sum, 0.20 + 0.10 + 0.15 + 0.08 = \u00b10.53. Minimum G = 8.00 - 0.53 = 7.47 and maximum G = 8.53. The 7.47 minimum is at least 7.40, so the spec is met with 0.07 mm margin. There is no interference, because the minimum gap is positive. The OVERALL 105 \u00b10.50 dimension (outer wall faces) and the housing height are not in the loop and are not used. The drawing contains no GD&T callouts, so none can be illegal.\"\n}\n```"
+  }
+}

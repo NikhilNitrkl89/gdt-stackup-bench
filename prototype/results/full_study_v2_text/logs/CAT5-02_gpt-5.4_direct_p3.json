@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 8.26,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 11.79,
+    "pred_max": 14.21,
+    "max_err_mm": 0.525,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.26
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.79,
+      "wc_max_gap": 14.21,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore axis",
+          "neg_mm": -0.54,
+          "pos_mm": 0.22,
+          "rule": "Basic 53.00 located by profile 0.44(U0.32) to A|B(M); unequal bilateral profile gives wall location relative to datum axis B and datum plane A of -0.54/+0.22 about true profile."
+        },
+        {
+          "link": "Part 1 bore/Part 2 pin centering shift",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Clearance fit shift from \u00d810.00\u00b10.05 bore and \u00d89.82\u00b10.03 pin; worst-case radial offset in stack plane = (MMC bore - MMC pin to LMC bore - LMC pin)/2 = \u00b10.13."
+        },
+        {
+          "link": "Part 2 pin axis to shoulder step face",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct size/location dimension 16.00 \u00b10.08 from shoulder face to pin centerline."
+        },
+        {
+          "link": "Part 3 width, left face to right datum face G",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size dimension 24.00 \u00b10.10."
+        }
+      ],
+      "notes": "2D first-order worst-case stack in the view plane. Because Part 3 right face bears on the adapter shoulder, Gap G = (wall-to-bore-axis) + (bore/pin lateral shift) - (shoulder-to-pin-axis) - (Part 3 width). Nominal = 53 + 0 - 16 - 24 = 13.00. Wall profile with U0.32 about the basic 53 gives asymmetrical limits of -0.54/+0.22. Bore and pin perpendicularity/parallelism do not add translational stack under note 6; surfaces without explicit controls are treated perfect in orientation/form. The 0.50 MAX shoulder height only ensures contact occurs below the top and does not affect horizontal gap in this 2D analysis."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.79,\n  \"wc_max_gap\": 14.21,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore axis\",\n      \"neg_mm\": -0.54,\n      \"pos_mm\": 0.22,\n      \"rule\": \"Basic 53.00 located by profile 0.44(U0.32) to A|B(M); unequal bilateral profile gives wall location relative to datum axis B and datum plane A of -0.54/+0.22 about true profile.\"\n    },\n    {\n      \"link\": \"Part 1 bore/Part 2 pin centering shift\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Clearance fit shift from \u00d810.00\u00b10.05 bore and \u00d89.82\u00b10.03 pin; worst-case radial offset in stack plane = (MMC bore - MMC pin to LMC bore - LMC pin)/2 = \u00b10.13.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to shoulder step face\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct size/location dimension 16.00 \u00b10.08 from shoulder face to pin centerline.\"\n    },\n    {\n      \"link\": \"Part 3 width, left face to right datum face G\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size dimension 24.00 \u00b10.10.\"\n    }\n  ],\n  \"notes\": \"2D first-order worst-case stack in the view plane. Because Part 3 right face bears on the adapter shoulder, Gap G = (wall-to-bore-axis) + (bore/pin lateral shift) - (shoulder-to-pin-axis) - (Part 3 width). Nominal = 53 + 0 - 16 - 24 = 13.00. Wall profile with U0.32 about the basic 53 gives asymmetrical limits of -0.54/+0.22. Bore and pin perpendicularity/parallelism do not add translational stack under note 6; surfaces without explicit controls are treated perfect in orientation/form. The 0.50 MAX shoulder height only ensures contact occurs below the top and does not affect horizontal gap in this 2D analysis.\"\n}"
+  }
+}

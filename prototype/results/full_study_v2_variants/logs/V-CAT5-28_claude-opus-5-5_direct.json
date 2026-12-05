@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-28",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 45.73,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.14,
+    "gt_max": 13.78,
+    "pred_min": 12.08,
+    "pred_max": 13.84,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 45.73
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-28. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.08,
+      "wc_max_gap": 13.84,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face: profile 0.40 (U) 0.24 to A|B(M), about basic 58.00 to the hole axis",
+          "neg_mm": 0.24,
+          "pos_mm": 0.16,
+          "rule": "Unequally disposed profile (ASME Y14.5-2018 \u00a711.3.1.2). The U 0.24 portion lies toward the outside of material, which adds wall material into the gap. The remaining 0.16 lies away from the gap."
+        },
+        {
+          "link": "Datum B shift: \u00d814.00\u00b10.08 hole referenced at MMB",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "MMB equals virtual condition 13.92 - 0.04 = 13.88. At LMC 14.08 the datum can shift (14.08 - 13.88)/2 = 0.10 radially (\u00a77.11, datum feature shift)."
+        },
+        {
+          "link": "Part 2 pin \u00d813.74\u00b10.04 floating in Part 1 hole",
+          "neg_mm": 0.19,
+          "pos_mm": 0.19,
+          "rule": "Radial clearance with hole at LMC and pin at LMC: (14.08 - 13.70)/2 = 0.19. Interference check: pin MMC 13.78 is smaller than hole virtual condition 13.88, so the parts always assemble."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder, 15.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced linear dimension, applied full value."
+        },
+        {
+          "link": "Part 3 width 30.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance, applied full value."
+        },
+        {
+          "link": "Part 3 face G perpendicularity 0.06 to F (contact at shoulder \u22640.50, measured at top)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Orientation tolerance zone 0.06 wide. The face bears near its bottom, so the top can lean up to the full zone either way (\u00a79)."
+        },
+        {
+          "link": "Part 2 pad top parallelism 0.06 to C, tilting Part 3 (75 high on a 30 pad)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "First-order angular amplification: 0.06 \u00d7 75/30 = 0.15 at the top of Part 3. Part 3 datum F sits on the pad, and pad datum C sits on Part 1 datum A."
+        }
+      ],
+      "notes": "Loop: basic 58.00 (wall S1 to hole axis) - 15.00 (pin axis to shoulder) - 30.00 (Part 3 width) = 13.00 nominal, which matches the reference (13.00). The basic 58.00 carries no tolerance; its variation comes from the U-profile. The unequal profile contributes -0.24/+0.16. Datum B at MMB (13.88 virtual condition) adds \u00b10.10 datum shift. Pin/hole float adds \u00b10.19. The 15.00\u00b10.08 and 30.00\u00b10.10 are applied directly. Perpendicularity of face G adds \u00b10.06. Pad parallelism, amplified over the 75 mm tower height, adds \u00b10.15. Total stack is -0.92/+0.84, giving WC min 12.08 and WC max 13.84. The WC minimum of 12.08 is below the required G \u2265 12.24, so the design fails the functional requirement. Even ignoring the pad tilt term, the minimum would be 12.23, which still fails. There is no interference, and all callouts are legal, so the drawing itself is valid."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.08,\n  \"wc_max_gap\": 13.84,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 wall S1 inner face: profile 0.40 (U) 0.24 to A|B(M), about basic 58.00 to the hole axis\", \"neg_mm\": 0.24, \"pos_mm\": 0.16, \"rule\": \"Unequally disposed profile (ASME Y14.5-2018 \u00a711.3.1.2). The U 0.24 portion lies toward the outside of material, which adds wall material into the gap. The remaining 0.16 lies away from the gap.\"},\n    {\"link\": \"Datum B shift: \u00d814.00\u00b10.08 hole referenced at MMB\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"MMB equals virtual condition 13.92 - 0.04 = 13.88. At LMC 14.08 the datum can shift (14.08 - 13.88)/2 = 0.10 radially (\u00a77.11, datum feature shift).\"},\n    {\"link\": \"Part 2 pin \u00d813.74\u00b10.04 floating in Part 1 hole\", \"neg_mm\": 0.19, \"pos_mm\": 0.19, \"rule\": \"Radial clearance with hole at LMC and pin at LMC: (14.08 - 13.70)/2 = 0.19. Interference check: pin MMC 13.78 is smaller than hole virtual condition 13.88, so the parts always assemble.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder, 15.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced linear dimension, applied full value.\"},\n    {\"link\": \"Part 3 width 30.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size tolerance, applied full value.\"},\n    {\"link\": \"Part 3 face G perpendicularity 0.06 to F (contact at shoulder \u22640.50, measured at top)\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"Orientation tolerance zone 0.06 wide. The face bears near its bottom, so the top can lean up to the full zone either way (\u00a79).\"},\n    {\"link\": \"Part 2 pad top parallelism 0.06 to C, tilting Part 3 (75 high on a 30 pad)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"First-order angular amplification: 0.06 \u00d7 75/30 = 0.15 at the top of Part 3. Part 3 datum F sits on the pad, and pad datum C sits on Part 1 datum A.\"}\n  ],\n  \"notes\": \"Loop: basic 58.00 (wall S1 to hole axis) - 15.00 (pin axis to shoulder) - 30.00 (Part 3 width) = 13.00 nominal, which matches the reference (13.00). The basic 58.00 carries no tolerance; its variation comes from the U-profile. The unequal profile contributes -0.24/+0.16. Datum B at MMB (13.88 virtual condition) adds \u00b10.10 datum shift. Pin/hole float adds \u00b10.19. The 15.00\u00b10.08 and 30.00\u00b10.10 are applied directly. Perpendicularity of face G adds \u00b10.06. Pad parallelism, amplified over the 75 mm tower height, adds \u00b10.15. Total stack is -0.92/+0.84, giving WC min 12.08 and WC max 13.84. The WC minimum of 12.08 is below the required G \u2265 12.24, so the design fails the functional requirement. Even ignoring the pad tilt term, the minimum would be 12.23, which still fails. There is no interference, and all callouts are legal, so the drawing itself is valid.\"\n}\n```"
+  }
+}

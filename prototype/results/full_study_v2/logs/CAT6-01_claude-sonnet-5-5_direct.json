@@ -1,0 +1,56 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 8.21,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": "",
+    "wall_s": 8.21
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The Part 2 spacer width (and its tolerance) is not dimensioned anywhere on the drawing, so the loop for Gap G cannot be closed. The gap equals cavity minus spacer width minus gear width. Only the cavity (50.00 \u00b10.15) and gear width (22.00 \u00b10.10) are given. The housing overall length (70.00 \u00b10.40) is not in the loop. The spacer's size cannot be taken from the picture, because the view is not to scale and its drawn gear width does not match the 22.00 callout.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [
+        {
+          "link": "Cavity 50.00 \u00b10.15 (housing, positive direction)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Equal bilateral tolerance on a size dimension; worst case adds the full tolerance, \u00b10.15."
+        },
+        {
+          "link": "Part 2 spacer width (NOT DIMENSIONED)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Missing dimension. No value or tolerance is available, so the contribution cannot be determined."
+        },
+        {
+          "link": "Part 3 gear width 22.00 \u00b10.10 (negative direction)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Equal bilateral tolerance on a size dimension; worst case adds the full tolerance, \u00b10.10."
+        }
+      ],
+      "notes": "Gap G = Cavity \u2212 Spacer \u2212 Gear. A worst-case stack needs every link in the loop with its tolerance. Spacer width is missing, so nominal, minimum and maximum gap cannot be computed, and the WC \u2265 2.00 mm requirement cannot be assessed. The housing overall length of 70.00 \u00b10.40 does not belong to this loop. With the spacer width S \u00b1 t added, the result would be Gap nominal = 28.00 \u2212 S. The worst-case minimum would be 27.75 \u2212 t \u2212 S, and the worst-case maximum would be 28.25 + t \u2212 S. The drawing must be corrected by adding the spacer dimension and tolerance."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The Part 2 spacer width (and its tolerance) is not dimensioned anywhere on the drawing, so the loop for Gap G cannot be closed. The gap equals cavity minus spacer width minus gear width. Only the cavity (50.00 \u00b10.15) and gear width (22.00 \u00b10.10) are given. The housing overall length (70.00 \u00b10.40) is not in the loop. The spacer's size cannot be taken from the picture, because the view is not to scale and its drawn gear width does not match the 22.00 callout.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [\n    {\"link\": \"Cavity 50.00 \u00b10.15 (housing, positive direction)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Equal bilateral tolerance on a size dimension; worst case adds the full tolerance, \u00b10.15.\"},\n    {\"link\": \"Part 2 spacer width (NOT DIMENSIONED)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Missing dimension. No value or tolerance is available, so the contribution cannot be determined.\"},\n    {\"link\": \"Part 3 gear width 22.00 \u00b10.10 (negative direction)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Equal bilateral tolerance on a size dimension; worst case adds the full tolerance, \u00b10.10.\"}\n  ],\n  \"notes\": \"Gap G = Cavity \u2212 Spacer \u2212 Gear. A worst-case stack needs every link in the loop with its tolerance. Spacer width is missing, so nominal, minimum and maximum gap cannot be computed, and the WC \u2265 2.00 mm requirement cannot be assessed. The housing overall length of 70.00 \u00b10.40 does not belong to this loop. With the spacer width S \u00b1 t added, the result would be Gap nominal = 28.00 \u2212 S. The worst-case minimum would be 27.75 \u2212 t \u2212 S, and the worst-case maximum would be 28.25 + t \u2212 S. The drawing must be corrected by adding the spacer dimension and tolerance.\"\n}\n```"
+  }
+}

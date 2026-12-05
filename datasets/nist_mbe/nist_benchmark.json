@@ -1,0 +1,195 @@
+[
+ {
+  "problem_id": "NIST-CTC-01",
+  "category": "NIST Real-World (RFS Position)",
+  "pdf": "datasets/nist_mbe/nist_ctc_01.pdf",
+  "units": "mm",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "excluded": true,
+  "exclusion_reason": "v1 task was misattributed: on the drawing the [position 0.75 | A | B | C] frames are attached by dimension lines to the edge notch/slot widths, not to the Ø34.8-35.2 bores, and no hole in this view has both a size tolerance and a position tolerance. Kept for traceability; not used in v2.",
+  "prompt": "Inspect this official NIST MBE PMI drawing (nist_ctc_01.pdf, units: mm). Locate the top-left mounting bore specified as Ø35.2 / Ø34.8 with Feature Control Frame [ ⌖ | 0.75 | A | B | C ] (note: RFS, no material condition modifier). Compute its Worst-Case Minimum Inner Boundary (Virtual Condition, wc_min_gap) and Worst-Case Maximum Outer Boundary (Resultant Condition, wc_max_gap) along the positioned direction in mm. Set nominal_gap to 35.0 and passes_wc to true.",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 35.0,
+    "min_gap": 34.05,
+    "max_gap": 35.95,
+    "passes_wc": true
+   },
+   "tolerance": 0.005,
+   "tolerance_units": "mm",
+   "notes": "v1 answer, based on the misattributed callout. Hole MMC=34.80, LMC=35.20, RFS pos=0.75 (0 bonus). Inner boundary = 34.80 - 0.75 = 34.05 mm; outer boundary = 35.20 + 0.75 = 35.95 mm."
+  }
+ },
+ {
+  "problem_id": "NIST-CTC-02",
+  "category": "NIST Real-World (LMC Modifier)",
+  "pdf": "datasets/nist_mbe/nist_ctc_02.pdf",
+  "units": "mm",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ctc_02.pdf, units: mm). On View 1 (page 1), locate the 2X Ø52 internal bores. Using the size tolerance and the geometric tolerance applied to these bores on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the bore (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal bore diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 52.0,
+    "min_gap": 50.55,
+    "max_gap": 53.15,
+    "passes_wc": true
+   },
+   "tolerance": 0.005,
+   "tolerance_units": "mm",
+   "notes": "Drawing: 2X Ø52 ±0.15 with [position Ø1 (L) | A | B | C] (verified on page 1). Internal hole MMC=51.85, LMC=52.15, tol=1.00 at LMC. LMC VC (outer) = 52.15 + 1.00 = 53.15 mm; bonus at MMC = 0.30, so inner RC at MMC = 51.85 - (1.00 + 0.30) = 50.55 mm."
+  },
+  "transcript": "datasets/nist_mbe/nist_ctc_02_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-FTC-06",
+  "category": "NIST Real-World (Counterbore MMC, Inches)",
+  "pdf": "datasets/nist_mbe/nist_ftc_06.pdf",
+  "units": "inches",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X Ø.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 0.625,
+    "min_gap": 0.58,
+    "max_gap": 0.71,
+    "passes_wc": true
+   },
+   "tolerance": 0.001,
+   "tolerance_units": "in",
+   "notes": "Drawing: 4X Ø.415 ±.008 THRU, counterbore Ø.625 ±.020 deep .50 ±.02, [position Ø.025 (M) | A | B | C] beneath the whole callout (verified on page 1). Counterbore MMC=0.605, LMC=0.645, pos=0.025 at MMC, max bonus=0.040. Inner VC = 0.605 - 0.025 = 0.580 in; outer RC = 0.645 + 0.065 = 0.710 in."
+  },
+  "transcript": "datasets/nist_mbe/nist_ftc_06_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-CTC-03",
+  "category": "NIST Real-World (added v2.2)",
+  "pdf": "datasets/nist_mbe/nist_ctc_03.pdf",
+  "units": "inches",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "nist_atomic_test_case": 45,
+  "added": "2026-12-04",
+  "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X Ø.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 0.625,
+    "min_gap": 0.57,
+    "max_gap": 0.69,
+    "passes_wc": true
+   },
+   "tolerance": 0.001,
+   "tolerance_units": "in",
+   "notes": "Drawing: 4X Ø.625 ±.005 with [position Ø.05 (M) | D | B | C] and SWITCH MOUNTING LOCATIONS beneath (NIST ATC 45; checked on the sheet and in NIST-CTC-PMI-Definitions.xlsx, which agree). Hole MMC .620, LMC .630. Inner (virtual condition) = .620 - .050 = .570 in. Outer (resultant) = .630 + .050 + .010 bonus = .690 in."
+  },
+  "transcript": "datasets/nist_mbe/nist_ctc_03_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-CTC-04",
+  "category": "NIST Real-World (added v2.2)",
+  "pdf": "datasets/nist_mbe/nist_ctc_04.pdf",
+  "units": "mm",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "nist_atomic_test_case": 16,
+  "added": "2026-12-04",
+  "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_04.pdf, units: mm; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 6X Ø6.65 holes. Using their size tolerance and the composite positional tolerance applied to them on the drawing, compute the worst-case inner boundary (wc_min_gap) and the worst-case outer boundary (wc_max_gap) of each hole with respect to the datum reference frame D | E | F, in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 6.65,
+    "min_gap": 5.03,
+    "max_gap": 8.27,
+    "passes_wc": true
+   },
+   "tolerance": 0.005,
+   "tolerance_units": "mm",
+   "notes": "Drawing: 6X Ø6.65 ±0.12 with composite [position | Ø1.5 | D | E | F] over [Ø0.3 | D | E] (NIST ATC 16; sheet and spreadsheet agree). Regardless of feature size (no modifier). The upper segment (pattern-locating, Ø1.5) locates the holes to D|E|F; the lower segment (Ø0.3 to D|E) refines hole-to-hole relationships and orientation only. Inner = 6.53 - 1.5 = 5.03 mm; outer = 6.77 + 1.5 = 8.27 mm. Using the lower segment instead would give 6.23 / 7.07."
+  },
+  "transcript": "datasets/nist_mbe/nist_ctc_04_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-FTC-06B",
+  "category": "NIST Real-World (added v2.2)",
+  "pdf": "datasets/nist_mbe/nist_ftc_06.pdf",
+  "units": "inches",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "nist_atomic_test_case": 88,
+  "added": "2026-12-04",
+  "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X Ø.562 thru holes that have Ø.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 0.562,
+    "min_gap": 0.539,
+    "max_gap": 0.585,
+    "passes_wc": true
+   },
+   "tolerance": 0.001,
+   "tolerance_units": "in",
+   "notes": "Drawing (4x zoom): 2X Ø.562 ±.008 with [position Ø.015 | C | A | B], then 2X counterbore Ø.812 ±.020 depth .56 ±.02 with [position Ø.025 (M) | C | A | B] (NIST ATC 88). NIST's spreadsheet lists .563 / .813; the drawing governs. No modifier on the hole's position: regardless of feature size (Y14.5M-1994 Rule #3), no bonus. Inner = .554 - .015 = .539 in; outer = .570 + .015 = .585 in."
+  },
+  "transcript": "datasets/nist_mbe/nist_ftc_06b_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-FTC-07",
+  "category": "NIST Real-World (added v2.2)",
+  "pdf": "datasets/nist_mbe/nist_ftc_07.pdf",
+  "units": "inches",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "nist_atomic_test_case": 67,
+  "added": "2026-12-04",
+  "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_07.pdf, units: INCHES). On View C (page 3), locate the 2X Ø.594 holes in the side wall. Using the size tolerance and the geometric tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 0.594,
+    "min_gap": 0.552,
+    "max_gap": 0.651,
+    "passes_wc": true
+   },
+   "tolerance": 0.001,
+   "tolerance_units": "in",
+   "notes": "Drawing (4x zoom): 2X Ø.594 +.012/-.002 with [position | Ø.040 (M) | Ø.045 MAX | A | B | C] (NIST ATC 67). Hole MMC .592, LMC .606. Inner (virtual condition) = .592 - .040 = .552 in. Bonus would allow .040 + .014 = .054 at LMC, but the stated maximum caps the positional tolerance at .045, so outer = .606 + .045 = .651 in (not .660)."
+  },
+  "transcript": "datasets/nist_mbe/nist_ftc_07_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-FTC-09",
+  "category": "NIST Real-World (added v2.2)",
+  "pdf": "datasets/nist_mbe/nist_ftc_09.pdf",
+  "units": "inches",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "nist_atomic_test_case": 97,
+  "added": "2026-12-04",
+  "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 0.375,
+    "min_gap": 0.337,
+    "max_gap": 0.429,
+    "passes_wc": true
+   },
+   "tolerance": 0.001,
+   "tolerance_units": "in",
+   "notes": "Drawing (4x zoom): .375 ±.008 X 1.500 ±.012 with [position | .030 (M) | A | B | C] and BOUNDARY (NIST ATC 97). NIST's spreadsheet lists .375 ±.006; the drawing governs. Width MMC .367, LMC .383. Inner boundary = .367 - .030 = .337 in; outer = .383 + .030 + .016 bonus = .429 in."
+  },
+  "transcript": "datasets/nist_mbe/nist_ftc_09_transcript.txt"
+ },
+ {
+  "problem_id": "NIST-FTC-10",
+  "category": "NIST Real-World (added v2.2)",
+  "pdf": "datasets/nist_mbe/nist_ftc_10.pdf",
+  "units": "mm",
+  "standard_on_drawing": "ASME Y14.5M-1994",
+  "nist_atomic_test_case": 91,
+  "added": "2026-12-04",
+  "prompt": "Inspect this 5-page official NIST MBE PMI drawing (nist_ftc_10.pdf, units: mm). On View C (page 3), locate the 3X Ø3.5 holes in the top of the oval boss. Using the size tolerance and the positional tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).",
+  "ground_truth": {
+   "worst_case": {
+    "nominal_gap": 3.5,
+    "min_gap": 2.9,
+    "max_gap": 3.7,
+    "passes_wc": true
+   },
+   "tolerance": 0.005,
+   "tolerance_units": "mm",
+   "notes": "Drawing: 3X Ø3.5 ±0.2 with [position | Ø0 (L) | H | K | L] (NIST ATC 91; sheet and spreadsheet agree), plus a form control below it and a flag note. Zero positional tolerance at LMC: hole MMC 3.3, LMC 3.7. Outer boundary (virtual condition at LMC) = 3.7 + 0 = 3.70 mm; inner boundary = 3.3 - (0 + 0.4 bonus) = 2.90 mm."
+  },
+  "transcript": "datasets/nist_mbe/nist_ftc_10_transcript.txt"
+ }
+]

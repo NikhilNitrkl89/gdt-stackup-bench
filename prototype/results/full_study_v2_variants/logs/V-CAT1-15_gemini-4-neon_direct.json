@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 24.1,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.59,
+    "gt_max": 9.41,
+    "pred_min": 8.59,
+    "pred_max": 9.41,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 24.1
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.0,
+      "wc_min_gap": 8.59,
+      "wc_max_gap": 9.41,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1: Housing Cavity (A)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (+1 sensitivity)"
+        },
+        {
+          "link": "Part 2: Spacer (B)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (-1 sensitivity)"
+        },
+        {
+          "link": "Part 3: Gear (C)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (-1 sensitivity)"
+        },
+        {
+          "link": "Part 4 (D)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (-1 sensitivity)"
+        }
+      ],
+      "notes": "Under ASME Y14.5-2018 Rule #1 (and the drawing's rigid, perfect-form analysis basis), each axial feature of size is bounded by its MMC/LMC size limits. Closing the loop G = A - (B + C + D) gives nominal G = 78.00 - (24.00 + 27.00 + 18.00) = 9.00 mm and total worst-case tolerance = \u00b1(0.15 + 0.10 + 0.08 + 0.08) = \u00b10.41 mm. Thus WC min G = 8.59 mm (occurring when Cavity A is at MMC 77.85 mm and Parts 2, 3, and 4 are at MMC 24.10, 27.08, and 18.08 mm) and WC max G = 9.41 mm. Overall housing width (98.00 \u00b10.50 mm) and housing height (42.0 \u00b10.3 mm REF) do not enter the axial loop. Since WC min G = 8.59 mm >= 8.57 mm, the design meets the functional requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 9.0,\n  \"wc_min_gap\": 8.59,\n  \"wc_max_gap\": 9.41,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: Housing Cavity (A)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (+1 sensitivity)\"\n    },\n    {\n      \"link\": \"Part 2: Spacer (B)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (-1 sensitivity)\"\n    },\n    {\n      \"link\": \"Part 3: Gear (C)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (-1 sensitivity)\"\n    },\n    {\n      \"link\": \"Part 4 (D)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) / Plus-Minus Size Tolerance (-1 sensitivity)\"\n    }\n  ],\n  \"notes\": \"Under ASME Y14.5-2018 Rule #1 (and the drawing's rigid, perfect-form analysis basis), each axial feature of size is bounded by its MMC/LMC size limits. Closing the loop G = A - (B + C + D) gives nominal G = 78.00 - (24.00 + 27.00 + 18.00) = 9.00 mm and total worst-case tolerance = \u00b1(0.15 + 0.10 + 0.08 + 0.08) = \u00b10.41 mm. Thus WC min G = 8.59 mm (occurring when Cavity A is at MMC 77.85 mm and Parts 2, 3, and 4 are at MMC 24.10, 27.08, and 18.08 mm) and WC max G = 9.41 mm. Overall housing width (98.00 \u00b10.50 mm) and housing height (42.0 \u00b10.3 mm REF) do not enter the axial loop. Since WC min G = 8.59 mm >= 8.57 mm, the design meets the functional requirement.\"\n}"
+  }
+}

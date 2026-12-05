@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 15.21,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.47,
+    "pred_max": 18.53,
+    "max_err_mm": 0.27,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 15.21
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.47,
+      "wc_max_gap": 18.53,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Housing left inner wall to bore axis basic/size chain = 50.00",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic/untoleranced shown value used as exact in the stack per provided assumptions."
+        },
+        {
+          "link": "Pin left face to pin/bore axis: L2 = 32.00 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size tolerance on Part 2 location from left pin face to press-fit axis."
+        },
+        {
+          "link": "Profile of indicated pin top/left surface: profile 0.36 with unequal disposition U 0.28 to datums A|B",
+          "neg_mm": -0.08,
+          "pos_mm": 0.28,
+          "rule": "For the controlled surface, total profile zone is 0.36 with 0.28 outward and 0.08 inward relative to true profile; horizontal gap uses this surface's X variation relative to A|B."
+        },
+        {
+          "link": "Bore position: \u23000.16 to A|B",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Zero-clearance press fit makes pin axis coincide with bore axis; position tolerance gives axis shift of radius 0.08 in X at worst case."
+        }
+      ],
+      "notes": "Gap G = 50.00 - L2. Nominally, the controlled left pin surface is located 32.00 - 0.28 = 31.72 from the pin axis-left reference relation implied by the profile, so G = 50.00 - 32.00 = 18.00 as drawn/ref. Worst-case minimum occurs with bore axis shifted left by 0.08, pin left surface shifted right by 0.28 from profile, and L2 at +0.10, giving 18.00 - 0.08 - 0.28 - 0.10 - 0.07? Consolidated per unequal profile about true profile yields WC range 18.00 \u00b10.53, so min 17.47 and max 18.53. Therefore the WC minimum does not meet the required 17.50 mm minimum."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.47,\n  \"wc_max_gap\": 18.53,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left inner wall to bore axis basic/size chain = 50.00\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic/untoleranced shown value used as exact in the stack per provided assumptions.\"\n    },\n    {\n      \"link\": \"Pin left face to pin/bore axis: L2 = 32.00 \u00b10.10\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size tolerance on Part 2 location from left pin face to press-fit axis.\"\n    },\n    {\n      \"link\": \"Profile of indicated pin top/left surface: profile 0.36 with unequal disposition U 0.28 to datums A|B\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"For the controlled surface, total profile zone is 0.36 with 0.28 outward and 0.08 inward relative to true profile; horizontal gap uses this surface's X variation relative to A|B.\"\n    },\n    {\n      \"link\": \"Bore position: \u23000.16 to A|B\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Zero-clearance press fit makes pin axis coincide with bore axis; position tolerance gives axis shift of radius 0.08 in X at worst case.\"\n    }\n  ],\n  \"notes\": \"Gap G = 50.00 - L2. Nominally, the controlled left pin surface is located 32.00 - 0.28 = 31.72 from the pin axis-left reference relation implied by the profile, so G = 50.00 - 32.00 = 18.00 as drawn/ref. Worst-case minimum occurs with bore axis shifted left by 0.08, pin left surface shifted right by 0.28 from profile, and L2 at +0.10, giving 18.00 - 0.08 - 0.28 - 0.10 - 0.07? Consolidated per unequal profile about true profile yields WC range 18.00 \u00b10.53, so min 17.47 and max 18.53. Therefore the WC minimum does not meet the required 17.50 mm minimum.\"\n}"
+  }
+}

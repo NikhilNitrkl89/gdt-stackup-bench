@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 16.77,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.49,
+    "gt_max": 19.51,
+    "pred_min": 18.49,
+    "pred_max": 19.51,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.77
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.49,
+      "wc_max_gap": 19.51,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Basic dimension 56.00, Datum B to hole centre",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Boxed (basic) dimension has no tolerance. Hole location variation is carried by the position tolerance."
+        },
+        {
+          "link": "Hole position \u00d80.10 at MMC to A|B, including bonus",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Hole MMC = 10.80 \u2212 0.10 = 10.70. At LMC (10.90) bonus = 0.20, so the zone is \u00d80.30 and the radial shift is \u00b10.15 in the plane of the view."
+        },
+        {
+          "link": "Pin-to-hole clearance float (hole 10.90 vs pin 10.34)",
+          "neg_mm": -0.28,
+          "pos_mm": 0.28,
+          "rule": "The pin has no location control other than L2, so it can float within the clearance fit. Radial float = (10.90 \u2212 10.34)/2 = \u00b10.28."
+        },
+        {
+          "link": "L2 = 37.00 \u00b10.08, pin centre to Part 2 left edge",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size/location tolerance applied directly in the stack."
+        }
+      ],
+      "notes": "Gap G = 56.00 (basic) \u2212 37.00 (L2) = 19.00 nominal, which matches the 19.00 REF in note 4. Worst-case variation is \u00b1(0.08 + 0.15 + 0.28) = \u00b10.51, so G ranges from 18.49 to 19.51. The 18.44 minimum in note 3 is met, with 0.05 mm margin. The bonus tolerance is allowed because the position tolerance uses MMC, and the callout is legal (hole is a feature of size, datums A and B are valid). There is no interference at worst case: the minimum clearance is 10.70 \u2212 10.40 = 0.30 mm. All loop dimensions are given, so the drawing is valid."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.49,\n  \"wc_max_gap\": 19.51,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Basic dimension 56.00, Datum B to hole centre\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Boxed (basic) dimension has no tolerance. Hole location variation is carried by the position tolerance.\"},\n    {\"link\": \"Hole position \u00d80.10 at MMC to A|B, including bonus\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Hole MMC = 10.80 \u2212 0.10 = 10.70. At LMC (10.90) bonus = 0.20, so the zone is \u00d80.30 and the radial shift is \u00b10.15 in the plane of the view.\"},\n    {\"link\": \"Pin-to-hole clearance float (hole 10.90 vs pin 10.34)\", \"neg_mm\": -0.28, \"pos_mm\": 0.28, \"rule\": \"The pin has no location control other than L2, so it can float within the clearance fit. Radial float = (10.90 \u2212 10.34)/2 = \u00b10.28.\"},\n    {\"link\": \"L2 = 37.00 \u00b10.08, pin centre to Part 2 left edge\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size/location tolerance applied directly in the stack.\"}\n  ],\n  \"notes\": \"Gap G = 56.00 (basic) \u2212 37.00 (L2) = 19.00 nominal, which matches the 19.00 REF in note 4. Worst-case variation is \u00b1(0.08 + 0.15 + 0.28) = \u00b10.51, so G ranges from 18.49 to 19.51. The 18.44 minimum in note 3 is met, with 0.05 mm margin. The bonus tolerance is allowed because the position tolerance uses MMC, and the callout is legal (hole is a feature of size, datums A and B are valid). There is no interference at worst case: the minimum clearance is 10.70 \u2212 10.40 = 0.30 mm. All loop dimensions are given, so the drawing is valid.\"\n}\n```"
+  }
+}

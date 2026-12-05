@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 53.16,
+    "wall_s": 53.16,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.12874,
+    "pred_max": 14.07126,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.12874,
+      "wc_max_gap": 14.07126,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 profile",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Of the 0.36 unequal profile zone, 0.08 is outside the material, toward the tower; the remaining 0.28 opens the gap."
+        },
+        {
+          "link": "Datum B mobility",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The hole MMB is 15.92 - 0.04 = 15.88. At the largest hole, radial datum mobility is (16.08 - 15.88)/2."
+        },
+        {
+          "link": "Adapter pin float in base hole",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Maximum radial assembly float is (16.08 - 15.76)/2; it can align with datum mobility."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "The 21.00 \u00b10.15 dimension directly locates the shoulder that seats the tower right face."
+        },
+        {
+          "link": "Tower width at tip",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "The 32.00 \u00b10.14 width limits apply at the tip as well as at the base. The maximum width closes the gap."
+        },
+        {
+          "link": "Pad parallelism to C",
+          "neg_mm": 0.24126,
+          "pos_mm": 0.24126,
+          "rule": "First-order tip motion from pad tilt is at most 96.20 \u00d7 0.08 / 31.90. Pad width sets the slope span, not a separate translation."
+        },
+        {
+          "link": "Tower left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "No independent addition: with the uncontrolled right face perfectly oriented per note 6, left-face lean must still respect the local width limits at the tip."
+        }
+      ],
+      "notes": "The nominal chain is 66.00 - 21.00 - 32.00. Adding another 0.08 for tower perpendicularity after taking the extreme tip width would double-count left-face motion. The minimum clears the 12.10 mm requirement by approximately 0.029 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.12874,\n  \"wc_max_gap\": 14.07126,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Of the 0.36 unequal profile zone, 0.08 is outside the material, toward the tower; the remaining 0.28 opens the gap.\"},\n    {\"link\": \"Datum B mobility\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"The hole MMB is 15.92 - 0.04 = 15.88. At the largest hole, radial datum mobility is (16.08 - 15.88)/2.\"},\n    {\"link\": \"Adapter pin float in base hole\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Maximum radial assembly float is (16.08 - 15.76)/2; it can align with datum mobility.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"The 21.00 \u00b10.15 dimension directly locates the shoulder that seats the tower right face.\"},\n    {\"link\": \"Tower width at tip\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"The 32.00 \u00b10.14 width limits apply at the tip as well as at the base. The maximum width closes the gap.\"},\n    {\"link\": \"Pad parallelism to C\", \"neg_mm\": 0.24126, \"pos_mm\": 0.24126, \"rule\": \"First-order tip motion from pad tilt is at most 96.20 \u00d7 0.08 / 31.90. Pad width sets the slope span, not a separate translation.\"},\n    {\"link\": \"Tower left-face perpendicularity to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"No independent addition: with the uncontrolled right face perfectly oriented per note 6, left-face lean must still respect the local width limits at the tip.\"}\n  ],\n  \"notes\": \"The nominal chain is 66.00 - 21.00 - 32.00. Adding another 0.08 for tower perpendicularity after taking the extreme tip width would double-count left-face motion. The minimum clears the 12.10 mm requirement by approximately 0.029 mm.\"\n}"
+  }
+}

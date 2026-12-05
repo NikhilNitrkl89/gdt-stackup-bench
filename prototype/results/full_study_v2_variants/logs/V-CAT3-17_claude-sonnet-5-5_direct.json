@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-17",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 24.83,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.97,
+    "gt_max": 12.67,
+    "pred_min": 11.97,
+    "pred_max": 12.67,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 24.83
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-17. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 11.97,
+      "wc_max_gap": 12.67,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Basic 43.50 (wall face to bore axis) plus basic 13.00 (axis to datum B), giving wall face at 56.50 from B",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Boxed basic dimensions carry no tolerance. Their variation comes only from the controlling geometric tolerances."
+        },
+        {
+          "link": "Wall face profile 0.40 \u24ca 0.38 to A|B",
+          "neg_mm": 0.38,
+          "pos_mm": 0.02,
+          "rule": "The unequal-disposition zone is 0.40 total. 0.38 lies outside material (toward the pin, which reduces the gap) and the remaining 0.02 lies inside material (which increases the gap). The zone is not symmetric, and the full 0.40 is not applied each way."
+        },
+        {
+          "link": "Bore position \u00d80.10 to A|B (RMB), with the pin axis coincident with the bore axis",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Position tolerance is a diameter zone, so the radial shift is \u00b10.05 in the plane. The bore size \u00b10.05 adds nothing because the pin is a zero-clearance press fit with no MMC bonus and the pin follows the bore axis."
+        },
+        {
+          "link": "L2 = 31.00 \u00b10.10 (pin left edge to pin axis)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance applied directly in the worst-case sum."
+        }
+      ],
+      "notes": "The loop is closed from datum B. The wall face sits at 43.50 + 13.00 = 56.50 from B. The pin's left edge sits at 13.00 + 31.00 = 44.00 from B. Nominal G = 56.50 \u2212 44.00 = 12.50, which matches the REF value. Worst-case minimum: wall at 56.50 \u2212 0.38 = 56.12 and pin edge at 44.00 + 0.15 = 44.15, so G = 11.97. Worst-case maximum: wall at 56.50 + 0.02 = 56.52 and pin edge at 44.00 \u2212 0.15 = 43.85, so G = 12.67. Total variation is 0.70 (0.40 + 0.10 + 0.20). The minimum of 11.97 is at least 11.82, so the spec is met with 0.15 mm margin. No dimension is missing, no callout is illegal, and the parts cannot interfere. The profile-of-a-line symbol is acceptable for a straight wall in this 2D view."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.50,\n  \"wc_min_gap\": 11.97,\n  \"wc_max_gap\": 12.67,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Basic 43.50 (wall face to bore axis) plus basic 13.00 (axis to datum B), giving wall face at 56.50 from B\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Boxed basic dimensions carry no tolerance. Their variation comes only from the controlling geometric tolerances.\"},\n    {\"link\": \"Wall face profile 0.40 \u24ca 0.38 to A|B\", \"neg_mm\": 0.38, \"pos_mm\": 0.02, \"rule\": \"The unequal-disposition zone is 0.40 total. 0.38 lies outside material (toward the pin, which reduces the gap) and the remaining 0.02 lies inside material (which increases the gap). The zone is not symmetric, and the full 0.40 is not applied each way.\"},\n    {\"link\": \"Bore position \u00d80.10 to A|B (RMB), with the pin axis coincident with the bore axis\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"Position tolerance is a diameter zone, so the radial shift is \u00b10.05 in the plane. The bore size \u00b10.05 adds nothing because the pin is a zero-clearance press fit with no MMC bonus and the pin follows the bore axis.\"},\n    {\"link\": \"L2 = 31.00 \u00b10.10 (pin left edge to pin axis)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance applied directly in the worst-case sum.\"}\n  ],\n  \"notes\": \"The loop is closed from datum B. The wall face sits at 43.50 + 13.00 = 56.50 from B. The pin's left edge sits at 13.00 + 31.00 = 44.00 from B. Nominal G = 56.50 \u2212 44.00 = 12.50, which matches the REF value. Worst-case minimum: wall at 56.50 \u2212 0.38 = 56.12 and pin edge at 44.00 + 0.15 = 44.15, so G = 11.97. Worst-case maximum: wall at 56.50 + 0.02 = 56.52 and pin edge at 44.00 \u2212 0.15 = 43.85, so G = 12.67. Total variation is 0.70 (0.40 + 0.10 + 0.20). The minimum of 11.97 is at least 11.82, so the spec is met with 0.15 mm margin. No dimension is missing, no callout is illegal, and the parts cannot interfere. The profile-of-a-line symbol is acceptable for a straight wall in this 2D view.\"\n}\n```"
+  }
+}

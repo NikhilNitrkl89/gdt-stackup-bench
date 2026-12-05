@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 47.05,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.265,
+    "pred_max": 10.935,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.265,
+      "wc_max_gap": 10.935,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1: Wall S1 to datum B axis (45.00 basic) \u2013 profile 0.40 U 0.10 |A|B(M)|",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequally disposed profile (Y14.5-2018 11.3.1.2). 0.10 lies toward the added-material side, which is into the gap. 0.30 lies away from the gap. The basic dimension itself contributes 0."
+        },
+        {
+          "link": "Part 1 hole B (\u00d812.00\u00b10.05, \u22a5 \u00d80.04(M) to A) / Part 2 pin (\u00d811.85\u00b10.03): datum shift plus pin float",
+          "neg_mm": 0.185,
+          "pos_mm": 0.185,
+          "rule": "MMB of B = VC = 11.95 \u2212 0.04 = 11.91. The perpendicular mating envelope is at most 12.05 (LMC). Datum shift = (12.05 \u2212 11.91)/2 = 0.07. Pin float = (12.05 \u2212 11.82)/2 = 0.115. Total \u00b10.185 radial."
+        },
+        {
+          "link": "Part 2: pin axis to stop shoulder 15.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus directly toleranced dimension, added arithmetically."
+        },
+        {
+          "link": "Part 2: pad parallelism 0.06 to C over 30.00 pad, projected to H = 75.00",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Orientation tilt of the clamped tower amplified at the tip: 0.06 \u00d7 75/30 = 0.15, either direction."
+        },
+        {
+          "link": "Part 3: tower width 20.00\u00b10.12 (right face against shoulder)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance. A larger width moves the left face toward Wall S1."
+        },
+        {
+          "link": "Part 3: left face perpendicularity 0.08 to F at tip (H = 75)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation zone 0.08 wide. The tip may lean the full zone width toward or away from the wall."
+        }
+      ],
+      "notes": "Nominal gap = 45.00 (basic, wall to hole/pin axis) \u2212 15.00 (pin to shoulder) \u2212 20.00 (tower width) = 10.00. Worst case is an arithmetic sum: \u22120.735 / +0.935, giving a minimum of 9.265 and a maximum of 10.935 mm. The minimum is below the required 9.40, so the design FAILS. Main drivers are the U-modified profile (0.10 into the gap), the datum B MMB shift plus pin float, and the parallelism tilt amplified at the cantilever tip (\u00d775/30). Assumptions: the pin is treated as perfectly perpendicular to C, since no tolerance is given. The 0.08 perpendicularity is applied fully at the tip; strictly, it could be read as a refinement within the width tolerance (Rule #1) and contribute nothing. Even without that term, the minimum is 9.345 mm, which still fails."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.265,\n  \"wc_max_gap\": 10.935,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1: Wall S1 to datum B axis (45.00 basic) \u2013 profile 0.40 U 0.10 |A|B(M)|\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Unequally disposed profile (Y14.5-2018 11.3.1.2). 0.10 lies toward the added-material side, which is into the gap. 0.30 lies away from the gap. The basic dimension itself contributes 0.\"},\n    {\"link\": \"Part 1 hole B (\u00d812.00\u00b10.05, \u22a5 \u00d80.04(M) to A) / Part 2 pin (\u00d811.85\u00b10.03): datum shift plus pin float\", \"neg_mm\": 0.185, \"pos_mm\": 0.185, \"rule\": \"MMB of B = VC = 11.95 \u2212 0.04 = 11.91. The perpendicular mating envelope is at most 12.05 (LMC). Datum shift = (12.05 \u2212 11.91)/2 = 0.07. Pin float = (12.05 \u2212 11.82)/2 = 0.115. Total \u00b10.185 radial.\"},\n    {\"link\": \"Part 2: pin axis to stop shoulder 15.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus directly toleranced dimension, added arithmetically.\"},\n    {\"link\": \"Part 2: pad parallelism 0.06 to C over 30.00 pad, projected to H = 75.00\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Orientation tilt of the clamped tower amplified at the tip: 0.06 \u00d7 75/30 = 0.15, either direction.\"},\n    {\"link\": \"Part 3: tower width 20.00\u00b10.12 (right face against shoulder)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance. A larger width moves the left face toward Wall S1.\"},\n    {\"link\": \"Part 3: left face perpendicularity 0.08 to F at tip (H = 75)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Orientation zone 0.08 wide. The tip may lean the full zone width toward or away from the wall.\"}\n  ],\n  \"notes\": \"Nominal gap = 45.00 (basic, wall to hole/pin axis) \u2212 15.00 (pin to shoulder) \u2212 20.00 (tower width) = 10.00. Worst case is an arithmetic sum: \u22120.735 / +0.935, giving a minimum of 9.265 and a maximum of 10.935 mm. The minimum is below the required 9.40, so the design FAILS. Main drivers are the U-modified profile (0.10 into the gap), the datum B MMB shift plus pin float, and the parallelism tilt amplified at the cantilever tip (\u00d775/30). Assumptions: the pin is treated as perfectly perpendicular to C, since no tolerance is given. The 0.08 perpendicularity is applied fully at the tip; strictly, it could be read as a refinement within the width tolerance (Rule #1) and contribute nothing. Even without that term, the minimum is 9.345 mm, which still fails.\"\n}"
+  }
+}

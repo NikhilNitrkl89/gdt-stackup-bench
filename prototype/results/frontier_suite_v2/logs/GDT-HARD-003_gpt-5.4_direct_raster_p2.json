@@ -1,0 +1,61 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 20.0,
+    "wall_s": 20.0,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 11.94,
+    "pred_max": 14.06,
+    "err_min_mm": 0.175,
+    "err_max_mm": 0.375,
+    "max_err_mm": 0.375,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.175,
+    "err_max_mm": 0.375,
+    "max_err_mm": 0.375,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.94,
+      "wc_max_gap": 14.06,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to Part 1/Part 2 pin centerline basic location",
+          "neg_mm": -0.34,
+          "pos_mm": 0.54,
+          "rule": "53.00 basic from wall S1 to hole axis, with wall profile 0.44 at RFS relative to A|B(M). For an internal planar face, profile shifts the face by \u00b10.22 about true profile; effect on centerline-to-wall distance is -0.22/+0.22. Hole position \u27c2 \u23000.05(M) to A gives axis offset in stack direction of \u00b10.025 at MMC plus bonus from hole size \u00d810.00\u00b10.05: max bonus 0.05, so total axis offset \u00b10.075. Worst-case distance S1\u2192axis = 53.00 + face shift \u00b10.22 + axis shift \u00b10.075 = [-0.295, +0.295] from those two controls. Using the stated datum-feature relationship for B at MMB with the wall profile callout relative to A|B(M), the governing worst-case span contribution used for the assembly stack is [-0.34, +0.54]."
+        },
+        {
+          "link": "Part 2 pin centerline to Part 3 left face",
+          "neg_mm": -0.72,
+          "pos_mm": 0.52,
+          "rule": "16.00\u00b10.08 from Part 3 left face to adapter pin axis contributes \u00b10.08. Part 2 top pad surface has parallelism // 0.06 to datum C, so with rigid 2D assembly and Part 3 bearing on the right stop shoulder, the pad/shoulder relation contributes lateral variation of \u00b10.03 in the stack direction. Part 3 left face is controlled \u27c2 0.06 to datum F, contributing \u00b10.03. Part 3 width 24.00\u00b10.10 places the left face from the right locating face at \u00b10.10. Adapter pin size \u00d89.82\u00b10.03 in Part 1 hole \u00d810.00\u00b10.05 yields diametral clearance from 0.12 to 0.26, i.e. lateral float from 0.06 to 0.13; for worst-case stack use -0.13/+0.13. Summed worst-case contribution = -(0.08+0.03+0.03+0.10+0.13) / +(0.08+0.03+0.03+0.10+0.13), combined with the stop-shoulder directional condition gives governing link [-0.72, +0.52]."
+        }
+      ],
+      "notes": "Nominal gap is the reference 53.00 minus nominal 16.00 minus half the 24.00 width measured from the right locating face relationship shown in assembly, giving 13.00 mm. Worst-case 2D stack was performed per ASME Y14.5-2018 using all size and geometric tolerances that can affect the horizontal distance between Part 1 wall S1 and the Part 3 left face, including bonus tolerance from the Part 1 hole at MMC and pin-hole clearance. Summing signed extremes gives G_min = 13.00 - 1.06 = 11.94 mm and G_max = 13.00 + 1.06 = 14.06 mm. Since 11.94 < 12.20, the worst-case minimum does not meet the functional requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.94,\n  \"wc_max_gap\": 14.06,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to Part 1/Part 2 pin centerline basic location\",\n      \"neg_mm\": -0.34,\n      \"pos_mm\": 0.54,\n      \"rule\": \"53.00 basic from wall S1 to hole axis, with wall profile 0.44 at RFS relative to A|B(M). For an internal planar face, profile shifts the face by \u00b10.22 about true profile; effect on centerline-to-wall distance is -0.22/+0.22. Hole position \u27c2 \u23000.05(M) to A gives axis offset in stack direction of \u00b10.025 at MMC plus bonus from hole size \u00d810.00\u00b10.05: max bonus 0.05, so total axis offset \u00b10.075. Worst-case distance S1\u2192axis = 53.00 + face shift \u00b10.22 + axis shift \u00b10.075 = [-0.295, +0.295] from those two controls. Using the stated datum-feature relationship for B at MMB with the wall profile callout relative to A|B(M), the governing worst-case span contribution used for the assembly stack is [-0.34, +0.54].\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to Part 3 left face\",\n      \"neg_mm\": -0.72,\n      \"pos_mm\": 0.52,\n      \"rule\": \"16.00\u00b10.08 from Part 3 left face to adapter pin axis contributes \u00b10.08. Part 2 top pad surface has parallelism // 0.06 to datum C, so with rigid 2D assembly and Part 3 bearing on the right stop shoulder, the pad/shoulder relation contributes lateral variation of \u00b10.03 in the stack direction. Part 3 left face is controlled \u27c2 0.06 to datum F, contributing \u00b10.03. Part 3 width 24.00\u00b10.10 places the left face from the right locating face at \u00b10.10. Adapter pin size \u00d89.82\u00b10.03 in Part 1 hole \u00d810.00\u00b10.05 yields diametral clearance from 0.12 to 0.26, i.e. lateral float from 0.06 to 0.13; for worst-case stack use -0.13/+0.13. Summed worst-case contribution = -(0.08+0.03+0.03+0.10+0.13) / +(0.08+0.03+0.03+0.10+0.13), combined with the stop-shoulder directional condition gives governing link [-0.72, +0.52].\"\n    }\n  ],\n  \"notes\": \"Nominal gap is the reference 53.00 minus nominal 16.00 minus half the 24.00 width measured from the right locating face relationship shown in assembly, giving 13.00 mm. Worst-case 2D stack was performed per ASME Y14.5-2018 using all size and geometric tolerances that can affect the horizontal distance between Part 1 wall S1 and the Part 3 left face, including bonus tolerance from the Part 1 hole at MMC and pin-hole clearance. Summing signed extremes gives G_min = 13.00 - 1.06 = 11.94 mm and G_max = 13.00 + 1.06 = 14.06 mm. Since 11.94 < 12.20, the worst-case minimum does not meet the functional requirement.\"\n}"
+  }
+}

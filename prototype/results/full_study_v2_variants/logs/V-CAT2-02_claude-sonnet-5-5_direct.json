@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 33.7,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.595,
+    "gt_max": 19.405,
+    "pred_min": 18.595,
+    "pred_max": 19.405,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 33.7
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.595,
+      "wc_max_gap": 19.405,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 = 59.00 \u00b10.15 (left wall inner face to stop / Part 2 right face)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance on a linear dimension, added at full value in the worst case. Positive direction (adds to the gap)."
+        },
+        {
+          "link": "L2 = 40.00 \u00b10.08 (Part 2 width)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size tolerance, subtracted from the gap (G = L1 \u2212 L2). The Rule #1 envelope controls the form of the left face within the 39.92 to 40.08 limits."
+        },
+        {
+          "link": "Pad parallelism 0.05 to A, tilting Part 2 about its base, lever to the top of the block",
+          "neg_mm": 0.175,
+          "pos_mm": 0.175,
+          "rule": "The 0.05 parallelism zone over the 40 mm base width gives a worst-case tilt of about 0.05/39.92. The lever to the top is about H \u2212 0.5 stop height = 140.2 \u2212 0.5 = 139.7. The shift at the top is about 0.175 mm in either direction. Part 2 is rigid and sits flat on the pad."
+        },
+        {
+          "link": "Perpendicularity 0.10 of Part 2 left face to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "This is a refinement within the L2 size limits. The right face is perfect, so the left face is already held within 39.92 to 40.08 by Rule #1. It adds nothing beyond the \u00b10.08 on L2."
+        },
+        {
+          "link": "Left wall perpendicular to A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The wall is perfect in form and orientation, so it adds no variation."
+        }
+      ],
+      "notes": "The loop is G = L1 \u2212 L2 = 59.00 \u2212 40.00 = 19.00 nominal, which matches the 19.00 REF. Worst-case minimum = 19.00 \u2212 0.15 \u2212 0.08 \u2212 0.175 = 18.595 mm. Worst-case maximum = 19.00 + 0.15 + 0.08 + 0.175 = 19.405 mm. The minimum meets the spec G \u2265 18.57, with a margin of about 0.025 mm. The perpendicularity 0.10 is not stacked because it is a refinement inside the size tolerance and is already bounded by Rule #1. The H tolerance only enters through the tilt lever arm, and the 0.5 stop height reduces that lever slightly. The tilt is assumed symmetric about the nominal gap, so the maximum uses +0.175. The callouts are legal under Y14.5 and the parts do not interfere at worst case."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.595,\n  \"wc_max_gap\": 19.405,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1 = 59.00 \u00b10.15 (left wall inner face to stop / Part 2 right face)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance on a linear dimension, added at full value in the worst case. Positive direction (adds to the gap).\"},\n    {\"link\": \"L2 = 40.00 \u00b10.08 (Part 2 width)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size tolerance, subtracted from the gap (G = L1 \u2212 L2). The Rule #1 envelope controls the form of the left face within the 39.92 to 40.08 limits.\"},\n    {\"link\": \"Pad parallelism 0.05 to A, tilting Part 2 about its base, lever to the top of the block\", \"neg_mm\": 0.175, \"pos_mm\": 0.175, \"rule\": \"The 0.05 parallelism zone over the 40 mm base width gives a worst-case tilt of about 0.05/39.92. The lever to the top is about H \u2212 0.5 stop height = 140.2 \u2212 0.5 = 139.7. The shift at the top is about 0.175 mm in either direction. Part 2 is rigid and sits flat on the pad.\"},\n    {\"link\": \"Perpendicularity 0.10 of Part 2 left face to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"This is a refinement within the L2 size limits. The right face is perfect, so the left face is already held within 39.92 to 40.08 by Rule #1. It adds nothing beyond the \u00b10.08 on L2.\"},\n    {\"link\": \"Left wall perpendicular to A\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The wall is perfect in form and orientation, so it adds no variation.\"}\n  ],\n  \"notes\": \"The loop is G = L1 \u2212 L2 = 59.00 \u2212 40.00 = 19.00 nominal, which matches the 19.00 REF. Worst-case minimum = 19.00 \u2212 0.15 \u2212 0.08 \u2212 0.175 = 18.595 mm. Worst-case maximum = 19.00 + 0.15 + 0.08 + 0.175 = 19.405 mm. The minimum meets the spec G \u2265 18.57, with a margin of about 0.025 mm. The perpendicularity 0.10 is not stacked because it is a refinement inside the size tolerance and is already bounded by Rule #1. The H tolerance only enters through the tilt lever arm, and the 0.5 stop height reduces that lever slightly. The tilt is assumed symmetric about the nominal gap, so the maximum uses +0.175. The callouts are legal under Y14.5 and the parts do not interfere at worst case.\"\n}\n```"
+  }
+}

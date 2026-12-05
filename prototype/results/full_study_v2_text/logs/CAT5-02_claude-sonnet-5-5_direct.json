@@ -1,0 +1,94 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 87.84,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 87.84
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.44 \u24ca 0.32 | A | B(M). The face may sit 0.32 outside the material (into the gap) or 0.12 inside the material.",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "Y14.5-2018 unequally disposed profile zone. The value after \u24ca is the part of the zone outside the material, so the inside part is 0.44 - 0.32 = 0.12. Wall S1 extends above Part 3, so this applies at the top of Part 3."
+        },
+        {
+          "link": "Basic 53.00 from wall face to datum B (bore axis)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension, zero tolerance. The 53.00 is measured from the datum B simulator axis."
+        },
+        {
+          "link": "Datum B shift at MMB. Simulator is the virtual condition 9.95 - 0.05 = \u00d89.90 and the bore LMC is \u00d810.05, so shift = (10.05 - 9.90)/2.",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum feature of size referenced at MMB (Y14.5-2018 datum shift)."
+        },
+        {
+          "link": "Pin \u00d89.82 \u00b10.03 floating in bore \u00d810.00 \u00b10.05. Radial play is (10.05 - 9.79)/2.",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Clearance fit, so the pin can sit anywhere in the bore. No interference, since the maximum pin 9.85 is below the minimum bore 9.95."
+        },
+        {
+          "link": "16.00 \u00b10.08 from pin centre line to shoulder step face",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size-location dimension. It is subtracted in the loop, so a larger value reduces G."
+        },
+        {
+          "link": "Contact between Part 3 right face and shoulder step face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Face-to-face contact, zero gap. The step face has no orientation control, so it is perfect (Note 6). The 0.50 max shoulder height changes the contact point by only about 0.001 mm."
+        },
+        {
+          "link": "Part 3 width 24.00 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance. Rule #1 limits form, and the faces are perfect in orientation relative to each other within the size limits."
+        },
+        {
+          "link": "Perpendicularity 0.06 | F on Part 3 left face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refinement. The 0.06 zone fits inside the \u00b10.10 width band, so it adds nothing beyond the width tolerance."
+        },
+        {
+          "link": "Pad parallelism 0.06 | C tilts Part 3, which sits flat on the pad. The top moves 72 \u00d7 0.06/24.",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "First-order tilt: lean = tolerance / pad width \u00d7 height. The lever arm is the height from the bottom contact to the top of Part 3. Height tolerance and pad width tolerance change this by about 0.001 mm."
+        }
+      ],
+      "notes": "Drawing is GDT-HARD-003, not CAT5-02 as named in the request. Gap loop: G = 53.00 (basic, wall face to bore axis) - 16.00 (pin to step face) - 24.00 (Part 3 width) = 13.00, which matches the reference (13.00). The \u24ca profile on Wall S1 is legal. The bore perpendicularity \u00d80.05 \u24c2 to A and datum B at MMB are also legal. Worst-case sums: negative side 0.32 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 = 0.885 and positive side 0.12 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 = 0.685. This gives G from 12.115 to 13.685 mm. The worst-case minimum of 12.115 is below the required 12.20 (short by about 0.085 mm), so the requirement is not met. Without the pad-tilt term the minimum would be 12.295, so the tilt is what causes the failure. The drawing itself is valid, because the loop closes and there is no interference at worst case. The requirement fails, not the drawing."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.44 \u24ca 0.32 | A | B(M). The face may sit 0.32 outside the material (into the gap) or 0.12 inside the material.\", \"neg_mm\": -0.32, \"pos_mm\": 0.12, \"rule\": \"Y14.5-2018 unequally disposed profile zone. The value after \u24ca is the part of the zone outside the material, so the inside part is 0.44 - 0.32 = 0.12. Wall S1 extends above Part 3, so this applies at the top of Part 3.\"},\n    {\"link\": \"Basic 53.00 from wall face to datum B (bore axis)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension, zero tolerance. The 53.00 is measured from the datum B simulator axis.\"},\n    {\"link\": \"Datum B shift at MMB. Simulator is the virtual condition 9.95 - 0.05 = \u00d89.90 and the bore LMC is \u00d810.05, so shift = (10.05 - 9.90)/2.\", \"neg_mm\": -0.075, \"pos_mm\": 0.075, \"rule\": \"Datum feature of size referenced at MMB (Y14.5-2018 datum shift).\"},\n    {\"link\": \"Pin \u00d89.82 \u00b10.03 floating in bore \u00d810.00 \u00b10.05. Radial play is (10.05 - 9.79)/2.\", \"neg_mm\": -0.13, \"pos_mm\": 0.13, \"rule\": \"Clearance fit, so the pin can sit anywhere in the bore. No interference, since the maximum pin 9.85 is below the minimum bore 9.95.\"},\n    {\"link\": \"16.00 \u00b10.08 from pin centre line to shoulder step face\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size-location dimension. It is subtracted in the loop, so a larger value reduces G.\"},\n    {\"link\": \"Contact between Part 3 right face and shoulder step face\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Face-to-face contact, zero gap. The step face has no orientation control, so it is perfect (Note 6). The 0.50 max shoulder height changes the contact point by only about 0.001 mm.\"},\n    {\"link\": \"Part 3 width 24.00 \u00b10.10\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Size tolerance. Rule #1 limits form, and the faces are perfect in orientation relative to each other within the size limits.\"},\n    {\"link\": \"Perpendicularity 0.06 | F on Part 3 left face\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refinement. The 0.06 zone fits inside the \u00b10.10 width band, so it adds nothing beyond the width tolerance.\"},\n    {\"link\": \"Pad parallelism 0.06 | C tilts Part 3, which sits flat on the pad. The top moves 72 \u00d7 0.06/24.\", \"neg_mm\": -0.18, \"pos_mm\": 0.18, \"rule\": \"First-order tilt: lean = tolerance / pad width \u00d7 height. The lever arm is the height from the bottom contact to the top of Part 3. Height tolerance and pad width tolerance change this by about 0.001 mm.\"}\n  ],\n  \"notes\": \"Drawing is GDT-HARD-003, not CAT5-02 as named in the request. Gap loop: G = 53.00 (basic, wall face to bore axis) - 16.00 (pin to step face) - 24.00 (Part 3 width) = 13.00, which matches the reference (13.00). The \u24ca profile on Wall S1 is legal. The bore perpendicularity \u00d80.05 \u24c2 to A and datum B at MMB are also legal. Worst-case sums: negative side 0.32 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 = 0.885 and positive side 0.12 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 = 0.685. This gives G from 12.115 to 13.685 mm. The worst-case minimum of 12.115 is below the required 12.20 (short by about 0.085 mm), so the requirement is not met. Without the pad-tilt term the minimum would be 12.295, so the tilt is what causes the failure. The drawing itself is valid, because the loop closes and there is no interference at worst case. The requirement fails, not the drawing.\"\n}\n```"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 67.74,
+    "wall_s": 67.74,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.655,
+    "pred_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.655,
+      "wc_max_gap": 11.145,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.30 \u24ca 0.25 | A | B(M), basic 44.50 from datum B axis",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "The U modifier puts 0.25 of the 0.30 zone outside the material, which is the air side toward the tower. The wall can move 0.25 toward the tower (gap smaller) or 0.05 into the wall material (gap larger). The 44.50 is basic, so it adds no tolerance."
+        },
+        {
+          "link": "Datum B shift: Part 1 hole \u00d812.50\u00b10.06 referenced at MMC, with \u22a5 \u00d80.06 at MMC",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The datum simulator is the virtual condition, 12.44 \u2212 0.06 = 12.38. The hole at LMC (12.56) lets the datum axis float \u00b1(12.56 \u2212 12.38)/2 = \u00b10.09 relative to the actual hole axis. The profile zone moves with it."
+        },
+        {
+          "link": "Part 2 pin \u00d812.30\u00b10.03 floating in Part 1 hole \u00d812.50\u00b10.06",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Radial clearance is \u00b1(12.56 \u2212 12.27)/2 = \u00b10.145. The part has no positional lock in the plane of the view."
+        },
+        {
+          "link": "Pin axis to stop shoulder 14.00\u00b10.10 (Part 2)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance taken directly. A larger value moves the tower toward the wall, so the gap shrinks."
+        },
+        {
+          "link": "Part 3 width 20.00\u00b10.12 (right face on shoulder to left face)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance taken directly. The \u22a5 0.08 on the left face to F is a refinement inside the \u00b10.12 size limits and the right face is perfect, so it adds nothing beyond \u00b10.12."
+        },
+        {
+          "link": "Part 2 pad parallel 0.04 to C, tilting Part 3 over the tower height",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "The pad can tilt up to 0.04 over its 20 mm width (about 0.002 rad). Part 3 sits flat on the pad, so its tip moves by about 0.002 \u00d7 70 \u2248 \u00b10.14 mm. This is a first-order, in-plane effect."
+        }
+      ],
+      "notes": "Gap G = 44.50 (basic, wall S1 to hole B axis) \u2212 14.00 (pin axis to shoulder) \u2212 20.00 (tower width) = 10.50, which matches the (10.50) reference value. The worst-case sum is linear. Negative side: 0.25 + 0.09 + 0.145 + 0.10 + 0.12 + 0.14 = 0.845, so the minimum gap is 9.655. Positive side: 0.05 + 0.09 + 0.145 + 0.10 + 0.12 + 0.14 = 0.645, so the maximum gap is 11.145. The worst-case minimum of 9.655 is below the required 9.80, a shortfall of about 0.145 mm, so the assembly fails the worst-case requirement. The basic dimension 44.50 contributes no tolerance, and the shoulder height (0.50 max) and out-of-plane or pin rotation are excluded by note 6."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.655,\n  \"wc_max_gap\": 11.145,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.30 \u24ca 0.25 | A | B(M), basic 44.50 from datum B axis\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"The U modifier puts 0.25 of the 0.30 zone outside the material, which is the air side toward the tower. The wall can move 0.25 toward the tower (gap smaller) or 0.05 into the wall material (gap larger). The 44.50 is basic, so it adds no tolerance.\"},\n    {\"link\": \"Datum B shift: Part 1 hole \u00d812.50\u00b10.06 referenced at MMC, with \u22a5 \u00d80.06 at MMC\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"The datum simulator is the virtual condition, 12.44 \u2212 0.06 = 12.38. The hole at LMC (12.56) lets the datum axis float \u00b1(12.56 \u2212 12.38)/2 = \u00b10.09 relative to the actual hole axis. The profile zone moves with it.\"},\n    {\"link\": \"Part 2 pin \u00d812.30\u00b10.03 floating in Part 1 hole \u00d812.50\u00b10.06\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Radial clearance is \u00b1(12.56 \u2212 12.27)/2 = \u00b10.145. The part has no positional lock in the plane of the view.\"},\n    {\"link\": \"Pin axis to stop shoulder 14.00\u00b10.10 (Part 2)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance taken directly. A larger value moves the tower toward the wall, so the gap shrinks.\"},\n    {\"link\": \"Part 3 width 20.00\u00b10.12 (right face on shoulder to left face)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance taken directly. The \u22a5 0.08 on the left face to F is a refinement inside the \u00b10.12 size limits and the right face is perfect, so it adds nothing beyond \u00b10.12.\"},\n    {\"link\": \"Part 2 pad parallel 0.04 to C, tilting Part 3 over the tower height\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"The pad can tilt up to 0.04 over its 20 mm width (about 0.002 rad). Part 3 sits flat on the pad, so its tip moves by about 0.002 \u00d7 70 \u2248 \u00b10.14 mm. This is a first-order, in-plane effect.\"}\n  ],\n  \"notes\": \"Gap G = 44.50 (basic, wall S1 to hole B axis) \u2212 14.00 (pin axis to shoulder) \u2212 20.00 (tower width) = 10.50, which matches the (10.50) reference value. The worst-case sum is linear. Negative side: 0.25 + 0.09 + 0.145 + 0.10 + 0.12 + 0.14 = 0.845, so the minimum gap is 9.655. Positive side: 0.05 + 0.09 + 0.145 + 0.10 + 0.12 + 0.14 = 0.645, so the maximum gap is 11.145. The worst-case minimum of 9.655 is below the required 9.80, a shortfall of about 0.145 mm, so the assembly fails the worst-case requirement. The basic dimension 44.50 contributes no tolerance, and the shoulder height (0.50 max) and out-of-plane or pin rotation are excluded by note 6.\"\n}\n```"
+  }
+}

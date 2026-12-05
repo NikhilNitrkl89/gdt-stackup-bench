@@ -1,0 +1,112 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 80.77,
+    "wall_s": 80.77,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5067,
+      "output_tokens": 8486,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 5067,
+          "output_tokens": 8486,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face: profile 0.50 (U) 0.15 to A|B(M), located 55.00 basic from datum B axis",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Unequally disposed profile. The 0.15 lies on the material-adding side, toward the gap, so it reduces G. The other 0.35 goes into the wall material and opens G. The 55.00 basic dimension adds no tolerance."
+        },
+        {
+          "link": "Datum B (\u00d814.00\u00b10.06 hole) referenced at MMB: datum feature shift",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "MMB is the virtual condition 13.94 - 0.06 = 13.88, because the hole has a perpendicularity control at MMC to A. Shift = (LMC 14.06 - 13.88)/2 = 0.09 radial."
+        },
+        {
+          "link": "Part 2 pin \u00d813.80\u00b10.04 floating in Part 1 hole \u00d814.00\u00b10.06",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Radial clearance at LMC/LMC = (14.06 - 13.76)/2 = 0.15. The pin has no orientation control, so per Note 6 it is perfectly perpendicular to C, which seats on A."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder 18.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Directly toleranced linear dimension. The tower's right face (G) bears on this shoulder."
+        },
+        {
+          "link": "Part 3 tower width 25.00\u00b10.15, right face G to left face",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Size limits. Rule #1 applies: the envelope at MMC is 25.15 and every local size must stay between 24.85 and 25.15, including at the top. Face G has no orientation control, so per Note 6 it is perfectly perpendicular to F."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.10 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refinement only. With face G perfect, the top-edge local size is already bounded by the 25.00\u00b10.15 limits (Rule #1), so the 0.10 cannot add to the stack."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.05 to C: tower tilt amplified to the top of the 80 mm tower",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Datum F seats on a pad that may tilt 0.05 over the pad width. Lateral shift at the top = 0.05 x 80.20 / 24.90 \u2248 0.16. The 0.50 max shoulder height pivot effect is second-order and negligible."
+        }
+      ],
+      "notes": "Nominal G = 55.00 - 18.00 - 25.00 = 12.00, which matches the reference (12.00). Worst-case minimum = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 11.18. Worst-case maximum = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 13.02. Key Y14.5-2018 points: (1) The U modifier puts only 0.15 of the 0.50 profile zone on the gap side. (2) Datum B at MMB uses the virtual condition 13.88, giving a 0.09 datum feature shift. (3) The pin/hole clearance float of 0.15 is added separately. (4) Rule #1 bounds the tower's local size, so the 0.10 perpendicularity is not additive. (5) The 0.05 pad parallelism is amplified by H/W \u2248 3.2 at the tower tip. The 11.18 minimum is at least 11.10, so the design passes with a 0.08 margin."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face: profile 0.50 (U) 0.15 to A|B(M), located 55.00 basic from datum B axis\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Unequally disposed profile. The 0.15 lies on the material-adding side, toward the gap, so it reduces G. The other 0.35 goes into the wall material and opens G. The 55.00 basic dimension adds no tolerance.\"},\n    {\"link\": \"Datum B (\u00d814.00\u00b10.06 hole) referenced at MMB: datum feature shift\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"MMB is the virtual condition 13.94 - 0.06 = 13.88, because the hole has a perpendicularity control at MMC to A. Shift = (LMC 14.06 - 13.88)/2 = 0.09 radial.\"},\n    {\"link\": \"Part 2 pin \u00d813.80\u00b10.04 floating in Part 1 hole \u00d814.00\u00b10.06\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Radial clearance at LMC/LMC = (14.06 - 13.76)/2 = 0.15. The pin has no orientation control, so per Note 6 it is perfectly perpendicular to C, which seats on A.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder 18.00\u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Directly toleranced linear dimension. The tower's right face (G) bears on this shoulder.\"},\n    {\"link\": \"Part 3 tower width 25.00\u00b10.15, right face G to left face\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Size limits. Rule #1 applies: the envelope at MMC is 25.15 and every local size must stay between 24.85 and 25.15, including at the top. Face G has no orientation control, so per Note 6 it is perfectly perpendicular to F.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.10 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refinement only. With face G perfect, the top-edge local size is already bounded by the 25.00\u00b10.15 limits (Rule #1), so the 0.10 cannot add to the stack.\"},\n    {\"link\": \"Part 2 pad parallelism 0.05 to C: tower tilt amplified to the top of the 80 mm tower\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Datum F seats on a pad that may tilt 0.05 over the pad width. Lateral shift at the top = 0.05 x 80.20 / 24.90 \u2248 0.16. The 0.50 max shoulder height pivot effect is second-order and negligible.\"}\n  ],\n  \"notes\": \"Nominal G = 55.00 - 18.00 - 25.00 = 12.00, which matches the reference (12.00). Worst-case minimum = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 11.18. Worst-case maximum = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 13.02. Key Y14.5-2018 points: (1) The U modifier puts only 0.15 of the 0.50 profile zone on the gap side. (2) Datum B at MMB uses the virtual condition 13.88, giving a 0.09 datum feature shift. (3) The pin/hole clearance float of 0.15 is added separately. (4) Rule #1 bounds the tower's local size, so the 0.10 perpendicularity is not additive. (5) The 0.05 pad parallelism is amplified by H/W \u2248 3.2 at the tower tip. The 11.18 minimum is at least 11.10, so the design passes with a 0.08 margin.\"\n}\n```"
+  }
+}

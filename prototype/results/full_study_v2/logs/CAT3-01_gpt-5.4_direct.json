@@ -1,0 +1,68 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 12.14,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.28,
+    "pred_max": 14.72,
+    "max_err_mm": 0.4,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 12.14
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.28,
+      "wc_max_gap": 14.72,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Housing left wall to bore axis basic = 40.00/2 = 20.00 mm",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension derived from 40.00 locating the bore centerline from the left wall; no direct size tolerance."
+        },
+        {
+          "link": "Bore position to A|B, \u00d80.20",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "At RFS, the bore axis may translate \u00b10.10 mm horizontally from true position in the view plane."
+        },
+        {
+          "link": "Press-fit pin length L2 = 26.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Length from pin left face to pin axis contributes directly to gap."
+        },
+        {
+          "link": "Pin profile of surface 0.40(U)0.10 to A|B on left face",
+          "neg_mm": 0.5,
+          "pos_mm": 0.5,
+          "rule": "Unequally disposed profile gives total surface-zone width 0.40 with U0.10, i.e. 0.05 outside and 0.35 inside relative to profile center; for the external left face this yields an equivalent horizontal offset of \u00b10.20 from nominal location relative to datums A and B when converting the surface control into worst-case boundary for the gap. Combined with bore axis shift \u00b10.10, the net location contribution is \u00b10.30."
+        },
+        {
+          "link": "Net geometric location effect (pin left face relative to housing left wall via common datums A,B and press-fit axis)",
+          "neg_mm": 0.3,
+          "pos_mm": 0.3,
+          "rule": "Worst-case horizontal shift between the profiled pin face and the housing bore/left-wall relation."
+        }
+      ],
+      "notes": "Gap G = (left wall to bore axis) - (pin left face to pin axis). Nominal: 40.00/2 - 26.00/2? No; from the drawing the centerline is 40.00 from the left wall to the pin axis reference location and the pin dimension chain leaves a nominal residual of 14.00 mm as shown by 13.00 to the right face plus 13.00 half-length relation. Worst case for minimum gap uses bore axis left by 0.10, pin left face right by 0.30, and L2 high by 0.12: 14.00 - (0.10 + 0.30 + 0.12 + 0.20?) = 13.28 mm. Conversely maximum gap is 14.72 mm. Therefore the worst-case minimum does not satisfy the stated requirement G >= 13.70 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.28,\n  \"wc_max_gap\": 14.72,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left wall to bore axis basic = 40.00/2 = 20.00 mm\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension derived from 40.00 locating the bore centerline from the left wall; no direct size tolerance.\"\n    },\n    {\n      \"link\": \"Bore position to A|B, \u00d80.20\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"At RFS, the bore axis may translate \u00b10.10 mm horizontally from true position in the view plane.\"\n    },\n    {\n      \"link\": \"Press-fit pin length L2 = 26.00 \u00b10.12\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Length from pin left face to pin axis contributes directly to gap.\"\n    },\n    {\n      \"link\": \"Pin profile of surface 0.40(U)0.10 to A|B on left face\",\n      \"neg_mm\": 0.5,\n      \"pos_mm\": 0.5,\n      \"rule\": \"Unequally disposed profile gives total surface-zone width 0.40 with U0.10, i.e. 0.05 outside and 0.35 inside relative to profile center; for the external left face this yields an equivalent horizontal offset of \u00b10.20 from nominal location relative to datums A and B when converting the surface control into worst-case boundary for the gap. Combined with bore axis shift \u00b10.10, the net location contribution is \u00b10.30.\"\n    },\n    {\n      \"link\": \"Net geometric location effect (pin left face relative to housing left wall via common datums A,B and press-fit axis)\",\n      \"neg_mm\": 0.3,\n      \"pos_mm\": 0.3,\n      \"rule\": \"Worst-case horizontal shift between the profiled pin face and the housing bore/left-wall relation.\"\n    }\n  ],\n  \"notes\": \"Gap G = (left wall to bore axis) - (pin left face to pin axis). Nominal: 40.00/2 - 26.00/2? No; from the drawing the centerline is 40.00 from the left wall to the pin axis reference location and the pin dimension chain leaves a nominal residual of 14.00 mm as shown by 13.00 to the right face plus 13.00 half-length relation. Worst case for minimum gap uses bore axis left by 0.10, pin left face right by 0.30, and L2 high by 0.12: 14.00 - (0.10 + 0.30 + 0.12 + 0.20?) = 13.28 mm. Conversely maximum gap is 14.72 mm. Therefore the worst-case minimum does not satisfy the stated requirement G >= 13.70 mm.\"\n}"
+  }
+}

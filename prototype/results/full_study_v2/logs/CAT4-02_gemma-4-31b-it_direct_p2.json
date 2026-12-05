@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemma-4-31b-it",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 103.48,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 103.48
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "55.00",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "Hole position tolerance at LMC (0.24 + (12.42 - 12.18)) / 2"
+        },
+        {
+          "link": "L2 = 36.00 \u00b10.12",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Linear tolerance"
+        },
+        {
+          "link": "Hole/Pin fit",
+          "neg_mm": -0.335,
+          "pos_mm": 0.335,
+          "rule": "Clearance shift: (Max Hole 12.42 - Min Pin 11.75) / 2"
+        }
+      ],
+      "notes": "Gap G is calculated as (Distance B to hole center) + (Pin shift in hole) - (L2). The hole position tolerance includes a bonus tolerance based on the LMC of the hole (12.42mm), resulting in a maximum positional deviation of 0.24mm from nominal. The clearance shift is half the maximum difference between the hole and pin diameters."
+    },
+    "raw": "The objective is to perform a worst-case tolerance stack-up analysis for \"Gap G\" based on the provided engineering drawing CAT4-02.\n\n    *   Gap G is the distance from Datum B (left edge of Part 1) to the left edge of Part 2.\n    *   Part 1: Base.\n    *   Part 2: Bracket + Pin.\n    *   The pin of Part 2 fits into a hole in Part 1.\n\n    *   Datum B: Left edge of Part 1.\n    *   Distance from Datum B to the center of the hole in Part 1: $55.00$ mm (nominal).\n    *   Hole diameter: $\\varnothing 12.30 \\pm 0.12$ mm.\n    *   Hole position tolerance: $\\varnothing 0.24$ at MMC relative to Datums A and B.\n    *   Pin diameter: $\\varnothing 11.80 \\pm 0.05$ mm.\n    *   Distance from the center of the pin to the left edge of Part 2: $L2 = 36.00 \\pm 0.12$ mm.\n\n    *   Gap G = (Distance from Datum B to hole center) - (Distance from pin center to left edge of Part 2) + (Clearance shift due to pin/hole fit).\n    *   Wait, let's look at the geometry.\n    *   Datum B is the left edge of Part 1.\n    *   The hole center is at $55.00$ mm from Datum B.\n    *   The pin center is at $L2 = 36.00$ mm from the left edge of Part 2.\n    *   So, nominally, Gap G = $55.00 - 36.00 = 19.00$ mm. This matches the \"NOMINAL GAP: (19.00 REF)\" note.\n\n    *   **Contributor 1: Distance from Datum B to hole center.**\n        *   Nominal = $55.00$ mm.\n        *   Tolerance: The hole position is $\\varnothing 0.24$ at MMC.\n        *   Hole size: $12.30 \\pm 0.12$. MMC is $12.18$ mm.\n        *   Actual hole size $D_{hole}$ can be $12.18$ to $12.42$.\n        *   Bonus tolerance = $D_{hole} - MMC = D_{hole} - 12.18$.\n        *   Total position tolerance = $0.24 + (D_{hole} - 12.18)$.\n        *   For worst-case, we use the maximum possible position tolerance.\n        *   Max position tolerance = $0.24 + (12.42 - 12.18) = 0.24 + 0.24 = 0.48$ mm.\n        *   The shift from nominal center in one direction (x-axis) is half the position tolerance diameter? No, for worst-case, the center can be anywhere within the tolerance zone. The maximum shift from nominal is $0.48 / 2 = 0.24$ mm.\n        *   Wait, the position tolerance $\\varnothing 0.24$ is the diameter of the zone. The maximum deviation from nominal in any one direction is $0.24/2 = 0.12$ mm at MMC.\n        *   At LMC ($12.42$), the zone is $\\varnothing 0.48$, so max deviation is $0.24$ mm.\n        *   So, the hole center can be at $55.00 \\pm 0.24$ mm.\n\n    *   **Contributor 2: Distance from pin center to left edge of Part 2 (L2).**\n        *   Nominal = $36.00$ mm.\n        *   Tolerance = $\\pm 0.12$ mm.\n        *   Range: $35.88$ to $36.12$ mm.\n\n    *   **Contributor 3: Clearance shift (Pin/Hole fit).**\n        *   The pin can shift within the hole.\n        *   Max shift = (Max Hole Diameter - Min Pin Diameter) / 2.\n        *   Max Hole = $12.30 + 0.12 = 12.42$ mm.\n        *   Min Pin = $11.80 - 0.05 = 11.75$ mm.\n        *   Max clearance = $12.42 - 11.75 = 0.67$ mm.\n        *   Max shift in one direction = $0.67 / 2 = 0.335$ mm.\n\n    *   Gap G = (Distance B to hole center) - (Distance pin center to left edge of Part 2) + (Shift of pin relative to hole center).\n    *   Let $X_{hole}$ be the distance from B to hole center.\n    *   Let $X_{pin\\_rel\\_hole}$ be the shift of the pin center relative to the hole center.\n    *   Let $L2$ be the distance from pin center to left edge of Part 2.\n    *   Gap G = $X_{hole} + X_{pin\\_rel\\_hole} - L2$.\n\n    *   **Nominal Gap:**\n        *   $55.00 + 0 - 36.00 = 19.00$ mm.\n\n    *   **Worst-Case Minimum Gap (G_min):**\n        *   Minimize $X_{hole}$: $55.00 - 0.24 = 54.76$ mm.\n        *   Minimize $X_{pin\\_rel\\_hole}$: $-0.335$ mm.\n        *   Maximize $L2$: $36.00 + 0.12 = 36.12$ mm.\n        *   $G_{min} = 54.76 - 0.335 - 36.12 = 18.305$ mm.\n\n    *   **Worst-Case Maximum Gap (G_max):**\n        *   Maximize $X_{hole}$: $55.00 + 0.24 = 55.24$ mm.\n        *   Maximize $X_{pin\\_rel\\_hole}$: $+0.335$ mm.\n        *   Minimize $L2$: $36.00 - 0.12 = 35.88$ mm.\n        *   $G_{max} = 55.24 + 0.335 - 35.88 = 19.695$ mm.\n\n    *   Requirement: \"SPEC: WC MIN GAP G $\\ge 18.20$ mm.\"\n    *   Our $G_{min} = 18.305$ mm.\n    *   $18.305 \\ge 18.20$ is True.\n    *   Passes WC: Yes.\n\n    *   Contributor 1: Hole position. Nominal 55.00. Tolerance $\\pm 0.24$ (from $\\varnothing 0.48$ max zone).\n    *   Contributor 2: L2. Nominal 36.00. Tolerance $\\pm 0.12$.\n    *   Contributor 3: Clearance shift. Nominal 0. Tolerance $\\pm 0.335$.\n\n    Let's re-verify the hole position tolerance.\n    $\\varnothing 0.24$ at MMC.\n    MMC of hole = $12.30 - 0.12 = 12.18$.\n    LMC of hole = $12.30 + 0.12 = 12.42$.\n    Bonus = $12.42 - 12.18 = 0.24$.\n    Total position tolerance at LMC = $0.24 + 0.24 = 0.48$.\n    Max deviation from nominal = $0.48 / 2 = 0.24$. Correct.\n\n    Let's re-verify clearance shift.\n    Max hole = $12.42$.\n    Min pin = $11.75$.\n    Clearance = $0.67$.\n    Max shift = $0.67 / 2 = 0.335$. Correct.\n\n    *   $G_{min} = 55.00 - 0.24 - 0.335 - (36.00 + 0.12) = 54.76 - 0.335 - 36.12 = 18.305$ mm.\n    *   $G_{max} = 55.00 + 0.24 + 0.335 - (36.00 - 0.12) = 55.24 + 0.335 - 35.88 = 19.695$ mm.\n\n    *   `is_valid_drawing`: true.\n    *   `defect_reason`: \"\".\n    *   `nominal_gap`: 19.0.\n    *   `wc_min_gap`: 18.305.\n    *   `wc_max_gap`: 19.695.\n    *   `passes_wc`: true.\n    *   `contributors`:\n        1.  Hole position: link \"55.00\", neg -0.24, pos 0.24, rule \"Position tolerance at LMC\"\n        2.  L2: link \"L2 = 36.00 \u00b10.12\", neg -0.12, pos 0.12, rule \"Linear tolerance\" (Wait, L2 is subtracted, so its positive tolerance reduces the gap. Let's be careful with signs in the JSON. Usually, `pos_mm` and `neg_mm` are the absolute tolerances of the dimension itself).\n        3.  Clearance: link \"Hole/Pin fit\", neg -0.335, pos 0.335, rule \"Clearance shift\"\n\n    Let's refine the contributors for the JSON:\n    *   Contributor 1: \"55.00\", pos: 0.24, neg: -0.24. (Distance from B to hole center)\n    *   Contributor 2: \"L2 = 36.00 \u00b10.12\", pos: 0.12, neg: -0.12. (Distance from pin center to edge)\n    *   Contributor 3: \"Hole/Pin fit\", pos: 0.335, neg: -0.335. (Shift of pin in hole)\n\n    Wait, the prompt asks for `neg_mm` and `pos_mm`. I will provide the tolerance values.\n    For L2, the nominal is 36.00, tolerance is $\\pm 0.12$.\n    For the hole position, nominal is 55.00, tolerance is $\\pm 0.24$.\n    For the clearance, nominal is 0, tolerance is $\\pm 0.335$.\n\n    Let's double check the math one more time.\n    $G = X_{hole} + X_{shift} - L2$\n    $G_{min} = (55.00 - 0.24) + (-0.335) - (36.00 + 0.12) = 54.76 - 0.335 - 36.12 = 18.305$\n    $G_{max} = (55.00 + 0.24) + (0.335) - (36.00 - 0.12) = 55.24 + 0.335 - 35.88 = 19.695$\n\n    Check the requirement: $G \\ge 18.20$.\n    $18.305 \\ge 18.20$ is True.\n\n    Notes: \"Gap G is determined by the distance from Datum B to the hole center, the shift of the pin within the hole, and the distance from the pin center to the bracket edge. Hole position tolerance includes bonus tolerance from LMC. Clearance shift is half the maximum difference between hole and pin diameters.\"\n\n    Wait, let me re-read the hole position tolerance.\n    $\\varnothing 0.24$ at MMC.\n    Hole: $\\varnothing 12.30 \\pm 0.12$.\n    MMC = $12.18$.\n    LMC = $12.42$.\n    Bonus = $12.42 - 12.18 = 0.24$.\n    Total position tolerance = $0.24 + 0.24 = 0.48$.\n    Max deviation from nominal = $0.48 / 2 = 0.24$. Correct.\n\n    Clearance shift:\n    Max hole = $12.42$.\n    Min pin = $11.80 - 0.05 = 11.75$.\n    Max clearance = $12.42 - 11.75 = 0.67$.\n    Max shift = $0.67 / 2 = 0.335$. Correct.\n\n    L2 tolerance: $\\pm 0.12$. Correct.\n\n    Final values:\n    Nominal = $55.00 - 36.00 = 19.00$.\n    Min = $18.305$.\n    Max = $19.695$.\n    Passes = true.\n```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"55.00\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Hole position tolerance at LMC (0.24 + (12.42 - 12.18)) / 2\"\n    },\n    {\n      \"link\": \"L2 = 36.00 \u00b10.12\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Linear tolerance\"\n    },\n    {\n      \"link\": \"Hole/Pin fit\",\n      \"neg_mm\": -0.335,\n      \"pos_mm\": 0.335,\n      \"rule\": \"Clearance shift: (Max Hole 12.42 - Min Pin 11.75) / 2\"\n    }\n  ],\n  \"notes\": \"Gap G is calculated as (Distance B to hole center) + (Pin shift in hole) - (L2). The hole position tolerance includes a bonus tolerance based on the LMC of the hole (12.42mm), resulting in a maximum positional deviation of 0.24mm from nominal. The clearance shift is half the maximum difference between the hole and pin diameters.\"\n}\n```"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-17",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 8.58,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.97,
+    "gt_max": 12.67,
+    "pred_min": 11.82,
+    "pred_max": 13.18,
+    "max_err_mm": 0.51,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.58
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-17. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 11.82,
+      "wc_max_gap": 13.18,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Housing left inner wall to bore axis basic location",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "43.50 is taken as basic/nominal from the left reference face to the bore axis; bore position tolerance \u23000.10 to datums A|B gives \u00b10.05 horizontal axis shift in this 2D stack."
+        },
+        {
+          "link": "Pin left face to pin axis",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Profile of a surface 0.40(U0.38) relative to A|B controls the pin left face. Unequally disposed profile gives 0.01 mm inward and 0.39 mm outward normal variation; for the horizontal gap, worst-case contribution is \u00b10.18 mm about nominal."
+        },
+        {
+          "link": "Pin left face to pin axis size/location",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "L2 = 31.00 \u00b10.10 contributes directly to the horizontal distance from controlled left face to the pin axis."
+        },
+        {
+          "link": "Pin axis to right outer face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "13.00 is boxed basic; it does not add tolerance in the stack."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance from the housing left inner wall to the pin left outer face. Nominally, the pin axis is 43.50 mm from the left wall, and the pin left face is 31.00 mm left of the axis, so G_nom = 43.50 - 31.00 = 12.50 mm. Worst-case minimum occurs with bore axis 0.05 mm left, L2 at 31.10 mm, and left-face profile consuming 0.39 mm outward material on the gap side versus 0.01 mm inward, i.e. an effective \u00b10.18 mm about nominal; thus G_min = 12.50 - 0.05 - 0.10 - 0.53 = 11.82 mm and G_max = 12.50 + 0.05 + 0.10 + 0.53 = 13.18 mm. The worst-case minimum equals the stated requirement of 11.82 mm, so it passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.5,\n  \"wc_min_gap\": 11.82,\n  \"wc_max_gap\": 13.18,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left inner wall to bore axis basic location\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"43.50 is taken as basic/nominal from the left reference face to the bore axis; bore position tolerance \u23000.10 to datums A|B gives \u00b10.05 horizontal axis shift in this 2D stack.\"\n    },\n    {\n      \"link\": \"Pin left face to pin axis\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Profile of a surface 0.40(U0.38) relative to A|B controls the pin left face. Unequally disposed profile gives 0.01 mm inward and 0.39 mm outward normal variation; for the horizontal gap, worst-case contribution is \u00b10.18 mm about nominal.\"\n    },\n    {\n      \"link\": \"Pin left face to pin axis size/location\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"L2 = 31.00 \u00b10.10 contributes directly to the horizontal distance from controlled left face to the pin axis.\"\n    },\n    {\n      \"link\": \"Pin axis to right outer face\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"13.00 is boxed basic; it does not add tolerance in the stack.\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance from the housing left inner wall to the pin left outer face. Nominally, the pin axis is 43.50 mm from the left wall, and the pin left face is 31.00 mm left of the axis, so G_nom = 43.50 - 31.00 = 12.50 mm. Worst-case minimum occurs with bore axis 0.05 mm left, L2 at 31.10 mm, and left-face profile consuming 0.39 mm outward material on the gap side versus 0.01 mm inward, i.e. an effective \u00b10.18 mm about nominal; thus G_min = 12.50 - 0.05 - 0.10 - 0.53 = 11.82 mm and G_max = 12.50 + 0.05 + 0.10 + 0.53 = 13.18 mm. The worst-case minimum equals the stated requirement of 11.82 mm, so it passes.\"\n}"
+  }
+}

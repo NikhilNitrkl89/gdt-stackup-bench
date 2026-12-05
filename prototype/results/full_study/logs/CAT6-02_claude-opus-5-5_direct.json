@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 14.13,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "(1) Illegal callout: flatness 0.05 with the (M) modifier is applied to the planar bottom face (Datum A). Per ASME Y14.5-2018, a material condition modifier may only apply to a feature of size. A flatness control on a plain surface cannot carry (M). (2) Undefined datum: the position frame references Datum B, but no Datum B feature symbol appears on the drawing. Datum A is also only identified in a note, not with a datum feature symbol. (3) Interference / fit requirement violated: hole \u00d810.05\u00b10.10 is 9.95\u201310.15 and pin \u00d810.10\u00b10.05 is 10.05\u201310.15. At nominal the pin (10.10) is larger than the hole (10.05), an interference of 0.05. The worst-case MMC clash is pin 10.15 vs hole 9.95, an interference of 0.20. Against the hole's virtual condition (9.95 \u2212 0.20 = 9.75), the interference reaches 0.40. Note 2 requires a clearance fit, which the tolerances cannot guarantee. (4) The stack is underspecified: there is no position or location tolerance relating the integral pin to the flange edge (L2 origin), and no float or positional allowance is defined for the pin-to-hole interface. The worst-case gap therefore cannot be legitimately computed.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Nominal G = 40.00 (basic, hole location from the left plate edge) \u2212 25.00 (L2, flange edge to pin axis) = 15.00 mm. A worst-case analysis is not valid. The parts cannot be assured to assemble, since the pin's MMC (10.15) exceeds the hole's MMC (9.95) and virtual condition (9.75). The flatness frame with (M) on a non-size surface violates Y14.5-2018, because modifiers are only permitted on features of size or derived median plane flatness. Datum B is referenced but never established. Even ignoring these defects, an approximate stack gives about 15.00 \u00b1 (0.10 L2 + 0.10 positional radius + radial clearance), roughly 14.80\u201315.20 or worse. That cannot be confirmed because the pin-to-hole relationship is an interference, not a clearance. Corrective actions: change the pin to, for example, \u00d89.80\u00b10.05 or enlarge the hole so that the hole's virtual condition exceeds the pin's MMC; remove (M) from the flatness frame; add a datum feature symbol for B; and specify pin location or position tolerance relative to the flange."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"(1) Illegal callout: flatness 0.05 with the (M) modifier is applied to the planar bottom face (Datum A). Per ASME Y14.5-2018, a material condition modifier may only apply to a feature of size. A flatness control on a plain surface cannot carry (M). (2) Undefined datum: the position frame references Datum B, but no Datum B feature symbol appears on the drawing. Datum A is also only identified in a note, not with a datum feature symbol. (3) Interference / fit requirement violated: hole \u00d810.05\u00b10.10 is 9.95\u201310.15 and pin \u00d810.10\u00b10.05 is 10.05\u201310.15. At nominal the pin (10.10) is larger than the hole (10.05), an interference of 0.05. The worst-case MMC clash is pin 10.15 vs hole 9.95, an interference of 0.20. Against the hole's virtual condition (9.95 \u2212 0.20 = 9.75), the interference reaches 0.40. Note 2 requires a clearance fit, which the tolerances cannot guarantee. (4) The stack is underspecified: there is no position or location tolerance relating the integral pin to the flange edge (L2 origin), and no float or positional allowance is defined for the pin-to-hole interface. The worst-case gap therefore cannot be legitimately computed.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Nominal G = 40.00 (basic, hole location from the left plate edge) \u2212 25.00 (L2, flange edge to pin axis) = 15.00 mm. A worst-case analysis is not valid. The parts cannot be assured to assemble, since the pin's MMC (10.15) exceeds the hole's MMC (9.95) and virtual condition (9.75). The flatness frame with (M) on a non-size surface violates Y14.5-2018, because modifiers are only permitted on features of size or derived median plane flatness. Datum B is referenced but never established. Even ignoring these defects, an approximate stack gives about 15.00 \u00b1 (0.10 L2 + 0.10 positional radius + radial clearance), roughly 14.80\u201315.20 or worse. That cannot be confirmed because the pin-to-hole relationship is an interference, not a clearance. Corrective actions: change the pin to, for example, \u00d89.80\u00b10.05 or enlarge the hole so that the hole's virtual condition exceeds the pin's MMC; remove (M) from the flatness frame; add a datum feature symbol for B; and specify pin location or position tolerance relative to the flange.\"\n}\n```"
+  }
+}

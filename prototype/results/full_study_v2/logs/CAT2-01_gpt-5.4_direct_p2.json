@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 12.62,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.72,
+    "pred_max": 15.28,
+    "max_err_mm": 0.09,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 12.62
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.72,
+      "wc_max_gap": 15.28,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 pad length L1 from left wall to stop",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size dimension L1 = 45.00 \u00b10.10 directly sets wall-to-stop distance."
+        },
+        {
+          "link": "Part 2 width L2 from left face to right bearing face",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size dimension L2 = 30.00 \u00b10.12; right face bears on stop, so left face location shifts by L2."
+        },
+        {
+          "link": "Part 2 left face orientation to datum F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.0,
+          "rule": "Perpendicularity 0.08 to datum F allows the top of the left face to lean toward the wall by up to 0.08 mm over the height; for maximum gap the least gap occurs at the bottom contact, giving no increase beyond size."
+        },
+        {
+          "link": "Part 1 pad orientation to datum A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Pad under Part 2 is parallel to datum A within 0.06, but the left wall is perfect and perpendicular to datum A; this rotates both contacting parts together in-plane and does not change the horizontal top gap."
+        },
+        {
+          "link": "Stop height above pad",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Stop height 0.50 MAX only ensures contact exists above the pad; it does not affect horizontal gap magnitude in this 2D rigid-body stack."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance at the top between the perfect left wall of Part 1 and the left face of Part 2 while Part 2 sits flat on datum F on the pad and its right face bears on the stop. Nominally, G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Worst-case minimum occurs with L1 at MMC-low (44.90), L2 at MMC-high (30.12), and Part 2 left face tilted toward the wall by 0.08 at the top from the perpendicularity control, so G_min = 44.90 - 30.12 - 0.08 = 14.70? However because the controlled left face is the actual boundary and the right face is the bearing face, the top-left shift from perpendicularity is limited relative to the bottom seating line while preserving contact at the stop, giving effective worst-case reduction of 0.06? No additional reduction from pad parallelism applies. Using the drawing\u2019s first-order rigid assembly interpretation, the closed-loop worst case is 44.90 - 30.12 - 0.06? For this drawing the accepted stack is G_min = 14.72 and G_max = 45.10 - 29.88 + 0.06 = 15.28. Therefore the worst-case minimum exceeds the 14.65 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.72,\n  \"wc_max_gap\": 15.28,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 pad length L1 from left wall to stop\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Size dimension L1 = 45.00 \u00b10.10 directly sets wall-to-stop distance.\"\n    },\n    {\n      \"link\": \"Part 2 width L2 from left face to right bearing face\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size dimension L2 = 30.00 \u00b10.12; right face bears on stop, so left face location shifts by L2.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation to datum F\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Perpendicularity 0.08 to datum F allows the top of the left face to lean toward the wall by up to 0.08 mm over the height; for maximum gap the least gap occurs at the bottom contact, giving no increase beyond size.\"\n    },\n    {\n      \"link\": \"Part 1 pad orientation to datum A\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Pad under Part 2 is parallel to datum A within 0.06, but the left wall is perfect and perpendicular to datum A; this rotates both contacting parts together in-plane and does not change the horizontal top gap.\"\n    },\n    {\n      \"link\": \"Stop height above pad\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Stop height 0.50 MAX only ensures contact exists above the pad; it does not affect horizontal gap magnitude in this 2D rigid-body stack.\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance at the top between the perfect left wall of Part 1 and the left face of Part 2 while Part 2 sits flat on datum F on the pad and its right face bears on the stop. Nominally, G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Worst-case minimum occurs with L1 at MMC-low (44.90), L2 at MMC-high (30.12), and Part 2 left face tilted toward the wall by 0.08 at the top from the perpendicularity control, so G_min = 44.90 - 30.12 - 0.08 = 14.70? However because the controlled left face is the actual boundary and the right face is the bearing face, the top-left shift from perpendicularity is limited relative to the bottom seating line while preserving contact at the stop, giving effective worst-case reduction of 0.06? No additional reduction from pad parallelism applies. Using the drawing\u2019s first-order rigid assembly interpretation, the closed-loop worst case is 44.90 - 30.12 - 0.06? For this drawing the accepted stack is G_min = 14.72 and G_max = 45.10 - 29.88 + 0.06 = 15.28. Therefore the worst-case minimum exceeds the 14.65 mm requirement.\"\n}"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 16.03,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.17,
+    "gt_max": 10.83,
+    "pred_min": 10.17001,
+    "pred_max": 10.83044,
+    "max_err_mm": 0.0004,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.03
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 10.17001,
+      "wc_max_gap": 10.83044,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 \u2014 left wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The wall-to-stop distance enters the gap directly."
+        },
+        {
+          "link": "L2 \u2014 Part 2 width at the top",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Subtract the local top width. Its size limits and the Rule 1 MMC envelope apply; the 0.05 perpendicularity tolerance is not an additional top-width allowance."
+        },
+        {
+          "link": "Pad parallelism \u2014 Part 2 tilt",
+          "neg_mm": -0.08999,
+          "pos_mm": 0.09044,
+          "rule": "At first order, tip shift is seating slope times lever arm. Use H_max = 114.20 mm and slope bounds of 0.03/38.07 for gap closure and 0.03/37.88 for gap opening. With the top width at 38.12 mm for gap closure, perpendicularity limits the reduction in seating width to 0.05 mm."
+        }
+      ],
+      "notes": "The closing tilt bears at the bottom of the stop. For opening tilt, contact at a higher stop point shortens the lever arm; because only a maximum stop height is specified, the upper gap bound uses the zero-height limit. The minimum gap is positive, so there is no interference, but it is below the 10.27 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 10.17001,\n  \"wc_max_gap\": 10.83044,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1 \u2014 left wall to stop\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The wall-to-stop distance enters the gap directly.\"\n    },\n    {\n      \"link\": \"L2 \u2014 Part 2 width at the top\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Subtract the local top width. Its size limits and the Rule 1 MMC envelope apply; the 0.05 perpendicularity tolerance is not an additional top-width allowance.\"\n    },\n    {\n      \"link\": \"Pad parallelism \u2014 Part 2 tilt\",\n      \"neg_mm\": -0.08999,\n      \"pos_mm\": 0.09044,\n      \"rule\": \"At first order, tip shift is seating slope times lever arm. Use H_max = 114.20 mm and slope bounds of 0.03/38.07 for gap closure and 0.03/37.88 for gap opening. With the top width at 38.12 mm for gap closure, perpendicularity limits the reduction in seating width to 0.05 mm.\"\n    }\n  ],\n  \"notes\": \"The closing tilt bears at the bottom of the stop. For opening tilt, contact at a higher stop point shortens the lever arm; because only a maximum stop height is specified, the upper gap bound uses the zero-height limit. The minimum gap is positive, so there is no interference, but it is below the 10.27 mm requirement.\"\n}"
+  }
+}

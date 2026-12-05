@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-14",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 19.37,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.58,
+    "gt_max": 12.42,
+    "pred_min": 11.58,
+    "pred_max": 12.42,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 19.37
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-14. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.58,
+      "wc_max_gap": 12.42,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 \u2014 wall-to-stop distance",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The wall-to-stop distance adds directly to the gap."
+        },
+        {
+          "link": "L2 \u2014 Part 2 width at the tip",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The tip width subtracts from the gap. The limits of size bound the tip width even when the left face is not square to datum F."
+        },
+        {
+          "link": "Pad parallelism to datum A",
+          "neg_mm": -0.24045,
+          "pos_mm": 0.24141,
+          "rule": "The 0.08 mm zone bounds the rise across the seated base. At H = 75.20 mm, the minimum-gap base span can be 25.02 mm with a 25.08 mm tip width and 0.06 mm taper. For the maximum gap, the base span can be 24.92 mm, and no positive minimum stop height is specified."
+        },
+        {
+          "link": "Left-face perpendicularity to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.06 mm surface zone limits the base-to-tip width change. It affects the seating span but is not an independent addition to the tip-width tolerance."
+        }
+      ],
+      "notes": "The nominal gap is 37.00 \u2212 25.00 = 12.00 mm. The first-order stack measures pad-induced tilt from the actual stop contact. The worst-case minimum of 11.58 mm exceeds the 11.43 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.58,\n  \"wc_max_gap\": 12.42,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1 \u2014 wall-to-stop distance\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The wall-to-stop distance adds directly to the gap.\"\n    },\n    {\n      \"link\": \"L2 \u2014 Part 2 width at the tip\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The tip width subtracts from the gap. The limits of size bound the tip width even when the left face is not square to datum F.\"\n    },\n    {\n      \"link\": \"Pad parallelism to datum A\",\n      \"neg_mm\": -0.24045,\n      \"pos_mm\": 0.24141,\n      \"rule\": \"The 0.08 mm zone bounds the rise across the seated base. At H = 75.20 mm, the minimum-gap base span can be 25.02 mm with a 25.08 mm tip width and 0.06 mm taper. For the maximum gap, the base span can be 24.92 mm, and no positive minimum stop height is specified.\"\n    },\n    {\n      \"link\": \"Left-face perpendicularity to datum F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 0.06 mm surface zone limits the base-to-tip width change. It affects the seating span but is not an independent addition to the tip-width tolerance.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 37.00 \u2212 25.00 = 12.00 mm. The first-order stack measures pad-induced tilt from the actual stop contact. The worst-case minimum of 11.58 mm exceeds the 11.43 mm requirement.\"\n}"
+  }
+}

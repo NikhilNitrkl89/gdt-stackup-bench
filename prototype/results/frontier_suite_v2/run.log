@@ -1,0 +1,118 @@
+Launching 60 benchmark runs...
+[ERR] GDT-HARD-001 | gemini-4-hydrogen    | direct_vector  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-001 | gemini-4-neon        | direct_vector  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR] GDT-HARD-001 | gemini-4-hydrogen    | direct_raster  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-001 | gemini-4-hydrogen    | agentic_raster | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-001 | gemini-4-neon        | direct_raster  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR] GDT-HARD-001 | gemini-4-neon        | agentic_raster | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK] GDT-HARD-001 | claude-opus-5-5      | direct_vector  | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (53.29s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5    | direct_vector  | WC=[9.345, 10.855] (GT [9.345, 10.855]) | err=0.0 mm | pass=True (70.32s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5    | direct_raster  | WC=[9.495, 10.855] (GT [9.345, 10.855]) | err=0.15 mm | pass=False (74.37s)
+[ERR] GDT-HARD-002 | gemini-4-hydrogen    | direct_vector  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-002 | gemini-4-hydrogen    | direct_raster  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-002 | gemini-4-hydrogen    | agentic_raster | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-002 | gemini-4-neon        | direct_vector  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR] GDT-HARD-002 | gemini-4-neon        | direct_raster  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR] GDT-HARD-002 | gemini-4-neon        | agentic_raster | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK] GDT-HARD-001 | claude-opus-5-5      | direct_raster  | WC=[9.495, 10.705] (GT [9.345, 10.855]) | err=0.15 mm | pass=False (50.41s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5    | agentic_raster | WC=[9.495, 10.705] (GT [9.345, 10.855]) | err=0.15 mm | pass=False (148.02s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5    | direct_vector  | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (80.62s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5    | direct_raster  | WC=[11.11, 13.09] (GT [11.18, 13.02]) | err=0.07 mm | pass=False (61.24s)
+[OK] GDT-HARD-002 | claude-opus-5-5      | direct_raster  | WC=[11.34, 12.86] (GT [11.18, 13.02]) | err=0.16 mm | pass=False (40.34s)
+[OK] GDT-HARD-002 | claude-opus-5-5      | direct_vector  | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (59.54s)
+[ERR] GDT-HARD-003 | gemini-4-hydrogen    | direct_vector  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-003 | gemini-4-hydrogen    | direct_raster  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-003 | gemini-4-hydrogen    | agentic_raster | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR] GDT-HARD-003 | gemini-4-neon        | direct_vector  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR] GDT-HARD-003 | gemini-4-neon        | direct_raster  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR] GDT-HARD-003 | gemini-4-neon        | agentic_raster | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK] GDT-HARD-001 | claude-opus-5-5      | agentic_raster | WC=[9.265, 10.935] (GT [9.345, 10.855]) | err=0.08 mm | pass=False (200.98s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5    | direct_raster  | WC=[12.295, 13.505] (GT [12.115, 13.685]) | err=0.18 mm | pass=False (45.25s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5    | direct_vector  | WC=[12.114, 13.686] (GT [12.115, 13.685]) | err=0.001 mm | pass=True (105.77s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5    | agentic_raster | WC=[11.179, 13.021] (GT [11.18, 13.02]) | err=0.001 mm | pass=True (207.96s)
+[OK] GDT-HARD-003 | claude-opus-5-5      | direct_vector  | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (39.22s)
+[OK] GDT-HARD-002 | claude-opus-5-5      | agentic_raster | WC=[11.18, 13.02] (GT [11.18, 13.02]) | err=0.0 mm | pass=True (159.81s)
+[OK] GDT-HARD-003 | claude-opus-5-5      | direct_raster  | WC=[12.115, 13.685] (GT [12.115, 13.685]) | err=0.0 mm | pass=True (51.96s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5    | agentic_raster | WC=[12.295, 13.505] (GT [12.115, 13.685]) | err=0.18 mm | pass=False (119.48s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen    | direct_vector  | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (100.2s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen    | direct_raster  | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (91.64s)
+[OK] GDT-HARD-003 | claude-opus-5-5      | agentic_raster | WC=[12.114, 13.686] (GT [12.115, 13.685]) | err=0.001 mm | pass=True (168.54s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen    | agentic_raster | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (163.58s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5    | direct_vector  | WC=[12.15, 14.05] (GT [12.13, 14.07]) | err=0.02 mm | pass=False (99.72s)
+[OK] GDT-HARD-004 | gemini-4-neon        | direct_vector  | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (267.57s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5    | direct_raster  | WC=[12.29, 13.91] (GT [12.13, 14.07]) | err=0.16 mm | pass=False (46.77s)
+[OK] GDT-HARD-004 | gemini-4-neon        | direct_raster  | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (248.61s)
+[OK] GDT-HARD-004 | claude-opus-5-5      | direct_vector  | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (50.4s)
+[OK] GDT-HARD-004 | claude-opus-5-5      | direct_raster  | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (56.88s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen    | direct_vector  | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (116.29s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5    | agentic_raster | WC=[12.37, 13.83] (GT [12.13, 14.07]) | err=0.24 mm | pass=False (202.23s)
+[OK] GDT-HARD-004 | claude-opus-5-5      | agentic_raster | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (155.01s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen    | direct_raster  | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (106.17s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen    | agentic_raster | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (174.79s)
+[OK] GDT-HARD-005 | gemini-4-neon        | direct_vector  | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (271.18s)
+[OK] GDT-HARD-005 | gemini-4-neon        | direct_raster  | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (246.66s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5    | direct_vector  | WC=[9.8, 11.0] (GT [9.655, 11.145]) | err=0.145 mm | pass=False (65.8s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5    | direct_raster  | WC=[9.825, 10.975] (GT [9.655, 11.145]) | err=0.17 mm | pass=False (43.3s)
+[OK] GDT-HARD-004 | gemini-4-neon        | agentic_raster | WC=[12.13, 14.07] (GT [12.13, 14.07]) | err=0.0 mm | pass=True (496.19s)
+[OK] GDT-HARD-005 | claude-opus-5-5      | direct_vector  | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (41.3s)
+[OK] GDT-HARD-005 | claude-opus-5-5      | direct_raster  | WC=[9.6546, 11.1454] (GT [9.655, 11.145]) | err=0.0004 mm | pass=True (43.63s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5    | agentic_raster | WC=[9.795, 11.005] (GT [9.655, 11.145]) | err=0.14 mm | pass=False (139.9s)
+[OK] GDT-HARD-005 | claude-opus-5-5      | agentic_raster | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (145.72s)
+[OK] GDT-HARD-005 | gemini-4-neon        | agentic_raster | WC=[9.655, 11.145] (GT [9.655, 11.145]) | err=0.0 mm | pass=True (472.73s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_summary.md

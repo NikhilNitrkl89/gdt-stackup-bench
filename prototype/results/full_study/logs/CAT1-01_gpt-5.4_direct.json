@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 6.87,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.6,
+    "gt_max": 6.4,
+    "pred_min": 5.6,
+    "pred_max": 6.4,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.6,
+      "wc_max_gap": 6.4,
+      "passes_wc": false,
+      "notes": "Gap G is a 1D linear stack: G = A - (B + C + D), with parts 2, 3, and 4 stacked flush to the left housing wall per note 2. Using ASME Y14.5-2018 limit dimensions/worst-case stack-up: A = 60.00 \u00b10.15, B = 14.00 \u00b10.08, C = 28.00 \u00b10.12, D = 12.00 \u00b10.05. Nominal G = 60.00 - (14.00 + 28.00 + 12.00) = 6.00 mm. Worst-case minimum gap uses A_min and (B_max + C_max + D_max): 59.85 - (14.08 + 28.12 + 12.05) = 5.60 mm. Worst-case maximum gap uses A_max and (B_min + C_min + D_min): 60.15 - (13.92 + 27.88 + 11.95) = 6.40 mm. Since WC min 5.60 mm < required 5.65 mm, it does not pass."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.0,\n  \"wc_min_gap\": 5.6,\n  \"wc_max_gap\": 6.4,\n  \"passes_wc\": false,\n  \"notes\": \"Gap G is a 1D linear stack: G = A - (B + C + D), with parts 2, 3, and 4 stacked flush to the left housing wall per note 2. Using ASME Y14.5-2018 limit dimensions/worst-case stack-up: A = 60.00 \u00b10.15, B = 14.00 \u00b10.08, C = 28.00 \u00b10.12, D = 12.00 \u00b10.05. Nominal G = 60.00 - (14.00 + 28.00 + 12.00) = 6.00 mm. Worst-case minimum gap uses A_min and (B_max + C_max + D_max): 59.85 - (14.08 + 28.12 + 12.05) = 5.60 mm. Worst-case maximum gap uses A_max and (B_min + C_min + D_min): 60.15 - (13.92 + 27.88 + 11.95) = 6.40 mm. Since WC min 5.60 mm < required 5.65 mm, it does not pass.\"\n}"
+  }
+}

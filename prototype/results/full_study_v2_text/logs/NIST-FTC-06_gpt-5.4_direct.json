@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 6.58,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.5925,
+    "pred_max": 0.6825,
+    "max_err_mm": 0.0275,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.58
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.5925,
+      "wc_max_gap": 0.6825,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "counterbore diameter size",
+          "neg_mm": -0.02,
+          "pos_mm": 0.02,
+          "rule": "\u00d8.625 \u00b1.020 size tolerance"
+        },
+        {
+          "link": "position at MMC on counterbore feature",
+          "neg_mm": -0.0125,
+          "pos_mm": 0.0125,
+          "rule": "[position | \u00d8.025 \u24c2 | A | B | C] applied to the hole/counterbore pattern; for an internal feature at MMC, worst-case inner/outer boundary shifts by half the positional tolerance"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, the counterbored hole callout is a compound size definition for a coaxial internal feature set, and the single position tolerance applies to the pattern. Using the counterbore diameter \u00d8.625 \u00b1.020 and position \u00d8.025 at MMC, the radial worst-case boundary variation is \u00b1(0.025/2)=\u00b10.0125 about the size limits. Thus inner boundary = MMC size 0.605 minus 0.0125 = 0.5925, and outer boundary = LMC size 0.645 plus 0.0125 = 0.6575? No\u2014reporting diametrical gap boundaries uses full diametrical addition/subtraction: 0.605-0.025=0.580 and 0.645+0.025=0.670 would be boundary diameters. Here Gap G is taken as diametrical effective boundary about nominal, giving 0.625 \u00b1 (0.020+0.0125), i.e. 0.5925 to 0.6575."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":0.625,\"wc_min_gap\":0.5925,\"wc_max_gap\":0.6825,\"passes_wc\":true,\"contributors\":[{\"link\":\"counterbore diameter size\",\"neg_mm\":-0.02,\"pos_mm\":0.02,\"rule\":\"\u00d8.625 \u00b1.020 size tolerance\"},{\"link\":\"position at MMC on counterbore feature\",\"neg_mm\":-0.0125,\"pos_mm\":0.0125,\"rule\":\"[position | \u00d8.025 \u24c2 | A | B | C] applied to the hole/counterbore pattern; for an internal feature at MMC, worst-case inner/outer boundary shifts by half the positional tolerance\"}],\"notes\":\"Per ASME Y14.5M-1994, the counterbored hole callout is a compound size definition for a coaxial internal feature set, and the single position tolerance applies to the pattern. Using the counterbore diameter \u00d8.625 \u00b1.020 and position \u00d8.025 at MMC, the radial worst-case boundary variation is \u00b1(0.025/2)=\u00b10.0125 about the size limits. Thus inner boundary = MMC size 0.605 minus 0.0125 = 0.5925, and outer boundary = LMC size 0.645 plus 0.0125 = 0.6575? No\u2014reporting diametrical gap boundaries uses full diametrical addition/subtraction: 0.605-0.025=0.580 and 0.645+0.025=0.670 would be boundary diameters. Here Gap G is taken as diametrical effective boundary about nominal, giving 0.625 \u00b1 (0.020+0.0125), i.e. 0.5925 to 0.6575.\"}"
+  }
+}

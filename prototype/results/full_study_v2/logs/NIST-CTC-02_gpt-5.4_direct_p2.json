@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 9.11,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 51.75,
+    "pred_max": 52.15,
+    "max_err_mm": 1.2,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.11
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ctc_02.pdf, units: mm). On View 1 (page 1), locate the 2X \u00d852 internal bores. Using the size tolerance and the geometric tolerance applied to these bores on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the bore (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal bore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 51.75,
+      "wc_max_gap": 52.15,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "View 1: 2X \u00d852 \u00b10.15 internal bores",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Size limits from \u00b1 size tolerance on an internal feature."
+        },
+        {
+          "link": "View 1: position \u23001(M) | A | B | C applied to the same bores",
+          "neg_mm": -0.1,
+          "pos_mm": 0.0,
+          "rule": "Per ASME Y14.5M-1994 Rule #1, an internal feature at MMC (smallest hole) has perfect form; with position at MMC, the worst-case inner boundary is the virtual condition = MMC - positional tolerance = 51.85 - 0.10 = 51.75. Position does not enlarge the worst-case outer boundary of the actual hole surface; largest actual bore remains LMC = 52.15."
+        }
+      ],
+      "notes": "ASME Y14.5M-1994 applies. For the \u00d852 \u00b10.15 internal bores, MMC = 51.85 and LMC = 52.15. The position tolerance shown with the MMC modifier is \u23000.1(M), so the hole's worst-case inner boundary is the virtual condition for an internal feature: MMC minus geometric tolerance = 51.75 mm. The worst-case outer boundary of the bore surface is simply the largest size limit, 52.15 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 51.75,\n  \"wc_max_gap\": 52.15,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"View 1: 2X \u00d852 \u00b10.15 internal bores\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Size limits from \u00b1 size tolerance on an internal feature.\"\n    },\n    {\n      \"link\": \"View 1: position \u23001(M) | A | B | C applied to the same bores\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Per ASME Y14.5M-1994 Rule #1, an internal feature at MMC (smallest hole) has perfect form; with position at MMC, the worst-case inner boundary is the virtual condition = MMC - positional tolerance = 51.85 - 0.10 = 51.75. Position does not enlarge the worst-case outer boundary of the actual hole surface; largest actual bore remains LMC = 52.15.\"\n    }\n  ],\n  \"notes\": \"ASME Y14.5M-1994 applies. For the \u00d852 \u00b10.15 internal bores, MMC = 51.85 and LMC = 52.15. The position tolerance shown with the MMC modifier is \u23000.1(M), so the hole's worst-case inner boundary is the virtual condition for an internal feature: MMC minus geometric tolerance = 51.75 mm. The worst-case outer boundary of the bore surface is simply the largest size limit, 52.15 mm.\"\n}"
+  }
+}

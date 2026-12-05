@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 43.69,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.31,
+    "pred_max": 13.49,
+    "max_err_mm": 0.195,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 43.69
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.31,
+      "wc_max_gap": 13.49,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Unequal Profile (0.44 U 0.32)",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile moves Wall S1 0.32 mm outside material (reducing gap) and 0.12 mm inside material (increasing gap)."
+        },
+        {
+          "link": "Part 1 Hole to Part 2 Pin Radial Clearance Shift",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial play between Part 1 hole (max 10.05) and Part 2 pin (min 9.79) is (10.05 - 9.79) / 2 = 0.13 mm."
+        },
+        {
+          "link": "Part 2 Pin Centerline to Stop Shoulder (16.00 +/- 0.08)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear tolerance on Part 2 pin-to-shoulder dimension."
+        },
+        {
+          "link": "Part 3 Tower Width (24.00 +/- 0.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear tolerance on Part 3 width."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (0.06 to Datum F)",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Perpendicularity tolerance zone of 0.06 mm allows top of left face to tilt toward or away from Wall S1."
+        }
+      ],
+      "notes": "Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case minimum gap is 12.31 mm, which satisfies the functional specification G >= 12.20 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.31,\n  \"wc_max_gap\": 13.49,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Unequal Profile (0.44 U 0.32)\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Unequally disposed profile moves Wall S1 0.32 mm outside material (reducing gap) and 0.12 mm inside material (increasing gap).\"\n    },\n    {\n      \"link\": \"Part 1 Hole to Part 2 Pin Radial Clearance Shift\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Worst-case radial play between Part 1 hole (max 10.05) and Part 2 pin (min 9.79) is (10.05 - 9.79) / 2 = 0.13 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Centerline to Stop Shoulder (16.00 +/- 0.08)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear tolerance on Part 2 pin-to-shoulder dimension.\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (24.00 +/- 0.10)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct linear tolerance on Part 3 width.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (0.06 to Datum F)\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Perpendicularity tolerance zone of 0.06 mm allows top of left face to tilt toward or away from Wall S1.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case minimum gap is 12.31 mm, which satisfies the functional specification G >= 12.20 mm.\"\n}"
+  }
+}

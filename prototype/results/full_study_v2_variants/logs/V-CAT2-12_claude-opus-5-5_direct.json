@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 16.87,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.18,
+    "gt_max": 14.82,
+    "pred_min": 14.1,
+    "pred_max": 14.9,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.87
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.5,
+      "wc_min_gap": 14.1,
+      "wc_max_gap": 14.9,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: Part 1 left-wall inner face to stop / Part 2 right-face datum line, 38.50 \u00b10.10 (+)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral size/location tolerance applied directly"
+        },
+        {
+          "link": "L2: Part 2 width, 24.00 \u00b10.12 (-)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral size tolerance applied directly"
+        },
+        {
+          "link": "Part 2 left-face perpendicularity 0.08 to datum F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation zone 0.08 wide over the full 48 face height; the top edge can lean up to 0.08 toward or away from the wall"
+        },
+        {
+          "link": "Pad parallelism 0.05 to datum A, projected to the top of Part 2",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Part 2 rests flat on the pad across its 24 width, so pad tilt rotates the block: 0.05 x (48/24) = 0.10 at the top; the shift at the 0.50-high stop is negligible"
+        }
+      ],
+      "notes": "Loop: G = L1 - L2 at the top of Part 2. Nominal G = 38.50 - 24.00 = 14.50. Part 2's right face bears on a low stop (0.50 max high). That face has no orientation control, so per the analysis basis it is perfect and serves as the fixed reference near the base. The wall is perfectly perpendicular to A (note 4). The perpendicularity callout (0.08 to F, leader on the left face) lets the top of the left face lean by up to 0.08. The pad parallelism (0.05 to A) tilts the seated block; amplified by H/L2 = 48/24 = 2, this moves the top by 0.10. Worst-case total = 0.10 + 0.12 + 0.08 + 0.10 = 0.40. G ranges from 14.10 to 14.90. The worst-case minimum of 14.10 meets the spec of 14.03 or more, with 0.07 margin, and there is no interference. All callouts are legal under ASME Y14.5-2018: parallelism to datum A, and perpendicularity to datum F with F as the base the part seats on."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.50,\n  \"wc_min_gap\": 14.10,\n  \"wc_max_gap\": 14.90,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: Part 1 left-wall inner face to stop / Part 2 right-face datum line, 38.50 \u00b10.10 (+)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Bilateral size/location tolerance applied directly\"},\n    {\"link\": \"L2: Part 2 width, 24.00 \u00b10.12 (-)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Bilateral size tolerance applied directly\"},\n    {\"link\": \"Part 2 left-face perpendicularity 0.08 to datum F\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Orientation zone 0.08 wide over the full 48 face height; the top edge can lean up to 0.08 toward or away from the wall\"},\n    {\"link\": \"Pad parallelism 0.05 to datum A, projected to the top of Part 2\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Part 2 rests flat on the pad across its 24 width, so pad tilt rotates the block: 0.05 x (48/24) = 0.10 at the top; the shift at the 0.50-high stop is negligible\"}\n  ],\n  \"notes\": \"Loop: G = L1 - L2 at the top of Part 2. Nominal G = 38.50 - 24.00 = 14.50. Part 2's right face bears on a low stop (0.50 max high). That face has no orientation control, so per the analysis basis it is perfect and serves as the fixed reference near the base. The wall is perfectly perpendicular to A (note 4). The perpendicularity callout (0.08 to F, leader on the left face) lets the top of the left face lean by up to 0.08. The pad parallelism (0.05 to A) tilts the seated block; amplified by H/L2 = 48/24 = 2, this moves the top by 0.10. Worst-case total = 0.10 + 0.12 + 0.08 + 0.10 = 0.40. G ranges from 14.10 to 14.90. The worst-case minimum of 14.10 meets the spec of 14.03 or more, with 0.07 margin, and there is no interference. All callouts are legal under ASME Y14.5-2018: parallelism to datum A, and perpendicularity to datum F with F as the base the part seats on.\"\n}\n```"
+  }
+}

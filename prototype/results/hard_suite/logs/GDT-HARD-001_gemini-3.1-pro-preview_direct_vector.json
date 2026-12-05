@@ -1,0 +1,84 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 316.99,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.285,
+    "pred_max": 10.915,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.285,
+      "wc_max_gap": 10.915,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "0.40 \u24ca 0.10 relative to A, B(M)"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Datum B at LMC (12.05 - 11.95)/2"
+        },
+        {
+          "link": "Assembly Shift (Bore to Pin)",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Max clearance (12.05 - 11.82)/2"
+        },
+        {
+          "link": "Part 2 Stop Shoulder Location",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "15.00 \u00b10.10"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "20.00 \u00b10.12 (Rule #1)"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "0.08 relative to F"
+        },
+        {
+          "link": "Part 2 Top Pad Parallelism (Tilt Effect)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "0.06 over 30mm width, projected to H=75mm"
+        }
+      ],
+      "notes": "Worst-case stack includes profile unequal disposition (0.10 adding material), datum shift at MMC, assembly clearance shift, size tolerances, perpendicularity form variation, and projected tilt from parallelism. Min gap 9.285 mm < 9.40 mm requirement, so it fails."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.00,\n  \"wc_min_gap\": 9.285,\n  \"wc_max_gap\": 10.915,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"0.40 \u24ca 0.10 relative to A, B(M)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Datum B at LMC (12.05 - 11.95)/2\"\n    },\n    {\n      \"link\": \"Assembly Shift (Bore to Pin)\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Max clearance (12.05 - 11.82)/2\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Location\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"15.00 \u00b10.10\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"20.00 \u00b10.12 (Rule #1)\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"0.08 relative to F\"\n    },\n    {\n      \"link\": \"Part 2 Top Pad Parallelism (Tilt Effect)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"0.06 over 30mm width, projected to H=75mm\"\n    }\n  ],\n  \"notes\": \"Worst-case stack includes profile unequal disposition (0.10 adding material), datum shift at MMC, assembly clearance shift, size tolerances, perpendicularity form variation, and projected tilt from parallelism. Min gap 9.285 mm < 9.40 mm requirement, so it fails.\"\n}"
+  }
+}

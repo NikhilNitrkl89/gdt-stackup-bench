@@ -1,0 +1,249 @@
+[SKIP]  NIST-CTC-01: v1 task was misattributed: on the drawing the [position 0.75 | A | B | C] frames are attached by dimension lines to the edge notch/slot widths, not to the Ø34.8-35.2 bores, and no hole in this view has both a size tolerance and a position tolerance. Kept for traceability; not used in v2.
+Running 196 evaluations (14 problems x 7 models x 2 modes)...
+[CACHE] CAT1-01     | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] CAT1-01     | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] CAT1-01     | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] CAT1-01     | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] CAT1-01     | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] CAT1-01     | gpt-5.4            | direct  | pass=True | err=0.0
+[CACHE] CAT1-01     | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] CAT1-01     | gpt-5.4            | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] CAT1-02     | gpt-5.4            | direct  | pass=True | err=0.0
+[CACHE] CAT1-02     | gpt-5.4            | agentic | pass=True | err=0.0
+[ERR]   CAT2-01     | gemini-4-hydrogen  | direct  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT2-01     | gemini-4-hydrogen  | agentic | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT2-01     | gemini-4-neon      | direct  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR]   CAT2-01     | gemini-4-neon      | agentic | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK]    CAT2-01     | claude-opus-5-5    | direct  | pass=False | err=0.08 | valid=True/True (23.84s, attempt 1)
+[OK]    CAT2-01     | claude-sonnet-5-5  | direct  | pass=True | err=0.0 | valid=True/True (35.13s, attempt 1)
+[OK]    CAT2-01     | gpt-6.2-astra      | direct  | pass=True | err=0.0 | valid=True/True (40.72s, attempt 1)
+[OK]    CAT2-01     | claude-opus-5-5    | agentic | pass=True | err=0.0 | valid=True/True (89.14s, attempt 1)
+[OK]    CAT2-01     | gpt-6.2-sol        | direct  | pass=True | err=0.001 | valid=True/True (25.97s, attempt 1)
+[OK]    CAT2-01     | claude-sonnet-5-5  | agentic | pass=True | err=0.0 | valid=True/True (94.3s, attempt 1)
+[OK]    CAT2-01     | gpt-6.2-astra      | agentic | pass=True | err=0.0 | valid=True/True (64.13s, attempt 1)
+[ERR]   CAT2-02     | gemini-4-hydrogen  | direct  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT2-02     | gemini-4-hydrogen  | agentic | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT2-02     | gemini-4-neon      | direct  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR]   CAT2-02     | gemini-4-neon      | agentic | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK]    CAT2-01     | gpt-5.4            | direct  | pass=False | err=0.09 | valid=True/True (10.13s, attempt 1)
+[OK]    CAT2-02     | claude-sonnet-5-5  | direct  | pass=False | err=0.1 | valid=True/True (28.13s, attempt 1)
+[OK]    CAT2-01     | gpt-5.4            | agentic | pass=False | err=0.07 | valid=True/True (38.6s, attempt 1)
+[OK]    CAT2-02     | claude-opus-5-5    | direct  | pass=True | err=0.0 | valid=True/True (22.12s, attempt 1)
+[OK]    CAT2-01     | gpt-6.2-sol        | agentic | pass=True | err=0.0 | valid=True/True (77.78s, attempt 1)
+[OK]    CAT2-02     | claude-sonnet-5-5  | agentic | pass=True | err=0.001 | valid=True/True (73.77s, attempt 1)
+[OK]    CAT2-02     | gpt-6.2-astra      | direct  | pass=True | err=0.0 | valid=True/True (33.98s, attempt 1)
+[OK]    CAT2-02     | gpt-6.2-sol        | direct  | pass=True | err=0.001 | valid=True/True (22.22s, attempt 1)
+[OK]    CAT2-02     | gpt-5.4            | direct  | pass=False | err=0.12 | valid=True/True (9.26s, attempt 1)
+[OK]    CAT2-02     | gpt-6.2-astra      | agentic | pass=True | err=0.0 | valid=True/True (55.64s, attempt 1)
+[CACHE] CAT3-01     | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] CAT3-01     | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] CAT3-01     | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] CAT3-01     | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] CAT3-01     | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] CAT3-01     | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] CAT3-01     | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] CAT3-01     | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] CAT3-01     | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] CAT3-01     | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] CAT3-01     | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] CAT3-01     | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] CAT3-01     | gpt-5.4            | direct  | pass=False | err=0.4
+[CACHE] CAT3-01     | gpt-5.4            | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] CAT3-02     | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] CAT3-02     | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] CAT3-02     | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] CAT3-02     | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] CAT3-02     | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] CAT3-02     | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] CAT3-02     | gpt-5.4            | direct  | pass=False | err=0.28
+[CACHE] CAT3-02     | gpt-5.4            | agentic | pass=False | err=0.12
+[CACHE] CAT4-01     | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] CAT4-01     | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] CAT4-01     | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] CAT4-01     | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] CAT4-01     | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] CAT4-01     | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] CAT4-01     | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] CAT4-01     | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] CAT4-01     | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] CAT4-01     | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] CAT4-01     | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] CAT4-01     | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] CAT4-01     | gpt-5.4            | direct  | pass=False | err=0.045
+[CACHE] CAT4-01     | gpt-5.4            | agentic | pass=False | err=0.195
+[CACHE] CAT4-02     | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] CAT4-02     | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] CAT4-02     | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] CAT4-02     | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] CAT4-02     | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] CAT4-02     | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] CAT4-02     | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] CAT4-02     | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] CAT4-02     | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] CAT4-02     | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] CAT4-02     | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] CAT4-02     | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] CAT4-02     | gpt-5.4            | direct  | pass=False | err=0.345
+[CACHE] CAT4-02     | gpt-5.4            | agentic | pass=True | err=0.0
+[ERR]   CAT5-01     | gemini-4-hydrogen  | direct  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT5-01     | gemini-4-hydrogen  | agentic | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT5-01     | gemini-4-neon      | direct  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR]   CAT5-01     | gemini-4-neon      | agentic | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK]    CAT2-02     | claude-opus-5-5    | agentic | pass=True | err=0.0 | valid=True/True (93.73s, attempt 1)
+[OK]    CAT2-02     | gpt-5.4            | agentic | pass=False | err=0.08 | valid=True/True (36.93s, attempt 1)
+[OK]    CAT2-02     | gpt-6.2-sol        | agentic | pass=True | err=0.001 | valid=True/True (93.96s, attempt 1)
+[OK]    CAT5-01     | claude-sonnet-5-5  | direct  | pass=False | err=0.15 | valid=True/True (69.8s, attempt 1)
+[OK]    CAT5-01     | claude-opus-5-5    | direct  | pass=False | err=0.009 | valid=True/True (62.44s, attempt 1)
+[OK]    CAT5-01     | gpt-6.2-astra      | direct  | pass=False | err=0.0715 | valid=True/True (58.04s, attempt 1)
+[OK]    CAT5-01     | gpt-6.2-sol        | direct  | pass=False | err=0.0085 | valid=True/True (46.46s, attempt 1)
+[OK]    CAT5-01     | claude-sonnet-5-5  | agentic | pass=False | err=0.0406 | valid=True/True (180.72s, attempt 1)
+[OK]    CAT5-01     | gpt-6.2-astra      | agentic | pass=False | err=0.0085 | valid=True/True (119.28s, attempt 1)
+[OK]    CAT5-01     | gpt-5.4            | direct  | pass=False | err=0.325 | valid=True/True (18.09s, attempt 1)
+[ERR]   CAT5-02     | gemini-4-hydrogen  | direct  | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT5-02     | gemini-4-hydrogen  | agentic | Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are d
+[ERR]   CAT5-02     | gemini-4-neon      | direct  | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[ERR]   CAT5-02     | gemini-4-neon      | agentic | Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are deple
+[OK]    CAT5-01     | claude-opus-5-5    | agentic | pass=True | err=0.0 | valid=True/True (172.29s, attempt 1)
+[OK]    CAT5-01     | gpt-5.4            | agentic | pass=False | err=0.22 | valid=True/True (68.34s, attempt 1)
+[OK]    CAT5-01     | gpt-6.2-sol        | agentic | pass=False | err=None | valid=False/True (96.69s, attempt 1)
+[OK]    CAT5-02     | claude-sonnet-5-5  | direct  | pass=False | err=0.06 | valid=True/True (102.62s, attempt 1)
+[OK]    CAT5-02     | claude-opus-5-5    | direct  | pass=True | err=0.0 | valid=True/True (56.78s, attempt 1)
+[OK]    CAT5-02     | gpt-6.2-astra      | direct  | pass=False | err=0.0474 | valid=True/True (42.27s, attempt 1)
+[OK]    CAT5-02     | gpt-6.2-sol        | direct  | pass=True | err=0.0 | valid=True/True (42.02s, attempt 1)
+[OK]    CAT5-02     | claude-sonnet-5-5  | agentic | pass=False | err=0.013 | valid=True/True (213.95s, attempt 1)
+[OK]    CAT5-02     | gpt-5.4            | direct  | pass=False | err=0.495 | valid=True/True (11.82s, attempt 1)
+[OK]    CAT5-02     | claude-opus-5-5    | agentic | pass=True | err=0.0 | valid=True/True (185.73s, attempt 1)
+[CACHE] CAT6-01     | gemini-4-hydrogen  | direct  | pass=True | err=None
+[CACHE] CAT6-01     | gemini-4-hydrogen  | agentic | pass=True | err=None
+[CACHE] CAT6-01     | gemini-4-neon      | direct  | pass=True | err=None
+[CACHE] CAT6-01     | gemini-4-neon      | agentic | pass=True | err=None
+[CACHE] CAT6-01     | claude-sonnet-5-5  | direct  | pass=True | err=None
+[CACHE] CAT6-01     | claude-sonnet-5-5  | agentic | pass=True | err=None
+[CACHE] CAT6-01     | claude-opus-5-5    | direct  | pass=True | err=None
+[CACHE] CAT6-01     | claude-opus-5-5    | agentic | pass=True | err=None
+[CACHE] CAT6-01     | gpt-6.2-astra      | direct  | pass=True | err=None
+[CACHE] CAT6-01     | gpt-6.2-astra      | agentic | pass=True | err=None
+[CACHE] CAT6-01     | gpt-6.2-sol        | direct  | pass=True | err=None
+[CACHE] CAT6-01     | gpt-6.2-sol        | agentic | pass=True | err=None
+[CACHE] CAT6-01     | gpt-5.4            | direct  | pass=True | err=None
+[CACHE] CAT6-01     | gpt-5.4            | agentic | pass=True | err=None
+[CACHE] CAT6-02     | gemini-4-hydrogen  | direct  | pass=True | err=None
+[CACHE] CAT6-02     | gemini-4-hydrogen  | agentic | pass=True | err=None
+[CACHE] CAT6-02     | gemini-4-neon      | direct  | pass=True | err=None
+[CACHE] CAT6-02     | gemini-4-neon      | agentic | pass=True | err=None
+[CACHE] CAT6-02     | claude-sonnet-5-5  | direct  | pass=True | err=None
+[CACHE] CAT6-02     | claude-sonnet-5-5  | agentic | pass=True | err=None
+[CACHE] CAT6-02     | claude-opus-5-5    | direct  | pass=True | err=None
+[CACHE] CAT6-02     | claude-opus-5-5    | agentic | pass=True | err=None
+[CACHE] CAT6-02     | gpt-6.2-astra      | direct  | pass=True | err=None
+[CACHE] CAT6-02     | gpt-6.2-astra      | agentic | pass=True | err=None
+[CACHE] CAT6-02     | gpt-6.2-sol        | direct  | pass=True | err=None
+[CACHE] CAT6-02     | gpt-6.2-sol        | agentic | pass=True | err=None
+[CACHE] CAT6-02     | gpt-5.4            | direct  | pass=True | err=None
+[CACHE] CAT6-02     | gpt-5.4            | agentic | pass=True | err=None
+[CACHE] NIST-CTC-02 | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5  | direct  | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5  | agentic | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | claude-opus-5-5    | direct  | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | claude-opus-5-5    | agentic | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] NIST-CTC-02 | gpt-5.4            | direct  | pass=False | err=0.3
+[CACHE] NIST-CTC-02 | gpt-5.4            | agentic | pass=False | err=1.2
+[CACHE] NIST-FTC-06 | gemini-4-hydrogen  | direct  | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gemini-4-hydrogen  | agentic | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gemini-4-neon      | direct  | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gemini-4-neon      | agentic | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5  | direct  | pass=False | err=0.2
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5  | agentic | pass=False | err=0.2
+[CACHE] NIST-FTC-06 | claude-opus-5-5    | direct  | pass=False | err=0.2
+[CACHE] NIST-FTC-06 | claude-opus-5-5    | agentic | pass=False | err=0.2
+[CACHE] NIST-FTC-06 | gpt-6.2-astra      | direct  | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gpt-6.2-astra      | agentic | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gpt-6.2-sol        | direct  | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gpt-6.2-sol        | agentic | pass=True | err=0.0
+[CACHE] NIST-FTC-06 | gpt-5.4            | direct  | pass=False | err=0.2
+[CACHE] NIST-FTC-06 | gpt-5.4            | agentic | pass=False | err=0.287
+[OK]    CAT5-02     | gpt-6.2-astra      | agentic | pass=False | err=0.047 | valid=True/True (146.42s, attempt 1)
+[OK]    CAT5-02     | gpt-6.2-sol        | agentic | pass=True | err=0.0 | valid=True/True (131.95s, attempt 1)
+[OK]    CAT5-02     | gpt-5.4            | agentic | pass=False | err=10.105 | valid=True/True (69.65s, attempt 1)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2/full_study_report.md

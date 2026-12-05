@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 5.55,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Guaranteed interference: hole \u00d810.05 \u00b10.10 gives minimum hole 9.95 mm while pin \u00d810.10 \u00b10.05 gives maximum pin 10.15 mm and even minimum pin 10.05 mm, so clearance fit cannot be achieved. Also the hole position tolerance is shown at MMC relative to datums A and B, but datum B is not defined on the drawing, making the locational requirement incomplete.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Per ASME Y14.5-2018, a clearance-fit assembly cannot be guaranteed when the pin size is equal to or larger than the hole at worst case; here the stated sizes create guaranteed interference. In addition, the position FCF references datum B without establishing datum feature B, so the drawing is not fully defined for audit. Therefore Gap G should not be accepted as solvable from this drawing."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Guaranteed interference: hole \u00d810.05 \u00b10.10 gives minimum hole 9.95 mm while pin \u00d810.10 \u00b10.05 gives maximum pin 10.15 mm and even minimum pin 10.05 mm, so clearance fit cannot be achieved. Also the hole position tolerance is shown at MMC relative to datums A and B, but datum B is not defined on the drawing, making the locational requirement incomplete.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Per ASME Y14.5-2018, a clearance-fit assembly cannot be guaranteed when the pin size is equal to or larger than the hole at worst case; here the stated sizes create guaranteed interference. In addition, the position FCF references datum B without establishing datum feature B, so the drawing is not fully defined for audit. Therefore Gap G should not be accepted as solvable from this drawing.\"\n}"
+  }
+}

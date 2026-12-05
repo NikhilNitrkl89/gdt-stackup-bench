@@ -1,0 +1,78 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 125.25,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.15,
+    "pred_max": 14.05,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.15,
+      "wc_max_gap": 14.05,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Surface Profile [0.36 (U) 0.08]",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile zone: 0.08 mm outside material towards gap, 0.28 mm inside material away from gap"
+        },
+        {
+          "link": "Part 1 / Part 2 Hole-Pin Assembly Radial Float",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Maximum radial clearance = (Max Hole 16.08 - Min Pin 15.76) / 2 = 0.16 mm"
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder (21.00 \u00b1 0.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct bilateral tolerance on stop shoulder location relative to pin axis"
+        },
+        {
+          "link": "Part 2 Pad Parallelism Angular Tilt projected to H = 96.00 mm",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Pad parallelism 0.08 mm over width 32.00 mm produces tip displacement H * (0.08 / 32.00) = 0.24 mm"
+        },
+        {
+          "link": "Part 3 Tower Width (24.00 \u00b1 0.14)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Direct bilateral tolerance on tower width"
+        },
+        {
+          "link": "Part 3 Perpendicularity to Datum F (0.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity tolerance zone of left face relative to base datum F"
+        }
+      ],
+      "notes": "Nominal Gap G = 58.00 - 21.00 - 24.00 = 13.00 mm. Worst-case analysis accounts for profile disposition (U 0.08), pin-hole radial float (0.16 mm), shoulder dimension variation (0.15 mm), adapter pad tilt projected over height H=96 mm (0.24 mm), tower width tolerance (0.14 mm), and tower perpendicularity (0.08 mm). The resulting WC minimum gap of 12.15 mm satisfies the functional specification of G >= 12.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.15,\n  \"wc_max_gap\": 14.05,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Surface Profile [0.36 (U) 0.08]\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Unequally disposed profile zone: 0.08 mm outside material towards gap, 0.28 mm inside material away from gap\"\n    },\n    {\n      \"link\": \"Part 1 / Part 2 Hole-Pin Assembly Radial Float\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Maximum radial clearance = (Max Hole 16.08 - Min Pin 15.76) / 2 = 0.16 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder (21.00 \u00b1 0.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct bilateral tolerance on stop shoulder location relative to pin axis\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Angular Tilt projected to H = 96.00 mm\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Pad parallelism 0.08 mm over width 32.00 mm produces tip displacement H * (0.08 / 32.00) = 0.24 mm\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (24.00 \u00b1 0.14)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Direct bilateral tolerance on tower width\"\n    },\n    {\n      \"link\": \"Part 3 Perpendicularity to Datum F (0.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity tolerance zone of left face relative to base datum F\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 58.00 - 21.00 - 24.00 = 13.00 mm. Worst-case analysis accounts for profile disposition (U 0.08), pin-hole radial float (0.16 mm), shoulder dimension variation (0.15 mm), adapter pad tilt projected over height H=96 mm (0.24 mm), tower width tolerance (0.14 mm), and tower perpendicularity (0.08 mm). The resulting WC minimum gap of 12.15 mm satisfies the functional specification of G >= 12.10 mm.\"\n}"
+  }
+}

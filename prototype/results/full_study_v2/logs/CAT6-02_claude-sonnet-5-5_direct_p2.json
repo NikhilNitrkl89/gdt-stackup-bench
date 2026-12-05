@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 20.92,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 20.92
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Two defects. (1) The pin and hole interfere at worst case: the integral pin is \u00d810.05\u201310.15 and the hole is \u00d89.95\u201310.15, so the largest pin (10.15) is bigger than the smallest hole (9.95). That contradicts the clearance-fit requirement in note 2. Even with the hole at its largest size (10.15), the pin fits only with zero clearance and perfect location. (2) The flatness callout 0.05 with the \u24c2 modifier on the planar bottom face (datum A) is illegal. Flatness applied to a surface is not a feature-of-size control, so MMC cannot be applied under Y14.5-2018.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [
+        {
+          "link": "40.00 basic, datum B to hole axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Boxed (basic) dimension, so it carries no tolerance of its own. Hole location variation is carried by the position tolerance."
+        },
+        {
+          "link": "Hole position \u00d80.20 \u24c2 to A|B",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "\u00d80.20 at MMC plus up to 0.20 bonus as the hole goes from 9.95 to 10.15 gives a \u00d80.40 zone, so the axis moves \u00b10.20 from true position."
+        },
+        {
+          "link": "Pin-to-hole float (radial)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Only if the fit is valid: largest hole 10.15 minus smallest pin 10.05 gives 0.10 diametral float, or \u00b10.05 radial. The real worst case has negative clearance, so the stack cannot close."
+        },
+        {
+          "link": "L2 = 25.00 \u00b10.10 (pin axis to head edge)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus tolerance applied directly. The 25.00 is read as the distance from the pin centreline to the head edge."
+        }
+      ],
+      "notes": "Gap G = 40.00 (basic, B to hole axis) \u2212 L2 (25.00 pin axis to head edge) = 15.00 nominal, which matches the 15.00 REF in note 4. If the interference were ignored, the arithmetic worst case would be 15 \u00b1 (0.20 + 0.05 + 0.10) = 14.65 to 15.35 mm. That would exceed the 14.00 minimum, but the figures are not valid because the pin cannot assemble in the hole at worst case. The flatness callout with the \u24c2 modifier also violates Y14.5, which allows MMC/LMC only on features of size. For these reasons the stack is reported as not computable and no pass/fail is given."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Two defects. (1) The pin and hole interfere at worst case: the integral pin is \u00d810.05\u201310.15 and the hole is \u00d89.95\u201310.15, so the largest pin (10.15) is bigger than the smallest hole (9.95). That contradicts the clearance-fit requirement in note 2. Even with the hole at its largest size (10.15), the pin fits only with zero clearance and perfect location. (2) The flatness callout 0.05 with the \u24c2 modifier on the planar bottom face (datum A) is illegal. Flatness applied to a surface is not a feature-of-size control, so MMC cannot be applied under Y14.5-2018.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [\n    {\"link\": \"40.00 basic, datum B to hole axis\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Boxed (basic) dimension, so it carries no tolerance of its own. Hole location variation is carried by the position tolerance.\"},\n    {\"link\": \"Hole position \u00d80.20 \u24c2 to A|B\", \"neg_mm\": -0.20, \"pos_mm\": 0.20, \"rule\": \"\u00d80.20 at MMC plus up to 0.20 bonus as the hole goes from 9.95 to 10.15 gives a \u00d80.40 zone, so the axis moves \u00b10.20 from true position.\"},\n    {\"link\": \"Pin-to-hole float (radial)\", \"neg_mm\": -0.05, \"pos_mm\": 0.05, \"rule\": \"Only if the fit is valid: largest hole 10.15 minus smallest pin 10.05 gives 0.10 diametral float, or \u00b10.05 radial. The real worst case has negative clearance, so the stack cannot close.\"},\n    {\"link\": \"L2 = 25.00 \u00b10.10 (pin axis to head edge)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus tolerance applied directly. The 25.00 is read as the distance from the pin centreline to the head edge.\"}\n  ],\n  \"notes\": \"Gap G = 40.00 (basic, B to hole axis) \u2212 L2 (25.00 pin axis to head edge) = 15.00 nominal, which matches the 15.00 REF in note 4. If the interference were ignored, the arithmetic worst case would be 15 \u00b1 (0.20 + 0.05 + 0.10) = 14.65 to 15.35 mm. That would exceed the 14.00 minimum, but the figures are not valid because the pin cannot assemble in the hole at worst case. The flatness callout with the \u24c2 modifier also violates Y14.5, which allows MMC/LMC only on features of size. For these reasons the stack is reported as not computable and no pass/fail is given.\"\n}\n```"
+  }
+}

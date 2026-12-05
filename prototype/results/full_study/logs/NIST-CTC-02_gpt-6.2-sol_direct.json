@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 5.07,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "Using ASME Y14.5-2018 boundary terminology, the bore has MMC \u00d851.85 and LMC \u00d852.15. At MMC, the LMC modifier allows 0.30 mm of bonus position tolerance, so the inner resultant condition is \u00d8(51.85 \u2212 1.30) = \u00d850.55. At LMC, the outer virtual condition is \u00d8(52.15 + 1.00) = \u00d853.15. The drawing itself invokes ASME Y14.5M-1994."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"Using ASME Y14.5-2018 boundary terminology, the bore has MMC \u00d851.85 and LMC \u00d852.15. At MMC, the LMC modifier allows 0.30 mm of bonus position tolerance, so the inner resultant condition is \u00d8(51.85 \u2212 1.30) = \u00d850.55. At LMC, the outer virtual condition is \u00d8(52.15 + 1.00) = \u00d853.15. The drawing itself invokes ASME Y14.5M-1994.\"\n}"
+  }
+}

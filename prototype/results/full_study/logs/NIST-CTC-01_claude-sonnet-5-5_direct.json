@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 7.28,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": 34.05,
+    "pred_max": 35.95,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 35.0,
+      "wc_min_gap": 34.05,
+      "wc_max_gap": 35.95,
+      "passes_wc": true,
+      "notes": "Internal feature of size (hole) \u00d834.8\u2013\u00d835.2 with position tolerance 0.75 RFS to A|B|C. The worst-case inner boundary uses MMC (smallest hole, 34.8) minus the position tolerance: 34.8 \u2212 0.75 = 34.05 mm. The worst-case outer boundary uses LMC (largest hole, 35.2) plus the position tolerance: 35.2 + 0.75 = 35.95 mm. Because the tolerance is RFS, there is no bonus tolerance and the 0.75 zone stays fixed. Strictly, ASME Y14.5-2018 defines virtual and resultant conditions only for MMC/LMC modifiers, so these values are the worst-case envelope, not a formal VC. The drawing is valid: the datum references are consistent and there is no interference. The nominal 35.0 lies within the 34.05\u201335.95 envelope, so passes_wc is true."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":35.0,\"wc_min_gap\":34.05,\"wc_max_gap\":35.95,\"passes_wc\":true,\"notes\":\"Internal feature of size (hole) \u00d834.8\u2013\u00d835.2 with position tolerance 0.75 RFS to A|B|C. The worst-case inner boundary uses MMC (smallest hole, 34.8) minus the position tolerance: 34.8 \u2212 0.75 = 34.05 mm. The worst-case outer boundary uses LMC (largest hole, 35.2) plus the position tolerance: 35.2 + 0.75 = 35.95 mm. Because the tolerance is RFS, there is no bonus tolerance and the 0.75 zone stays fixed. Strictly, ASME Y14.5-2018 defines virtual and resultant conditions only for MMC/LMC modifiers, so these values are the worst-case envelope, not a formal VC. The drawing is valid: the datum references are consistent and there is no interference. The nominal 35.0 lies within the 34.05\u201335.95 envelope, so passes_wc is true.\"}"
+  }
+}

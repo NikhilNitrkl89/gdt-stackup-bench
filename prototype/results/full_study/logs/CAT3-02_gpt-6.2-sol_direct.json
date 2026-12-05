@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 16.84,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The datum features for the A|B reference frame are not identified. Datum A is undefined, and the note on datum B does not identify a specific housing feature.",
+      "nominal_gap": 18.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "The nominal gap is 50.00 \u2212 32.00 mm. Assuming a common datum reference frame that constrains the horizontal direction, the RFS position tolerance contributes \u00b10.08 mm, the press fit adds no float, and the unequal profile allows 0.28 mm into the gap and 0.08 mm away from it. The resulting 17.54\u201318.26 mm stack would pass, but it is conditional on that datum assumption."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The datum features for the A|B reference frame are not identified. Datum A is undefined, and the note on datum B does not identify a specific housing feature.\",\n  \"nominal_gap\": 18.00,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"The nominal gap is 50.00 \u2212 32.00 mm. Assuming a common datum reference frame that constrains the horizontal direction, the RFS position tolerance contributes \u00b10.08 mm, the press fit adds no float, and the unequal profile allows 0.28 mm into the gap and 0.08 mm away from it. The resulting 17.54\u201318.26 mm stack would pass, but it is conditional on that datum assumption.\"\n}"
+  }
+}

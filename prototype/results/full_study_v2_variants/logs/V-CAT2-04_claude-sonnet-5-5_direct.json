@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-04",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 35.03,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 15.08,
+    "gt_max": 15.92,
+    "pred_min": 14.98,
+    "pred_max": 16.02,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 35.03
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-04. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.5,
+      "wc_min_gap": 14.98,
+      "wc_max_gap": 16.02,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 35.50 \u00b10.12 (Part 1 wall inner face to stop / Part 2 right face)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance, taken at full value in the worst case."
+        },
+        {
+          "link": "L2 = 20.00 \u00b10.15 (Part 2 width, subtracted from L1)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance. L2 is subtracted in the loop, but the worst case is symmetric, so it adds to both ends."
+        },
+        {
+          "link": "Perpendicularity 0.10 to F on Part 2 left face (lean over the 50 mm height)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 0.10 total zone lets the left face top shift by up to 0.10 either way relative to its base. The face is controlled only to F, so the full zone is used."
+        },
+        {
+          "link": "Parallelism 0.06 to A on the pad under Part 2 (tilt of Part 2 at the top)",
+          "neg_mm": -0.1506,
+          "pos_mm": 0.1506,
+          "rule": "Part 2 sits flat on the pad across its 20 mm width, so a 0.06 pad tilt gives an angle of 0.06/20 = 0.003 rad. Over H(max) = 50.2 this is about 0.15 at the top. The wall is perfect to A, so the tilt moves the gap directly. The 0.50 stop height changes this by less than 0.002 and is neglected."
+        }
+      ],
+      "notes": "Gap G = L1 \u2212 L2 + orientation effects at the top of Part 2. Nominal G = 35.50 \u2212 20.00 = 15.50, which matches the 15.50 REF on the drawing. The worst-case tolerance sum is 0.12 + 0.15 + 0.10 + 0.1506 = 0.5206, so G ranges from 14.98 to 16.02 mm. The H = 50 \u00b10.20 tolerance is not a linear term in the gap. It enters only through the tilt lever arm, taken at H max. The wall is perfect and perpendicular to A (note 4), and surfaces without controls are perfect. The loop is closed, the GD&T callouts are legal, and the parts do not interfere at worst case, so the drawing is valid. The worst-case minimum of 14.98 mm is below the required G \u2265 15.18 mm, so the requirement is not met."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.5,\n  \"wc_min_gap\": 14.98,\n  \"wc_max_gap\": 16.02,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 = 35.50 \u00b10.12 (Part 1 wall inner face to stop / Part 2 right face)\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance, taken at full value in the worst case.\"},\n    {\"link\": \"L2 = 20.00 \u00b10.15 (Part 2 width, subtracted from L1)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance. L2 is subtracted in the loop, but the worst case is symmetric, so it adds to both ends.\"},\n    {\"link\": \"Perpendicularity 0.10 to F on Part 2 left face (lean over the 50 mm height)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"The 0.10 total zone lets the left face top shift by up to 0.10 either way relative to its base. The face is controlled only to F, so the full zone is used.\"},\n    {\"link\": \"Parallelism 0.06 to A on the pad under Part 2 (tilt of Part 2 at the top)\", \"neg_mm\": -0.1506, \"pos_mm\": 0.1506, \"rule\": \"Part 2 sits flat on the pad across its 20 mm width, so a 0.06 pad tilt gives an angle of 0.06/20 = 0.003 rad. Over H(max) = 50.2 this is about 0.15 at the top. The wall is perfect to A, so the tilt moves the gap directly. The 0.50 stop height changes this by less than 0.002 and is neglected.\"}\n  ],\n  \"notes\": \"Gap G = L1 \u2212 L2 + orientation effects at the top of Part 2. Nominal G = 35.50 \u2212 20.00 = 15.50, which matches the 15.50 REF on the drawing. The worst-case tolerance sum is 0.12 + 0.15 + 0.10 + 0.1506 = 0.5206, so G ranges from 14.98 to 16.02 mm. The H = 50 \u00b10.20 tolerance is not a linear term in the gap. It enters only through the tilt lever arm, taken at H max. The wall is perfect and perpendicular to A (note 4), and surfaces without controls are perfect. The loop is closed, the GD&T callouts are legal, and the parts do not interfere at worst case, so the drawing is valid. The worst-case minimum of 14.98 mm is below the required G \u2265 15.18 mm, so the requirement is not met.\"\n}\n```"
+  }
+}

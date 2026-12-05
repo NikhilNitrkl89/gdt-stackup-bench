@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 41.84,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 41.84
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "L1 adds to G."
+        },
+        {
+          "link": "L2: block width at the tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "L2 subtracts from G. Its size limits apply to the opposed faces at the tip, not just at the base."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Full-width seating converts pad slope to first-order tip displacement: 114.00 \u00d7 0.06 / 38.00 = 0.18 mm. No minimum stop height is specified to reduce this bound."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not an independent tip displacement. With the right face perfect in orientation to F, left-face lean can vary the local width, but cannot take the tip width outside the L2 size limits."
+        }
+      ],
+      "notes": "The first-order stack is (55.00 \u2212 38.00) \u00b1 (0.12 + 0.15 + 0.18) mm. Adding the 0.10 mm perpendicularity zone to the limiting tip width would double-count left-face displacement. The minimum clears the 16.50 mm requirement by 0.05 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"L1 adds to G.\"},\n    {\"link\": \"L2: block width at the tip\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"L2 subtracts from G. Its size limits apply to the opposed faces at the tip, not just at the base.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": -0.18, \"pos_mm\": 0.18, \"rule\": \"Full-width seating converts pad slope to first-order tip displacement: 114.00 \u00d7 0.06 / 38.00 = 0.18 mm. No minimum stop height is specified to reduce this bound.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"Not an independent tip displacement. With the right face perfect in orientation to F, left-face lean can vary the local width, but cannot take the tip width outside the L2 size limits.\"}\n  ],\n  \"notes\": \"The first-order stack is (55.00 \u2212 38.00) \u00b1 (0.12 + 0.15 + 0.18) mm. Adding the 0.10 mm perpendicularity zone to the limiting tip width would double-count left-face displacement. The minimum clears the 16.50 mm requirement by 0.05 mm.\"\n}"
+  }
+}

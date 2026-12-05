@@ -1,0 +1,100 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 31.48,
+    "wall_s": 31.48,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.128746,
+    "pred_max": 14.071254,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5173,
+      "output_tokens": 1800,
+      "reasoning_tokens": 1243,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "input_tokens": 5173,
+          "output_tokens": 1800,
+          "reasoning_tokens": 1243,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.128746,
+      "wc_max_gap": 14.071254,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.08,
+          "pos_mm": 0.28,
+          "rule": "The 0.36 unequally disposed profile permits 0.08 out of material into the gap and 0.28 into material away from the gap."
+        },
+        {
+          "link": "Datum B shift at MMB and adapter pin float",
+          "neg_mm": -0.26,
+          "pos_mm": 0.26,
+          "rule": "B's MMB is 15.92 - 0.04 = 15.88. At the 16.08 maximum hole and 15.76 minimum pin, radial datum shift and pin float can align: (16.08 - 15.88)/2 + (16.08 - 15.76)/2 = 0.26. Hole perpendicularity is not added again."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The 21.00 +/- 0.15 dimension locates the stop shoulder relative to the pin axis."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "With the right face seated against the stop and square to F, the 32.00 +/- 0.14 local size bounds the left face at the tip. Its 0.08 perpendicularity control is not a separate additive offset."
+        },
+        {
+          "link": "Adapter pad tilt carried through tower height",
+          "neg_mm": -0.241254,
+          "pos_mm": 0.241254,
+          "rule": "For flat seating, the first-order tip displacement is bounded by 96.20 x 0.08 / 31.90. Elevated shoulder contact can shorten the opening-side lever arm, but no positive minimum contact height is specified."
+        }
+      ],
+      "notes": "The nominal face-to-face gap is 66.00 - 21.00 - 32.00 = 13.00 mm. The first-order 2D worst-case minimum exceeds the 12.10 mm requirement by approximately 0.029 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.128746,\n  \"wc_max_gap\": 14.071254,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"The 0.36 unequally disposed profile permits 0.08 out of material into the gap and 0.28 into material away from the gap.\"\n    },\n    {\n      \"link\": \"Datum B shift at MMB and adapter pin float\",\n      \"neg_mm\": -0.26,\n      \"pos_mm\": 0.26,\n      \"rule\": \"B's MMB is 15.92 - 0.04 = 15.88. At the 16.08 maximum hole and 15.76 minimum pin, radial datum shift and pin float can align: (16.08 - 15.88)/2 + (16.08 - 15.76)/2 = 0.26. Hole perpendicularity is not added again.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The 21.00 +/- 0.15 dimension locates the stop shoulder relative to the pin axis.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"With the right face seated against the stop and square to F, the 32.00 +/- 0.14 local size bounds the left face at the tip. Its 0.08 perpendicularity control is not a separate additive offset.\"\n    },\n    {\n      \"link\": \"Adapter pad tilt carried through tower height\",\n      \"neg_mm\": -0.241254,\n      \"pos_mm\": 0.241254,\n      \"rule\": \"For flat seating, the first-order tip displacement is bounded by 96.20 x 0.08 / 31.90. Elevated shoulder contact can shorten the opening-side lever arm, but no positive minimum contact height is specified.\"\n    }\n  ],\n  \"notes\": \"The nominal face-to-face gap is 66.00 - 21.00 - 32.00 = 13.00 mm. The first-order 2D worst-case minimum exceeds the 12.10 mm requirement by approximately 0.029 mm.\"\n}"
+  }
+}

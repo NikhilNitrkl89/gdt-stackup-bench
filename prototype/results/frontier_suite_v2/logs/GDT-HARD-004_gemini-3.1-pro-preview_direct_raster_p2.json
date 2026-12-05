@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 178.23,
+    "wall_s": 178.23,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.15,
+    "pred_max": 14.05,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.15,
+      "wc_max_gap": 14.05,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Profile 0.36 (U) 0.08"
+        },
+        {
+          "link": "Datum B Shift",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "(Hole LMC 16.08 - Simulator 15.92) / 2"
+        },
+        {
+          "link": "Assembly Shift",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "(Hole LMC 16.08 - Pin LMC 15.76) / 2"
+        },
+        {
+          "link": "Part 2 Shoulder Position",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "21.00 \u00b10.15"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "32.00 \u00b10.14"
+        },
+        {
+          "link": "Part 2 Pad Tilt Effect",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Height 96.00 * (Parallelism 0.08 / Width 32.00)"
+        }
+      ],
+      "notes": "Stack path: Wall S1 -> Datum B Simulator -> Hole B -> Pin -> Shoulder -> Part 3 Left Face. The unequally disposed profile 0.36 (U) 0.08 allows 0.08 mm of material addition (moving the wall into the gap). The pad's parallelism tolerance allows Part 3 to tilt, causing a horizontal shift at the 96.00 mm height. Perpendicularity of Hole B and Part 3 left face do not add to the worst-case boundaries established by size limits (Rule #1) and perfect form assumptions."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.15,\n  \"wc_max_gap\": 14.05,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Profile 0.36 (U) 0.08\"\n    },\n    {\n      \"link\": \"Datum B Shift\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"(Hole LMC 16.08 - Simulator 15.92) / 2\"\n    },\n    {\n      \"link\": \"Assembly Shift\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"(Hole LMC 16.08 - Pin LMC 15.76) / 2\"\n    },\n    {\n      \"link\": \"Part 2 Shoulder Position\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"21.00 \\u00b10.15\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"32.00 \\u00b10.14\"\n    },\n    {\n      \"link\": \"Part 2 Pad Tilt Effect\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Height 96.00 * (Parallelism 0.08 / Width 32.00)\"\n    }\n  ],\n  \"notes\": \"Stack path: Wall S1 -> Datum B Simulator -> Hole B -> Pin -> Shoulder -> Part 3 Left Face. The unequally disposed profile 0.36 (U) 0.08 allows 0.08 mm of material addition (moving the wall into the gap). The pad's parallelism tolerance allows Part 3 to tilt, causing a horizontal shift at the 96.00 mm height. Perpendicularity of Hole B and Part 3 left face do not add to the worst-case boundaries established by size limits (Rule #1) and perfect form assumptions.\"\n}"
+  }
+}

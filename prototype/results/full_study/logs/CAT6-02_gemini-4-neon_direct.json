@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 27.73,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Multiple ASME Y14.5-2018 and design defects: (1) Illegal GD&T callout applying an MMC modifier (\u24c2) to a flatness tolerance (0.05 \u24c2) on a planar surface (Datum A), which is not a Feature of Size (FOS); (2) Interference fit violating Note 2 (clearance fit requirement) because Hole MMC (\u00d89.95 mm) and nominal (\u00d810.05 mm) are smaller than Integral Pin MMC (\u00d810.15 mm) and nominal (\u00d810.10 mm), causing 0.20 mm worst-case interference at MMC; (3) Missing datum feature symbols on the drawing, with Datum B completely undefined.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Per ASME Y14.5-2018, material condition modifiers (\u24c2/\u24c1) cannot be applied to flatness of a single planar surface because it is not a Feature of Size (FOS). Additionally, the pin (\u00d810.10 \u00b10.05, MMC \u00d810.15 mm) and hole (\u00d810.05 \u00b10.10, MMC \u00d89.95 mm) produce an interference of 0.20 mm at MMC (and 0.05 mm nominally), failing the mandatory clearance fit requirement in Note 2 and preventing worst-case assembly. Finally, Datum A and Datum B are referenced in the hole position feature control frame without proper datum feature symbols, and Datum B is never identified on the drawing."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Multiple ASME Y14.5-2018 and design defects: (1) Illegal GD&T callout applying an MMC modifier (\u24c2) to a flatness tolerance (0.05 \u24c2) on a planar surface (Datum A), which is not a Feature of Size (FOS); (2) Interference fit violating Note 2 (clearance fit requirement) because Hole MMC (\u00d89.95 mm) and nominal (\u00d810.05 mm) are smaller than Integral Pin MMC (\u00d810.15 mm) and nominal (\u00d810.10 mm), causing 0.20 mm worst-case interference at MMC; (3) Missing datum feature symbols on the drawing, with Datum B completely undefined.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Per ASME Y14.5-2018, material condition modifiers (\u24c2/\u24c1) cannot be applied to flatness of a single planar surface because it is not a Feature of Size (FOS). Additionally, the pin (\u00d810.10 \u00b10.05, MMC \u00d810.15 mm) and hole (\u00d810.05 \u00b10.10, MMC \u00d89.95 mm) produce an interference of 0.20 mm at MMC (and 0.05 mm nominally), failing the mandatory clearance fit requirement in Note 2 and preventing worst-case assembly. Finally, Datum A and Datum B are referenced in the hole position feature control frame without proper datum feature symbols, and Datum B is never identified on the drawing.\"\n}"
+  }
+}

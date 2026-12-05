@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 55.58,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 55.58,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2525,
+      "output_tokens": 6643,
+      "reasoning_tokens": 5965,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "STOP"
+      ],
+      "per_call": [
+        {
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "input_tokens": 2525,
+          "output_tokens": 6643,
+          "reasoning_tokens": 5965,
+          "cached_input_tokens": 0,
+          "stop_reason": "STOP"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Counterbore diameter size tolerance (\u00d8.625 \u00b1.020 in)",
+          "neg_mm": -0.02,
+          "pos_mm": 0.02,
+          "rule": "ASME Y14.5M-1994 size limits (MMC = 0.605 in, LMC = 0.645 in; values reported in inches)"
+        },
+        {
+          "link": "Counterbore position tolerance at MMC (\u00d8.025 (M) | A | B | C)",
+          "neg_mm": -0.025,
+          "pos_mm": 0.025,
+          "rule": "ASME Y14.5M-1994 single FCF under hole/counterbore callout applies to counterbore; fixed \u00d80.025 in tolerance at MMC (values reported in inches)"
+        },
+        {
+          "link": "Counterbore MMC bonus tolerance (LMC - MMC = 0.040 in)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.04,
+          "rule": "ASME Y14.5M-1994 MMC bonus tolerance increases allowed position zone up to \u00d80.065 in at LMC, expanding the outer boundary (Resultant Condition) while keeping the inner boundary (Virtual Condition) constant (values reported in inches)"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994 (Note 3; units in inches per Note 5), the single position FCF [Position | \u00d8.025 (M) | A | B | C] placed beneath the 4X \u00d8.415 \u00b1.008 thru hole and \u00d8.625 \u00b1.020 counterbore callout applies to the counterbore as an internal feature of size, with no datum shift because datums A, B, and C are referenced RFS. Counterbore MMC = 0.605 in and LMC = 0.645 in (max bonus = 0.040 in). Worst-case inner boundary (Virtual Condition) = MMC - t_MMC = 0.605 - 0.025 = 0.580 in. Worst-case outer boundary (Resultant Condition) = LMC + t_MMC + bonus = 0.645 + 0.025 + 0.040 = 0.710 in. Note that contributor neg_mm/pos_mm values are reported in inches to match the drawing units."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.58,\n  \"wc_max_gap\": 0.71,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Counterbore diameter size tolerance (\u00d8.625 \u00b1.020 in)\",\n      \"neg_mm\": -0.02,\n      \"pos_mm\": 0.02,\n      \"rule\": \"ASME Y14.5M-1994 size limits (MMC = 0.605 in, LMC = 0.645 in; values reported in inches)\"\n    },\n    {\n      \"link\": \"Counterbore position tolerance at MMC (\u00d8.025 (M) | A | B | C)\",\n      \"neg_mm\": -0.025,\n      \"pos_mm\": 0.025,\n      \"rule\": \"ASME Y14.5M-1994 single FCF under hole/counterbore callout applies to counterbore; fixed \u00d80.025 in tolerance at MMC (values reported in inches)\"\n    },\n    {\n      \"link\": \"Counterbore MMC bonus tolerance (LMC - MMC = 0.040 in)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.04,\n      \"rule\": \"ASME Y14.5M-1994 MMC bonus tolerance increases allowed position zone up to \u00d80.065 in at LMC, expanding the outer boundary (Resultant Condition) while keeping the inner boundary (Virtual Condition) constant (values reported in inches)\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994 (Note 3; units in inches per Note 5), the single position FCF [Position | \u00d8.025 (M) | A | B | C] placed beneath the 4X \u00d8.415 \u00b1.008 thru hole and \u00d8.625 \u00b1.020 counterbore callout applies to the counterbore as an internal feature of size, with no datum shift because datums A, B, and C are referenced RFS. Counterbore MMC = 0.605 in and LMC = 0.645 in (max bonus = 0.040 in). Worst-case inner boundary (Virtual Condition) = MMC - t_MMC = 0.605 - 0.025 = 0.580 in. Worst-case outer boundary (Resultant Condition) = LMC + t_MMC + bonus = 0.645 + 0.025 + 0.040 = 0.710 in. Note that contributor neg_mm/pos_mm values are reported in inches to match the drawing units.\"\n}"
+  }
+}

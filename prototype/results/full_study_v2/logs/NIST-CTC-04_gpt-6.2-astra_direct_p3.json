@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-04",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 7.68,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.03,
+    "gt_max": 8.27,
+    "pred_min": 5.03,
+    "pred_max": 8.27,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.68
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_04.pdf, units: mm; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 6X \u00d86.65 holes. Using their size tolerance and the composite positional tolerance applied to them on the drawing, compute the worst-case inner boundary (wc_min_gap) and the worst-case outer boundary (wc_max_gap) of each hole with respect to the datum reference frame D | E | F, in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.65,
+      "wc_min_gap": 5.03,
+      "wc_max_gap": 8.27,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole diameter",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The \u00d86.65 \u00b10.12 size limits are \u00d86.53 and \u00d86.77."
+        },
+        {
+          "link": "Pattern position relative to D | E | F",
+          "neg_mm": -1.5,
+          "pos_mm": 1.5,
+          "rule": "The upper \u00d81.5 position zone applies at RFS. A 0.75 mm radial axis offset changes the boundary diameter by 1.5 mm."
+        }
+      ],
+      "notes": "The lower \u00d80.3 composite segment refines the hole pattern; it does not add to the upper position tolerance. For each hole relative to D | E | F, the inner boundary is \u00d8(6.53 \u2212 1.50) = \u00d85.03 mm and the outer boundary is \u00d8(6.77 + 1.50) = \u00d88.27 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.65,\n  \"wc_min_gap\": 5.03,\n  \"wc_max_gap\": 8.27,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole diameter\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"The \u00d86.65 \u00b10.12 size limits are \u00d86.53 and \u00d86.77.\"},\n    {\"link\": \"Pattern position relative to D | E | F\", \"neg_mm\": -1.5, \"pos_mm\": 1.5, \"rule\": \"The upper \u00d81.5 position zone applies at RFS. A 0.75 mm radial axis offset changes the boundary diameter by 1.5 mm.\"}\n  ],\n  \"notes\": \"The lower \u00d80.3 composite segment refines the hole pattern; it does not add to the upper position tolerance. For each hole relative to D | E | F, the inner boundary is \u00d8(6.53 \u2212 1.50) = \u00d85.03 mm and the outer boundary is \u00d8(6.77 + 1.50) = \u00d88.27 mm.\"\n}"
+  }
+}

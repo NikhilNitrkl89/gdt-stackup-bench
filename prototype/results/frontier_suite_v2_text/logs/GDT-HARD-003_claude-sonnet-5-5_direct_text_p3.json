@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 35.14,
+    "wall_s": 35.14,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.44 \u24ca 0.32 to A|B(M), from the basic 53.00 to the bore axis (53.00 is the positive link)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile: 0.32 of the zone lies toward added material (wall moves toward the gap, reducing G) and 0.12 toward removed material (increasing G). The basic 53.00 has no tolerance."
+        },
+        {
+          "link": "Datum B at MMB shift (\u00d810\u00b10.05 bore, perpendicularity \u00d80.05 at MMC, virtual condition 9.90)",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum feature shift at MMB: (10.05 \u2212 9.90)/2 = \u00b10.075 between the bore axis and the datum simulator, which is what the wall profile is located from."
+        },
+        {
+          "link": "Pin \u00d89.82\u00b10.03 in bore \u00d810\u00b10.05: radial float of the pin axis in the bore (negative link)",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case clearance: (10.05 \u2212 9.79)/2 = \u00b10.13. Part 2 can shift in the plane because the pin is a clearance fit."
+        },
+        {
+          "link": "16.00\u00b10.08 from the shoulder step face to the pin centre line (negative link)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size dimension, taken at its full tolerance."
+        },
+        {
+          "link": "Part 3 width 24.00\u00b10.10 (negative link)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance limits the local width at the top (Rule #1). The perpendicularity 0.06 to F is smaller than the size band, so it adds nothing at the top."
+        },
+        {
+          "link": "Not in the loop: height 72\u00b10.20, pad W 24\u00b10.10, pad parallelism 0.06, shoulder height 0.50 max, base L and thickness, plate thickness, Datum G",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "These act vertically or are outside the horizontal loop. Part 3 bears on a perfect step face with a perfect right face, so there is no tilt contribution."
+        }
+      ],
+      "notes": "Loop: G = 53.00 (wall inner face to bore axis, basic) \u2212 16.00 (step face to pin axis) \u2212 24.00 (Part 3 width) = 13.00, which matches the reference (13.00). Worst-case contributions: wall profile (\u22120.32/+0.12), datum B shift \u00b10.075, pin-in-bore float \u00b10.13, 16.00 \u00b10.08, and width \u00b10.10. The negative total is 0.705 and the positive total is 0.505, so G ranges from 12.295 to 13.505 mm. The minimum of 12.295 is above the 12.20 requirement, leaving 0.095 mm margin, so the worst-case stack passes."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.44 \u24ca 0.32 to A|B(M), from the basic 53.00 to the bore axis (53.00 is the positive link)\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequally disposed profile: 0.32 of the zone lies toward added material (wall moves toward the gap, reducing G) and 0.12 toward removed material (increasing G). The basic 53.00 has no tolerance.\"},\n    {\"link\": \"Datum B at MMB shift (\u00d810\u00b10.05 bore, perpendicularity \u00d80.05 at MMC, virtual condition 9.90)\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"Datum feature shift at MMB: (10.05 \u2212 9.90)/2 = \u00b10.075 between the bore axis and the datum simulator, which is what the wall profile is located from.\"},\n    {\"link\": \"Pin \u00d89.82\u00b10.03 in bore \u00d810\u00b10.05: radial float of the pin axis in the bore (negative link)\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Worst-case clearance: (10.05 \u2212 9.79)/2 = \u00b10.13. Part 2 can shift in the plane because the pin is a clearance fit.\"},\n    {\"link\": \"16.00\u00b10.08 from the shoulder step face to the pin centre line (negative link)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size dimension, taken at its full tolerance.\"},\n    {\"link\": \"Part 3 width 24.00\u00b10.10 (negative link)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size tolerance limits the local width at the top (Rule #1). The perpendicularity 0.06 to F is smaller than the size band, so it adds nothing at the top.\"},\n    {\"link\": \"Not in the loop: height 72\u00b10.20, pad W 24\u00b10.10, pad parallelism 0.06, shoulder height 0.50 max, base L and thickness, plate thickness, Datum G\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"These act vertically or are outside the horizontal loop. Part 3 bears on a perfect step face with a perfect right face, so there is no tilt contribution.\"}\n  ],\n  \"notes\": \"Loop: G = 53.00 (wall inner face to bore axis, basic) \u2212 16.00 (step face to pin axis) \u2212 24.00 (Part 3 width) = 13.00, which matches the reference (13.00). Worst-case contributions: wall profile (\u22120.32/+0.12), datum B shift \u00b10.075, pin-in-bore float \u00b10.13, 16.00 \u00b10.08, and width \u00b10.10. The negative total is 0.705 and the positive total is 0.505, so G ranges from 12.295 to 13.505 mm. The minimum of 12.295 is above the 12.20 requirement, leaving 0.095 mm margin, so the worst-case stack passes.\"\n}\n```"
+  }
+}

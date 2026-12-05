@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 8.23,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.337,
+    "pred_max": 0.429,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.23
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.337,
+      "wc_max_gap": 0.429,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Slot width",
+          "neg_mm": -0.2032,
+          "pos_mm": 0.2032,
+          "rule": "Width limits are 0.375 \u00b1 0.008 in."
+        },
+        {
+          "link": "Slot position",
+          "neg_mm": -0.762,
+          "pos_mm": 1.1684,
+          "rule": "Total positional tolerance is 0.030 in at MMC and 0.046 in at LMC, including 0.016 in of bonus tolerance at LMC."
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994, the internal slot's inner virtual boundary is MMC width minus positional tolerance: 0.367 \u2212 0.030 = 0.337 in. Its worst-case outer boundary is LMC width plus the positional tolerance available at LMC: 0.383 + 0.046 = 0.429 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.337,\n  \"wc_max_gap\": 0.429,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Slot width\", \"neg_mm\": -0.2032, \"pos_mm\": 0.2032, \"rule\": \"Width limits are 0.375 \u00b1 0.008 in.\"},\n    {\"link\": \"Slot position\", \"neg_mm\": -0.762, \"pos_mm\": 1.1684, \"rule\": \"Total positional tolerance is 0.030 in at MMC and 0.046 in at LMC, including 0.016 in of bonus tolerance at LMC.\"}\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994, the internal slot's inner virtual boundary is MMC width minus positional tolerance: 0.367 \u2212 0.030 = 0.337 in. Its worst-case outer boundary is LMC width plus the positional tolerance available at LMC: 0.383 + 0.046 = 0.429 in.\"\n}"
+  }
+}

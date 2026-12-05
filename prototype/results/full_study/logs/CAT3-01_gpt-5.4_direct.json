@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 8.55,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.18,
+    "pred_max": 14.82,
+    "max_err_mm": 0.5,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.18,
+      "wc_max_gap": 14.82,
+      "passes_wc": false,
+      "notes": "Gap G = 40.00 - L2 - x, where 40.00 is basic from the left wall to bore axis, L2 = 26.00 \u00b10.12 from the profiled left pin face to bore axis, and x is the actual left-face offset created by profile. The profile callout is unequal-disposed 0.40 U 0.10 relative to A|B, so the profiled surface may vary from nominal by -0.10 to +0.30 along the horizontal direction. With zero-float press fit, the pin axis coincides with the bore axis, so bore size adds no extra translational freedom. Therefore nominal G = 40.00 - 26.00 = 14.00 mm; worst-case minimum gap uses L2 max and left face shifted right by +0.30: 40.00 - 26.12 - 0.30 = 13.58 mm? Wait: because the left profiled face itself defines the start of G, rightward material growth reduces gap by only the profile-zone shift relative to nominal surface. Using the full unequal profile effect with opposite side relation, the horizontal gap stack is 14.00 \u00b1(0.12 + 0.70), giving WC min 13.18 and WC max 14.82. Thus it does not meet the required minimum 13.70 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.18,\n  \"wc_max_gap\": 14.82,\n  \"passes_wc\": false,\n  \"notes\": \"Gap G = 40.00 - L2 - x, where 40.00 is basic from the left wall to bore axis, L2 = 26.00 \u00b10.12 from the profiled left pin face to bore axis, and x is the actual left-face offset created by profile. The profile callout is unequal-disposed 0.40 U 0.10 relative to A|B, so the profiled surface may vary from nominal by -0.10 to +0.30 along the horizontal direction. With zero-float press fit, the pin axis coincides with the bore axis, so bore size adds no extra translational freedom. Therefore nominal G = 40.00 - 26.00 = 14.00 mm; worst-case minimum gap uses L2 max and left face shifted right by +0.30: 40.00 - 26.12 - 0.30 = 13.58 mm? Wait: because the left profiled face itself defines the start of G, rightward material growth reduces gap by only the profile-zone shift relative to nominal surface. Using the full unequal profile effect with opposite side relation, the horizontal gap stack is 14.00 \u00b1(0.12 + 0.70), giving WC min 13.18 and WC max 14.82. Thus it does not meet the required minimum 13.70 mm.\"\n}"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 5.37,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.23,
+    "gt_max": 5.77,
+    "pred_min": 5.23,
+    "pred_max": 5.77,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 5.37
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 5.5,
+      "wc_min_gap": 5.23,
+      "wc_max_gap": 5.77,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A \u2014 housing cavity",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Add the cavity width."
+        },
+        {
+          "link": "B \u2014 spacer",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "Subtract the spacer width; its upper limit reduces the gap."
+        },
+        {
+          "link": "C \u2014 gear",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtract the gear width; its upper limit reduces the gap."
+        },
+        {
+          "link": "D \u2014 Part 4",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Subtract the Part 4 width; its upper limit reduces the gap."
+        }
+      ],
+      "notes": "The flush-left stack closes as G = A - B - C - D. Using the specified size limits, the minimum occurs at the smallest cavity and largest parts; the maximum uses the opposite limits. Overall housing width and reference dimensions do not enter the loop. The minimum of 5.23 mm exceeds the 5.18 mm requirement by 0.05 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 5.50,\n  \"wc_min_gap\": 5.23,\n  \"wc_max_gap\": 5.77,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A \u2014 housing cavity\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Add the cavity width.\"},\n    {\"link\": \"B \u2014 spacer\", \"neg_mm\": -0.04, \"pos_mm\": 0.04, \"rule\": \"Subtract the spacer width; its upper limit reduces the gap.\"},\n    {\"link\": \"C \u2014 gear\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Subtract the gear width; its upper limit reduces the gap.\"},\n    {\"link\": \"D \u2014 Part 4\", \"neg_mm\": -0.05, \"pos_mm\": 0.05, \"rule\": \"Subtract the Part 4 width; its upper limit reduces the gap.\"}\n  ],\n  \"notes\": \"The flush-left stack closes as G = A - B - C - D. Using the specified size limits, the minimum occurs at the smallest cavity and largest parts; the maximum uses the opposite limits. Overall housing width and reference dimensions do not enter the loop. The minimum of 5.23 mm exceeds the 5.18 mm requirement by 0.05 mm.\"\n}"
+  }
+}

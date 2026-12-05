@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-21",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 48.66,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.3,
+    "gt_max": 8.84,
+    "pred_min": 7.3,
+    "pred_max": 8.84,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 48.66
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-21. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.3,
+      "wc_max_gap": 8.84,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1: wall S1 inner face to hole axis, basic 52.00, profile 0.30 U 0.08 |A|B(M)|",
+          "neg_mm": 0.08,
+          "pos_mm": 0.22,
+          "rule": "Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2). 0.08 is toward added material, which moves the wall toward the tower and reduces G. The remaining 0.22 is toward removed material and increases G."
+        },
+        {
+          "link": "Part 1: datum B shift, hole \u00d811.00\u00b10.05 at MMB",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "MMB equals the virtual condition 10.95 - 0.04 = 10.91. Maximum shift is (LMC 11.05 - 10.91)/2 = 0.07 radial."
+        },
+        {
+          "link": "Part 2 pin \u00d810.78\u00b10.03 floating in Part 1 hole \u00d811.00\u00b10.05",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Radial clearance float = (hole LMC 11.05 - pin LMC 10.75)/2 = 0.15."
+        },
+        {
+          "link": "Part 2: pin axis to stop shoulder 19.00\u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct \u00b1 dimension."
+        },
+        {
+          "link": "Part 3: tower width 25.00\u00b10.10, measured at top",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Local size bounds the width at the top. The \u22a50.08 to F on the left face is a refinement within size and is not added."
+        },
+        {
+          "link": "Part 2: pad parallelism 0.05 to C, tilting the 75 mm tower",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Tower base F seats on the pad, so the pad slope is magnified at the tower top: 0.05 \u00d7 75/25 = 0.15. The right face (datum G) is perfect per Note 6 and pivots on the shoulder (\u22640.50 high)."
+        }
+      ],
+      "notes": "Loop: G = 52.00 (wall to hole axis) - 19.00 (pin axis to shoulder) - 25.00 (tower width) = 8.00 nominal. Worst-case minimum = 8.00 - (0.08 + 0.07 + 0.15 + 0.15 + 0.10 + 0.15) = 7.30. Worst-case maximum = 8.00 + (0.22 + 0.07 + 0.15 + 0.15 + 0.10 + 0.15) = 8.84. The B(M) reference allows a 0.07 datum shift, and the pin/hole clearance adds 0.15 of float. The parallelism of the pad tilts the 75 mm tower, adding \u00b10.15 at the gap. The hole \u22a5\u00d80.04(M) to A is absorbed in the MMB virtual condition. The pin and the tower right face have no orientation control, so they are taken as perfect per Note 6. All callouts are legal and closing the loop does not produce interference. The 7.30 worst-case minimum is below the required G \u2265 7.45, so the design fails worst case by 0.15 mm (the tilt term). Without the tilt term the minimum would be exactly 7.45."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.30,\n  \"wc_max_gap\": 8.84,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1: wall S1 inner face to hole axis, basic 52.00, profile 0.30 U 0.08 |A|B(M)|\", \"neg_mm\": 0.08, \"pos_mm\": 0.22, \"rule\": \"Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2). 0.08 is toward added material, which moves the wall toward the tower and reduces G. The remaining 0.22 is toward removed material and increases G.\"},\n    {\"link\": \"Part 1: datum B shift, hole \u00d811.00\u00b10.05 at MMB\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"MMB equals the virtual condition 10.95 - 0.04 = 10.91. Maximum shift is (LMC 11.05 - 10.91)/2 = 0.07 radial.\"},\n    {\"link\": \"Part 2 pin \u00d810.78\u00b10.03 floating in Part 1 hole \u00d811.00\u00b10.05\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Radial clearance float = (hole LMC 11.05 - pin LMC 10.75)/2 = 0.15.\"},\n    {\"link\": \"Part 2: pin axis to stop shoulder 19.00\u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Direct \u00b1 dimension.\"},\n    {\"link\": \"Part 3: tower width 25.00\u00b10.10, measured at top\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Local size bounds the width at the top. The \u22a50.08 to F on the left face is a refinement within size and is not added.\"},\n    {\"link\": \"Part 2: pad parallelism 0.05 to C, tilting the 75 mm tower\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Tower base F seats on the pad, so the pad slope is magnified at the tower top: 0.05 \u00d7 75/25 = 0.15. The right face (datum G) is perfect per Note 6 and pivots on the shoulder (\u22640.50 high).\"}\n  ],\n  \"notes\": \"Loop: G = 52.00 (wall to hole axis) - 19.00 (pin axis to shoulder) - 25.00 (tower width) = 8.00 nominal. Worst-case minimum = 8.00 - (0.08 + 0.07 + 0.15 + 0.15 + 0.10 + 0.15) = 7.30. Worst-case maximum = 8.00 + (0.22 + 0.07 + 0.15 + 0.15 + 0.10 + 0.15) = 8.84. The B(M) reference allows a 0.07 datum shift, and the pin/hole clearance adds 0.15 of float. The parallelism of the pad tilts the 75 mm tower, adding \u00b10.15 at the gap. The hole \u22a5\u00d80.04(M) to A is absorbed in the MMB virtual condition. The pin and the tower right face have no orientation control, so they are taken as perfect per Note 6. All callouts are legal and closing the loop does not produce interference. The 7.30 worst-case minimum is below the required G \u2265 7.45, so the design fails worst case by 0.15 mm (the tilt term). Without the tilt term the minimum would be exactly 7.45.\"\n}\n```"
+  }
+}

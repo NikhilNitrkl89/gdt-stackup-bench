@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 50.44,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "notes": "Per ASME Y14.5-2018: Nominal gap G = 50.00 - 32.00 = 18.00 mm. The housing wall unequal profile 0.36 (U) 0.28 relative to A|B allows 0.28 mm outward (adding material, reducing G) and 0.36 - 0.28 = 0.08 mm inward (removing material, increasing G). Bore position \u00d80.16 RFS relative to A|B with zero-float press-fit pin contributes \u00b10.08 mm horizontally (no bonus tolerance). Part 2 length L2 = 32.00 \u00b10.10 mm contributes \u00b10.10 mm. Thus WC min G = 18.00 - 0.28 - 0.08 - 0.10 = 17.54 mm (>= 17.50 mm, PASS) and WC max G = 18.00 + 0.08 + 0.08 + 0.10 = 18.26 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"notes\": \"Per ASME Y14.5-2018: Nominal gap G = 50.00 - 32.00 = 18.00 mm. The housing wall unequal profile 0.36 (U) 0.28 relative to A|B allows 0.28 mm outward (adding material, reducing G) and 0.36 - 0.28 = 0.08 mm inward (removing material, increasing G). Bore position \u00d80.16 RFS relative to A|B with zero-float press-fit pin contributes \u00b10.08 mm horizontally (no bonus tolerance). Part 2 length L2 = 32.00 \u00b10.10 mm contributes \u00b10.10 mm. Thus WC min G = 18.00 - 0.28 - 0.08 - 0.10 = 17.54 mm (>= 17.50 mm, PASS) and WC max G = 18.00 + 0.08 + 0.08 + 0.10 = 18.26 mm.\"\n}"
+  }
+}

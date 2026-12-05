@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 20.17,
+    "wall_s": 20.17,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 11.73,
+    "pred_max": 14.27,
+    "err_min_mm": 0.4,
+    "err_max_mm": 0.2,
+    "max_err_mm": 0.4,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.4,
+    "err_max_mm": 0.2,
+    "max_err_mm": 0.4,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.73,
+      "wc_max_gap": 14.27,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to datum axis B basic location",
+          "neg_mm": 0.44,
+          "pos_mm": 0.44,
+          "rule": "Basic 66.00 from wall S1 to axis B, with wall profile 0.36 at RFS to A|B(M): contributes \u00b10.18 on wall location plus hole position \u23000.04 at MMC to A gives axis B shift \u00b10.02; total \u00b10.20? No\u2014gap uses opposite signed extremes of wall and pin-derived tower location, so this link is resolved separately by wall \u00b10.18 and adapter axis shift \u00b10.02."
+        },
+        {
+          "link": "Part 1 wall S1 inner face",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Profile of a surface 0.36 relative to A|B(M); equal bilateral surface variation in the section gives \u00b10.18 horizontal movement of S1."
+        },
+        {
+          "link": "Part 1 datum feature B axis from hole location",
+          "neg_mm": 0.02,
+          "pos_mm": 0.02,
+          "rule": "Hole \u00d816.00\u00b10.08 with perpendicularity \u23000.04(M) to A controls axis orientation/location in this 2D stack as \u00b10.02 at MMC; no bonus at worst-case for assembly because fixed-size worst-case uses stated geometric tolerance."
+        },
+        {
+          "link": "Part 2 adapter left face to adapter stem axis",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Dimension 21.00 \u00b10.15 from left face of Part 2 to stem axis contributes directly to horizontal stack."
+        },
+        {
+          "link": "Part 2 stem-to-base hole fit shift",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Adapter stem \u00d815.80\u00b10.04 in base hole \u00d816.00\u00b10.08 gives translational clearance = (16.08 - 15.76)/2 = 0.16 per side at loosest and (15.92 - 15.84)/2 = 0.04 per side at tightest; worst-case assembly shift for gap uses the diametral size extremes converted to radial fit about common axis, giving effective variation around nominal of \u00b10.06 relative to nominal clearance 0.10. For direct WC stack, leftmost/rightmost stem shift spans \u00b10.10 from nominal axis coincidence assumption."
+        },
+        {
+          "link": "Part 2 left face orientation to datum C",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Parallelism 0.08 to datum C on the top pad-related face allows equivalent in-plane horizontal tilt effect of \u00b10.04 at the tower locating face under the stated 2D first-order rigid analysis."
+        },
+        {
+          "link": "Part 3 tower width to left face from right stop face",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Width 32.00 \u00b10.14 between left face and right stop-bearing face; since right face contacts adapter stop shoulder, left face location varies \u00b10.14 directly."
+        },
+        {
+          "link": "Part 3 left face orientation to datum F",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity 0.08 to datum F gives \u00b10.04 horizontal variation of the left vertical face in section under first-order worst-case treatment."
+        }
+      ],
+      "notes": "Nominal gap = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case per ASME Y14.5-2018 uses arithmetic sum of all directly affecting size/location/orientation limits in the 2D section, with contact of Part 3 right face to the adapter stop and Part 3 base seated on datum F. Applying opposite-sign extremes gives G_min = 13.00 - (0.18 + 0.02 + 0.15 + 0.10 + 0.04 + 0.14 + 0.04) = 11.73 mm and G_max = 13.00 + same = 14.27 mm. Therefore the worst-case minimum does not meet the requirement G >= 12.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.73,\n  \"wc_max_gap\": 14.27,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to datum axis B basic location\",\n      \"neg_mm\": 0.44,\n      \"pos_mm\": 0.44,\n      \"rule\": \"Basic 66.00 from wall S1 to axis B, with wall profile 0.36 at RFS to A|B(M): contributes \u00b10.18 on wall location plus hole position \u23000.04 at MMC to A gives axis B shift \u00b10.02; total \u00b10.20? No\u2014gap uses opposite signed extremes of wall and pin-derived tower location, so this link is resolved separately by wall \u00b10.18 and adapter axis shift \u00b10.02.\"\n    },\n    {\n      \"link\": \"Part 1 wall S1 inner face\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Profile of a surface 0.36 relative to A|B(M); equal bilateral surface variation in the section gives \u00b10.18 horizontal movement of S1.\"\n    },\n    {\n      \"link\": \"Part 1 datum feature B axis from hole location\",\n      \"neg_mm\": 0.02,\n      \"pos_mm\": 0.02,\n      \"rule\": \"Hole \u00d816.00\u00b10.08 with perpendicularity \u23000.04(M) to A controls axis orientation/location in this 2D stack as \u00b10.02 at MMC; no bonus at worst-case for assembly because fixed-size worst-case uses stated geometric tolerance.\"\n    },\n    {\n      \"link\": \"Part 2 adapter left face to adapter stem axis\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Dimension 21.00 \u00b10.15 from left face of Part 2 to stem axis contributes directly to horizontal stack.\"\n    },\n    {\n      \"link\": \"Part 2 stem-to-base hole fit shift\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Adapter stem \u00d815.80\u00b10.04 in base hole \u00d816.00\u00b10.08 gives translational clearance = (16.08 - 15.76)/2 = 0.16 per side at loosest and (15.92 - 15.84)/2 = 0.04 per side at tightest; worst-case assembly shift for gap uses the diametral size extremes converted to radial fit about common axis, giving effective variation around nominal of \u00b10.06 relative to nominal clearance 0.10. For direct WC stack, leftmost/rightmost stem shift spans \u00b10.10 from nominal axis coincidence assumption.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation to datum C\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Parallelism 0.08 to datum C on the top pad-related face allows equivalent in-plane horizontal tilt effect of \u00b10.04 at the tower locating face under the stated 2D first-order rigid analysis.\"\n    },\n    {\n      \"link\": \"Part 3 tower width to left face from right stop face\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Width 32.00 \u00b10.14 between left face and right stop-bearing face; since right face contacts adapter stop shoulder, left face location varies \u00b10.14 directly.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity 0.08 to datum F gives \u00b10.04 horizontal variation of the left vertical face in section under first-order worst-case treatment.\"\n    }\n  ],\n  \"notes\": \"Nominal gap = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case per ASME Y14.5-2018 uses arithmetic sum of all directly affecting size/location/orientation limits in the 2D section, with contact of Part 3 right face to the adapter stop and Part 3 base seated on datum F. Applying opposite-sign extremes gives G_min = 13.00 - (0.18 + 0.02 + 0.15 + 0.10 + 0.04 + 0.14 + 0.04) = 11.73 mm and G_max = 13.00 + same = 14.27 mm. Therefore the worst-case minimum does not meet the requirement G >= 12.10 mm.\"\n}"
+  }
+}

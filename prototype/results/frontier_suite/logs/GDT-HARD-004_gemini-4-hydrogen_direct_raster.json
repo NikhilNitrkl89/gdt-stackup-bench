@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 132.97,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.36 U 0.08 | A | B(M))",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile: 0.08 mm adds material toward Part 3 (-gap), 0.28 mm removes material (+gap)"
+        },
+        {
+          "link": "Part 1 Datum B (M) Datum Shift (Hole 16.00 +/-0.08, Perp 0.04(M) | A)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "MMB = MMC (15.92) - Perp (0.04) = 15.88 mm; max shift at LMC (16.08) = +/-(16.08 - 15.88)/2 = +/-0.10 mm"
+        },
+        {
+          "link": "Part 1 Hole to Part 2 Pin Radial Clearance (Pin 15.80 +/-0.04)",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Max clearance at Hole LMC (16.08) and Pin LMC (15.76) = +/-(16.08 - 15.76)/2 = +/-0.16 mm"
+        },
+        {
+          "link": "Part 2 Stop Shoulder Location (21.00 +/-0.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral linear tolerance on pin axis to stop shoulder"
+        },
+        {
+          "link": "Part 2 Pad Parallelism (// 0.08 | C over PAD W = 32.00 projected to H = 96.00)",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Angular tilt projection: (0.08 / 32.00) * 96.00 = +/-0.24 mm at tower tip"
+        },
+        {
+          "link": "Part 3 Tower Width (24.00 +/-0.14)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Rule #1 (Envelope Principle) bounds max material envelope to 24.14 mm and min local size to 23.86 mm"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (Perp 0.08 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1: orientation refinement on a feature of size cannot exceed the 24.00 +/-0.14 limits of size"
+        }
+      ],
+      "notes": "Nominal Gap G = 58.00 - (21.00 + 24.00) = 13.00 mm. Under ASME Y14.5-2018: (1) Wall S1 profile 0.36 (U) 0.08 allocates 0.08 mm adding material (-gap) and 0.28 mm removing material (+gap); (2) Datum B MMB is 15.92 - 0.04 = 15.88 mm, giving +/-0.10 mm datum shift at Hole LMC (16.08 mm) which stacks in the same direction as the +/-0.16 mm pin-hole clearance at LMC/LMC; (3) Part 2 pad parallelism 0.08 over 32.00 mm projects to +/-0.24 mm at H = 96.00 mm; (4) Part 3 left face perpendicularity 0.08 | F is bounded by Rule #1 within 24.00 +/-0.14 (0 mm extra stack). WC Min Gap = 12.13 mm >= 12.10 mm (passes)."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.36 U 0.08 | A | B(M))\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Unequally disposed profile: 0.08 mm adds material toward Part 3 (-gap), 0.28 mm removes material (+gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (M) Datum Shift (Hole 16.00 +/-0.08, Perp 0.04(M) | A)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"MMB = MMC (15.92) - Perp (0.04) = 15.88 mm; max shift at LMC (16.08) = +/-(16.08 - 15.88)/2 = +/-0.10 mm\"\n    },\n    {\n      \"link\": \"Part 1 Hole to Part 2 Pin Radial Clearance (Pin 15.80 +/-0.04)\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Max clearance at Hole LMC (16.08) and Pin LMC (15.76) = +/-(16.08 - 15.76)/2 = +/-0.16 mm\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Location (21.00 +/-0.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Bilateral linear tolerance on pin axis to stop shoulder\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism (// 0.08 | C over PAD W = 32.00 projected to H = 96.00)\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Angular tilt projection: (0.08 / 32.00) * 96.00 = +/-0.24 mm at tower tip\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (24.00 +/-0.14)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Rule #1 (Envelope Principle) bounds max material envelope to 24.14 mm and min local size to 23.86 mm\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (Perp 0.08 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1: orientation refinement on a feature of size cannot exceed the 24.00 +/-0.14 limits of size\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 58.00 - (21.00 + 24.00) = 13.00 mm. Under ASME Y14.5-2018: (1) Wall S1 profile 0.36 (U) 0.08 allocates 0.08 mm adding material (-gap) and 0.28 mm removing material (+gap); (2) Datum B MMB is 15.92 - 0.04 = 15.88 mm, giving +/-0.10 mm datum shift at Hole LMC (16.08 mm) which stacks in the same direction as the +/-0.16 mm pin-hole clearance at LMC/LMC; (3) Part 2 pad parallelism 0.08 over 32.00 mm projects to +/-0.24 mm at H = 96.00 mm; (4) Part 3 left face perpendicularity 0.08 | F is bounded by Rule #1 within 24.00 +/-0.14 (0 mm extra stack). WC Min Gap = 12.13 mm >= 12.10 mm (passes).\"\n}"
+  }
+}

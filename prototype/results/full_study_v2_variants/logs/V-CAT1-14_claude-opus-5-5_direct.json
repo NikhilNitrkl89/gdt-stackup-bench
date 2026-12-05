@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-14",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.67,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.71,
+    "gt_max": 9.29,
+    "pred_min": 8.71,
+    "pred_max": 9.29,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.67
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-14. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.0,
+      "wc_min_gap": 8.71,
+      "wc_max_gap": 9.29,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "A: Housing cavity 82.50 (+)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Increasing link; a larger cavity increases G. Bilateral \u00b10.10 added arithmetically."
+        },
+        {
+          "link": "B: Spacer 23.00 (-)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Decreasing link; a larger spacer decreases G. Bilateral \u00b10.08 added arithmetically."
+        },
+        {
+          "link": "C: Gear 33.00 (-)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Decreasing link; a larger gear decreases G. Bilateral \u00b10.08 added arithmetically."
+        },
+        {
+          "link": "D: Part 4 17.50 (-)",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Decreasing link; a larger Part 4 decreases G. Bilateral \u00b10.03 added arithmetically."
+        }
+      ],
+      "notes": "The loop is G = A - B - C - D = 82.50 - 23.00 - 33.00 - 17.50 = 9.00, which matches the 9.00 REF on the drawing. Per Note 2, parts 2-4 stack flush against the left wall. The worst-case total is 0.10 + 0.08 + 0.08 + 0.03 = \u00b10.29, so G ranges from 8.71 to 9.29. The OVERALL 102.50 \u00b10.50 and housing height 42.0 are not in the loop and are excluded. Parts are rigid and perfect in form per the analysis basis, and there is no interference since G stays positive. The worst-case minimum of 8.71 is below the 8.73 spec in Note 3, so the requirement FAILS by 0.02 mm. The drawing is still complete and valid."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 9.00,\n  \"wc_min_gap\": 8.71,\n  \"wc_max_gap\": 9.29,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"A: Housing cavity 82.50 (+)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Increasing link; a larger cavity increases G. Bilateral \u00b10.10 added arithmetically.\"},\n    {\"link\": \"B: Spacer 23.00 (-)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Decreasing link; a larger spacer decreases G. Bilateral \u00b10.08 added arithmetically.\"},\n    {\"link\": \"C: Gear 33.00 (-)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Decreasing link; a larger gear decreases G. Bilateral \u00b10.08 added arithmetically.\"},\n    {\"link\": \"D: Part 4 17.50 (-)\", \"neg_mm\": 0.03, \"pos_mm\": 0.03, \"rule\": \"Decreasing link; a larger Part 4 decreases G. Bilateral \u00b10.03 added arithmetically.\"}\n  ],\n  \"notes\": \"The loop is G = A - B - C - D = 82.50 - 23.00 - 33.00 - 17.50 = 9.00, which matches the 9.00 REF on the drawing. Per Note 2, parts 2-4 stack flush against the left wall. The worst-case total is 0.10 + 0.08 + 0.08 + 0.03 = \u00b10.29, so G ranges from 8.71 to 9.29. The OVERALL 102.50 \u00b10.50 and housing height 42.0 are not in the loop and are excluded. Parts are rigid and perfect in form per the analysis basis, and there is no interference since G stays positive. The worst-case minimum of 8.71 is below the 8.73 spec in Note 3, so the requirement FAILS by 0.02 mm. The drawing is still complete and valid.\"\n}"
+  }
+}

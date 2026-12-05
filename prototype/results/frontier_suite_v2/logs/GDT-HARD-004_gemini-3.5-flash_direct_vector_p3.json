@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 31.43,
+    "wall_s": 31.43,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.39,
+    "pred_max": 13.81,
+    "err_min_mm": 0.26,
+    "err_max_mm": 0.26,
+    "max_err_mm": 0.26,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.26,
+    "err_max_mm": 0.26,
+    "max_err_mm": 0.26,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.39,
+      "wc_max_gap": 13.81,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.36 \u24ca 0.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Profile zone of 0.36 mm with 0.08 mm outside material (reducing gap) and 0.28 mm inside material (increasing gap)"
+        },
+        {
+          "link": "Part 1 Hole to Part 2 Pin Radial Float",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Max radial shift = (Hole_LMC - Pin_LMC) / 2 = (16.08 - 15.76) / 2 = 0.16 mm"
+        },
+        {
+          "link": "Part 2 Stop Shoulder Location (21.00 \u00b10.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral tolerance \u00b10.15 mm on shoulder location relative to pin axis"
+        },
+        {
+          "link": "Part 3 Tower Width (32.00 \u00b10.14)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Bilateral tolerance \u00b10.14 mm on Part 3 width"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (0.08 to F)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity variation of 0.08 mm at tip relative to Datum F"
+        }
+      ],
+      "notes": "Nominal Gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case minimum gap G_min = 13.00 - 0.61 = 12.39 mm, which satisfies the functional requirement G \u2265 12.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.39,\n  \"wc_max_gap\": 13.81,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.36 \u24ca 0.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Profile zone of 0.36 mm with 0.08 mm outside material (reducing gap) and 0.28 mm inside material (increasing gap)\"\n    },\n    {\n      \"link\": \"Part 1 Hole to Part 2 Pin Radial Float\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Max radial shift = (Hole_LMC - Pin_LMC) / 2 = (16.08 - 15.76) / 2 = 0.16 mm\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Location (21.00 \u00b10.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Bilateral tolerance \u00b10.15 mm on shoulder location relative to pin axis\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (32.00 \u00b10.14)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Bilateral tolerance \u00b10.14 mm on Part 3 width\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (0.08 to F)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity variation of 0.08 mm at tip relative to Datum F\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case minimum gap G_min = 13.00 - 0.61 = 12.39 mm, which satisfies the functional requirement G \u2265 12.10 mm.\"\n}"
+  }
+}

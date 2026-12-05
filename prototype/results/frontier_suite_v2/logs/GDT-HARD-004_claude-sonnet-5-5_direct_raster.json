@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 46.77,
+    "wall_s": 46.77,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.29,
+    "pred_max": 13.91,
+    "err_min_mm": 0.16,
+    "err_max_mm": 0.16,
+    "max_err_mm": 0.16,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.16,
+    "err_max_mm": 0.16,
+    "max_err_mm": 0.16,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.29,
+      "wc_max_gap": 13.91,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1: Wall S1 profile 0.36 \u24ca 0.08 to A|B(M)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile: 0.08 of the zone lies outside material (toward the gap) and 0.28 inside material (away from the gap)."
+        },
+        {
+          "link": "Part 1: datum B (\u00d816.00 \u00b10.08 hole) shift at MMB, with 66.00 basic",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The datum simulator is the MMVC of 15.92 \u2212 0.04 = 15.88. The hole at LMC (16.08) can shift (16.08 \u2212 15.88)/2 = \u00b10.10. The 66.00 is basic and adds no tolerance."
+        },
+        {
+          "link": "Part 1 hole to Part 2 pin float (\u00d815.80 \u00b10.04 in \u00d816.08 max)",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Radial clearance at worst-case sizes: (16.08 \u2212 15.76)/2 = \u00b10.16."
+        },
+        {
+          "link": "Part 2: pin axis to stop shoulder 21.00 \u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance applied directly. The shoulder is the locating face for Part 3's right side."
+        },
+        {
+          "link": "Part 3: width 32.00 \u00b10.14",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Plus/minus size tolerance applied directly. The left face is located from the right face, which bears on the shoulder."
+        },
+        {
+          "link": "Part 3: left face perpendicularity 0.08 to F, at the tip",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The orientation zone is a 0.08 wide band, so the tip can lean up to 0.08 either way relative to the base."
+        }
+      ],
+      "notes": "Gap G = 66.00 (basic, wall to hole axis) \u2212 21.00 (pin axis to shoulder) \u2212 32.00 (tower width) = 13.00 nominal, which matches the reference dimension (13.00). Worst-case tolerances sum linearly: \u22120.71 / +0.91, giving a gap of 12.29 to 13.91 mm. The \u24ca value is read as the portion of the zone outside material; the datum B shift is taken at MMVC (15.88). The worst-case minimum of 12.29 meets the functional requirement G \u2265 12.10, a margin of 0.19 mm. Excluded from the stack: pad width 32.00 \u00b10.10 (Part 3 locates off the shoulder, not the pad end), overall L, base thickness, shoulder height, the 96.00 height, and the Part 2 parallelism to C (out-of-plane and tilt effects are excluded per Note 6)."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.29,\n  \"wc_max_gap\": 13.91,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Part 1: Wall S1 profile 0.36 \u24ca 0.08 to A|B(M)\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Unequally disposed profile: 0.08 of the zone lies outside material (toward the gap) and 0.28 inside material (away from the gap).\"},\n    {\"link\": \"Part 1: datum B (\u00d816.00 \u00b10.08 hole) shift at MMB, with 66.00 basic\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The datum simulator is the MMVC of 15.92 \u2212 0.04 = 15.88. The hole at LMC (16.08) can shift (16.08 \u2212 15.88)/2 = \u00b10.10. The 66.00 is basic and adds no tolerance.\"},\n    {\"link\": \"Part 1 hole to Part 2 pin float (\u00d815.80 \u00b10.04 in \u00d816.08 max)\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Radial clearance at worst-case sizes: (16.08 \u2212 15.76)/2 = \u00b10.16.\"},\n    {\"link\": \"Part 2: pin axis to stop shoulder 21.00 \u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance applied directly. The shoulder is the locating face for Part 3's right side.\"},\n    {\"link\": \"Part 3: width 32.00 \u00b10.14\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Plus/minus size tolerance applied directly. The left face is located from the right face, which bears on the shoulder.\"},\n    {\"link\": \"Part 3: left face perpendicularity 0.08 to F, at the tip\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The orientation zone is a 0.08 wide band, so the tip can lean up to 0.08 either way relative to the base.\"}\n  ],\n  \"notes\": \"Gap G = 66.00 (basic, wall to hole axis) \u2212 21.00 (pin axis to shoulder) \u2212 32.00 (tower width) = 13.00 nominal, which matches the reference dimension (13.00). Worst-case tolerances sum linearly: \u22120.71 / +0.91, giving a gap of 12.29 to 13.91 mm. The \u24ca value is read as the portion of the zone outside material; the datum B shift is taken at MMVC (15.88). The worst-case minimum of 12.29 meets the functional requirement G \u2265 12.10, a margin of 0.19 mm. Excluded from the stack: pad width 32.00 \u00b10.10 (Part 3 locates off the shoulder, not the pad end), overall L, base thickness, shoulder height, the 96.00 height, and the Part 2 parallelism to C (out-of-plane and tilt effects are excluded per Note 6).\"\n}\n```"
+  }
+}

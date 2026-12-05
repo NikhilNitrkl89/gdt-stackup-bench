@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 11.56,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.6,
+    "gt_max": 6.4,
+    "pred_min": 5.6,
+    "pred_max": 6.4,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.6,
+      "wc_max_gap": 6.4,
+      "passes_wc": false,
+      "notes": "For the flush 1D stack, G = A \u2212 B \u2212 C \u2212 D. The minimum uses the smallest cavity and largest parts; the maximum uses the opposite size limits. The overall and reference dimensions do not enter the stack. The minimum is 0.05 mm below the requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.00,\n  \"wc_min_gap\": 5.60,\n  \"wc_max_gap\": 6.40,\n  \"passes_wc\": false,\n  \"notes\": \"For the flush 1D stack, G = A \u2212 B \u2212 C \u2212 D. The minimum uses the smallest cavity and largest parts; the maximum uses the opposite size limits. The overall and reference dimensions do not enter the stack. The minimum is 0.05 mm below the requirement.\"\n}"
+  }
+}

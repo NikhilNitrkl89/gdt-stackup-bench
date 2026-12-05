@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.05,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.39,
+    "pred_max": 0.865,
+    "max_err_mm": 0.19,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.39,
+      "wc_max_gap": 0.865,
+      "passes_wc": true,
+      "notes": "For the \u00d8.625 \u00b1.020 counterbore, limits are \u00d8.605 to \u00d8.645. As an internal feature, MMC is the smallest size (\u00d8.605) and LMC is the largest size (\u00d8.645). With a positional tolerance of \u00d8.025 at MMC, the worst-case minimum inner boundary (virtual condition) is 0.605 - 0.025 = 0.390. The worst-case maximum outer boundary at LMC (resultant condition) is 0.645 + 0.220 = 0.865, where 0.220 is the total size variation from MMC to LMC. Nominal gap is 0.625."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.39,\n  \"wc_max_gap\": 0.865,\n  \"passes_wc\": true,\n  \"notes\": \"For the \u00d8.625 \u00b1.020 counterbore, limits are \u00d8.605 to \u00d8.645. As an internal feature, MMC is the smallest size (\u00d8.605) and LMC is the largest size (\u00d8.645). With a positional tolerance of \u00d8.025 at MMC, the worst-case minimum inner boundary (virtual condition) is 0.605 - 0.025 = 0.390. The worst-case maximum outer boundary at LMC (resultant condition) is 0.645 + 0.220 = 0.865, where 0.220 is the total size variation from MMC to LMC. Nominal gap is 0.625.\"\n}"
+  }
+}

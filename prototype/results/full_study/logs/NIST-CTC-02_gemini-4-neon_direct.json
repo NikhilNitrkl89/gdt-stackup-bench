@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 23.61,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "For the 2X \u00d852 \u00b10.15 mm internal bore with position \u00d81 at LMC relative to A|B|C: MMC = 51.85 mm, LMC = 52.15 mm, and size tolerance (max bonus) = 0.30 mm. Per ASME Y14.5-2018, the Outer Boundary (LMC Virtual Condition) is LMC + geometric tolerance = 52.15 + 1.0 = 53.15 mm. The Worst-Case Minimum Inner Boundary (Resultant Condition at MMC) is MMC - (geometric tolerance + bonus) = 51.85 - (1.0 + 0.30) = 50.55 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"For the 2X \u00d852 \u00b10.15 mm internal bore with position \u00d81 at LMC relative to A|B|C: MMC = 51.85 mm, LMC = 52.15 mm, and size tolerance (max bonus) = 0.30 mm. Per ASME Y14.5-2018, the Outer Boundary (LMC Virtual Condition) is LMC + geometric tolerance = 52.15 + 1.0 = 53.15 mm. The Worst-Case Minimum Inner Boundary (Resultant Condition at MMC) is MMC - (geometric tolerance + bonus) = 51.85 - (1.0 + 0.30) = 50.55 mm.\"\n}"
+  }
+}

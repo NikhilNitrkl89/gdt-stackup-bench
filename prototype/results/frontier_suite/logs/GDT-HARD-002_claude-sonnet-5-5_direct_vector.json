@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 57.84,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.11,
+    "pred_max": 13.09,
+    "err_min_mm": 0.07,
+    "err_max_mm": 0.07,
+    "max_err_mm": 0.07,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.07,
+    "err_max_mm": 0.07,
+    "max_err_mm": 0.07,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.11,
+      "wc_max_gap": 13.09,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 profile 0.50 \u24ca 0.15 to A|B(M), located by basic 52.00 to bore axis (unequal zone: 0.15 outside material toward gap, 0.35 into material)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Basic dimension: no size tolerance, only the profile zone. The U modifier splits the 0.50 zone unequally."
+        },
+        {
+          "link": "Datum B bore \u00d814.00\u00b10.06 at MMC (13.94) to actual 14.06: datum shift of the wall zone",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Datum feature B referenced at MMC. Shift = (14.06 \u2212 13.94)/2 = \u00b10.06 radial."
+        },
+        {
+          "link": "Pin \u00d813.80\u00b10.04 in bore \u00d814.00\u00b10.06: radial float between pin axis and bore axis",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Worst-case fit clearance. (14.06 \u2212 13.76)/2 = \u00b10.15 radial."
+        },
+        {
+          "link": "Pin axis to Part 2 stop face 18.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct plus/minus size tolerance. The stop face is the datum G mating face."
+        },
+        {
+          "link": "Tower width 22.00 \u00b10.15 (stop face to tower left face)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Rule #1: size limits govern the form of the left face at every height."
+        },
+        {
+          "link": "Tower right face (Datum G) perpendicularity 0.10 to F, evaluated at the tip",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The 0.10 zone is two parallel planes \u22a5 to F. It is not amplified by height, so the tip can sit \u00b10.10 from the contact point."
+        },
+        {
+          "link": "Pad parallelism 0.05 to C over pad width W = 25.00, tower tilt amplified to H = 80",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case tilt of F on the pad = 0.05/25 rad. At H = 80 this gives 80 \u00d7 0.05/25 = \u00b10.16 mm."
+        }
+      ],
+      "notes": "Gap G = 52.00 (basic, wall S1 to bore axis B) \u2212 18.00 (pin axis to stop face) \u2212 22.00 (tower width) = 12.00 nominal. The stack is a worst-case arithmetic sum. Negative total = 0.15+0.06+0.15+0.12+0.15+0.10+0.16 = 0.89, so min gap = 11.11. Positive total = 0.35+0.06+0.15+0.12+0.15+0.10+0.16 = 1.09, so max gap = 13.09. Min gap 11.11 \u2265 11.10, so the requirement is met with 0.01 mm margin. The base L = 110.0\u00b10.5, base T = 22.0\u00b10.2, the 12.00 REF and the bore perpendicularity \u00d80.06 do not enter the stack: the first three are distractors or reference, and the bore perpendicularity is an out-of-plane orientation control. The stop face perpendicularity to C is stated in the note without a value, so it is not included."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.11,\n  \"wc_max_gap\": 13.09,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile 0.50 \u24ca 0.15 to A|B(M), located by basic 52.00 to bore axis (unequal zone: 0.15 outside material toward gap, 0.35 into material)\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Basic dimension: no size tolerance, only the profile zone. The U modifier splits the 0.50 zone unequally.\"},\n    {\"link\": \"Datum B bore \u00d814.00\u00b10.06 at MMC (13.94) to actual 14.06: datum shift of the wall zone\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"Datum feature B referenced at MMC. Shift = (14.06 \u2212 13.94)/2 = \u00b10.06 radial.\"},\n    {\"link\": \"Pin \u00d813.80\u00b10.04 in bore \u00d814.00\u00b10.06: radial float between pin axis and bore axis\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Worst-case fit clearance. (14.06 \u2212 13.76)/2 = \u00b10.15 radial.\"},\n    {\"link\": \"Pin axis to Part 2 stop face 18.00 \u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Direct plus/minus size tolerance. The stop face is the datum G mating face.\"},\n    {\"link\": \"Tower width 22.00 \u00b10.15 (stop face to tower left face)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Rule #1: size limits govern the form of the left face at every height.\"},\n    {\"link\": \"Tower right face (Datum G) perpendicularity 0.10 to F, evaluated at the tip\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The 0.10 zone is two parallel planes \u22a5 to F. It is not amplified by height, so the tip can sit \u00b10.10 from the contact point.\"},\n    {\"link\": \"Pad parallelism 0.05 to C over pad width W = 25.00, tower tilt amplified to H = 80\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Worst-case tilt of F on the pad = 0.05/25 rad. At H = 80 this gives 80 \u00d7 0.05/25 = \u00b10.16 mm.\"}\n  ],\n  \"notes\": \"Gap G = 52.00 (basic, wall S1 to bore axis B) \u2212 18.00 (pin axis to stop face) \u2212 22.00 (tower width) = 12.00 nominal. The stack is a worst-case arithmetic sum. Negative total = 0.15+0.06+0.15+0.12+0.15+0.10+0.16 = 0.89, so min gap = 11.11. Positive total = 0.35+0.06+0.15+0.12+0.15+0.10+0.16 = 1.09, so max gap = 13.09. Min gap 11.11 \u2265 11.10, so the requirement is met with 0.01 mm margin. The base L = 110.0\u00b10.5, base T = 22.0\u00b10.2, the 12.00 REF and the bore perpendicularity \u00d80.06 do not enter the stack: the first three are distractors or reference, and the bore perpendicularity is an out-of-plane orientation control. The stop face perpendicularity to C is stated in the note without a value, so it is not included.\"\n}\n```"
+  }
+}

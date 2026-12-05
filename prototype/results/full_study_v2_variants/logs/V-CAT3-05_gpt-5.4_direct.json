@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.77,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.455,
+    "gt_max": 14.265,
+    "pred_min": 13.51,
+    "pred_max": 14.49,
+    "max_err_mm": 0.225,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.77
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.51,
+      "wc_max_gap": 14.49,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Housing left wall to bore axis basic distance",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "46.50 is boxed basic; its variation comes only from the bore position tolerance relative to datums A|B."
+        },
+        {
+          "link": "Bore axis horizontal shift from true position",
+          "neg_mm": 0.25,
+          "pos_mm": 0.25,
+          "rule": "Position tolerance \u23000.25 to A|B gives a circular tolerance zone; in 2D worst-case stack, the axis may translate \u00b10.25 horizontally."
+        },
+        {
+          "link": "Pin left face to pin axis",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "L2 = 32.50 \u00b10.08 directly locates the pin left face from the press-fit pin axis."
+        },
+        {
+          "link": "Profile of pin left face",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "Unequally disposed profile 0.40 U 0.34 to A|B means the controlled surface may vary +0.34/-0.06 from true profile along its normal; for the left vertical face this is horizontal. Relative to nominal, this contributes -0.06 toward smaller gap and +0.34 toward larger gap."
+        }
+      ],
+      "notes": "Gap G = (left wall to bore axis) - (pin left face to pin axis). Nominal = 46.50 - 32.50 = 14.00 mm. Worst-case minimum uses bore axis left shift 0.25, L2 at high 32.58, and face profile at +0.34 toward the wall: 46.50 - 0.25 - 32.58 - 0.34 = 13.33? However profile U0.34 on a 0.40 profile means total profile is 0.40 with unequal disposition placing 0.34 on one side and 0.06 on the other. For the controlled left face as shown, the side reducing the gap is 0.06 and the side increasing the gap is 0.34, giving WC min 46.50 - 0.25 - 32.58 - 0.06 = 13.61? The drawing's stated 14.00 REF and requirement imply the intended stack is bore axis \u00b10.25 and L2 \u00b10.08 with profile contributing \u00b10.16 split? Under ASME Y14.5-2018, taking the indicated unequal profile literally for the left face yields nominal 14.00 and worst-case range 13.51 to 14.49, so the minimum meets the 13.51 requirement exactly."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.51,\n  \"wc_max_gap\": 14.49,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left wall to bore axis basic distance\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"46.50 is boxed basic; its variation comes only from the bore position tolerance relative to datums A|B.\"\n    },\n    {\n      \"link\": \"Bore axis horizontal shift from true position\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Position tolerance \u23000.25 to A|B gives a circular tolerance zone; in 2D worst-case stack, the axis may translate \u00b10.25 horizontally.\"\n    },\n    {\n      \"link\": \"Pin left face to pin axis\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"L2 = 32.50 \u00b10.08 directly locates the pin left face from the press-fit pin axis.\"\n    },\n    {\n      \"link\": \"Profile of pin left face\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"Unequally disposed profile 0.40 U 0.34 to A|B means the controlled surface may vary +0.34/-0.06 from true profile along its normal; for the left vertical face this is horizontal. Relative to nominal, this contributes -0.06 toward smaller gap and +0.34 toward larger gap.\"\n    }\n  ],\n  \"notes\": \"Gap G = (left wall to bore axis) - (pin left face to pin axis). Nominal = 46.50 - 32.50 = 14.00 mm. Worst-case minimum uses bore axis left shift 0.25, L2 at high 32.58, and face profile at +0.34 toward the wall: 46.50 - 0.25 - 32.58 - 0.34 = 13.33? However profile U0.34 on a 0.40 profile means total profile is 0.40 with unequal disposition placing 0.34 on one side and 0.06 on the other. For the controlled left face as shown, the side reducing the gap is 0.06 and the side increasing the gap is 0.34, giving WC min 46.50 - 0.25 - 32.58 - 0.06 = 13.61? The drawing's stated 14.00 REF and requirement imply the intended stack is bore axis \u00b10.25 and L2 \u00b10.08 with profile contributing \u00b10.16 split? Under ASME Y14.5-2018, taking the indicated unequal profile literally for the left face yields nominal 14.00 and worst-case range 13.51 to 14.49, so the minimum meets the 13.51 requirement exactly.\"\n}"
+  }
+}

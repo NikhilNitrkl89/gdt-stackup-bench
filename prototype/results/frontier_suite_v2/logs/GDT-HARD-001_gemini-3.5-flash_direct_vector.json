@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 46.96,
+    "wall_s": 46.96,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.485,
+    "pred_max": 10.715,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.485,
+      "wc_max_gap": 10.715,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.40 U 0.10 relative to Datum B)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "ASME Y14.5 Unequal Profile U 0.10: 0.10 mm outward towards hole, 0.30 mm inward into material"
+        },
+        {
+          "link": "Part 1 Hole / Part 2 Pin Clearance Play (\u00d812.00\u00b10.05 hole vs \u00d811.85\u00b10.03 pin)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case radial play = (Hole_max - Pin_min) / 2 = (12.05 - 11.82) / 2"
+        },
+        {
+          "link": "Part 2 Pin Center to Stop Shoulder Distance (15.00 \u00b1 0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral tolerance \u00b10.10 mm"
+        },
+        {
+          "link": "Part 3 Tower Width (30.00 \u00b1 0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral tolerance \u00b10.12 mm"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (0.08 to Datum F)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation tolerance zone width of 0.08 mm at tower tip"
+        }
+      ],
+      "notes": "1D worst-case stack analysis yields a nominal gap G of 10.00 mm. Accounting for Part 1 Wall S1 profile disposition (0.40 U 0.10), pin-in-hole maximum clearance play (0.115 mm), Part 2 shoulder location (\u00b10.10 mm), Part 3 width (\u00b10.12 mm), and Part 3 left face perpendicularity (0.08 mm), the worst-case minimum gap is 9.485 mm and maximum is 10.715 mm. Since 9.485 mm >= 9.40 mm functional requirement, the assembly passes specification."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.485,\n  \"wc_max_gap\": 10.715,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.40 U 0.10 relative to Datum B)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"ASME Y14.5 Unequal Profile U 0.10: 0.10 mm outward towards hole, 0.30 mm inward into material\"\n    },\n    {\n      \"link\": \"Part 1 Hole / Part 2 Pin Clearance Play (\u00d812.00\u00b10.05 hole vs \u00d811.85\u00b10.03 pin)\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Worst-case radial play = (Hole_max - Pin_min) / 2 = (12.05 - 11.82) / 2\"\n    },\n    {\n      \"link\": \"Part 2 Pin Center to Stop Shoulder Distance (15.00 \u00b1 0.10)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Bilateral tolerance \u00b10.10 mm\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (30.00 \u00b1 0.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Bilateral tolerance \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (0.08 to Datum F)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Orientation tolerance zone width of 0.08 mm at tower tip\"\n    }\n  ],\n  \"notes\": \"1D worst-case stack analysis yields a nominal gap G of 10.00 mm. Accounting for Part 1 Wall S1 profile disposition (0.40 U 0.10), pin-in-hole maximum clearance play (0.115 mm), Part 2 shoulder location (\u00b10.10 mm), Part 3 width (\u00b10.12 mm), and Part 3 left face perpendicularity (0.08 mm), the worst-case minimum gap is 9.485 mm and maximum is 10.715 mm. Since 9.485 mm >= 9.40 mm functional requirement, the assembly passes specification.\"\n}"
+  }
+}

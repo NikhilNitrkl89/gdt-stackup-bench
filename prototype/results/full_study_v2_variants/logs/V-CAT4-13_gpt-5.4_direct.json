@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 7.66,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 15.825,
+    "gt_max": 17.175,
+    "pred_min": 15.85,
+    "pred_max": 17.15,
+    "max_err_mm": 0.025,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.66
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 16.5,
+      "wc_min_gap": 15.85,
+      "wc_max_gap": 17.15,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Datum B to pin center on Part 1",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Basic 39.00 with position tolerance \u23000.30(M) to datums A|B; for gap in this view, center may shift \u00b10.15 along the horizontal axis at MMC. Hole size does not worsen WC because bonus only enlarges positional variation away from MMC."
+        },
+        {
+          "link": "Pin center to Part 2 left edge",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct size/location dimension L2 = 22.50 \u00b10.08 from Part 2 left edge to integral pin axis."
+        }
+      ],
+      "notes": "Gap G = (B to pin center on Part 1) - (Part 2 left edge to pin center on Part 2) = 39.00 - 22.50 = 16.50 nominal. Worst-case min uses Part 1 pin center farthest left (39.00-0.15) and Part 2 left edge farthest right relative to its pin (22.50+0.08): Gmin = 38.85 - 22.58 = 15.85 mm. Worst-case max uses 39.15 - 22.42 = 17.15 mm. Clearance fit is maintained since pin max 7.50 < hole min 7.95."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 16.5,\n  \"wc_min_gap\": 15.85,\n  \"wc_max_gap\": 17.15,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Datum B to pin center on Part 1\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Basic 39.00 with position tolerance \u23000.30(M) to datums A|B; for gap in this view, center may shift \u00b10.15 along the horizontal axis at MMC. Hole size does not worsen WC because bonus only enlarges positional variation away from MMC.\"\n    },\n    {\n      \"link\": \"Pin center to Part 2 left edge\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct size/location dimension L2 = 22.50 \u00b10.08 from Part 2 left edge to integral pin axis.\"\n    }\n  ],\n  \"notes\": \"Gap G = (B to pin center on Part 1) - (Part 2 left edge to pin center on Part 2) = 39.00 - 22.50 = 16.50 nominal. Worst-case min uses Part 1 pin center farthest left (39.00-0.15) and Part 2 left edge farthest right relative to its pin (22.50+0.08): Gmin = 38.85 - 22.58 = 15.85 mm. Worst-case max uses 39.15 - 22.42 = 17.15 mm. Clearance fit is maintained since pin max 7.50 < hole min 7.95.\"\n}"
+  }
+}

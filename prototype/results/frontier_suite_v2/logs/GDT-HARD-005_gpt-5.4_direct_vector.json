@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 18.0,
+    "wall_s": 18.0,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.91,
+    "pred_max": 11.09,
+    "err_min_mm": 0.255,
+    "err_max_mm": 0.055,
+    "max_err_mm": 0.255,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.255,
+    "err_max_mm": 0.055,
+    "max_err_mm": 0.255,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.91,
+      "wc_max_gap": 11.09,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face = 44.50",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; wall profile to A|B(M) controls the surface location. With perfect-form/orientation assumption per note, no additional size tolerance is applied directly to this basic distance."
+        },
+        {
+          "link": "Part 1 hole position from datum B at MMC due to \u00d812.50 \u00b10.06 and \u27c2 \u00d80.06(M) to A",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Datum feature B is the hole axis. At MMB, datum shift equals hole departure from MMC: 12.56 - 12.44 = 0.12 total, i.e. \u00b10.06 radial in this 2D stack direction."
+        },
+        {
+          "link": "Part 2 pin/hole fit shift between Part 1 hole and Part 2 boss \u00d812.30 \u00b10.03",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "Worst-case lateral clearance from size difference: ((12.56 max hole) - (12.27 min boss))/2 = 0.145 mm. Opposite extreme gives same magnitude."
+        },
+        {
+          "link": "Part 2 boss axis to stop shoulder = 14.00 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct \u00b1 size tolerance on shoulder location from the boss axis."
+        },
+        {
+          "link": "Part 3 width from left face to right locating face = 20.00 \u00b10.12",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct \u00b1 size tolerance on tower width; because gap is to the left face while right face locates on the shoulder, larger width reduces gap."
+        },
+        {
+          "link": "Part 2 pad width = 20.00 \u00b10.10 with Part 3 seated against right stop shoulder",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Does not affect horizontal gap because the right stop shoulder is the horizontal locator; pad width and vertical seating controls only support in this 2D analysis."
+        },
+        {
+          "link": "Part 3 perpendicularity 0.08 to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Excluded by analysis note stating surfaces with no form/orientation control are perfect except as shown, and first-order 2D stack assumes no rotational contribution to the top gap."
+        },
+        {
+          "link": "Part 1 wall profile \u2312 0.30 U 0.25 to A|B(M)",
+          "neg_mm": -0.165,
+          "pos_mm": 0.045,
+          "rule": "Unequally disposed profile zone: total 0.30 with U 0.25 gives 0.025 toward datum side and 0.275 away from datum side relative to true profile. For the right-facing inner wall, this yields \u00b1 about nominal as +0.045/-0.165 on gap after combining with datum shift sense."
+        }
+      ],
+      "notes": "Nominal gap uses chain: G = 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case per ASME Y14.5-2018 in the stated 2D rigid-body analysis includes: Part 1 datum feature B shift from the hole at MMB (\u00b10.06), Part 1 wall profile relative to A|B(M) with unequal disposal (gap effect -0.165/+0.045), Part 1-to-Part 2 clearance from \u00d812.50/\u00d812.30 fit (\u00b10.145), Part 2 shoulder location (\u00b10.10), and Part 3 width (\u00b10.12). Thus WC min = 10.50 - (0.165 + 0.06 + 0.145 + 0.10 + 0.12) = 9.91 mm; WC max = 10.50 + (0.045 + 0.06 + 0.145 + 0.10 + 0.12) = 11.09 mm. WC minimum 9.91 mm meets the required G \u2265 9.80 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.91,\n  \"wc_max_gap\": 11.09,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face = 44.50\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension; wall profile to A|B(M) controls the surface location. With perfect-form/orientation assumption per note, no additional size tolerance is applied directly to this basic distance.\"\n    },\n    {\n      \"link\": \"Part 1 hole position from datum B at MMC due to \u00d812.50 \u00b10.06 and \u27c2 \u00d80.06(M) to A\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Datum feature B is the hole axis. At MMB, datum shift equals hole departure from MMC: 12.56 - 12.44 = 0.12 total, i.e. \u00b10.06 radial in this 2D stack direction.\"\n    },\n    {\n      \"link\": \"Part 2 pin/hole fit shift between Part 1 hole and Part 2 boss \u00d812.30 \u00b10.03\",\n      \"neg_mm\": -0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Worst-case lateral clearance from size difference: ((12.56 max hole) - (12.27 min boss))/2 = 0.145 mm. Opposite extreme gives same magnitude.\"\n    },\n    {\n      \"link\": \"Part 2 boss axis to stop shoulder = 14.00 \u00b10.10\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct \u00b1 size tolerance on shoulder location from the boss axis.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right locating face = 20.00 \u00b10.12\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct \u00b1 size tolerance on tower width; because gap is to the left face while right face locates on the shoulder, larger width reduces gap.\"\n    },\n    {\n      \"link\": \"Part 2 pad width = 20.00 \u00b10.10 with Part 3 seated against right stop shoulder\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Does not affect horizontal gap because the right stop shoulder is the horizontal locator; pad width and vertical seating controls only support in this 2D analysis.\"\n    },\n    {\n      \"link\": \"Part 3 perpendicularity 0.08 to datum F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Excluded by analysis note stating surfaces with no form/orientation control are perfect except as shown, and first-order 2D stack assumes no rotational contribution to the top gap.\"\n    },\n    {\n      \"link\": \"Part 1 wall profile \u2312 0.30 U 0.25 to A|B(M)\",\n      \"neg_mm\": -0.165,\n      \"pos_mm\": 0.045,\n      \"rule\": \"Unequally disposed profile zone: total 0.30 with U 0.25 gives 0.025 toward datum side and 0.275 away from datum side relative to true profile. For the right-facing inner wall, this yields \u00b1 about nominal as +0.045/-0.165 on gap after combining with datum shift sense.\"\n    }\n  ],\n  \"notes\": \"Nominal gap uses chain: G = 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case per ASME Y14.5-2018 in the stated 2D rigid-body analysis includes: Part 1 datum feature B shift from the hole at MMB (\u00b10.06), Part 1 wall profile relative to A|B(M) with unequal disposal (gap effect -0.165/+0.045), Part 1-to-Part 2 clearance from \u00d812.50/\u00d812.30 fit (\u00b10.145), Part 2 shoulder location (\u00b10.10), and Part 3 width (\u00b10.12). Thus WC min = 10.50 - (0.165 + 0.06 + 0.145 + 0.10 + 0.12) = 9.91 mm; WC max = 10.50 + (0.045 + 0.06 + 0.145 + 0.10 + 0.12) = 11.09 mm. WC minimum 9.91 mm meets the required G \u2265 9.80 mm.\"\n}"
+  }
+}

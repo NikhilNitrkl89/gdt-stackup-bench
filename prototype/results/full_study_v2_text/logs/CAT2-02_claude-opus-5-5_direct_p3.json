@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 30.28,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.45,
+    "pred_max": 17.55,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 30.28
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.45,
+      "wc_max_gap": 17.55,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 wall inner face to stop face (Part 1)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral +/-0.12 linear dimension; increases G (+55.00)."
+        },
+        {
+          "link": "L2 Part 2 width (right face on stop to left face)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral +/-0.15 size; decreases G (-38.00)."
+        },
+        {
+          "link": "Pad parallelism 0.06 to A, amplified to top of Part 2",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Datum F sits flat on the pad (Note 2). The 0.06 zone can be fully used across the 38 mm base, tilting Part 2 by 0.06/38. At H = 114 the tip shifts 0.06 x 114/38 = 0.18 either way (first-order)."
+        },
+        {
+          "link": "Perpendicularity 0.10 to F, left face of Part 2",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Orientation zone 0.10 wide over the face height. Treated conservatively as the full 0.10 lean of the top edge toward or away from the wall."
+        }
+      ],
+      "notes": "Loop: G = L1 - L2 + tilt effects = 55.00 - 38.00 = 17.00 nominal. Worst-case minimum = 17.00 - 0.12 - 0.15 - 0.18 - 0.10 = 16.45; maximum = 17.55. The 16.45 minimum is below the Note 5 requirement of 16.50, so the stack fails even though the drawing is complete and legal. The wall is perfectly perpendicular to A (Note 4) and the right face is perfect per the analysis basis, so neither contributes. The stop height (0.50 max) only sets the contact point and does not enter the horizontal loop. Assumptions: (1) The perpendicularity is taken at its full 0.10 value. Since local width at the top is already bounded by L2 +/-0.15 and the right face is perfect, a stricter reading makes it partly redundant; that would give a minimum of 16.55 or more and a pass. A centered +/-0.05 treatment gives exactly 16.50, at the limit. (2) The pad parallelism is assumed to be fully consumed under Part 2's 38 mm base, which is first-order worst case. The 3.0 (114/38) amplification of the pad tilt is the dominant reason the minimum falls short."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.45,\n  \"wc_max_gap\": 17.55,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 wall inner face to stop face (Part 1)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Bilateral +/-0.12 linear dimension; increases G (+55.00).\"},\n    {\"link\": \"L2 Part 2 width (right face on stop to left face)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Bilateral +/-0.15 size; decreases G (-38.00).\"},\n    {\"link\": \"Pad parallelism 0.06 to A, amplified to top of Part 2\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Datum F sits flat on the pad (Note 2). The 0.06 zone can be fully used across the 38 mm base, tilting Part 2 by 0.06/38. At H = 114 the tip shifts 0.06 x 114/38 = 0.18 either way (first-order).\"},\n    {\"link\": \"Perpendicularity 0.10 to F, left face of Part 2\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Orientation zone 0.10 wide over the face height. Treated conservatively as the full 0.10 lean of the top edge toward or away from the wall.\"}\n  ],\n  \"notes\": \"Loop: G = L1 - L2 + tilt effects = 55.00 - 38.00 = 17.00 nominal. Worst-case minimum = 17.00 - 0.12 - 0.15 - 0.18 - 0.10 = 16.45; maximum = 17.55. The 16.45 minimum is below the Note 5 requirement of 16.50, so the stack fails even though the drawing is complete and legal. The wall is perfectly perpendicular to A (Note 4) and the right face is perfect per the analysis basis, so neither contributes. The stop height (0.50 max) only sets the contact point and does not enter the horizontal loop. Assumptions: (1) The perpendicularity is taken at its full 0.10 value. Since local width at the top is already bounded by L2 +/-0.15 and the right face is perfect, a stricter reading makes it partly redundant; that would give a minimum of 16.55 or more and a pass. A centered +/-0.05 treatment gives exactly 16.50, at the limit. (2) The pad parallelism is assumed to be fully consumed under Part 2's 38 mm base, which is first-order worst case. The 3.0 (114/38) amplification of the pad tilt is the dominant reason the minimum falls short.\"\n}\n```"
+  }
+}

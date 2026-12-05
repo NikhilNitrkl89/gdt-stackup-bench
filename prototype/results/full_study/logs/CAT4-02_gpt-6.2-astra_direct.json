@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 7.07,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "notes": "At the largest hole (12.42 mm), departure from hole MMC (12.18 mm) adds 0.24 mm of bonus to the 0.24 mm diametral position tolerance, allowing 0.24 mm of horizontal axis offset. The smallest pin (11.75 mm) allows (12.42 \u2212 11.75)/2 = 0.335 mm of radial float. Including L2 variation, G = 19.00 \u00b1 (0.24 + 0.335 + 0.12) mm. The minimum exceeds 18.20 mm by 0.105 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"notes\": \"At the largest hole (12.42 mm), departure from hole MMC (12.18 mm) adds 0.24 mm of bonus to the 0.24 mm diametral position tolerance, allowing 0.24 mm of horizontal axis offset. The smallest pin (11.75 mm) allows (12.42 \u2212 11.75)/2 = 0.335 mm of radial float. Including L2 variation, G = 19.00 \u00b1 (0.24 + 0.335 + 0.12) mm. The minimum exceeds 18.20 mm by 0.105 mm.\"\n}"
+  }
+}

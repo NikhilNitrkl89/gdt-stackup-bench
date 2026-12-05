@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 6.72,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.24,
+    "pred_max": 18.76,
+    "max_err_mm": 0.5,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.24,
+      "wc_max_gap": 18.76,
+      "passes_wc": false,
+      "notes": "Gap G = distance from left wall to bore axis (basic 50.00 from datum structure shown) minus pin length from its left face to bore axis end, L2. The bore has position tolerance \u00d80.16 at RFS relative to A|B, so worst-case horizontal shift of the bore axis is \u00b10.08. The profiled left wall has unequal profile 0.36 U 0.28 relative to A|B, giving total profile zone 0.36 with 0.28 outside and 0.08 inside nominal; for minimum gap the wall may move right by 0.08, and for maximum gap it may move left by 0.28. L2 = 32.00 \u00b10.10. Thus nominal G = 50.00 - 32.00 = 18.00. Worst-case min G = (50.00 - 0.08 - 0.08) - 32.10 = 17.24. Worst-case max G = (50.00 + 0.08 + 0.28) - 31.90 = 18.76. Therefore it does not meet the required WC minimum G >= 17.50 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.24,\n  \"wc_max_gap\": 18.76,\n  \"passes_wc\": false,\n  \"notes\": \"Gap G = distance from left wall to bore axis (basic 50.00 from datum structure shown) minus pin length from its left face to bore axis end, L2. The bore has position tolerance \u00d80.16 at RFS relative to A|B, so worst-case horizontal shift of the bore axis is \u00b10.08. The profiled left wall has unequal profile 0.36 U 0.28 relative to A|B, giving total profile zone 0.36 with 0.28 outside and 0.08 inside nominal; for minimum gap the wall may move right by 0.08, and for maximum gap it may move left by 0.28. L2 = 32.00 \u00b10.10. Thus nominal G = 50.00 - 32.00 = 18.00. Worst-case min G = (50.00 - 0.08 - 0.08) - 32.10 = 17.24. Worst-case max G = (50.00 + 0.08 + 0.28) - 31.90 = 18.76. Therefore it does not meet the required WC minimum G >= 17.50 mm.\"\n}"
+  }
+}

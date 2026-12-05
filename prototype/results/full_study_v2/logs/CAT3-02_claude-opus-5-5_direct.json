@@ -1,0 +1,68 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 17.3,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": "",
+    "wall_s": 17.3
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall face to bore axis, BASIC 50.00 (chain via 63.00 = 50.00 + 13.00 from datum B)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; no direct tolerance. Variation is carried by the profile and position controls."
+        },
+        {
+          "link": "Wall face profile 0.36 (U) 0.28 relative to A|B",
+          "neg_mm": 0.28,
+          "pos_mm": 0.08,
+          "rule": "Unequally disposed profile zone. 0.28 lies on the add-material side, toward the pin, which reduces G. 0.08 lies on the remove-material side, which increases G."
+        },
+        {
+          "link": "Bore position \u00d80.16 relative to A|B (RFS)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Cylindrical zone of \u00d80.16 at RFS allows an axis shift of \u00b10.08 along the gap direction. No bonus tolerance applies."
+        },
+        {
+          "link": "Bore size \u00d810.00 \u00b10.05 with zero-clearance press-fit pin",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Press fit centers the pin axis on the bore axis, so size variation does not shift the axis. No float contribution."
+        },
+        {
+          "link": "Pin L2 = 32.00 \u00b10.10 (pin axis to head left face)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Directly toleranced linear dimension. A longer L2 reduces G."
+        }
+      ],
+      "notes": "Nominal G = 50.00 (basic) - 32.00 = 18.00. Datum A sets the vertical datum and B the horizontal datum. The wall face (63.00 basic from B, via 50.00 + 13.00) and the bore axis (13.00 basic from B) are both controlled to the same A|B frame, so their relationship is purely basic. Per ASME Y14.5-2018, the (U) modifier puts 0.28 of the 0.36 profile zone outside the material, which can move the wall toward the pin by 0.28 and away by 0.08. The bore position at RFS gives \u00b10.08. The press fit ties the pin axis to the bore axis with no float. WC min = 18.00 - 0.28 - 0.08 - 0.10 = 17.54. WC max = 18.00 + 0.08 + 0.08 + 0.10 = 18.26. 17.54 \u2265 17.50, so the requirement is met with a margin of 0.04."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.00,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall face to bore axis, BASIC 50.00 (chain via 63.00 = 50.00 + 13.00 from datum B)\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"Basic dimension; no direct tolerance. Variation is carried by the profile and position controls.\"},\n    {\"link\": \"Wall face profile 0.36 (U) 0.28 relative to A|B\", \"neg_mm\": 0.28, \"pos_mm\": 0.08, \"rule\": \"Unequally disposed profile zone. 0.28 lies on the add-material side, toward the pin, which reduces G. 0.08 lies on the remove-material side, which increases G.\"},\n    {\"link\": \"Bore position \u00d80.16 relative to A|B (RFS)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Cylindrical zone of \u00d80.16 at RFS allows an axis shift of \u00b10.08 along the gap direction. No bonus tolerance applies.\"},\n    {\"link\": \"Bore size \u00d810.00 \u00b10.05 with zero-clearance press-fit pin\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"Press fit centers the pin axis on the bore axis, so size variation does not shift the axis. No float contribution.\"},\n    {\"link\": \"Pin L2 = 32.00 \u00b10.10 (pin axis to head left face)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Directly toleranced linear dimension. A longer L2 reduces G.\"}\n  ],\n  \"notes\": \"Nominal G = 50.00 (basic) - 32.00 = 18.00. Datum A sets the vertical datum and B the horizontal datum. The wall face (63.00 basic from B, via 50.00 + 13.00) and the bore axis (13.00 basic from B) are both controlled to the same A|B frame, so their relationship is purely basic. Per ASME Y14.5-2018, the (U) modifier puts 0.28 of the 0.36 profile zone outside the material, which can move the wall toward the pin by 0.28 and away by 0.08. The bore position at RFS gives \u00b10.08. The press fit ties the pin axis to the bore axis with no float. WC min = 18.00 - 0.28 - 0.08 - 0.10 = 17.54. WC max = 18.00 + 0.08 + 0.08 + 0.10 = 18.26. 17.54 \u2265 17.50, so the requirement is met with a margin of 0.04.\"\n}\n```"
+  }
+}

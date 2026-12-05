@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 15.97,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 15.97
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Thru-hole size tolerance (MMC side, \u00d8.562 -.008 = \u00d8.554)",
+          "neg_mm": 0.008,
+          "pos_mm": 0.0,
+          "rule": "Size limits, Y14.5M-1994 Rule #1; values in inches"
+        },
+        {
+          "link": "Thru-hole size tolerance (LMC side, \u00d8.562 +.008 = \u00d8.570)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.008,
+          "rule": "Size limits, Y14.5M-1994; values in inches"
+        },
+        {
+          "link": "Position \u00d8.015 RFS to C|A|B (inner boundary: MMC \u00d8.554 - .015)",
+          "neg_mm": 0.015,
+          "pos_mm": 0.0,
+          "rule": "Y14.5M-1994 Rule #2: RFS applies when no modifier is shown. Inner boundary = MMC - geometric tolerance; values in inches"
+        },
+        {
+          "link": "Position \u00d8.015 RFS to C|A|B (outer boundary: LMC \u00d8.570 + .015)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.015,
+          "rule": "Outer boundary = LMC + geometric tolerance; values in inches"
+        }
+      ],
+      "notes": "The drawing cites ASME Y14.5M-1994 (note 3). The thru hole is \u00d8.562 \u00b1.008, so its MMC is \u00d8.554 and its LMC is \u00d8.570. Its position tolerance is \u00d8.015 with no material condition modifier. Under the 1994 edition, Rule #2 makes this RFS, so no bonus tolerance applies. Worst-case inner boundary = \u00d8.554 - .015 = \u00d8.539 in. Worst-case outer boundary = \u00d8.570 + .015 = \u00d8.585 in. The separate MMC position tolerance (\u00d8.025) belongs to the \u00d8.812 counterbore and is not used here. The callout is legal and complete. The schema's neg_mm/pos_mm fields hold inch values because the drawing units are inches."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Thru-hole size tolerance (MMC side, \u00d8.562 -.008 = \u00d8.554)\", \"neg_mm\": 0.008, \"pos_mm\": 0.0, \"rule\": \"Size limits, Y14.5M-1994 Rule #1; values in inches\"},\n    {\"link\": \"Thru-hole size tolerance (LMC side, \u00d8.562 +.008 = \u00d8.570)\", \"neg_mm\": 0.0, \"pos_mm\": 0.008, \"rule\": \"Size limits, Y14.5M-1994; values in inches\"},\n    {\"link\": \"Position \u00d8.015 RFS to C|A|B (inner boundary: MMC \u00d8.554 - .015)\", \"neg_mm\": 0.015, \"pos_mm\": 0.0, \"rule\": \"Y14.5M-1994 Rule #2: RFS applies when no modifier is shown. Inner boundary = MMC - geometric tolerance; values in inches\"},\n    {\"link\": \"Position \u00d8.015 RFS to C|A|B (outer boundary: LMC \u00d8.570 + .015)\", \"neg_mm\": 0.0, \"pos_mm\": 0.015, \"rule\": \"Outer boundary = LMC + geometric tolerance; values in inches\"}\n  ],\n  \"notes\": \"The drawing cites ASME Y14.5M-1994 (note 3). The thru hole is \u00d8.562 \u00b1.008, so its MMC is \u00d8.554 and its LMC is \u00d8.570. Its position tolerance is \u00d8.015 with no material condition modifier. Under the 1994 edition, Rule #2 makes this RFS, so no bonus tolerance applies. Worst-case inner boundary = \u00d8.554 - .015 = \u00d8.539 in. Worst-case outer boundary = \u00d8.570 + .015 = \u00d8.585 in. The separate MMC position tolerance (\u00d8.025) belongs to the \u00d8.812 counterbore and is not used here. The callout is legal and complete. The schema's neg_mm/pos_mm fields hold inch values because the drawing units are inches.\"\n}\n```"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 19.04,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.69,
+    "gt_max": 20.31,
+    "pred_min": 19.6898,
+    "pred_max": 20.3106,
+    "max_err_mm": 0.0006,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 19.04
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 20.0,
+      "wc_min_gap": 19.6898,
+      "wc_max_gap": 20.3106,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The wall-to-stop distance enters the gap directly."
+        },
+        {
+          "link": "L2: block width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtract the tip width. The 24.90\u201325.10 mm size limits apply to the opposed faces, including at the tip."
+        },
+        {
+          "link": "Pad parallelism to datum A",
+          "neg_mm": -0.09017,
+          "pos_mm": 0.0906,
+          "rule": "At H = 75.20 mm, the first-order tip shift is H \u00d7 0.03 divided by the seating width. The minimum-gap case pairs a 25.10 mm tip width with a 25.02 mm seating width; the maximum-gap case can use 24.90 mm at both locations."
+        },
+        {
+          "link": "Left-face perpendicularity to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 mm surface zone limits the difference between the tip and seating widths. It is not an independent allowance beyond the L2 size limits or Rule 1 envelope."
+        }
+      ],
+      "notes": "For lean toward the wall, the right face contacts the stop at its heel. For lean away, contact higher on the stop only reduces the gap increase; the drawing specifies no positive minimum contact height, so the upper bound uses the zero-height limit. The minimum gap exceeds 19.54 mm by about 0.150 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 20.0,\n  \"wc_min_gap\": 19.6898,\n  \"wc_max_gap\": 20.3106,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The wall-to-stop distance enters the gap directly.\"\n    },\n    {\n      \"link\": \"L2: block width at the tip\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Subtract the tip width. The 24.90\u201325.10 mm size limits apply to the opposed faces, including at the tip.\"\n    },\n    {\n      \"link\": \"Pad parallelism to datum A\",\n      \"neg_mm\": -0.09017,\n      \"pos_mm\": 0.09060,\n      \"rule\": \"At H = 75.20 mm, the first-order tip shift is H \u00d7 0.03 divided by the seating width. The minimum-gap case pairs a 25.10 mm tip width with a 25.02 mm seating width; the maximum-gap case can use 24.90 mm at both locations.\"\n    },\n    {\n      \"link\": \"Left-face perpendicularity to datum F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 0.08 mm surface zone limits the difference between the tip and seating widths. It is not an independent allowance beyond the L2 size limits or Rule 1 envelope.\"\n    }\n  ],\n  \"notes\": \"For lean toward the wall, the right face contacts the stop at its heel. For lean away, contact higher on the stop only reduces the gap increase; the drawing specifies no positive minimum contact height, so the upper bound uses the zero-height limit. The minimum gap exceeds 19.54 mm by about 0.150 mm.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 48.74,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "notes": "Per ASME Y14.5-2018, nominal Gap G = 45.00 - 30.00 = 15.00 mm. The hole (\u00d810.20 \u00b10.10, MMC = 10.10, LMC = 10.30) has a \u00d80.20 (M) position tolerance relative to Datums A and B, giving Virtual Condition = 10.10 - 0.20 = \u00d89.90 mm (clears pin MMC \u00d89.79 mm). Worst-case pin axis shift occurs at both features' LMC (hole LMC = 10.30 mm, pin LMC = 9.71 mm): radial position tol (\u00b10.10) + radial MMC bonus (\u00b10.10) + radial float (\u00b1(10.30 - 9.71)/2 = \u00b10.295) = \u00b10.495 mm (equivalently, Resultant Condition radius 10.70/2 = 5.35 minus pin LMC radius 4.855 = 0.495 mm). Including L2 = 30.00 \u00b10.15 mm gives total half-tolerance = 0.15 + 0.495 = \u00b10.645 mm, yielding WC Min Gap = 14.355 mm and WC Max Gap = 15.645 mm. Fails spec (14.355 mm < 14.40 mm)."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"notes\": \"Per ASME Y14.5-2018, nominal Gap G = 45.00 - 30.00 = 15.00 mm. The hole (\u00d810.20 \u00b10.10, MMC = 10.10, LMC = 10.30) has a \u00d80.20 (M) position tolerance relative to Datums A and B, giving Virtual Condition = 10.10 - 0.20 = \u00d89.90 mm (clears pin MMC \u00d89.79 mm). Worst-case pin axis shift occurs at both features' LMC (hole LMC = 10.30 mm, pin LMC = 9.71 mm): radial position tol (\u00b10.10) + radial MMC bonus (\u00b10.10) + radial float (\u00b1(10.30 - 9.71)/2 = \u00b10.295) = \u00b10.495 mm (equivalently, Resultant Condition radius 10.70/2 = 5.35 minus pin LMC radius 4.855 = 0.495 mm). Including L2 = 30.00 \u00b10.15 mm gives total half-tolerance = 0.15 + 0.495 = \u00b10.645 mm, yielding WC Min Gap = 14.355 mm and WC Max Gap = 15.645 mm. Fails spec (14.355 mm < 14.40 mm).\"\n}"
+  }
+}

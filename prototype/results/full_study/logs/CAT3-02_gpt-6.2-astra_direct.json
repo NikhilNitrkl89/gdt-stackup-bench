@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 8.95,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "notes": "Nominal G = 50.00 \u2212 32.00. The 0.36 \u24ca 0.28 profile permits the wall to extend 0.28 mm into the gap or recede 0.08 mm. The \u00d80.16 RFS position tolerance permits \u00b10.08 mm horizontal bore-axis displacement, with no size bonus or press-fit float. Including L2 at \u00b10.10 mm gives Gmin = 18.00 \u2212 0.28 \u2212 0.08 \u2212 0.10 = 17.54 mm and Gmax = 18.00 + 0.08 + 0.08 + 0.10 = 18.26 mm. The minimum passes by 0.04 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.00,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"notes\": \"Nominal G = 50.00 \u2212 32.00. The 0.36 \u24ca 0.28 profile permits the wall to extend 0.28 mm into the gap or recede 0.08 mm. The \u00d80.16 RFS position tolerance permits \u00b10.08 mm horizontal bore-axis displacement, with no size bonus or press-fit float. Including L2 at \u00b10.10 mm gives Gmin = 18.00 \u2212 0.28 \u2212 0.08 \u2212 0.10 = 17.54 mm and Gmax = 18.00 + 0.08 + 0.08 + 0.10 = 18.26 mm. The minimum passes by 0.04 mm.\"\n}"
+  }
+}

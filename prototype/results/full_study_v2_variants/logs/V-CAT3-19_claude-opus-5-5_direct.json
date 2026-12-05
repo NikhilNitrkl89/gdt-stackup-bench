@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-19",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 13.69,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.77,
+    "gt_max": 20.43,
+    "pred_min": 19.77,
+    "pred_max": 20.43,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.69
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-19. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 20.0,
+      "wc_min_gap": 19.77,
+      "wc_max_gap": 20.43,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall face to bore axis, basic 60.00 (profile of a surface 0.36 (U) 0.08 relative to A|B)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile zone, 0.36 total. 0.08 lies outside the material, which moves the face into the gap. 0.28 lies inside the material, which moves the face away from the gap."
+        },
+        {
+          "link": "Bore axis location (position \u00d80.10 relative to A|B)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "A diametral position zone of \u00d80.10 allows \u00b10.05 axis shift along the stack direction."
+        },
+        {
+          "link": "Pin left face to pin axis, L2 = 40.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Directly toleranced linear dimension, \u00b10.10."
+        },
+        {
+          "link": "Pin-to-bore fit (zero-clearance press fit, bore \u00d810.00 \u00b10.05)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Per Note 2, the pin axis coincides with the bore axis, so there is no float. Bore size does not contribute."
+        }
+      ],
+      "notes": "Gap G = 60.00 (basic) \u2212 40.00 (L2) = 20.00 nominal. Both the profiled wall face and the bore are controlled to the same datum reference frame A|B, so the loop closes through the 60.00 basic dimension. The 13.00 basic dimension locates the bore from datum B and is not in the gap loop. Profile with the unequally disposed modifier (U) (ASME Y14.5-2018) gives 0.08 outside material and 0.28 inside material. The position tolerance contributes \u00b10.05 and L2 contributes \u00b10.10. WC min = 20.00 \u2212 0.08 \u2212 0.05 \u2212 0.10 = 19.77. WC max = 20.00 + 0.28 + 0.05 + 0.10 = 20.43. The required WC min is \u2265 19.82, so the design fails by 0.05 mm. The drawing itself is complete and legal, and the parts cannot interfere."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":20.00,\"wc_min_gap\":19.77,\"wc_max_gap\":20.43,\"passes_wc\":false,\"contributors\":[{\"link\":\"Wall face to bore axis, basic 60.00 (profile of a surface 0.36 (U) 0.08 relative to A|B)\",\"neg_mm\":0.08,\"pos_mm\":0.28,\"rule\":\"Unequally disposed profile zone, 0.36 total. 0.08 lies outside the material, which moves the face into the gap. 0.28 lies inside the material, which moves the face away from the gap.\"},{\"link\":\"Bore axis location (position \u00d80.10 relative to A|B)\",\"neg_mm\":0.05,\"pos_mm\":0.05,\"rule\":\"A diametral position zone of \u00d80.10 allows \u00b10.05 axis shift along the stack direction.\"},{\"link\":\"Pin left face to pin axis, L2 = 40.00 \u00b10.10\",\"neg_mm\":0.10,\"pos_mm\":0.10,\"rule\":\"Directly toleranced linear dimension, \u00b10.10.\"},{\"link\":\"Pin-to-bore fit (zero-clearance press fit, bore \u00d810.00 \u00b10.05)\",\"neg_mm\":0.0,\"pos_mm\":0.0,\"rule\":\"Per Note 2, the pin axis coincides with the bore axis, so there is no float. Bore size does not contribute.\"}],\"notes\":\"Gap G = 60.00 (basic) \u2212 40.00 (L2) = 20.00 nominal. Both the profiled wall face and the bore are controlled to the same datum reference frame A|B, so the loop closes through the 60.00 basic dimension. The 13.00 basic dimension locates the bore from datum B and is not in the gap loop. Profile with the unequally disposed modifier (U) (ASME Y14.5-2018) gives 0.08 outside material and 0.28 inside material. The position tolerance contributes \u00b10.05 and L2 contributes \u00b10.10. WC min = 20.00 \u2212 0.08 \u2212 0.05 \u2212 0.10 = 19.77. WC max = 20.00 + 0.28 + 0.05 + 0.10 = 20.43. The required WC min is \u2265 19.82, so the design fails by 0.05 mm. The drawing itself is complete and legal, and the parts cannot interfere.\"}"
+  }
+}

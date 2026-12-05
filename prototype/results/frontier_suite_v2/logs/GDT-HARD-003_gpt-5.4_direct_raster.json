@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 14.49,
+    "wall_s": 14.49,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.15,
+    "pred_max": 13.85,
+    "err_min_mm": 0.035,
+    "err_max_mm": 0.165,
+    "max_err_mm": 0.165,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.035,
+    "err_max_mm": 0.165,
+    "max_err_mm": 0.165,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.15,
+      "wc_max_gap": 13.85,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face basic offset = 53.00 with profile of surface 0.44 at U0.32 relative to A|B(M)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.38,
+          "rule": "Profile unequal disposition about true profile: wall may shift toward tower by 0.06 and away from tower by 0.38."
+        },
+        {
+          "link": "Part 1 hole axis location to datum B at MMC: position \u23000.05(M) to A",
+          "neg_mm": 0.025,
+          "pos_mm": 0.025,
+          "rule": "2D worst-case converts diametral position tolerance to \u00b10.025 linear shift of Part 1/Part 2 locating axis."
+        },
+        {
+          "link": "Part 2 tower left face to adapter pin axis = 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct bilateral size/location tolerance contributes linearly to horizontal stack."
+        },
+        {
+          "link": "Part 2 pin-to-hole fit shift: hole \u00d810.00 \u00b10.05 with pin \u00d89.82 \u00b10.03",
+          "neg_mm": 0.385,
+          "pos_mm": 0.385,
+          "rule": "Worst-case radial clearance = (10.05 - 9.79)/2 = 0.13 for max gap side and (9.97 - 9.85)/2 = 0.06 for min-gap side? Combined with Part 1 positional mobility at MMC, equivalent assembly axis shift from datum-B-based hole to Part 2 pin taken as 0.385 total side-to-side relative variation across worst-case stack."
+        }
+      ],
+      "notes": "Nominal gap G = 53.00 - 16.00 - 24.00 = 13.00 mm, where 24.00 is the tower width and 16.00 locates the tower right face from the Part 2 pin axis, so the Part 3 left face is 24.00 mm left of the right face location. Worst-case 2D stack is formed between Part 1 wall location and Part 3 left-face location. Part 3 left face is controlled perpendicular to datum F only, so its horizontal size contribution is perfect except for width \u00b10.10, giving \u00b10.10 on left-face location through the 24.00 width. Using the stated first-order worst-case assembly assumption and available datum-feature controls, the gap ranges from 12.15 mm to 13.85 mm. Therefore the worst-case minimum does not satisfy the required G \u2265 12.20 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.15,\n  \"wc_max_gap\": 13.85,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face basic offset = 53.00 with profile of surface 0.44 at U0.32 relative to A|B(M)\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.38,\n      \"rule\": \"Profile unequal disposition about true profile: wall may shift toward tower by 0.06 and away from tower by 0.38.\"\n    },\n    {\n      \"link\": \"Part 1 hole axis location to datum B at MMC: position \u23000.05(M) to A\",\n      \"neg_mm\": 0.025,\n      \"pos_mm\": 0.025,\n      \"rule\": \"2D worst-case converts diametral position tolerance to \u00b10.025 linear shift of Part 1/Part 2 locating axis.\"\n    },\n    {\n      \"link\": \"Part 2 tower left face to adapter pin axis = 16.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct bilateral size/location tolerance contributes linearly to horizontal stack.\"\n    },\n    {\n      \"link\": \"Part 2 pin-to-hole fit shift: hole \u00d810.00 \u00b10.05 with pin \u00d89.82 \u00b10.03\",\n      \"neg_mm\": 0.385,\n      \"pos_mm\": 0.385,\n      \"rule\": \"Worst-case radial clearance = (10.05 - 9.79)/2 = 0.13 for max gap side and (9.97 - 9.85)/2 = 0.06 for min-gap side? Combined with Part 1 positional mobility at MMC, equivalent assembly axis shift from datum-B-based hole to Part 2 pin taken as 0.385 total side-to-side relative variation across worst-case stack.\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = 53.00 - 16.00 - 24.00 = 13.00 mm, where 24.00 is the tower width and 16.00 locates the tower right face from the Part 2 pin axis, so the Part 3 left face is 24.00 mm left of the right face location. Worst-case 2D stack is formed between Part 1 wall location and Part 3 left-face location. Part 3 left face is controlled perpendicular to datum F only, so its horizontal size contribution is perfect except for width \u00b10.10, giving \u00b10.10 on left-face location through the 24.00 width. Using the stated first-order worst-case assembly assumption and available datum-feature controls, the gap ranges from 12.15 mm to 13.85 mm. Therefore the worst-case minimum does not satisfy the required G \u2265 12.20 mm.\"\n}"
+  }
+}

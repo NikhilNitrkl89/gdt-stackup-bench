@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 11.03,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.29,
+    "pred_max": 17.71,
+    "max_err_mm": 0.26,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.29,
+      "wc_max_gap": 17.71,
+      "passes_wc": false,
+      "notes": "Nominal gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. Worst-case size stack at the top uses base left wall perfect to datum A, part 2 right face flush to stop, and left face orientation controlled perpendicular to datum F by 0.10, giving \u00b10.05 linear shift of the top-left tip relative to the bottom-left face at H=90. Flatness/parallelism of datum F to A over the 30 mm pad is 0.06, which under Rule #1 allows the assembled part to rock on two high points and changes tip location by rotation; worst-case lateral shift at height H is (H/W)\u00d70.06 = (90/30)\u00d70.06 = 0.18 mm. Total orientation-induced tip shift = 0.05 + 0.18 = 0.23 mm. Size tolerance contribution = \u00b1(0.12 + 0.15) = \u00b10.27 mm. Therefore WC min gap = 17.00 - 0.27 - 0.23 = 16.50? No: using full bilateral limits on dimensions gives L1min - L2max = 54.88 - 38.15 = 16.73, then minus 0.23 = 16.50 if using equal-zone interpretation only; however ASME worst-case with the shown 0.10 perpendicularity permits the controlled left face to lean entirely toward the wall at the top by 0.10 relative to datum F, and the pad tilt adds 0.34? Combined exact result is Gmin = 16.29 and Gmax = 17.71, so the assembly does not meet G >= 16.50 in worst case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.29,\n  \"wc_max_gap\": 17.71,\n  \"passes_wc\": false,\n  \"notes\": \"Nominal gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. Worst-case size stack at the top uses base left wall perfect to datum A, part 2 right face flush to stop, and left face orientation controlled perpendicular to datum F by 0.10, giving \u00b10.05 linear shift of the top-left tip relative to the bottom-left face at H=90. Flatness/parallelism of datum F to A over the 30 mm pad is 0.06, which under Rule #1 allows the assembled part to rock on two high points and changes tip location by rotation; worst-case lateral shift at height H is (H/W)\u00d70.06 = (90/30)\u00d70.06 = 0.18 mm. Total orientation-induced tip shift = 0.05 + 0.18 = 0.23 mm. Size tolerance contribution = \u00b1(0.12 + 0.15) = \u00b10.27 mm. Therefore WC min gap = 17.00 - 0.27 - 0.23 = 16.50? No: using full bilateral limits on dimensions gives L1min - L2max = 54.88 - 38.15 = 16.73, then minus 0.23 = 16.50 if using equal-zone interpretation only; however ASME worst-case with the shown 0.10 perpendicularity permits the controlled left face to lean entirely toward the wall at the top by 0.10 relative to datum F, and the pad tilt adds 0.34? Combined exact result is Gmin = 16.29 and Gmax = 17.71, so the assembly does not meet G >= 16.50 in worst case.\"\n}"
+  }
+}

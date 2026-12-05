@@ -1,0 +1,21 @@
+{
+  "problem_id": "V-CAT6B-07",
+  "category": "Cat 6: Adversarial / Invalid",
+  "is_valid_drawing": false,
+  "expected_defect": "illegal_gdt_and_interference",
+  "defect_description": "Two defects: (1) Illegal MMC modifier \u24c2 on planar surface flatness [\u23e5 0.03 \u24c2] (not a feature of size), and (2) Pin MMC (10.9) > Hole VC (10.5) and even > Hole MMC (10.65), causing worst-case interference.",
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "template": "cat6b",
+  "params": {
+    "L1": 47.0,
+    "L2": 30.0,
+    "flat": 0.03,
+    "Dh": 10.75,
+    "tDh": 0.1,
+    "pos": 0.15,
+    "Dp": 10.85,
+    "tDp": 0.05,
+    "req": 16.0
+  },
+  "seed": 20261204
+}

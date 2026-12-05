@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 43.63,
+    "wall_s": 43.63,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.6546,
+    "pred_max": 11.1454,
+    "err_min_mm": 0.0004,
+    "err_max_mm": 0.0004,
+    "max_err_mm": 0.0004,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.0004,
+    "err_max_mm": 0.0004,
+    "max_err_mm": 0.0004,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.6546,
+      "wc_max_gap": 11.1454,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face: profile 0.30 (U) 0.25 to A|B(M), located 44.50 basic from hole B",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2). 0.25 of the zone lies on the material-add side, which moves the wall toward the tower and closes the gap. The remaining 0.05 lies on the material-removal side and opens the gap."
+        },
+        {
+          "link": "Datum B shift: hole \u00d812.50\u00b10.06 (LMC 12.56) vs MMB 12.38 (MMC 12.44 minus perpendicularity \u00d80.06 at MMC)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum feature referenced at MMB (\u00a77.11.10). Shift = (12.56 - 12.38)/2 = \u00b10.09 radial."
+        },
+        {
+          "link": "Adapter pin \u00d812.30\u00b10.03 float inside hole B",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Clearance fit at LMC: (12.56 - 12.27)/2 = \u00b10.145 radial. Hole perpendicularity is captured by the MMB/virtual-condition boundary, so it is not counted again."
+        },
+        {
+          "link": "Adapter: pin axis to stop-shoulder face, 14.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Directly toleranced linear dimension."
+        },
+        {
+          "link": "Tower width 20.00\u00b10.12 (shoulder contact at G to left face)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size limits apply at every cross-section (Rule #1). G contacts the shoulder within 0.50 of the base, and the left face is perfectly perpendicular to F per Note 6, so the \u22a50.08 on G does not move the left face (excluded)."
+        },
+        {
+          "link": "Pad top parallelism 0.04 to C, amplified by tower height",
+          "neg_mm": 0.1404,
+          "pos_mm": 0.1404,
+          "rule": "Orientation tolerance tilts the tower about its 20 mm bearing. Lateral shift at the top = 0.04 \u00d7 70.20 / 20 = 0.1404 (first-order, using maximum height 70.20)."
+        }
+      ],
+      "notes": "The datum reference frame is A (base top) and B (\u00d812.50 hole), with Wall S1 located 44.50 basic from B. Nominal chain: 44.50 - 14.00 - 20.00 = 10.50, which matches reference dimension (10.50). Worst-case stack: minimum = 10.50 - 0.8454 = 9.6546 and maximum = 10.50 + 0.6454 = 11.1454. Pad width W (20.00\u00b10.10), tower height (other than its effect on tilt amplification) and adapter thickness are not in the horizontal loop. The worst-case minimum of 9.65 is below the required 9.80, so the design FAILS the functional spec by about 0.15 mm."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.6546,\n  \"wc_max_gap\": 11.1454,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face: profile 0.30 (U) 0.25 to A|B(M), located 44.50 basic from hole B\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2). 0.25 of the zone lies on the material-add side, which moves the wall toward the tower and closes the gap. The remaining 0.05 lies on the material-removal side and opens the gap.\"},\n    {\"link\": \"Datum B shift: hole \u00d812.50\u00b10.06 (LMC 12.56) vs MMB 12.38 (MMC 12.44 minus perpendicularity \u00d80.06 at MMC)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"Datum feature referenced at MMB (\u00a77.11.10). Shift = (12.56 - 12.38)/2 = \u00b10.09 radial.\"},\n    {\"link\": \"Adapter pin \u00d812.30\u00b10.03 float inside hole B\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Clearance fit at LMC: (12.56 - 12.27)/2 = \u00b10.145 radial. Hole perpendicularity is captured by the MMB/virtual-condition boundary, so it is not counted again.\"},\n    {\"link\": \"Adapter: pin axis to stop-shoulder face, 14.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Directly toleranced linear dimension.\"},\n    {\"link\": \"Tower width 20.00\u00b10.12 (shoulder contact at G to left face)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size limits apply at every cross-section (Rule #1). G contacts the shoulder within 0.50 of the base, and the left face is perfectly perpendicular to F per Note 6, so the \u22a50.08 on G does not move the left face (excluded).\"},\n    {\"link\": \"Pad top parallelism 0.04 to C, amplified by tower height\", \"neg_mm\": 0.1404, \"pos_mm\": 0.1404, \"rule\": \"Orientation tolerance tilts the tower about its 20 mm bearing. Lateral shift at the top = 0.04 \u00d7 70.20 / 20 = 0.1404 (first-order, using maximum height 70.20).\"}\n  ],\n  \"notes\": \"The datum reference frame is A (base top) and B (\u00d812.50 hole), with Wall S1 located 44.50 basic from B. Nominal chain: 44.50 - 14.00 - 20.00 = 10.50, which matches reference dimension (10.50). Worst-case stack: minimum = 10.50 - 0.8454 = 9.6546 and maximum = 10.50 + 0.6454 = 11.1454. Pad width W (20.00\u00b10.10), tower height (other than its effect on tilt amplification) and adapter thickness are not in the horizontal loop. The worst-case minimum of 9.65 is below the required 9.80, so the design FAILS the functional spec by about 0.15 mm.\"\n}\n```"
+  }
+}

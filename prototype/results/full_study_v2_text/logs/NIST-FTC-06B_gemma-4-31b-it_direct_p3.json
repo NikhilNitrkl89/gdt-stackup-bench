@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemma-4-31b-it",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 67.2,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 67.2
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "\u00d8.562 \u00b1.008",
+          "neg_mm": -0.008,
+          "pos_mm": 0.008,
+          "rule": "size"
+        },
+        {
+          "link": "[position | \u00d8.015 | C | A | B]",
+          "neg_mm": -0.015,
+          "pos_mm": 0.015,
+          "rule": "position"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, the worst-case inner boundary for a hole is the Virtual Condition (VC) and the worst-case outer boundary is the Resultant Condition (RC). VC = MMC - Position Tolerance = (0.562 - 0.008) - 0.015 = 0.539. RC = LMC + Position Tolerance = (0.562 + 0.008) + 0.015 = 0.585."
+    },
+    "raw": "*   Drawing: `nist_ftc_06.pdf` (text transcript provided).\n    *   Standard: ASME Y14.5M-1994.\n    *   Units: Inches.\n    *   Feature: 2X \u00d8.562 thru holes with \u00d8.812 counterbores.\n    *   Goal: Compute worst-case inner boundary (`wc_min_gap`) and worst-case outer boundary (`wc_max_gap`) for the *thru hole* (not the counterbore).\n    *   Nominal gap: Nominal thru-hole diameter.\n    *   `passes_wc`: Set to `true`.\n\n    *   Feature: 2X \u00d8.562 \u00b1.008 (thru hole).\n    *   Geometric Tolerance: `[position | \u00d8.015 | C | A | B]`.\n    *   Counterbore (not needed for this specific calculation): `2X \u2334 \u00d8.812 \u00b1.020 \u21a7 .56 \u00b1.02` with `[position | \u00d8.025 \u24c2 | C | A | B]`.\n\n    *   Nominal Diameter ($D_{nom}$): 0.562\"\n    *   Size Tolerance: $\\pm 0.008\"$\n    *   Minimum Material Condition (MMC) size ($D_{MMC}$): $0.562 - 0.008 = 0.554\"$\n    *   Least Material Condition (LMC) size ($D_{LMC}$): $0.562 + 0.008 = 0.570\"$\n    *   Position Tolerance ($T_{pos}$): $\\varnothing 0.015\"$ (No modifier given, so it's RFS - Regardless of Feature Size).\n\n    *   The \"inner boundary\" (Virtual Condition - VC) is the smallest hole that can be guaranteed to exist regardless of position and size.\n    *   The \"outer boundary\" (Resultant Condition - RC) is the largest hole that can be guaranteed to exist.\n\n    *   *Wait, the prompt asks for \"worst-case inner boundary (wc_min_gap)\" and \"worst-case outer boundary (wc_max_gap)\".*\n    *   In the context of a hole, the \"inner boundary\" (Virtual Condition) is the smallest possible opening.\n    *   Virtual Condition (VC) for a hole = $MMC - \\text{Position Tolerance}$.\n    *   $VC = 0.554\" - 0.015\" = 0.539\"$.\n\n    *   The \"outer boundary\" (Resultant Condition) is the largest possible opening.\n    *   Resultant Condition (RC) for a hole = $LMC + \\text{Position Tolerance}$.\n    *   $RC = 0.570\" + 0.015\" = 0.585\"$.\n\n    *   `nominal_gap`: 0.562\n    *   `wc_min_gap`: 0.539\n    *   `wc_max_gap`: 0.585\n    *   `passes_wc`: true\n    *   `is_valid_drawing`: true\n    *   `defect_reason`: \"\"\n\n    *   Contributor 1: Size (Nominal 0.562, Tol $\\pm 0.008$).\n    *   Contributor 2: Position Tolerance (0.015).\n\n    *   *Self-Correction on \"Gap\":* Usually, \"gap\" refers to the space between a pin and a hole. However, the prompt asks for the \"inner boundary\" and \"outer boundary\" of the *hole itself*. In GD&T, the inner boundary of a hole is its Virtual Condition (VC) and the outer boundary is its Resultant Condition (RC).\n\n    *   VC = $MMC - \\text{Position Tolerance}$ (for internal features).\n    *   RC = $LMC + \\text{Position Tolerance}$ (for internal features).\n    *   MMC = $0.562 - 0.008 = 0.554$.\n    *   LMC = $0.562 + 0.008 = 0.570$.\n    *   Position = $0.015$.\n    *   VC = $0.554 - 0.015 = 0.539$.\n    *   RC = $0.570 + 0.015 = 0.585$.\n\n    *   `nominal_gap`: 0.562\n    *   `wc_min_gap`: 0.539\n    *   `wc_max_gap`: 0.585\n    *   `passes_wc`: true\n    *   `is_valid_drawing`: true\n    *   `defect_reason`: \"\"\n    *   `contributors`:\n        *   Size: $\\pm 0.008$\n        *   Position: $0.015$\n\n    *   Wait, the prompt asks for `neg_mm` and `pos_mm` in the contributors. But the units are INCHES. I should provide the values in inches as the prompt specifies units: INCHES. (The schema says `neg_mm` and `pos_mm`, but the context is inches. I will use the inch values).\n\n    *   `neg_mm` for size: -0.008\n    *   `pos_mm` for size: 0.008\n    *   `neg_mm` for position: -0.015 (or 0)\n    *   `pos_mm` for position: 0.015\n\n    *   Let's refine the contributors:\n        1.  Size: $\\pm 0.008$\n        2.  Position: $0.015$ (This is a diameter tolerance, so it affects the boundary by the full amount in the VC/RC calculation).\n\n    *   VC = $0.562 - 0.008 - 0.015 = 0.539$\n    *   RC = $0.562 + 0.008 + 0.015 = 0.585$\n\n    *   `nominal_gap`: 0.562\n    *   `wc_min_gap`: 0.539\n    *   `wc_max_gap`: 0.585\n    *   `passes_wc`: true\n    *   `is_valid_drawing`: true\n    *   `defect_reason`: \"\"\n    *   `contributors`:\n        *   {\"link\": \"\u00d8.562 \u00b1.008\", \"neg_mm\": -0.008, \"pos_mm\": 0.008, \"rule\": \"size\"}\n        *   {\"link\": \"[position | \u00d8.015 | C | A | B]\", \"neg_mm\": -0.015, \"pos_mm\": 0.015, \"rule\": \"position\"}\n\n    *   Wait, the position tolerance is a diameter. In the VC calculation, the boundary is shifted by the tolerance.\n    *   $VC = MMC - \\text{PosTol} = 0.554 - 0.015 = 0.539$.\n    *   $RC = LMC + \\text{PosTol} = 0.570 + 0.015 = 0.585$.\n    *   This matches.\n\n    *   ASME Y14.5M-1994:\n        *   Virtual Condition (VC) for a hole: The constant boundary generated by the collective effects of the MMC size and the geometric tolerance.\n        *   Resultant Condition (RC) for a hole: The constant boundary generated by the collective effects of the LMC size and the geometric tolerance.\n\n    *   `is_valid_drawing`: true\n    *   `defect_reason`: \"\"\n    *   `nominal_gap`: 0.562\n    *   `wc_min_gap`: 0.539\n    *   `wc_max_gap`: 0.585\n    *   `passes_wc`: true\n    *   `contributors`: [\n        {\"link\": \"\u00d8.562 \u00b1.008\", \"neg_mm\": -0.008, \"pos_mm\": 0.008, \"rule\": \"size\"},\n        {\"link\": \"[position | \u00d8.015 | C | A | B]\", \"neg_mm\": -0.015, \"pos_mm\": 0.015, \"rule\": \"position\"}\n    ]\n    *   `notes`: \"Virtual Condition (wc_min_gap) = MMC - Position Tolerance = (0.562 - 0.008) - 0.015 = 0.539. Resultant Condition (wc_max_gap) = LMC + Position Tolerance = (0.562 + 0.008) + 0.015 = 0.585.\"\n```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"\u00d8.562 \u00b1.008\",\n      \"neg_mm\": -0.008,\n      \"pos_mm\": 0.008,\n      \"rule\": \"size\"\n    },\n    {\n      \"link\": \"[position | \u00d8.015 | C | A | B]\",\n      \"neg_mm\": -0.015,\n      \"pos_mm\": 0.015,\n      \"rule\": \"position\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994, the worst-case inner boundary for a hole is the Virtual Condition (VC) and the worst-case outer boundary is the Resultant Condition (RC). VC = MMC - Position Tolerance = (0.562 - 0.008) - 0.015 = 0.539. RC = LMC + Position Tolerance = (0.562 + 0.008) + 0.015 = 0.585.\"\n}\n```"
+  }
+}

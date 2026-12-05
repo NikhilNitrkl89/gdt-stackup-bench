@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 8.82,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.78,
+    "pred_max": 0.91,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.82
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.825,
+      "wc_min_gap": 0.78,
+      "wc_max_gap": 0.91,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Counterbore size \u00d8.825 \u00b1.020 (values in inches)",
+          "neg_mm": -0.02,
+          "pos_mm": 0.02,
+          "rule": "Size limits: MMC = \u00d8.805, LMC = \u00d8.845."
+        },
+        {
+          "link": "Position \u00d8.025(M) |A|B|C| applied to counterbore (values in inches)",
+          "neg_mm": -0.025,
+          "pos_mm": 0.065,
+          "rule": "Inner boundary: virtual condition = MMC \u2212 tol = .805 \u2212 .025. Outer boundary: resultant condition = LMC + (tol + bonus) = .845 + (.025 + .040)."
+        }
+      ],
+      "notes": "The drawing cites ASME Y14.5M-1994. The single feature control frame sits below the combined hole/counterbore callout (4X \u00d8.415 \u00b1.008, counterbore \u00d8.825 \u00b1.020 depth .50 \u00b1.02). Under that standard, it applies to both the hole and the counterbore, so the counterbore is held to position \u00d8.025 at MMC relative to A|B|C. For an internal feature, the worst-case inner boundary is the virtual condition: MMC \u2212 position tolerance = .805 \u2212 .025 = \u00d8.780. The worst-case outer boundary is the resultant condition: LMC + position tolerance + bonus = .845 + .025 + .040 = \u00d8.910. The schema's neg_mm/pos_mm fields are reported in inches, per the drawing's units. No functional requirement is given, so passes_wc is set to true."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.825,\n  \"wc_min_gap\": 0.780,\n  \"wc_max_gap\": 0.910,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Counterbore size \u00d8.825 \u00b1.020 (values in inches)\", \"neg_mm\": -0.020, \"pos_mm\": 0.020, \"rule\": \"Size limits: MMC = \u00d8.805, LMC = \u00d8.845.\"},\n    {\"link\": \"Position \u00d8.025(M) |A|B|C| applied to counterbore (values in inches)\", \"neg_mm\": -0.025, \"pos_mm\": 0.065, \"rule\": \"Inner boundary: virtual condition = MMC \u2212 tol = .805 \u2212 .025. Outer boundary: resultant condition = LMC + (tol + bonus) = .845 + (.025 + .040).\"}\n  ],\n  \"notes\": \"The drawing cites ASME Y14.5M-1994. The single feature control frame sits below the combined hole/counterbore callout (4X \u00d8.415 \u00b1.008, counterbore \u00d8.825 \u00b1.020 depth .50 \u00b1.02). Under that standard, it applies to both the hole and the counterbore, so the counterbore is held to position \u00d8.025 at MMC relative to A|B|C. For an internal feature, the worst-case inner boundary is the virtual condition: MMC \u2212 position tolerance = .805 \u2212 .025 = \u00d8.780. The worst-case outer boundary is the resultant condition: LMC + position tolerance + bonus = .845 + .025 + .040 = \u00d8.910. The schema's neg_mm/pos_mm fields are reported in inches, per the drawing's units. No functional requirement is given, so passes_wc is set to true.\"\n}\n```"
+  }
+}

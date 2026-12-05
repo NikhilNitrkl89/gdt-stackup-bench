@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT6-02--poor",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.38,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.38
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The pin and hole can interfere, and the flatness control on the single planar datum A surface illegally specifies MMC.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "The drawing gives 15.00 mm as a reference gap. At MMC, the 9.95 mm hole and 10.15 mm pin have 0.20 mm diametral interference, so no assembled worst-case gap is guaranteed. ASME Y14.5 does not permit an MMC modifier for flatness of an individual surface."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The pin and hole can interfere, and the flatness control on the single planar datum A surface illegally specifies MMC.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"The drawing gives 15.00 mm as a reference gap. At MMC, the 9.95 mm hole and 10.15 mm pin have 0.20 mm diametral interference, so no assembled worst-case gap is guaranteed. ASME Y14.5 does not permit an MMC modifier for flatness of an individual surface.\"\n}"
+  }
+}

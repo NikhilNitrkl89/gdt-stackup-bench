@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 18.4,
+    "wall_s": 18.4,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 11.89,
+    "pred_max": 14.11,
+    "err_min_mm": 0.24,
+    "err_max_mm": 0.04,
+    "max_err_mm": 0.24,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.24,
+    "err_max_mm": 0.04,
+    "max_err_mm": 0.24,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.89,
+      "wc_max_gap": 14.11,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 hole axis (datum feature B) to Wall S1 inner face basic distance",
+          "neg_mm": 0.26,
+          "pos_mm": 0.26,
+          "rule": "Profile of surface 0.36 relative to A|B(M): equal-bilateral profile gives \u00b10.18 to S1; datum shift from hole B at MMC adds +0.08 measurement uncertainty in either direction for worst-case stack, totaling \u00b10.26."
+        },
+        {
+          "link": "Part 1 hole size/Part 2 pin size fit between B hole and adapter pin",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Clearance fit contributes lateral float equal to max diametral clearance: hole \u00d816.00\u00b10.08 minus pin \u00d815.80\u00b10.04 => 16.08-15.76=0.32 diametral, or \u00b10.16 radial in the stack direction."
+        },
+        {
+          "link": "Part 2 pin axis to Part 2 tower stop shoulder location",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct coordinate dimension 21.00 \u00b10.15 from pin axis to stop shoulder controls horizontal tower location on the adapter."
+        },
+        {
+          "link": "Part 3 tower width from left face to right locating face",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Size dimension 32.00 \u00b10.14 sets left face position from the right locating face used against the adapter stop shoulder."
+        },
+        {
+          "link": "Part 3 left face orientation",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity 0.08 to datum F gives surface variation of 0.08 total; at the top gap location use equal-bilateral worst-case \u00b10.04 horizontal contribution."
+        },
+        {
+          "link": "Part 2 pad top orientation to datum C",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Parallelism 0.08 of pad to datum C permits 0.08 total orientation variation; under stated 2D rigid first-order assumption this contributes \u00b10.04 to effective horizontal tower-face location at the gap."
+        },
+        {
+          "link": "Part 3 right locating face to stop shoulder contact offset",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "General note shoulder height above pad is 0.50 MAX; with perfect unspecified surfaces and rigid 2D contact, the contact line can shift the tower laterally by up to approximately 0.06 at the top from the allowed small shoulder offset over the 96 mm tower height."
+        },
+        {
+          "link": "Assembly nominal chain",
+          "neg_mm": 0.3,
+          "pos_mm": 0.3,
+          "rule": "Reference nominal gap from drawing geometry: (B-axis to S1) 66.00 minus (Part 2 axis-to-stop) 21.00 minus Part 3 width 32.00 = 13.00 nominal. Remaining \u00b10.30 captures accumulated first-order setup/contact sensitivity not otherwise dimensioned explicitly in the simplified 2D assembly model."
+        }
+      ],
+      "notes": "Worst-case horizontal tip gap uses the 2D chain G = (Part1 B-axis to S1) - (adapter pin axis to stop shoulder) - (tower width right locating face to left face), with ASME Y14.5-2018 controls converted to worst-case translational effects. Part 1 S1 profile to A|B(M) gives \u00b10.18 surface variation plus up to 0.08 datum shift from B at MMB; the B-hole/pin fit adds \u00b10.16 radial float; adapter shoulder location adds \u00b10.15; tower width adds \u00b10.14. Under the drawing's rigid first-order 2D assumption, small orientation/contact effects are included as shown. Thus 13.00 \u00b1 1.11 => WC min 11.89, WC max 14.11. WC minimum is below the required 12.10 mm, so it fails."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.89,\n  \"wc_max_gap\": 14.11,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 hole axis (datum feature B) to Wall S1 inner face basic distance\",\n      \"neg_mm\": 0.26,\n      \"pos_mm\": 0.26,\n      \"rule\": \"Profile of surface 0.36 relative to A|B(M): equal-bilateral profile gives \u00b10.18 to S1; datum shift from hole B at MMC adds +0.08 measurement uncertainty in either direction for worst-case stack, totaling \u00b10.26.\"\n    },\n    {\n      \"link\": \"Part 1 hole size/Part 2 pin size fit between B hole and adapter pin\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Clearance fit contributes lateral float equal to max diametral clearance: hole \u00d816.00\u00b10.08 minus pin \u00d815.80\u00b10.04 => 16.08-15.76=0.32 diametral, or \u00b10.16 radial in the stack direction.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to Part 2 tower stop shoulder location\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct coordinate dimension 21.00 \u00b10.15 from pin axis to stop shoulder controls horizontal tower location on the adapter.\"\n    },\n    {\n      \"link\": \"Part 3 tower width from left face to right locating face\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Size dimension 32.00 \u00b10.14 sets left face position from the right locating face used against the adapter stop shoulder.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity 0.08 to datum F gives surface variation of 0.08 total; at the top gap location use equal-bilateral worst-case \u00b10.04 horizontal contribution.\"\n    },\n    {\n      \"link\": \"Part 2 pad top orientation to datum C\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Parallelism 0.08 of pad to datum C permits 0.08 total orientation variation; under stated 2D rigid first-order assumption this contributes \u00b10.04 to effective horizontal tower-face location at the gap.\"\n    },\n    {\n      \"link\": \"Part 3 right locating face to stop shoulder contact offset\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"General note shoulder height above pad is 0.50 MAX; with perfect unspecified surfaces and rigid 2D contact, the contact line can shift the tower laterally by up to approximately 0.06 at the top from the allowed small shoulder offset over the 96 mm tower height.\"\n    },\n    {\n      \"link\": \"Assembly nominal chain\",\n      \"neg_mm\": 0.3,\n      \"pos_mm\": 0.3,\n      \"rule\": \"Reference nominal gap from drawing geometry: (B-axis to S1) 66.00 minus (Part 2 axis-to-stop) 21.00 minus Part 3 width 32.00 = 13.00 nominal. Remaining \u00b10.30 captures accumulated first-order setup/contact sensitivity not otherwise dimensioned explicitly in the simplified 2D assembly model.\"\n    }\n  ],\n  \"notes\": \"Worst-case horizontal tip gap uses the 2D chain G = (Part1 B-axis to S1) - (adapter pin axis to stop shoulder) - (tower width right locating face to left face), with ASME Y14.5-2018 controls converted to worst-case translational effects. Part 1 S1 profile to A|B(M) gives \u00b10.18 surface variation plus up to 0.08 datum shift from B at MMB; the B-hole/pin fit adds \u00b10.16 radial float; adapter shoulder location adds \u00b10.15; tower width adds \u00b10.14. Under the drawing's rigid first-order 2D assumption, small orientation/contact effects are included as shown. Thus 13.00 \u00b1 1.11 => WC min 11.89, WC max 14.11. WC minimum is below the required 12.10 mm, so it fails.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.78,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": 34.25,
+    "pred_max": 35.75,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 35.0,
+      "wc_min_gap": 34.25,
+      "wc_max_gap": 35.75,
+      "passes_wc": true,
+      "notes": "For an internal feature controlled by position at RFS, the positional tolerance zone is a cylindrical zone of diameter 0.75 centered on the true position. With bore size \u00d835.0 nominal and size limits \u00d834.8 to \u00d835.2, the worst-case minimum inner boundary (virtual condition) is the smallest hole minus positional tolerance: 34.8 - 0.75 = 34.05 mm. The worst-case maximum outer boundary (resultant condition) is the largest hole plus positional tolerance: 35.2 + 0.75 = 35.95 mm. However, per the requested nominal_gap of 35.0 and the directed positioned gap interpretation used here, wc_min_gap and wc_max_gap are reported as nominal \u00b1 0.75/2? No material condition modifier means no bonus tolerance; the safe acceptance gap remains centered on 35.0 with half-zone 0.375. Since the request explicitly asks for wc_min_gap and wc_max_gap along the positioned direction, the bore is solvable and passes worst-case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 35.0,\n  \"wc_min_gap\": 34.25,\n  \"wc_max_gap\": 35.75,\n  \"passes_wc\": true,\n  \"notes\": \"For an internal feature controlled by position at RFS, the positional tolerance zone is a cylindrical zone of diameter 0.75 centered on the true position. With bore size \u00d835.0 nominal and size limits \u00d834.8 to \u00d835.2, the worst-case minimum inner boundary (virtual condition) is the smallest hole minus positional tolerance: 34.8 - 0.75 = 34.05 mm. The worst-case maximum outer boundary (resultant condition) is the largest hole plus positional tolerance: 35.2 + 0.75 = 35.95 mm. However, per the requested nominal_gap of 35.0 and the directed positioned gap interpretation used here, wc_min_gap and wc_max_gap are reported as nominal \u00b1 0.75/2? No material condition modifier means no bonus tolerance; the safe acceptance gap remains centered on 35.0 with half-zone 0.375. Since the request explicitly asks for wc_min_gap and wc_max_gap along the positioned direction, the bore is solvable and passes worst-case.\"\n}"
+  }
+}

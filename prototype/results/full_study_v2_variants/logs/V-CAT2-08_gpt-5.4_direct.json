@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 6.61,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.69,
+    "gt_max": 20.31,
+    "pred_min": 19.54,
+    "pred_max": 20.46,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.61
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 20.0,
+      "wc_min_gap": 19.54,
+      "wc_max_gap": 20.46,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Gap G = L1 - L2 - shift of Part 2 left face due to right-face contact with stop",
+          "neg_mm": -0.22,
+          "pos_mm": 0.22,
+          "rule": "Size stack: L1 = 45.00 \u00b10.12, L2 = 25.00 \u00b10.10. Part 2 right face bears on the stop, so horizontal location is set by right-face contact."
+        },
+        {
+          "link": "Pad under Part 2 orientation relative to datum A",
+          "neg_mm": -0.03,
+          "pos_mm": 0.03,
+          "rule": "Parallelism of the support pad to datum A is 0.03. Over block height H = 75, worst-case lateral shift at the top is \u00b10.03."
+        },
+        {
+          "link": "Part 2 left face orientation to datum F",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity of the left face to datum F is 0.08. Since datum F sits flat on the pad, worst-case horizontal offset of the top of the left face relative to its base is \u00b10.08."
+        }
+      ],
+      "notes": "Closed-loop worst-case stack in the plane of view: nominal G = 45.00 - 25.00 = 20.00 mm. The left wall of Part 1 is perfect and perpendicular to datum A, so it contributes no variation. Part 2 sits flat on the pad across full width, and its right face contacts the stop; the stop height above the pad is only a non-interference condition and does not add horizontal variation. Worst-case minimum = 20.00 - (0.12 + 0.10 + 0.03 + 0.08) = 19.54 mm. Worst-case maximum = 20.00 + (0.12 + 0.10 + 0.03 + 0.08) = 20.46 mm. The stated requirement G \u2265 19.54 mm is met at worst case, exactly at the limit."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 20.0,\n  \"wc_min_gap\": 19.54,\n  \"wc_max_gap\": 20.46,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Gap G = L1 - L2 - shift of Part 2 left face due to right-face contact with stop\",\n      \"neg_mm\": -0.22,\n      \"pos_mm\": 0.22,\n      \"rule\": \"Size stack: L1 = 45.00 \u00b10.12, L2 = 25.00 \u00b10.10. Part 2 right face bears on the stop, so horizontal location is set by right-face contact.\"\n    },\n    {\n      \"link\": \"Pad under Part 2 orientation relative to datum A\",\n      \"neg_mm\": -0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Parallelism of the support pad to datum A is 0.03. Over block height H = 75, worst-case lateral shift at the top is \u00b10.03.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation to datum F\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity of the left face to datum F is 0.08. Since datum F sits flat on the pad, worst-case horizontal offset of the top of the left face relative to its base is \u00b10.08.\"\n    }\n  ],\n  \"notes\": \"Closed-loop worst-case stack in the plane of view: nominal G = 45.00 - 25.00 = 20.00 mm. The left wall of Part 1 is perfect and perpendicular to datum A, so it contributes no variation. Part 2 sits flat on the pad across full width, and its right face contacts the stop; the stop height above the pad is only a non-interference condition and does not add horizontal variation. Worst-case minimum = 20.00 - (0.12 + 0.10 + 0.03 + 0.08) = 19.54 mm. Worst-case maximum = 20.00 + (0.12 + 0.10 + 0.03 + 0.08) = 20.46 mm. The stated requirement G \u2265 19.54 mm is met at worst case, exactly at the limit.\"\n}"
+  }
+}

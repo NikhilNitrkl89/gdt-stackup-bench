@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-17",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.37,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.57,
+    "gt_max": 17.43,
+    "pred_min": 16.57,
+    "pred_max": 17.43,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.37
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-17. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.57,
+      "wc_max_gap": 17.43,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Datum B to basic hole axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 45.50 mm basic location is exact; hole-axis variation is accounted for by the position tolerance."
+        },
+        {
+          "link": "Hole-axis position relative to A and B",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "At the largest hole (12.80 mm), departure from hole MMC (12.70 mm) adds 0.10 mm of bonus tolerance. The resulting 0.20 mm diametrical position zone permits 0.10 mm of lateral offset."
+        },
+        {
+          "link": "Pin-axis float within hole",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Maximum lateral float is half the diametrical clearance: (12.80 - 12.30)/2 = 0.25 mm."
+        },
+        {
+          "link": "Pin axis to bracket left edge (L2)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "L2 is subtracted from the pin-axis location, so maximum L2 minimizes G and minimum L2 maximizes G."
+        }
+      ],
+      "notes": "Nominal G = 45.50 - 28.50 = 17.00 mm. Maximum position offset and maximum pin float can occur together at the largest hole, giving a worst-case stack of \u00b10.43 mm. The minimum gap is 0.15 mm below the 16.72 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.57,\n  \"wc_max_gap\": 17.43,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Datum B to basic hole axis\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"The 45.50 mm basic location is exact; hole-axis variation is accounted for by the position tolerance.\"},\n    {\"link\": \"Hole-axis position relative to A and B\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"At the largest hole (12.80 mm), departure from hole MMC (12.70 mm) adds 0.10 mm of bonus tolerance. The resulting 0.20 mm diametrical position zone permits 0.10 mm of lateral offset.\"},\n    {\"link\": \"Pin-axis float within hole\", \"neg_mm\": -0.25, \"pos_mm\": 0.25, \"rule\": \"Maximum lateral float is half the diametrical clearance: (12.80 - 12.30)/2 = 0.25 mm.\"},\n    {\"link\": \"Pin axis to bracket left edge (L2)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"L2 is subtracted from the pin-axis location, so maximum L2 minimizes G and minimum L2 maximizes G.\"}\n  ],\n  \"notes\": \"Nominal G = 45.50 - 28.50 = 17.00 mm. Maximum position offset and maximum pin float can occur together at the largest hole, giving a worst-case stack of \u00b10.43 mm. The minimum gap is 0.15 mm below the 16.72 mm requirement.\"\n}"
+  }
+}

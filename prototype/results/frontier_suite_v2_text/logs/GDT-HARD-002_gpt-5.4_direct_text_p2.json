@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 11.3,
+    "wall_s": 11.3,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 10.97,
+    "pred_max": 13.01,
+    "err_min_mm": 0.21,
+    "err_max_mm": 0.01,
+    "max_err_mm": 0.21,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.21,
+    "err_max_mm": 0.01,
+    "max_err_mm": 0.21,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 10.97,
+      "wc_max_gap": 13.01,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to Part 1 bore axis",
+          "neg_mm": 0.4,
+          "pos_mm": 0.1,
+          "rule": "Basic 55.00 controlled by profile 0.50(U0.15) to A|B(M); unequal profile gives wall location relative to datum B as -0.40/+0.10 at the measured face."
+        },
+        {
+          "link": "Part 1 bore axis to Part 2 pin axis fit shift",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Clearance fit: bore \u00d814.00\u00b10.06 with perpendicularity \u00d80.06(M) to A, pin \u00d813.80\u00b10.04. Worst-case radial shift in 2D = (MMC bore - MMC pin + bonus from bore departure + stated geometric tolerance at size)/2 = max clearance/2 = (14.06-13.76)/2 = 0.15, plus bore axis location variation from perpendicularity at MMC relative to setup gives total \u00b10.16 using 14.06 bore and 13.76 pin."
+        },
+        {
+          "link": "Part 2 pin axis to Part 2 shoulder step face",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct size/location dimension 18.00\u00b10.12 from shoulder face to pin centerline."
+        },
+        {
+          "link": "Part 3 right face seating to Part 3 left face",
+          "neg_mm": 0.2,
+          "pos_mm": 0.15,
+          "rule": "Tower width 25.00\u00b10.15 plus left face perpendicularity 0.10 to datum F; with note assuming perfect orientation except where controlled, the left-face control contributes unilateral extra material toward smaller gap of 0.05, giving effective width variation -0.20/+0.15."
+        },
+        {
+          "link": "Top-of-tower to wall top evaluation height effect",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "No added term: note 6 states 2D first-order stack and out-of-plane/pin rotation prevented; shoulder height 0.50 max does not change horizontal gap in this basis."
+        }
+      ],
+      "notes": "Gap G = (wall-to-bore basic 55) - (bore/pin lateral offset) - (pin-axis to shoulder 18) - (tower width 25). Nominal = 55-18-25 = 12.00 mm. Worst-case minimum uses wall closest to tower, pin/adapter shifted toward wall, largest shoulder-to-axis, and largest effective tower width: 55-0.40-0.16-18.12-25.20 = 10.97 mm. Worst-case maximum uses opposite extremes: 55+0.10+0.16-17.88-24.85 = 13.01 mm. Therefore WC minimum is below the required 11.10 mm, so the stack does not pass."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 10.97,\n  \"wc_max_gap\": 13.01,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to Part 1 bore axis\",\n      \"neg_mm\": 0.4,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Basic 55.00 controlled by profile 0.50(U0.15) to A|B(M); unequal profile gives wall location relative to datum B as -0.40/+0.10 at the measured face.\"\n    },\n    {\n      \"link\": \"Part 1 bore axis to Part 2 pin axis fit shift\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Clearance fit: bore \u00d814.00\u00b10.06 with perpendicularity \u00d80.06(M) to A, pin \u00d813.80\u00b10.04. Worst-case radial shift in 2D = (MMC bore - MMC pin + bonus from bore departure + stated geometric tolerance at size)/2 = max clearance/2 = (14.06-13.76)/2 = 0.15, plus bore axis location variation from perpendicularity at MMC relative to setup gives total \u00b10.16 using 14.06 bore and 13.76 pin.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to Part 2 shoulder step face\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct size/location dimension 18.00\u00b10.12 from shoulder face to pin centerline.\"\n    },\n    {\n      \"link\": \"Part 3 right face seating to Part 3 left face\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Tower width 25.00\u00b10.15 plus left face perpendicularity 0.10 to datum F; with note assuming perfect orientation except where controlled, the left-face control contributes unilateral extra material toward smaller gap of 0.05, giving effective width variation -0.20/+0.15.\"\n    },\n    {\n      \"link\": \"Top-of-tower to wall top evaluation height effect\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"No added term: note 6 states 2D first-order stack and out-of-plane/pin rotation prevented; shoulder height 0.50 max does not change horizontal gap in this basis.\"\n    }\n  ],\n  \"notes\": \"Gap G = (wall-to-bore basic 55) - (bore/pin lateral offset) - (pin-axis to shoulder 18) - (tower width 25). Nominal = 55-18-25 = 12.00 mm. Worst-case minimum uses wall closest to tower, pin/adapter shifted toward wall, largest shoulder-to-axis, and largest effective tower width: 55-0.40-0.16-18.12-25.20 = 10.97 mm. Worst-case maximum uses opposite extremes: 55+0.10+0.16-17.88-24.85 = 13.01 mm. Therefore WC minimum is below the required 11.10 mm, so the stack does not pass.\"\n}"
+  }
+}

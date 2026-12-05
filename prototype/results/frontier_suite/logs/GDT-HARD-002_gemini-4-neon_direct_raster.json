@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 551.94,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.08,
+    "pred_max": 13.12,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.08,
+      "wc_max_gap": 13.12,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile 0.50 (U) 0.15 | A | B(M)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5-2018 unequally disposed profile: 0.15 adds material (reduces gap), 0.50 - 0.15 = 0.35 removes material (increases gap)."
+        },
+        {
+          "link": "Part 1 Datum B(M) Shift (Hole \u00d814.00 \u00b10.06, \u22a5 \u00d80.06(M) | A)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Secondary datum MMB (VC) = MMC 13.94 - 0.06 = 13.88; max radial datum shift at LMC 14.06 = \u00b1(14.06 - 13.88)/2 = \u00b10.09."
+        },
+        {
+          "link": "Part 1 Hole B / Part 2 Pin Assembly Radial Float (\u00d814.00 \u00b10.06 / \u00d813.80 \u00b10.04)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Max radial clearance at Hole LMC 14.06 and Pin LMC 13.76 = \u00b1(14.06 - 13.76)/2 = \u00b10.15; simultaneously achievable with Datum B(M) shift when Hole B is at LMC."
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder (18.00 \u00b10.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct bilateral linear tolerance."
+        },
+        {
+          "link": "Part 2 Pad Parallelism Tilt (// 0.05 | C over PAD W = 25.00, projected to H = 80.00)",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Angular tilt amplification (Abbe error): \u00b1(0.05 / 25.00) * 80.00 = \u00b10.16."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width (22.00 \u00b10.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct bilateral size tolerance (MMC 22.15 reduces gap by 0.15; LMC 21.85 increases gap by 0.15)."
+        },
+        {
+          "link": "Part 3 Left Vertical Face Perpendicularity (\u22a5 0.10 | F)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Rule #1 on 22.00 \u00b10.15 controls form/parallelism between opposing faces but not orientation to Datum F; with Datum G unconstrained to F, the tower can lean up to the full 0.10 zone over H = 80.00 (\u00b10.10 at tip)."
+        }
+      ],
+      "notes": "Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Under ASME Y14.5-2018, Part 1 Wall S1's unequally disposed profile 0.50 (U) 0.15 places 0.15 mm outward (reducing gap) and 0.35 mm inward (increasing gap). Hole B's MMB relative to Datum A is its virtual condition (13.94 - 0.06 = 13.88 mm), yielding \u00b10.09 mm datum shift at LMC (14.06 mm), which stacks simultaneously with the \u00b10.15 mm pin-to-hole radial float at LMC (Pin 13.76 mm). Part 2 pad parallelism (// 0.05 | C over 25.00 mm) amplifies to \u00b10.16 mm at H = 80.00 mm. Part 3's \u22a5 0.10 | F adds \u00b10.10 mm tip lean beyond the \u00b10.15 mm width tolerance because Rule #1 does not control orientation to Datum F and Datum G has no orientation control to F. Total WC reductions = 0.92 mm (WC Min Gap = 11.08 mm < 11.10 mm spec, FAILS); total WC increases = 1.12 mm (WC Max Gap = 13.12 mm)."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.08,\n  \"wc_max_gap\": 13.12,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile 0.50 (U) 0.15 | A | B(M)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile: 0.15 adds material (reduces gap), 0.50 - 0.15 = 0.35 removes material (increases gap).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B(M) Shift (Hole \u00d814.00 \u00b10.06, \u22a5 \u00d80.06(M) | A)\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Secondary datum MMB (VC) = MMC 13.94 - 0.06 = 13.88; max radial datum shift at LMC 14.06 = \u00b1(14.06 - 13.88)/2 = \u00b10.09.\"\n    },\n    {\n      \"link\": \"Part 1 Hole B / Part 2 Pin Assembly Radial Float (\u00d814.00 \u00b10.06 / \u00d813.80 \u00b10.04)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Max radial clearance at Hole LMC 14.06 and Pin LMC 13.76 = \u00b1(14.06 - 13.76)/2 = \u00b10.15; simultaneously achievable with Datum B(M) shift when Hole B is at LMC.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder (18.00 \u00b10.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct bilateral linear tolerance.\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Tilt (// 0.05 | C over PAD W = 25.00, projected to H = 80.00)\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Angular tilt amplification (Abbe error): \u00b1(0.05 / 25.00) * 80.00 = \u00b10.16.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width (22.00 \u00b10.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct bilateral size tolerance (MMC 22.15 reduces gap by 0.15; LMC 21.85 increases gap by 0.15).\"\n    },\n    {\n      \"link\": \"Part 3 Left Vertical Face Perpendicularity (\u22a5 0.10 | F)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Rule #1 on 22.00 \u00b10.15 controls form/parallelism between opposing faces but not orientation to Datum F; with Datum G unconstrained to F, the tower can lean up to the full 0.10 zone over H = 80.00 (\u00b10.10 at tip).\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Under ASME Y14.5-2018, Part 1 Wall S1's unequally disposed profile 0.50 (U) 0.15 places 0.15 mm outward (reducing gap) and 0.35 mm inward (increasing gap). Hole B's MMB relative to Datum A is its virtual condition (13.94 - 0.06 = 13.88 mm), yielding \u00b10.09 mm datum shift at LMC (14.06 mm), which stacks simultaneously with the \u00b10.15 mm pin-to-hole radial float at LMC (Pin 13.76 mm). Part 2 pad parallelism (// 0.05 | C over 25.00 mm) amplifies to \u00b10.16 mm at H = 80.00 mm. Part 3's \u22a5 0.10 | F adds \u00b10.10 mm tip lean beyond the \u00b10.15 mm width tolerance because Rule #1 does not control orientation to Datum F and Datum G has no orientation control to F. Total WC reductions = 0.92 mm (WC Min Gap = 11.08 mm < 11.10 mm spec, FAILS); total WC increases = 1.12 mm (WC Max Gap = 13.12 mm).\"\n}"
+  }
+}

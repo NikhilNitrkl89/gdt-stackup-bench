@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 9.04,
+    "wall_s": 9.04,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 8.98,
+    "pred_max": 11.02,
+    "err_min_mm": 0.365,
+    "err_max_mm": 0.165,
+    "max_err_mm": 0.365,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.365,
+    "err_max_mm": 0.165,
+    "max_err_mm": 0.365,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 8.98,
+      "wc_max_gap": 11.02,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1: wall S1 inner face to bore centerline",
+          "neg_mm": 0.25,
+          "pos_mm": 0.25,
+          "rule": "Basic 55.00 controlled by profile 0.40(U0.10) to A|B(M); for worst-case 2D location, wall face may shift relative to datum axis by -0.25/+0.25 mm."
+        },
+        {
+          "link": "Part 1/Part 2 fit: bore-to-pin lateral clearance",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Bore \u00d812.00\u00b10.05 with perpendicularity \u00d80.04 at MMC to A gives virtual condition 11.91; pin \u00d811.85\u00b10.03 gives max diametral clearance 12.05-11.82=0.23, so radial shift \u00b10.115 mm."
+        },
+        {
+          "link": "Part 2: pin centerline to shoulder step face",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "15.00\u00b10.10 direct size/location between step face and pin axis."
+        },
+        {
+          "link": "Part 3: width from left face to right datum face G",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "30.00\u00b10.12 width contributes directly because right face bears on shoulder and gap is to left face."
+        },
+        {
+          "link": "Part 3: left face orientation to datum F",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity 0.08 to F on left face allows top of left face to shift horizontally by \u00b10.04 mm relative to its bottom in the 2D section."
+        }
+      ],
+      "notes": "Nominal G = 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case per ASME Y14.5-2018 using the stated 2D rigid-body basis: profile on wall S1 controls wall location from datum B, bore-pin clearance allows adapter lateral float, step-to-pin and tower width vary by size tolerances, and left-face perpendicularity shifts the top edge of Part 3 by half the 0.08 zone. Thus Gmin = 10.00 - (0.25+0.115+0.10+0.12+0.04) = 8.98 mm and Gmax = 10.00 + 1.02 = 11.02 mm. The worst-case minimum does not meet the required G \u2265 9.40 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 8.98,\n  \"wc_max_gap\": 11.02,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: wall S1 inner face to bore centerline\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Basic 55.00 controlled by profile 0.40(U0.10) to A|B(M); for worst-case 2D location, wall face may shift relative to datum axis by -0.25/+0.25 mm.\"\n    },\n    {\n      \"link\": \"Part 1/Part 2 fit: bore-to-pin lateral clearance\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Bore \u00d812.00\u00b10.05 with perpendicularity \u00d80.04 at MMC to A gives virtual condition 11.91; pin \u00d811.85\u00b10.03 gives max diametral clearance 12.05-11.82=0.23, so radial shift \u00b10.115 mm.\"\n    },\n    {\n      \"link\": \"Part 2: pin centerline to shoulder step face\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"15.00\u00b10.10 direct size/location between step face and pin axis.\"\n    },\n    {\n      \"link\": \"Part 3: width from left face to right datum face G\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"30.00\u00b10.12 width contributes directly because right face bears on shoulder and gap is to left face.\"\n    },\n    {\n      \"link\": \"Part 3: left face orientation to datum F\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity 0.08 to F on left face allows top of left face to shift horizontally by \u00b10.04 mm relative to its bottom in the 2D section.\"\n    }\n  ],\n  \"notes\": \"Nominal G = 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case per ASME Y14.5-2018 using the stated 2D rigid-body basis: profile on wall S1 controls wall location from datum B, bore-pin clearance allows adapter lateral float, step-to-pin and tower width vary by size tolerances, and left-face perpendicularity shifts the top edge of Part 3 by half the 0.08 zone. Thus Gmin = 10.00 - (0.25+0.115+0.10+0.12+0.04) = 8.98 mm and Gmax = 10.00 + 1.02 = 11.02 mm. The worst-case minimum does not meet the required G \u2265 9.40 mm.\"\n}"
+  }
+}

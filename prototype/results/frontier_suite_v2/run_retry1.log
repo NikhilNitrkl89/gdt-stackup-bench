@@ -1,0 +1,467 @@
+Launching 450 benchmark runs...
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-5.4                | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gpt-5.4                | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.5-flash       | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.5-flash       | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | gpt-5.4                | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.5-flash       | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.1-pro-preview | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.1-pro-preview | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.1-pro-preview | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-5.4                | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-5.4                | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gpt-5.4                | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.5-flash       | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.5-flash       | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.5-flash       | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.1-pro-preview | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.1-pro-preview | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-3.1-pro-preview | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-5.4                | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gpt-5.4                | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.5-flash       | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-5.4                | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.5-flash       | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.5-flash       | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.1-pro-preview | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.1-pro-preview | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-3.1-pro-preview | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-5.4                | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gpt-5.4                | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gpt-5.4                | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.5-flash       | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.5-flash       | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.5-flash       | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.1-pro-preview | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-3.1-pro-preview | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.1-pro-preview | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-5.4                | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gpt-5.4                | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gpt-5.4                | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.5-flash       | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.5-flash       | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.5-flash       | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.1-pro-preview | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.1-pro-preview | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.1-pro-preview | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-5.4                | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gpt-5.4                | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.5-flash       | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gpt-5.4                | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.5-flash       | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.1-pro-preview | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.5-flash       | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.1-pro-preview | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemini-3.1-pro-preview | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gpt-5.4                | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-002 | gpt-5.4                | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-002 | gpt-5.4                | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.5-flash       | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.5-flash       | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.5-flash       | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.1-pro-preview | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gemini-3.1-pro-preview | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemini-3.1-pro-preview | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-003 | gpt-5.4                | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gpt-5.4                | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gpt-5.4                | agentic_raster | p2 | pass=False
+[OK] GDT-HARD-003 | gemini-3.5-flash       | direct_vector  | p2 | WC=[12.31, 13.49] | err=0.195 | pass=False (32.37s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | direct_raster  | p2 | WC=[44.13, 45.67] | err=32.015 | pass=False (40.51s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | agentic_raster | p2 | WC=[12.235, 13.565] | err=0.12 | pass=False (76.16s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | direct_vector  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (121.42s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | direct_raster  | p2 | WC=[44.32, 45.48] | err=32.205 | pass=False (121.68s)
+[OK] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (416.04s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | agentic_raster | p2 | WC=[12.14, 13.66] | err=0.025 | pass=False (211.37s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p2 | WC=[12.56, 13.88] | err=0.445 | pass=False (383.29s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p2 | WC=[44.445, 45.555] | err=32.33 | pass=False (341.27s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | direct_vector  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (109.54s)
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p1 | IncompleteRead: IncompleteRead(0 bytes read)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (85.39s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (144.62s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p2 | WC=[14.575, 15.425] | err=2.46 | pass=False (503.56s)
+[OK] GDT-HARD-004 | gemini-4-neon          | direct_vector  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (200.68s)
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-004 | gpt-5.4                | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-004 | gpt-5.4                | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-004 | gpt-5.4                | agentic_raster | p2 | pass=False
+[OK] GDT-HARD-004 | gemini-3.5-flash       | direct_vector  | p2 | WC=[12.39, 13.81] | err=0.26 | pass=False (63.79s)
+[OK] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (230.87s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | direct_raster  | p2 | WC=[12.15, 14.05] | err=0.02 | pass=False (90.21s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | agentic_raster | p2 | WC=[12.15, 14.05] | err=0.02 | pass=False (117.53s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | direct_vector  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (146.89s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | direct_raster  | p2 | WC=[12.15, 14.05] | err=0.02 | pass=False (178.23s)
+[OK] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (484.34s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | agentic_raster | p2 | WC=[54.13, 56.07] | err=42.0 | pass=False (256.25s)
+[OK] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p2 | WC=[14.27, 15.73] | err=2.14 | pass=False (320.5s)
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | direct_vector  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (97.81s)
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (92.04s)
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[OK] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p2 | WC=[54.19, 55.81] | err=42.06 | pass=False (402.59s)
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_vector  | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_raster  | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | agentic_raster | p2 | pass=True
+[CACHE] GDT-HARD-005 | gpt-5.4                | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-005 | gpt-5.4                | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-005 | gpt-5.4                | agentic_raster | p2 | pass=False
+[OK] GDT-HARD-005 | gemini-3.5-flash       | direct_vector  | p2 | WC=[9.805, 10.995] | err=0.15 | pass=False (39.67s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | direct_raster  | p2 | WC=[9.665, 11.135] | err=0.01 | pass=False (32.01s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (177.34s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | agentic_raster | p2 | WC=[9.745, 11.055] | err=0.09 | pass=False (74.92s)
+[OK] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (201.77s)
+[OK] GDT-HARD-005 | gemini-4-neon          | direct_vector  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (233.36s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | direct_vector  | p2 | WC=[9.605, 11.195] | err=0.05 | pass=False (148.97s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | direct_raster  | p2 | WC=[9.825, 10.975] | err=0.17 | pass=False (137.59s)
+[OK] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (468.76s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | agentic_raster | p2 | WC=[9.795, 11.005] | err=0.14 | pass=False (279.79s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p2 | WC=[33.82, 35.19] | err=24.165 | pass=False (320.24s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | direct_vector  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (90.82s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (96.58s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p2 | WC=[38.0, 38.8] | err=28.345 | pass=False (372.82s)
+[NOANS] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p2 | timeout: TimeoutError: The read operation timed out
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-001 | gpt-5.4                | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-001 | gpt-5.4                | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-001 | gpt-5.4                | agentic_raster | p3 | pass=False
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (170.94s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | direct_vector  | p3 | WC=[9.485, 10.715] | err=0.14 | pass=False (48.18s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | direct_raster  | p3 | WC=[9.335, 10.865] | err=0.01 | pass=False (45.31s)
+[OK] GDT-HARD-001 | gemini-4-neon          | direct_vector  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (216.89s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | agentic_raster | p3 | WC=[9.435, 10.765] | err=0.09 | pass=False (64.23s)
+[OK] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (253.86s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | direct_vector  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (111.05s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | direct_raster  | p3 | WC=[39.495, 40.705] | err=30.15 | pass=False (132.41s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | agentic_raster | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (292.93s)
+[OK] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (504.61s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | direct_vector  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (75.91s)
+[OK] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p3 | WC=[39.765, 40.835] | err=30.42 | pass=False (343.83s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (102.81s)
+[OK] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p3 | WC=[9.445, 10.555] | err=0.3 | pass=False (440.77s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (168.77s)
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-002 | gpt-5.4                | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-002 | gpt-5.4                | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-002 | gpt-5.4                | agentic_raster | p3 | pass=False
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p3 | IncompleteRead: IncompleteRead(0 bytes read)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | direct_vector  | p3 | WC=[11.17, 13.03] | err=0.01 | pass=False (32.72s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | direct_raster  | p3 | WC=[11.13, 13.07] | err=0.05 | pass=False (62.48s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | agentic_raster | p3 | WC=[11.33, 12.87] | err=0.15 | pass=False (68.1s)
+[OK] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (199.25s)
+[OK] GDT-HARD-002 | gemini-4-neon          | direct_vector  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (353.58s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | direct_vector  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (163.99s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | direct_raster  | p3 | WC=[11.08, 13.12] | err=0.1 | pass=False (160.92s)
+[OK] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (445.9s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | direct_vector  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (72.17s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | agentic_raster | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (344.58s)
+[OK] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p3 | WC=[47.14, 48.66] | err=35.96 | pass=False (277.86s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (91.68s)
+[OK] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p3 | WC=[46.88, 49.32] | err=36.3 | pass=False (362.95s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (142.28s)
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-003 | gpt-5.4                | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gpt-5.4                | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gpt-5.4                | agentic_raster | p3 | pass=False
+[OK] GDT-HARD-003 | gemini-3.5-flash       | direct_vector  | p3 | WC=[12.13, 13.67] | err=0.015 | pass=False (28.22s)
+[CACHE] GDT-HARD-003 | gemini-3.5-flash       | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.5-flash       | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.1-pro-preview | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-003 | gemini-3.1-pro-preview | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemini-3.1-pro-preview | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-004 | gpt-5.4                | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gpt-5.4                | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gpt-5.4                | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.5-flash       | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.5-flash       | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.5-flash       | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemini-3.1-pro-preview | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-3.1-pro-preview | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-004 | gemini-3.1-pro-preview | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_raster  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | agentic_raster | p3 | pass=True
+[CACHE] GDT-HARD-005 | gpt-5.4                | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gpt-5.4                | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gpt-5.4                | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.5-flash       | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.5-flash       | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.5-flash       | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.1-pro-preview | direct_vector  | p3 | pass=True
+[CACHE] GDT-HARD-005 | gemini-3.1-pro-preview | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemini-3.1-pro-preview | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[OK] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (211.81s)
+[OK] GDT-HARD-003 | gemini-4-neon          | direct_vector  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (249.89s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p2 | WC=[37.905, 39.095] | err=28.25 | pass=False (365.8s)
+[OK] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (421.13s)
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_summary.md
+API errors (rerun to retry): 6

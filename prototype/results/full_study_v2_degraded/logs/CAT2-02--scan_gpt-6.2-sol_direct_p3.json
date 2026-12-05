@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-02--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 22.6,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.5499,
+    "pred_max": 17.451,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 22.6
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.5499,
+      "wc_max_gap": 17.451,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 \u2014 left wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "L1 enters the horizontal gap with a positive sign."
+        },
+        {
+          "link": "L2 \u2014 Part 2 width at the top",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Subtract the local top width. The size limits apply at the top as well as at the base."
+        },
+        {
+          "link": "Pad parallelism to datum A \u2014 seated block tilt",
+          "neg_mm": -0.1801,
+          "pos_mm": 0.181,
+          "rule": "The 0.06 mm zone bounds the slope by 0.06 divided by the seated base width. Use a 114.20 mm worst-case lever arm because the stop has no specified minimum contact height. The minimum compatible base widths are 38.05 mm at minimum gap and 37.85 mm at maximum gap."
+        },
+        {
+          "link": "Part 2 left-face perpendicularity to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.10 mm zone bounds the top-to-base width change relative to the perfect right face. It limits the base width used in the tilt calculation but is not an independent addition to the top-width tolerance."
+        }
+      ],
+      "notes": "The first-order stack is L1 minus the local top width, plus the signed tilt displacement from stop contact to the top. Adding the left-face perpendicularity tolerance again would double-count displacement already bounded by the local top-width limits. The minimum gap exceeds 16.50 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.5499,\n  \"wc_max_gap\": 17.4510,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1 \u2014 left wall to stop\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"L1 enters the horizontal gap with a positive sign.\"\n    },\n    {\n      \"link\": \"L2 \u2014 Part 2 width at the top\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Subtract the local top width. The size limits apply at the top as well as at the base.\"\n    },\n    {\n      \"link\": \"Pad parallelism to datum A \u2014 seated block tilt\",\n      \"neg_mm\": -0.1801,\n      \"pos_mm\": 0.1810,\n      \"rule\": \"The 0.06 mm zone bounds the slope by 0.06 divided by the seated base width. Use a 114.20 mm worst-case lever arm because the stop has no specified minimum contact height. The minimum compatible base widths are 38.05 mm at minimum gap and 37.85 mm at maximum gap.\"\n    },\n    {\n      \"link\": \"Part 2 left-face perpendicularity to datum F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 0.10 mm zone bounds the top-to-base width change relative to the perfect right face. It limits the base width used in the tilt calculation but is not an independent addition to the top-width tolerance.\"\n    }\n  ],\n  \"notes\": \"The first-order stack is L1 minus the local top width, plus the signed tilt displacement from stop contact to the top. Adding the left-face perpendicularity tolerance again would double-count displacement already bounded by the local top-width limits. The minimum gap exceeds 16.50 mm.\"\n}"
+  }
+}

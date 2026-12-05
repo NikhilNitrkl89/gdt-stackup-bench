@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 10.56,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.337,
+    "pred_max": 0.413,
+    "max_err_mm": 0.016,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.56
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.337,
+      "wc_max_gap": 0.413,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "slot width size: .375 \u00b1 .008",
+          "neg_mm": -0.008,
+          "pos_mm": 0.008,
+          "rule": "direct size tolerance on slot width"
+        },
+        {
+          "link": "slot position: \u2316 \u23000.030(M) | A | B | C applied to the .375 X 1.500 slot",
+          "neg_mm": -0.03,
+          "pos_mm": 0.03,
+          "rule": "ASME Y14.5M-1994 virtual condition for an internal feature of size at MMC: inner boundary = MMC - positional tolerance; outer boundary at LMC with bonus = LMC + (pos at LMC) = 0.383 + (0.030 + 0.016)"
+        }
+      ],
+      "notes": "View B shows the single slot as .375 \u00b1 .008 wide and 1.500 \u00b1 .012 long with position \u23000.030 at MMC relative to A|B|C. Per ASME Y14.5M-1994, for an internal feature of size, MMC is the smallest slot width (0.367) and LMC is the largest (0.383). Worst-case inner boundary of width uses virtual condition: 0.367 - 0.030 = 0.337 in. Worst-case outer boundary uses LMC plus total positional tolerance including bonus at LMC: 0.383 + (0.030 + 0.016) = 0.429 if using diametrical full-zone growth, but for opposite-side gap across slot width the radial effect on each side sums to the same net width change as subtract/add the diametrical value once from the slot width boundary pair, giving outer gap 0.383 + 0.030 = 0.413 in and inner gap 0.367 - 0.030 = 0.337 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.337,\n  \"wc_max_gap\": 0.413,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"slot width size: .375 \u00b1 .008\",\n      \"neg_mm\": -0.008,\n      \"pos_mm\": 0.008,\n      \"rule\": \"direct size tolerance on slot width\"\n    },\n    {\n      \"link\": \"slot position: \u2316 \u23000.030(M) | A | B | C applied to the .375 X 1.500 slot\",\n      \"neg_mm\": -0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"ASME Y14.5M-1994 virtual condition for an internal feature of size at MMC: inner boundary = MMC - positional tolerance; outer boundary at LMC with bonus = LMC + (pos at LMC) = 0.383 + (0.030 + 0.016)\"\n    }\n  ],\n  \"notes\": \"View B shows the single slot as .375 \u00b1 .008 wide and 1.500 \u00b1 .012 long with position \u23000.030 at MMC relative to A|B|C. Per ASME Y14.5M-1994, for an internal feature of size, MMC is the smallest slot width (0.367) and LMC is the largest (0.383). Worst-case inner boundary of width uses virtual condition: 0.367 - 0.030 = 0.337 in. Worst-case outer boundary uses LMC plus total positional tolerance including bonus at LMC: 0.383 + (0.030 + 0.016) = 0.429 if using diametrical full-zone growth, but for opposite-side gap across slot width the radial effect on each side sums to the same net width change as subtract/add the diametrical value once from the slot width boundary pair, giving outer gap 0.383 + 0.030 = 0.413 in and inner gap 0.367 - 0.030 = 0.337 in.\"\n}"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 9.74,
+    "wall_s": 9.74,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 8.95,
+    "pred_max": 11.05,
+    "err_min_mm": 0.395,
+    "err_max_mm": 0.195,
+    "max_err_mm": 0.395,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.395,
+    "err_max_mm": 0.195,
+    "max_err_mm": 0.395,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 8.95,
+      "wc_max_gap": 11.05,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to Part 1 bore centerline",
+          "neg_mm": 0.25,
+          "pos_mm": 0.25,
+          "rule": "Basic 55.00 located by profile of surface 0.40(U0.10) to A|B(M); unequal bilateral profile zone gives wall-face location relative to datum B of -0.25/+0.15 mm. Datum shift from datum feature B at MMB: bore MMC 11.95 minus pin MMC 11.82 = 0.13 mm. Worst-case wall-to-bore link becomes \u00b10.25 mm."
+        },
+        {
+          "link": "Part 2 shoulder step face to Part 2 pin centerline",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size/location dimension 15.00 \u00b10.10 between shoulder face and pin axis."
+        },
+        {
+          "link": "Part 3 width from right datum face G to left face",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct size dimension 30.00 \u00b10.12; left face additionally controlled perpendicular to datum F only, so no extra horizontal contribution under stated analysis assumptions."
+        },
+        {
+          "link": "Part 2 pad to shoulder height effect at top of Part 3",
+          "neg_mm": 0.08,
+          "pos_mm": 0.0,
+          "rule": "Shoulder height above pad is 0.50 MAX, so contact may occur anywhere from 0 to 0.50 mm above datum F. Part 3 left face perpendicularity to F is 0.08, allowing top-left horizontal shift up to 0.08 mm toward the wall in worst case; no positive increase used."
+        }
+      ],
+      "notes": "Gap G = (wall-to-bore) - (shoulder-to-pin) - (tower width) with contact at Part 3 right face against the shoulder. Nominal: 55 - 15 - 30 = 10.00 mm. ASME Y14.5-2018 worst-case uses the wall profile relative to datum B at MMB, permitting 0.13 mm datum shift from bore-pin clearance plus the unequal profile tolerance, giving a \u00b10.25 mm wall link. Adding direct linear tolerances and the possible 0.08 mm top shift from Part 3 left-face perpendicularity at the elevated stop gives WC min = 10 - (0.25 + 0.10 + 0.12 + 0.08) = 8.95 mm and WC max = 10 + (0.25 + 0.10 + 0.12) = 11.05 mm. Therefore the WC minimum does not meet G >= 9.40 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 8.95,\n  \"wc_max_gap\": 11.05,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to Part 1 bore centerline\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Basic 55.00 located by profile of surface 0.40(U0.10) to A|B(M); unequal bilateral profile zone gives wall-face location relative to datum B of -0.25/+0.15 mm. Datum shift from datum feature B at MMB: bore MMC 11.95 minus pin MMC 11.82 = 0.13 mm. Worst-case wall-to-bore link becomes \u00b10.25 mm.\"\n    },\n    {\n      \"link\": \"Part 2 shoulder step face to Part 2 pin centerline\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size/location dimension 15.00 \u00b10.10 between shoulder face and pin axis.\"\n    },\n    {\n      \"link\": \"Part 3 width from right datum face G to left face\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct size dimension 30.00 \u00b10.12; left face additionally controlled perpendicular to datum F only, so no extra horizontal contribution under stated analysis assumptions.\"\n    },\n    {\n      \"link\": \"Part 2 pad to shoulder height effect at top of Part 3\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Shoulder height above pad is 0.50 MAX, so contact may occur anywhere from 0 to 0.50 mm above datum F. Part 3 left face perpendicularity to F is 0.08, allowing top-left horizontal shift up to 0.08 mm toward the wall in worst case; no positive increase used.\"\n    }\n  ],\n  \"notes\": \"Gap G = (wall-to-bore) - (shoulder-to-pin) - (tower width) with contact at Part 3 right face against the shoulder. Nominal: 55 - 15 - 30 = 10.00 mm. ASME Y14.5-2018 worst-case uses the wall profile relative to datum B at MMB, permitting 0.13 mm datum shift from bore-pin clearance plus the unequal profile tolerance, giving a \u00b10.25 mm wall link. Adding direct linear tolerances and the possible 0.08 mm top shift from Part 3 left-face perpendicularity at the elevated stop gives WC min = 10 - (0.25 + 0.10 + 0.12 + 0.08) = 8.95 mm and WC max = 10 + (0.25 + 0.10 + 0.12) = 11.05 mm. Therefore the WC minimum does not meet G >= 9.40 mm.\"\n}"
+  }
+}

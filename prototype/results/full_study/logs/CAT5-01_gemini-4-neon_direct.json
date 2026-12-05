@@ -1,0 +1,21 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 601.15,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.265,
+    "pred_max": 10.935,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "error": ""
+  },
+  "reused_from": "/Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite/logs/GDT-HARD-001_gemini-4-neon_direct_raster.json"
+}

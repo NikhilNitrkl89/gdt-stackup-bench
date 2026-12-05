@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 65.13,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": 34.05,
+    "pred_max": 35.95,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 35.0,
+      "wc_min_gap": 34.05,
+      "wc_max_gap": 35.95,
+      "passes_wc": true,
+      "notes": "Per ASME Y14.5-2018, the top-left internal mounting bore has size limits MMC = 34.8 mm and LMC = 35.2 mm (nominal 35.0 mm) with position tolerance [\u2316 | 0.75 | A | B | C]. With no material condition modifier, RFS applies by default (Rule #2), so no bonus tolerance is permitted, and omitting the diameter symbol specifies a 0.75 mm wide planar tolerance zone along the positioned direction. Therefore, the Worst-Case Minimum Inner Boundary (IB) is MMC - t = 34.8 - 0.75 = 34.05 mm, and the Worst-Case Maximum Outer Boundary (OB) is LMC + t = 35.2 + 0.75 = 35.95 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 35.0,\n  \"wc_min_gap\": 34.05,\n  \"wc_max_gap\": 35.95,\n  \"passes_wc\": true,\n  \"notes\": \"Per ASME Y14.5-2018, the top-left internal mounting bore has size limits MMC = 34.8 mm and LMC = 35.2 mm (nominal 35.0 mm) with position tolerance [\u2316 | 0.75 | A | B | C]. With no material condition modifier, RFS applies by default (Rule #2), so no bonus tolerance is permitted, and omitting the diameter symbol specifies a 0.75 mm wide planar tolerance zone along the positioned direction. Therefore, the Worst-Case Minimum Inner Boundary (IB) is MMC - t = 34.8 - 0.75 = 34.05 mm, and the Worst-Case Maximum Outer Boundary (OB) is LMC + t = 35.2 + 0.75 = 35.95 mm.\"\n}"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 81.49,
+    "wall_s": 81.49,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.655,
+    "pred_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 1396,
+      "output_tokens": 18749,
+      "reasoning_tokens": 17786,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "STOP"
+      ],
+      "per_call": [
+        {
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "input_tokens": 1396,
+          "output_tokens": 18749,
+          "reasoning_tokens": 17786,
+          "cached_input_tokens": 0,
+          "stop_reason": "STOP"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.655,
+      "wc_max_gap": 11.145,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile (0.30 U 0.25 | A | B(M))",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "ASME Y14.5-2018 unequally disposed profile: 0.25 adds material (reduces gap), 0.30 - 0.25 = 0.05 removes material (increases gap)"
+        },
+        {
+          "link": "Part 1 Datum B(M) datum shift (\u00d812.50 \u00b10.06, \u22a5 \u00d80.06(M) | A)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "MMB = 12.44 - 0.06 = 12.38; max datum shift = \u00b1(LMC - MMB)/2 = \u00b1(12.56 - 12.38)/2"
+        },
+        {
+          "link": "Part 1 hole (\u00d812.50 \u00b10.06) to Part 2 pin (\u00d812.30 \u00b10.03) radial clearance",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Assembly radial clearance at LMC/LMC = \u00b1(12.56 - 12.27)/2"
+        },
+        {
+          "link": "Part 2 pin centerline to stop shoulder (14.00 \u00b10.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral linear tolerance (\u00b10.10)"
+        },
+        {
+          "link": "Part 2 pad parallelism tilt (// 0.04 | C over 20.00 pad, projected to H = 70.00)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "First-order angular amplification: \u00b1(0.04 / 20.00) * 70.00"
+        },
+        {
+          "link": "Part 3 tower width (20.00 \u00b10.12 with \u22a5 0.08 | F)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Rule #1 (Envelope Principle) bounds width within 20.00 \u00b10.12; \u22a5 0.08 | F refines orientation within size limits and adds 0.00"
+        }
+      ],
+      "notes": "Nominal Gap G = 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case minimum is 9.655 mm, which fails the functional requirement G >= 9.80 mm (WC) by 0.145 mm. Key ASME Y14.5-2018 effects: (1) Wall S1 unequally disposed profile (U 0.25) biases 0.25 mm toward reducing the gap; (2) Datum B(M) allows \u00b10.09 mm gage shift inside the LMC hole independently of the \u00b10.145 mm assembly pin clearance; (3) Part 2 pad parallelism (// 0.04 | C) tilts the 70.00 mm tower by \u00b10.14 mm first-order; (4) Part 3 left face \u22a5 0.08 | F is an orientation refinement bounded by Rule #1 within 20.00 \u00b10.12."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.655,\n  \"wc_max_gap\": 11.145,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile (0.30 U 0.25 | A | B(M))\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile: 0.25 adds material (reduces gap), 0.30 - 0.25 = 0.05 removes material (increases gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B(M) datum shift (\u00d812.50 \u00b10.06, \u22a5 \u00d80.06(M) | A)\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"MMB = 12.44 - 0.06 = 12.38; max datum shift = \u00b1(LMC - MMB)/2 = \u00b1(12.56 - 12.38)/2\"\n    },\n    {\n      \"link\": \"Part 1 hole (\u00d812.50 \u00b10.06) to Part 2 pin (\u00d812.30 \u00b10.03) radial clearance\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Assembly radial clearance at LMC/LMC = \u00b1(12.56 - 12.27)/2\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to stop shoulder (14.00 \u00b10.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Bilateral linear tolerance (\u00b10.10)\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism tilt (// 0.04 | C over 20.00 pad, projected to H = 70.00)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"First-order angular amplification: \u00b1(0.04 / 20.00) * 70.00\"\n    },\n    {\n      \"link\": \"Part 3 tower width (20.00 \u00b10.12 with \u22a5 0.08 | F)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Rule #1 (Envelope Principle) bounds width within 20.00 \u00b10.12; \u22a5 0.08 | F refines orientation within size limits and adds 0.00\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case minimum is 9.655 mm, which fails the functional requirement G >= 9.80 mm (WC) by 0.145 mm. Key ASME Y14.5-2018 effects: (1) Wall S1 unequally disposed profile (U 0.25) biases 0.25 mm toward reducing the gap; (2) Datum B(M) allows \u00b10.09 mm gage shift inside the LMC hole independently of the \u00b10.145 mm assembly pin clearance; (3) Part 2 pad parallelism (// 0.04 | C) tilts the 70.00 mm tower by \u00b10.14 mm first-order; (4) Part 3 left face \u22a5 0.08 | F is an orientation refinement bounded by Rule #1 within 20.00 \u00b10.12.\"\n}"
+  }
+}

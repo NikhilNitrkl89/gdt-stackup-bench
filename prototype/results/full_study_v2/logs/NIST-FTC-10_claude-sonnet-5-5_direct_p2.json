@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-10",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 12.55,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 2.9,
+    "gt_max": 3.7,
+    "pred_min": 3.3,
+    "pred_max": 4.1,
+    "max_err_mm": 0.4,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 12.55
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 5-page official NIST MBE PMI drawing (nist_ftc_10.pdf, units: mm). On View C (page 3), locate the 3X \u00d83.5 holes in the top of the oval boss. Using the size tolerance and the positional tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 3.5,
+      "wc_min_gap": 3.3,
+      "wc_max_gap": 4.1,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size \u00d83.5 \u00b10.2 (MMC 3.3, LMC 3.7)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Limits of size; Rule #1 form control. Inner boundary is set by the MMC size and the \u00d80 position tolerance."
+        },
+        {
+          "link": "Position \u00d80 at MMC to H|K|L (bonus tolerance as the hole departs from MMC)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.4,
+          "rule": "\u00d80 at MMC: virtual condition = 3.3 \u2212 0 = 3.3. Bonus at LMC = 3.7 \u2212 3.3 = 0.4, so the outer boundary is 3.7 + 0.4 = 4.1."
+        }
+      ],
+      "notes": "View C's 3X \u00d83.5 \u00b10.2 holes in the oval boss carry a position tolerance of \u00d80 at MMC to datums H|K|L (the modifier is garbled in the PDF text and read as \u24c2, consistent with the \u00d80\u24c2 callout in View E). Under ASME Y14.5M-1994, as cited on the drawing, a \u00d80 tolerance at MMC means the hole's MMC size equals its virtual condition. Inner (worst-case minimum) boundary = virtual condition = 3.3 \u2212 0 = \u00d83.3. The outer boundary is the LMC size plus the full bonus tolerance, 3.7 + 0.4 = \u00d84.1. Nominal is \u00d83.5. The callout is legal, because position at MMC applies to a feature of size and datums H, K and L are defined. The 4 in a box refers to note 4 and the 0.1 in the second segment is a secondary form/orientation control. There is no functional requirement to check, so passes_wc is set to true."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 3.5,\n  \"wc_min_gap\": 3.3,\n  \"wc_max_gap\": 4.1,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole size \u00d83.5 \u00b10.2 (MMC 3.3, LMC 3.7)\", \"neg_mm\": -0.2, \"pos_mm\": 0.2, \"rule\": \"Limits of size; Rule #1 form control. Inner boundary is set by the MMC size and the \u00d80 position tolerance.\"},\n    {\"link\": \"Position \u00d80 at MMC to H|K|L (bonus tolerance as the hole departs from MMC)\", \"neg_mm\": 0.0, \"pos_mm\": 0.4, \"rule\": \"\u00d80 at MMC: virtual condition = 3.3 \u2212 0 = 3.3. Bonus at LMC = 3.7 \u2212 3.3 = 0.4, so the outer boundary is 3.7 + 0.4 = 4.1.\"}\n  ],\n  \"notes\": \"View C's 3X \u00d83.5 \u00b10.2 holes in the oval boss carry a position tolerance of \u00d80 at MMC to datums H|K|L (the modifier is garbled in the PDF text and read as \u24c2, consistent with the \u00d80\u24c2 callout in View E). Under ASME Y14.5M-1994, as cited on the drawing, a \u00d80 tolerance at MMC means the hole's MMC size equals its virtual condition. Inner (worst-case minimum) boundary = virtual condition = 3.3 \u2212 0 = \u00d83.3. The outer boundary is the LMC size plus the full bonus tolerance, 3.7 + 0.4 = \u00d84.1. Nominal is \u00d83.5. The callout is legal, because position at MMC applies to a feature of size and datums H, K and L are defined. The 4 in a box refers to note 4 and the 0.1 in the second segment is a secondary form/orientation control. There is no functional requirement to check, so passes_wc is set to true.\"\n}\n```"
+  }
+}

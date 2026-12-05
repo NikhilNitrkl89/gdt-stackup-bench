@@ -1,0 +1,149 @@
+Running 144 evaluations (24 problems x 2 models x 1 modes x 3 passes)...
+[CACHE] CAT1-01--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT1-01--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-01--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-02--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-01--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT1-02--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT2-01--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT2-01--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-02--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT2-01--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-02--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT2-02--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT2-02--poor | gemini-4-neon          | direct  | p1 | pass=False
+[CACHE] CAT2-02--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT2-01--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-01--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT2-02--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-01--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-01--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-02--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-01--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-01--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT3-02--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT3-02--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-01--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-02--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT4-01--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-02--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-02--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT4-01--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT5-01--scan | gemini-4-hydrogen      | direct  | p1 | pass=False
+[CACHE] CAT4-02--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT5-01--poor | gemini-4-hydrogen      | direct  | p1 | pass=False
+[CACHE] CAT5-01--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-02--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT5-02--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-01--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT5-02--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT6-01--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT5-02--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-01--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT5-02--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT5-01--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-01--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-02--scan | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT6-02--poor | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT6-02--scan | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-02--poor | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-02--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT1-01--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT1-01--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT1-02--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT1-01--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT1-01--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT1-02--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT1-02--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT2-01--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-02--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-01--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT2-01--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT2-01--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-02--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT3-01--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-02--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT3-01--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT3-01--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT3-02--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-02--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT3-01--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT4-01--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT3-02--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT4-02--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT3-02--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT4-01--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT4-01--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT3-02--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT4-02--poor | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT4-01--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT5-01--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT4-02--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT5-01--scan | gemini-4-hydrogen      | direct  | p2 | pass=False
+[CACHE] CAT4-02--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT5-01--poor | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT5-02--scan | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT5-02--scan | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT5-01--poor | gemini-4-hydrogen      | direct  | p2 | pass=False
+[CACHE] CAT5-02--poor | gemini-4-neon          | direct  | p2 | pass=True
+[OK]    CAT6-01--poor | gemini-4-hydrogen      | direct  | p2 | pass=True | err=None | valid=False/False (7.6s)
+[OK]    CAT6-01--scan | gemini-4-hydrogen      | direct  | p2 | pass=True | err=None | valid=False/False (10.49s)
+[OK]    CAT6-02--scan | gemini-4-hydrogen      | direct  | p2 | pass=True | err=None | valid=False/False (8.21s)
+[OK]    CAT6-01--poor | gemini-4-neon          | direct  | p2 | pass=True | err=None | valid=False/False (16.97s)
+[OK]    CAT6-01--scan | gemini-4-neon          | direct  | p2 | pass=True | err=None | valid=False/False (23.45s)
+[OK]    CAT6-02--poor | gemini-4-hydrogen      | direct  | p2 | pass=True | err=None | valid=False/False (12.24s)
+[OK]    CAT6-02--scan | gemini-4-neon          | direct  | p2 | pass=True | err=None | valid=False/False (30.43s)
+[OK]    CAT1-01--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (9.15s)
+[OK]    CAT6-02--poor | gemini-4-neon          | direct  | p2 | pass=True | err=None | valid=False/False (29.41s)
+[OK]    CAT1-01--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (26.71s)
+[OK]    CAT1-01--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (14.42s)
+[OK]    CAT1-02--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (7.98s)
+[OK]    CAT1-02--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (9.99s)
+[OK]    CAT1-01--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (33.94s)
+[OK]    CAT1-02--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (38.57s)
+[OK]    CAT1-02--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (28.96s)
+[OK]    CAT5-02--poor | gemini-4-hydrogen      | direct  | p2 | pass=True | err=0.0 | valid=True/True (90.22s)
+[OK]    CAT2-01--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (104.85s)
+[OK]    CAT2-01--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (92.86s)
+[OK]    CAT2-02--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (110.97s)
+[OK]    CAT2-02--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (92.57s)
+[OK]    CAT3-01--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (80.07s)
+[OK]    CAT3-01--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (28.23s)
+[OK]    CAT3-01--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (30.67s)
+[OK]    CAT2-01--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (314.41s)
+[OK]    CAT2-01--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (312.12s)
+[OK]    CAT3-01--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (94.28s)
+[OK]    CAT3-02--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (26.82s)
+[OK]    CAT3-02--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (26.13s)
+[OK]    CAT3-02--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (98.78s)
+[OK]    CAT4-01--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (26.58s)
+[OK]    CAT2-02--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (356.28s)
+[OK]    CAT4-01--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (18.81s)
+[OK]    CAT3-02--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (74.22s)
+[OK]    CAT4-02--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (29.34s)
+[OK]    CAT4-01--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (64.51s)
+[OK]    CAT4-01--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (95.18s)
+[OK]    CAT4-02--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (67.52s)
+[OK]    CAT2-02--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (341.49s)
+[OK]    CAT4-02--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (32.09s)
+[OK]    CAT4-02--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (110.14s)
+[OK]    CAT5-01--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (81.54s)
+[OK]    CAT5-01--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (102.7s)
+[OK]    CAT5-02--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (95.22s)
+[OK]    CAT6-01--scan | gemini-4-neon          | direct  | p3 | pass=True | err=None | valid=False/False (13.35s)
+[OK]    CAT6-01--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=None | valid=False/False (6.34s)
+[OK]    CAT5-01--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (206.13s)
+[OK]    CAT6-01--poor | gemini-4-neon          | direct  | p3 | pass=True | err=None | valid=False/False (14.84s)
+[OK]    CAT6-01--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=None | valid=False/False (6.5s)
+[OK]    CAT6-02--scan | gemini-4-hydrogen      | direct  | p3 | pass=True | err=None | valid=False/False (11.72s)
+[OK]    CAT5-02--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (101.46s)
+[OK]    CAT6-02--scan | gemini-4-neon          | direct  | p3 | pass=True | err=None | valid=False/False (27.85s)
+[OK]    CAT6-02--poor | gemini-4-hydrogen      | direct  | p3 | pass=True | err=None | valid=False/False (11.03s)
+[OK]    CAT6-02--poor | gemini-4-neon          | direct  | p3 | pass=True | err=None | valid=False/False (26.27s)
+[OK]    CAT5-01--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (250.99s)
+[OK]    CAT5-02--scan | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (268.87s)
+[OK]    CAT5-02--poor | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (304.63s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_degraded/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_degraded/full_study_report.md
+API errors (rerun to retry): 0

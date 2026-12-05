@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-07",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 22.31,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.88,
+    "gt_max": 19.74,
+    "pred_min": 18.88,
+    "pred_max": 19.74,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 22.31
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-07. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 18.88,
+      "wc_max_gap": 19.74,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall face location from datum B: profile 0.50 U 0.44 on a 53.50 basic distance (13.00 + 40.50)",
+          "neg_mm": -0.44,
+          "pos_mm": 0.06,
+          "rule": "Profile of a surface with unequal disposition (U). The 0.50 zone is split 0.44 outside material (toward the gap) and 0.06 inside material. The wall face can move 0.44 toward the gap and 0.06 away from it."
+        },
+        {
+          "link": "Bore/pin axis location from datum B: 13.00 basic, position \u00d80.16 to A|B",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Position tolerance \u00d80.16 gives \u00b10.08 in the horizontal direction. The pin is a zero-clearance press fit, so the pin axis equals the bore axis. The bore size tolerance adds no float."
+        },
+        {
+          "link": "Pin length L2 = 21.00 \u00b10.10 (pin end to axis)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance applied directly to the dimension. The pin is longer toward the wall, so a larger L2 reduces the gap."
+        }
+      ],
+      "notes": "Gap G = (wall face to B) \u2212 (axis to B) \u2212 L2 = 53.50 \u2212 13.00 \u2212 21.00 = 19.50 mm nominal, which matches the 19.50 REF. I read the 40.50 and 13.00 dimensions as implied basic because the position and profile controls locate those features, even though the dimensions are not boxed. I read the value after U as the amount of the zone outside material. Worst-case minimum = 53.06 \u2212 13.08 \u2212 21.10 = 18.88 mm. Worst-case maximum = 53.56 \u2212 12.92 \u2212 20.90 = 19.74 mm. The minimum is below the required 18.93 mm, so the spec fails by 0.05 mm. That is a functional failure, not a drawing defect. The loop closes and the parts do not interfere."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.5,\n  \"wc_min_gap\": 18.88,\n  \"wc_max_gap\": 19.74,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall face location from datum B: profile 0.50 U 0.44 on a 53.50 basic distance (13.00 + 40.50)\",\n      \"neg_mm\": -0.44,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Profile of a surface with unequal disposition (U). The 0.50 zone is split 0.44 outside material (toward the gap) and 0.06 inside material. The wall face can move 0.44 toward the gap and 0.06 away from it.\"\n    },\n    {\n      \"link\": \"Bore/pin axis location from datum B: 13.00 basic, position \u00d80.16 to A|B\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Position tolerance \u00d80.16 gives \u00b10.08 in the horizontal direction. The pin is a zero-clearance press fit, so the pin axis equals the bore axis. The bore size tolerance adds no float.\"\n    },\n    {\n      \"link\": \"Pin length L2 = 21.00 \u00b10.10 (pin end to axis)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Plus/minus size tolerance applied directly to the dimension. The pin is longer toward the wall, so a larger L2 reduces the gap.\"\n    }\n  ],\n  \"notes\": \"Gap G = (wall face to B) \u2212 (axis to B) \u2212 L2 = 53.50 \u2212 13.00 \u2212 21.00 = 19.50 mm nominal, which matches the 19.50 REF. I read the 40.50 and 13.00 dimensions as implied basic because the position and profile controls locate those features, even though the dimensions are not boxed. I read the value after U as the amount of the zone outside material. Worst-case minimum = 53.06 \u2212 13.08 \u2212 21.10 = 18.88 mm. Worst-case maximum = 53.56 \u2212 12.92 \u2212 20.90 = 19.74 mm. The minimum is below the required 18.93 mm, so the spec fails by 0.05 mm. That is a functional failure, not a drawing defect. The loop closes and the parts do not interfere.\"\n}\n```"
+  }
+}

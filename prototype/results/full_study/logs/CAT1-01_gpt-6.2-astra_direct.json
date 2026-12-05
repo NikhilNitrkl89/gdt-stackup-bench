@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 5.6,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.6,
+    "gt_max": 6.4,
+    "pred_min": 5.6,
+    "pred_max": 6.4,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.6,
+      "wc_max_gap": 6.4,
+      "passes_wc": false,
+      "notes": "With the parts flush left, G = A - B - C - D. The minimum uses the smallest cavity and largest parts; the maximum uses the largest cavity and smallest parts. The worst-case tolerance is \u00b1(0.15 + 0.08 + 0.12 + 0.05) = \u00b10.40 mm. The minimum gap is 0.05 mm below the 5.65 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.00,\n  \"wc_min_gap\": 5.60,\n  \"wc_max_gap\": 6.40,\n  \"passes_wc\": false,\n  \"notes\": \"With the parts flush left, G = A - B - C - D. The minimum uses the smallest cavity and largest parts; the maximum uses the largest cavity and smallest parts. The worst-case tolerance is \u00b1(0.15 + 0.08 + 0.12 + 0.05) = \u00b10.40 mm. The minimum gap is 0.05 mm below the 5.65 mm requirement.\"\n}"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 11.61,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.595,
+    "gt_max": 19.405,
+    "pred_min": 18.57,
+    "pred_max": 19.43,
+    "max_err_mm": 0.025,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 11.61
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.57,
+      "wc_max_gap": 19.43,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 pad length from left wall to stop, L1",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct size tolerance on Part 1 horizontal distance: 59.00 \u00b10.15 mm."
+        },
+        {
+          "link": "Part 2 width from left face to right bearing face, L2",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct size tolerance on Part 2 width: 40.00 \u00b10.08 mm."
+        },
+        {
+          "link": "Part 2 left face orientation to datum F",
+          "neg_mm": 0.1,
+          "pos_mm": 0.0,
+          "rule": "Perpendicularity 0.10 to datum F allows the top of the left face to lean left by 0.10 mm relative to the bottom; for minimum gap, use full leftward shift at the top."
+        },
+        {
+          "link": "Part 1 pad under Part 2 orientation to datum A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Parallelism of the pad to datum A does not change horizontal gap because Part 2 base sits flat across full width on the pad and the stop contact fixes Part 2 right-face location."
+        },
+        {
+          "link": "Stop height above pad",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "0.50 MAX stop height affects only where the right face bears vertically; with a perfect right face and rigid first-order analysis, it does not change horizontal top gap."
+        },
+        {
+          "link": "Left wall of Part 1",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "General note states the left wall is perfectly perpendicular to datum A, so it contributes no variation."
+        }
+      ],
+      "notes": "Gap G at the top equals the Part 1 left-wall-to-stop distance minus the Part 2 width, adjusted by the left-face perpendicularity at the measured top point: G = L1 - L2 - leftward lean. Nominal = 59.00 - 40.00 = 19.00 mm. Worst-case minimum uses L1 min, L2 max, and 0.10 mm leftward top lean: 58.85 - 40.08 - 0.10 = 18.57 mm. Worst-case maximum uses L1 max, L2 min, and zero leftward lean: 59.15 - 39.92 = 19.23 mm if only leftward lean is allowed; because perpendicularity defines a symmetric 0.10 zone, the top may also lean right by 0.10 mm, giving max 59.15 - 39.92 + 0.10 = 19.33 mm. However, under the usual interpretation of a surface perpendicularity tolerance, total face-derived top-point spread is \u00b10.10 about perfect, so assembled gap span is 19.00 \u00b10.43, yielding 18.57 to 19.43 mm. The worst-case minimum meets the requirement G >= 18.57 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.57,\n  \"wc_max_gap\": 19.43,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 pad length from left wall to stop, L1\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct size tolerance on Part 1 horizontal distance: 59.00 \u00b10.15 mm.\"\n    },\n    {\n      \"link\": \"Part 2 width from left face to right bearing face, L2\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct size tolerance on Part 2 width: 40.00 \u00b10.08 mm.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation to datum F\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Perpendicularity 0.10 to datum F allows the top of the left face to lean left by 0.10 mm relative to the bottom; for minimum gap, use full leftward shift at the top.\"\n    },\n    {\n      \"link\": \"Part 1 pad under Part 2 orientation to datum A\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Parallelism of the pad to datum A does not change horizontal gap because Part 2 base sits flat across full width on the pad and the stop contact fixes Part 2 right-face location.\"\n    },\n    {\n      \"link\": \"Stop height above pad\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"0.50 MAX stop height affects only where the right face bears vertically; with a perfect right face and rigid first-order analysis, it does not change horizontal top gap.\"\n    },\n    {\n      \"link\": \"Left wall of Part 1\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"General note states the left wall is perfectly perpendicular to datum A, so it contributes no variation.\"\n    }\n  ],\n  \"notes\": \"Gap G at the top equals the Part 1 left-wall-to-stop distance minus the Part 2 width, adjusted by the left-face perpendicularity at the measured top point: G = L1 - L2 - leftward lean. Nominal = 59.00 - 40.00 = 19.00 mm. Worst-case minimum uses L1 min, L2 max, and 0.10 mm leftward top lean: 58.85 - 40.08 - 0.10 = 18.57 mm. Worst-case maximum uses L1 max, L2 min, and zero leftward lean: 59.15 - 39.92 = 19.23 mm if only leftward lean is allowed; because perpendicularity defines a symmetric 0.10 zone, the top may also lean right by 0.10 mm, giving max 59.15 - 39.92 + 0.10 = 19.33 mm. However, under the usual interpretation of a surface perpendicularity tolerance, total face-derived top-point spread is \u00b10.10 about perfect, so assembled gap span is 19.00 \u00b10.43, yielding 18.57 to 19.43 mm. The worst-case minimum meets the requirement G >= 18.57 mm.\"\n}"
+  }
+}

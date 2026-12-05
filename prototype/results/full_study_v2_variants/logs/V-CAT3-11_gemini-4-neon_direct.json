@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-11",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 80.04,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 15.8,
+    "gt_max": 16.44,
+    "pred_min": 15.8,
+    "pred_max": 16.44,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 80.05
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-11. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 16.0,
+      "wc_min_gap": 15.8,
+      "wc_max_gap": 16.44,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 housing inner vertical wall profile relative to Datums A and B (basic 13.00 + 49.50 = 62.50 mm from B)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.3,
+          "rule": "ASME Y14.5-2018 unequally disposed profile 0.36 (U) 0.06 | A | B allows 0.06 mm outward (adding material into Gap G, reducing gap) and 0.36 - 0.06 = 0.30 mm inward (removing material away from Gap G, increasing gap)."
+        },
+        {
+          "link": "Part 1 bore position relative to Datums A and B (basic 13.00 mm from B)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Position \u00d80.12 | A | B applies RFS by default (Rule #2), giving \u00b10.12/2 = \u00b10.06 mm horizontal axis shift with no bonus tolerance; bore size \u00d810.00 \u00b10.05 adds no shift due to Note 2 zero-clearance press fit."
+        },
+        {
+          "link": "Part 2 press-fit pin left face from pin axis (L2 = 33.50 \u00b10.08 mm)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct bilateral \u00b10.08 mm tolerance from pin axis (coaxial with bore axis via zero-clearance press fit); max L2 reduces Gap G by 0.08 mm and min L2 increases Gap G by 0.08 mm."
+        }
+      ],
+      "notes": "Nominal Gap G = 49.50 - 33.50 = 16.00 mm. Both the housing wall profile and the bore position are referenced independently to Datum B (basic 62.50 mm and 13.00 mm respectively), so both variations stack up. Under ASME Y14.5-2018, the (U) 0.06 modifier places 0.06 mm of the 0.36 mm profile zone outside the true profile (adding material into the gap) and 0.30 mm inside (removing material away from the gap). The bore position \u00d80.12 is RFS (no bonus tolerance) and the press fit has zero clearance, contributing \u00b10.06 mm. Adding L2 (\u00b10.08 mm) yields WC min gap = 16.00 - (0.06 + 0.06 + 0.08) = 15.80 mm and WC max gap = 16.00 + (0.30 + 0.06 + 0.08) = 16.44 mm. Since 15.80 mm >= 15.75 mm, the design meets the specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 16.0,\n  \"wc_min_gap\": 15.8,\n  \"wc_max_gap\": 16.44,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 housing inner vertical wall profile relative to Datums A and B (basic 13.00 + 49.50 = 62.50 mm from B)\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.3,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile 0.36 (U) 0.06 | A | B allows 0.06 mm outward (adding material into Gap G, reducing gap) and 0.36 - 0.06 = 0.30 mm inward (removing material away from Gap G, increasing gap).\"\n    },\n    {\n      \"link\": \"Part 1 bore position relative to Datums A and B (basic 13.00 mm from B)\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Position \u00d80.12 | A | B applies RFS by default (Rule #2), giving \u00b10.12/2 = \u00b10.06 mm horizontal axis shift with no bonus tolerance; bore size \u00d810.00 \u00b10.05 adds no shift due to Note 2 zero-clearance press fit.\"\n    },\n    {\n      \"link\": \"Part 2 press-fit pin left face from pin axis (L2 = 33.50 \u00b10.08 mm)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct bilateral \u00b10.08 mm tolerance from pin axis (coaxial with bore axis via zero-clearance press fit); max L2 reduces Gap G by 0.08 mm and min L2 increases Gap G by 0.08 mm.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 49.50 - 33.50 = 16.00 mm. Both the housing wall profile and the bore position are referenced independently to Datum B (basic 62.50 mm and 13.00 mm respectively), so both variations stack up. Under ASME Y14.5-2018, the (U) 0.06 modifier places 0.06 mm of the 0.36 mm profile zone outside the true profile (adding material into the gap) and 0.30 mm inside (removing material away from the gap). The bore position \u00d80.12 is RFS (no bonus tolerance) and the press fit has zero clearance, contributing \u00b10.06 mm. Adding L2 (\u00b10.08 mm) yields WC min gap = 16.00 - (0.06 + 0.06 + 0.08) = 15.80 mm and WC max gap = 16.00 + (0.30 + 0.06 + 0.08) = 16.44 mm. Since 15.80 mm >= 15.75 mm, the design meets the specification.\"\n}"
+  }
+}

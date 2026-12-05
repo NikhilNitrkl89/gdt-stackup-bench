@@ -1,0 +1,1 @@
+Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-19. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.

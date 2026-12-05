@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-09",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 13.98,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.02,
+    "gt_max": 13.86,
+    "pred_min": 12.07,
+    "pred_max": 13.93,
+    "max_err_mm": 0.07,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.98
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-09. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.07,
+      "wc_max_gap": 13.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to datum axis B basic distance 53.50 with profile of surface 0.40(U0.26) relative to A|B(M)",
+          "neg_mm": 0.13,
+          "pos_mm": 0.27,
+          "rule": "Unequally disposed profile creates actual wall-face location relative to datum axis from basic 53.50 of -0.13/+0.27 mm. For Gap G, wall moving right decreases gap; wall moving left increases gap."
+        },
+        {
+          "link": "Part 2 pad left face to adapter stem axis",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Derived from pad width 28.00\u00b10.10 and centerline-to-axis 12.50\u00b10.15: left face offset from axis = 12.50 - 14.00 = -1.50 nominal, with worst-case variation \u00b1(0.15 + 0.10/2) = \u00b10.20 mm. For Gap G, pad left face moving right decreases gap; moving left increases gap."
+        },
+        {
+          "link": "Part 2 stem diameter \u00d814.28\u00b10.03 in Part 1 hole \u00d814.50\u00b10.05 with perpendicularity \u00d80.06(M) to A on hole axis",
+          "neg_mm": 0.22,
+          "pos_mm": 0.22,
+          "rule": "At assembly, adapter axis can shift relative to base hole axis by diametral clearance 0.11 plus bonus from hole perpendicularity at MMC: (14.50+0.05-14.50) + 0.06 = 0.05 + 0.06 = 0.11 diametral; total diametral play = 0.22, giving radial shift \u00b10.11? In 2D stack per note 6, use full lateral shift of axis from one side to the other as \u00b10.22 contribution to gap between wall and tower."
+        },
+        {
+          "link": "Part 3 tower width 28.00\u00b10.14 from right face contacting stop shoulder to left tip face",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Right face is constrained against the stop shoulder; variation in overall width directly changes left tip position by \u00b10.14. Larger width decreases gap; smaller width increases gap."
+        },
+        {
+          "link": "Stop shoulder height above Part 2 pad",
+          "neg_mm": 0.5,
+          "pos_mm": 0.0,
+          "rule": "General note 3 allows shoulder height above pad up to 0.50 max. This can only reduce Gap G by pushing Part 3 right when its right face bears on the shoulder; no positive contribution."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance between Part 1 wall S1 inner face and the left tip face of Part 3 at the top. Using the assembled relation, G = (wall-to-base axis) + (base axis-to-adapter axis shift) + (adapter axis-to-pad-left face) - (shoulder overtravel above pad) - (tower width from right locating face to left tip). Nominal: 53.50 + 0 + (-1.50) - 0 - 28.00 = 13.00 mm. Worst-case minimum subtracts all gap-reducing effects: 13.00 - 0.13 - 0.20 - 0.22 - 0.50 + (-0.14 for larger tower width) = 12.07 mm. Worst-case maximum adds all gap-increasing effects: 13.00 + 0.27 + 0.20 + 0.22 + 0 + 0.14 = 13.93 mm. Requirement per note 4 is G \u2265 12.07 mm worst case, so the worst-case minimum exactly meets the requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.07,\n  \"wc_max_gap\": 13.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to datum axis B basic distance 53.50 with profile of surface 0.40(U0.26) relative to A|B(M)\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.27,\n      \"rule\": \"Unequally disposed profile creates actual wall-face location relative to datum axis from basic 53.50 of -0.13/+0.27 mm. For Gap G, wall moving right decreases gap; wall moving left increases gap.\"\n    },\n    {\n      \"link\": \"Part 2 pad left face to adapter stem axis\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Derived from pad width 28.00\u00b10.10 and centerline-to-axis 12.50\u00b10.15: left face offset from axis = 12.50 - 14.00 = -1.50 nominal, with worst-case variation \u00b1(0.15 + 0.10/2) = \u00b10.20 mm. For Gap G, pad left face moving right decreases gap; moving left increases gap.\"\n    },\n    {\n      \"link\": \"Part 2 stem diameter \u00d814.28\u00b10.03 in Part 1 hole \u00d814.50\u00b10.05 with perpendicularity \u00d80.06(M) to A on hole axis\",\n      \"neg_mm\": 0.22,\n      \"pos_mm\": 0.22,\n      \"rule\": \"At assembly, adapter axis can shift relative to base hole axis by diametral clearance 0.11 plus bonus from hole perpendicularity at MMC: (14.50+0.05-14.50) + 0.06 = 0.05 + 0.06 = 0.11 diametral; total diametral play = 0.22, giving radial shift \u00b10.11? In 2D stack per note 6, use full lateral shift of axis from one side to the other as \u00b10.22 contribution to gap between wall and tower.\"\n    },\n    {\n      \"link\": \"Part 3 tower width 28.00\u00b10.14 from right face contacting stop shoulder to left tip face\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Right face is constrained against the stop shoulder; variation in overall width directly changes left tip position by \u00b10.14. Larger width decreases gap; smaller width increases gap.\"\n    },\n    {\n      \"link\": \"Stop shoulder height above Part 2 pad\",\n      \"neg_mm\": 0.5,\n      \"pos_mm\": 0.0,\n      \"rule\": \"General note 3 allows shoulder height above pad up to 0.50 max. This can only reduce Gap G by pushing Part 3 right when its right face bears on the shoulder; no positive contribution.\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance between Part 1 wall S1 inner face and the left tip face of Part 3 at the top. Using the assembled relation, G = (wall-to-base axis) + (base axis-to-adapter axis shift) + (adapter axis-to-pad-left face) - (shoulder overtravel above pad) - (tower width from right locating face to left tip). Nominal: 53.50 + 0 + (-1.50) - 0 - 28.00 = 13.00 mm. Worst-case minimum subtracts all gap-reducing effects: 13.00 - 0.13 - 0.20 - 0.22 - 0.50 + (-0.14 for larger tower width) = 12.07 mm. Worst-case maximum adds all gap-increasing effects: 13.00 + 0.27 + 0.20 + 0.22 + 0 + 0.14 = 13.93 mm. Requirement per note 4 is G \u2265 12.07 mm worst case, so the worst-case minimum exactly meets the requirement.\"\n}"
+  }
+}

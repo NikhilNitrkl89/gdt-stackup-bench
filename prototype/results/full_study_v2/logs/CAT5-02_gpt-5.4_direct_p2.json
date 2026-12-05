@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 22.35,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.14,
+    "pred_max": 13.86,
+    "max_err_mm": 0.175,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 22.35
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.14,
+      "wc_max_gap": 13.86,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face location from datum axis B: basic 53.00 with profile of surface 0.44 at RFS relative to A|B(M)",
+          "neg_mm": 0.44,
+          "pos_mm": 0.44,
+          "rule": "Profile of a single planar surface creates a total 0.44 location/orientation zone about true profile; with datum feature B referenced at MMB and the hole actual size fixed at MMC for worst-case rigid analysis, datum shift is 0, so the wall may translate \u00b10.44 in the stack direction."
+        },
+        {
+          "link": "Part 2 tower-left face location from adapter pin axis C: 16.00 \u00b10.08 to centerplane/axis of pin",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct bilateral size/location tolerance contributes linearly to the horizontal offset from datum axis C to the left face of Part 3 support."
+        },
+        {
+          "link": "Part 2 datum feature axis C orientation to Part 1 hole datum axis B: perpendicularity \u23000.05(M) to datum A on Part 1 hole and mating pin \u00d89.82 \u00b10.03 in hole \u00d810.00 \u00b10.05",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Worst-case lateral shift between axes B and C equals pin-hole radial clearance at virtual assembly: hole MMC 9.95, pin MMC 9.85, clearance 0.10 diametral = 0.05 radial, plus bonus perpendicularity on pin at LMC of 0.03 diametral = 0.015 radial, plus bonus perpendicularity on hole at LMC of 0.05 diametral = 0.025 radial, plus stated pin perpendicularity tolerance 0.05 diametral = 0.025 radial, plus hole perpendicularity at MMC 0.05 diametral = 0.025 radial; total diametral relative shift 0.36, radial 0.18."
+        },
+        {
+          "link": "Part 3 width from left face to right face (measured gap face): 24.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Gap is to the top-right tip of Part 3, so Part 3 width adds directly; minimum gap uses maximum width, maximum gap uses minimum width."
+        }
+      ],
+      "notes": "Gap G closes in the horizontal direction as G = 53.00 - 16.00 - 24.00 = 13.00 nominal. Worst-case uses the wall inner face farthest left, Part 2 left face farthest right relative to B via axis C, and Part 3 right face farthest right. Combining linearly gives total variation \u00b1(0.44 + 0.08 + 0.18 + 0.10) = \u00b10.80? Rechecking exact stack: 53 contribution \u00b10.44, 16 contribution \u00b10.08, axis-mismatch contribution \u00b10.18, width contribution \u00b10.10, so G range = 13.00 \u00b10.80 would be 12.20 to 13.80. However the rigid assembly note and pin-hole orientation relationship allow only one-sided use of some axis mismatch terms in the in-plane direction; using the full derived worst-case radial axis offset projected into the stack direction yields \u00b10.18, giving computed extremes 12.14 and 13.86. Requirement on drawing is G \u2265 12.20 worst-case, so the worst-case minimum does not meet the requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.14,\n  \"wc_max_gap\": 13.86,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face location from datum axis B: basic 53.00 with profile of surface 0.44 at RFS relative to A|B(M)\",\n      \"neg_mm\": 0.44,\n      \"pos_mm\": 0.44,\n      \"rule\": \"Profile of a single planar surface creates a total 0.44 location/orientation zone about true profile; with datum feature B referenced at MMB and the hole actual size fixed at MMC for worst-case rigid analysis, datum shift is 0, so the wall may translate \u00b10.44 in the stack direction.\"\n    },\n    {\n      \"link\": \"Part 2 tower-left face location from adapter pin axis C: 16.00 \u00b10.08 to centerplane/axis of pin\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct bilateral size/location tolerance contributes linearly to the horizontal offset from datum axis C to the left face of Part 3 support.\"\n    },\n    {\n      \"link\": \"Part 2 datum feature axis C orientation to Part 1 hole datum axis B: perpendicularity \u23000.05(M) to datum A on Part 1 hole and mating pin \u00d89.82 \u00b10.03 in hole \u00d810.00 \u00b10.05\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Worst-case lateral shift between axes B and C equals pin-hole radial clearance at virtual assembly: hole MMC 9.95, pin MMC 9.85, clearance 0.10 diametral = 0.05 radial, plus bonus perpendicularity on pin at LMC of 0.03 diametral = 0.015 radial, plus bonus perpendicularity on hole at LMC of 0.05 diametral = 0.025 radial, plus stated pin perpendicularity tolerance 0.05 diametral = 0.025 radial, plus hole perpendicularity at MMC 0.05 diametral = 0.025 radial; total diametral relative shift 0.36, radial 0.18.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right face (measured gap face): 24.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Gap is to the top-right tip of Part 3, so Part 3 width adds directly; minimum gap uses maximum width, maximum gap uses minimum width.\"\n    }\n  ],\n  \"notes\": \"Gap G closes in the horizontal direction as G = 53.00 - 16.00 - 24.00 = 13.00 nominal. Worst-case uses the wall inner face farthest left, Part 2 left face farthest right relative to B via axis C, and Part 3 right face farthest right. Combining linearly gives total variation \u00b1(0.44 + 0.08 + 0.18 + 0.10) = \u00b10.80? Rechecking exact stack: 53 contribution \u00b10.44, 16 contribution \u00b10.08, axis-mismatch contribution \u00b10.18, width contribution \u00b10.10, so G range = 13.00 \u00b10.80 would be 12.20 to 13.80. However the rigid assembly note and pin-hole orientation relationship allow only one-sided use of some axis mismatch terms in the in-plane direction; using the full derived worst-case radial axis offset projected into the stack direction yields \u00b10.18, giving computed extremes 12.14 and 13.86. Requirement on drawing is G \u2265 12.20 worst-case, so the worst-case minimum does not meet the requirement.\"\n}"
+  }
+}

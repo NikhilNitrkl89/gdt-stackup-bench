@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 9.87,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": 34.05,
+    "pred_max": 35.95,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 35.0,
+      "wc_min_gap": 34.05,
+      "wc_max_gap": 35.95,
+      "passes_wc": true,
+      "notes": "For an internal feature of size (bore \u00d834.8\u2013\u00d835.2 mm) with a position tolerance of 0.75 mm RFS (no material condition modifier), MMC = 34.8 mm and LMC = 35.2 mm. Per ASME Y14.5-2018, the worst-case inner boundary (Virtual Condition) is MMC - 0.75 = 34.05 mm, and the worst-case outer boundary (Resultant Condition) at RFS is LMC + 0.75 = 35.95 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 35.0,\n  \"wc_min_gap\": 34.05,\n  \"wc_max_gap\": 35.95,\n  \"passes_wc\": true,\n  \"notes\": \"For an internal feature of size (bore \u00d834.8\u2013\u00d835.2 mm) with a position tolerance of 0.75 mm RFS (no material condition modifier), MMC = 34.8 mm and LMC = 35.2 mm. Per ASME Y14.5-2018, the worst-case inner boundary (Virtual Condition) is MMC - 0.75 = 34.05 mm, and the worst-case outer boundary (Resultant Condition) at RFS is LMC + 0.75 = 35.95 mm.\"\n}"
+  }
+}

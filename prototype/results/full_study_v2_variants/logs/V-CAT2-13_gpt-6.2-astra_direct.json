@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 37.03,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.225,
+    "gt_max": 19.775,
+    "pred_min": 19.225,
+    "pred_max": 19.775,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 37.03
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 19.225,
+      "wc_max_gap": 19.775,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "L1 adds directly to G."
+        },
+        {
+          "link": "L2: block width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "L2 subtracts from G; its local size limits apply at the tip as well as at the base."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "Full-width seating gives a first-order tip displacement of (60.00/24.00) \u00d7 0.03 in either direction."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The right face is perfectly oriented to F under the drawing assumptions. Left-face deviation can change local width but cannot put the tip outside the L2 size limits."
+        }
+      ],
+      "notes": "The nominal gap is 43.50 \u2212 24.00. The first-order stack uses nominal lever arms and the pad-level stop contact in the worst case; the stop has no specified positive minimum height. Adding the 0.10 perpendicularity zone to the tip width would double-count left-face displacement. The minimum gap is 0.155 mm below the 19.38 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.500,\n  \"wc_min_gap\": 19.225,\n  \"wc_max_gap\": 19.775,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": -0.100, \"pos_mm\": 0.100, \"rule\": \"L1 adds directly to G.\"},\n    {\"link\": \"L2: block width at the tip\", \"neg_mm\": -0.100, \"pos_mm\": 0.100, \"rule\": \"L2 subtracts from G; its local size limits apply at the tip as well as at the base.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": -0.075, \"pos_mm\": 0.075, \"rule\": \"Full-width seating gives a first-order tip displacement of (60.00/24.00) \u00d7 0.03 in either direction.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": 0.000, \"pos_mm\": 0.000, \"rule\": \"The right face is perfectly oriented to F under the drawing assumptions. Left-face deviation can change local width but cannot put the tip outside the L2 size limits.\"}\n  ],\n  \"notes\": \"The nominal gap is 43.50 \u2212 24.00. The first-order stack uses nominal lever arms and the pad-level stop contact in the worst case; the stop has no specified positive minimum height. Adding the 0.10 perpendicularity zone to the tip width would double-count left-face displacement. The minimum gap is 0.155 mm below the 19.38 mm requirement.\"\n}"
+  }
+}

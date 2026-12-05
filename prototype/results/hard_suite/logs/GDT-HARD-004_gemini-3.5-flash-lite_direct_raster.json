@@ -1,0 +1,60 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 3.58,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 11.23,
+    "pred_max": 14.77,
+    "err_min_mm": 0.9,
+    "err_max_mm": 0.7,
+    "max_err_mm": 0.9,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.9,
+    "err_max_mm": 0.7,
+    "max_err_mm": 0.9,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.23,
+      "wc_max_gap": 14.77,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Base: Width from datum B to inner wall S1",
+          "neg_mm": -0.88,
+          "pos_mm": 0.88,
+          "rule": "Basic 58.00 mm converted or positional shift at MMC/LMC plus profile tolerance"
+        },
+        {
+          "link": "Part 2 Adapter: Pin to pad reference",
+          "neg_mm": -0.45,
+          "pos_mm": 0.45,
+          "rule": "Tolerance stack on pin/hole and parallelism"
+        },
+        {
+          "link": "Part 3 Tower: Width/profile tolerance",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "Symmetric tolerance on width dimension 24.00 +-0.14"
+        }
+      ],
+      "notes": "Worst-case minimum gap of 11.23 mm is less than the required functional specification (WC min >= 12.10 mm), therefore it fails the worst-case stack-up requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.23,\n  \"wc_max_gap\": 14.77,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Base: Width from datum B to inner wall S1\",\n      \"neg_mm\": -0.88,\n      \"pos_mm\": 0.88,\n      \"rule\": \"Basic 58.00 mm converted or positional shift at MMC/LMC plus profile tolerance\"\n    },\n    {\n      \"link\": \"Part 2 Adapter: Pin to pad reference\",\n      \"neg_mm\": -0.45,\n      \"pos_mm\": 0.45,\n      \"rule\": \"Tolerance stack on pin/hole and parallelism\"\n    },\n    {\n      \"link\": \"Part 3 Tower: Width/profile tolerance\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Symmetric tolerance on width dimension 24.00 +-0.14\"\n    }\n  ],\n  \"notes\": \"Worst-case minimum gap of 11.23 mm is less than the required functional specification (WC min >= 12.10 mm), therefore it fails the worst-case stack-up requirement.\"\n}"
+  }
+}

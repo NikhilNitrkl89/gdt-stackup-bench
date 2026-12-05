@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-07",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 16.2,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.552,
+    "gt_max": 0.651,
+    "pred_min": 0.552,
+    "pred_max": 0.651,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.2
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_07.pdf, units: INCHES). On View C (page 3), locate the 2X \u00d8.594 holes in the side wall. Using the size tolerance and the geometric tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.594,
+      "wc_min_gap": 0.552,
+      "wc_max_gap": 0.651,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size \u00d8.594 +.012/-.002 (MMC = .592, LMC = .606)",
+          "neg_mm": -0.002,
+          "pos_mm": 0.012,
+          "rule": "Limits of size. Values are in inches despite the field name. MMC of an internal feature is the smallest size, .592; LMC is the largest, .606."
+        },
+        {
+          "link": "Position \u00d8.040 at MMC, capped by \u00d8.045 MAX, to A|B|C",
+          "neg_mm": -0.04,
+          "pos_mm": 0.045,
+          "rule": "Inner boundary (virtual condition) = MMC size \u2212 position tolerance = .592 \u2212 .040 = .552. Outer boundary = LMC size + the position tolerance available at LMC, capped at the MAX value. The uncapped value would be .040 + .014 bonus = .054, so the \u00d8.045 MAX limit governs. Outer boundary = .606 + .045 = .651."
+        }
+      ],
+      "notes": "Y14.5M-1994 applies. The hole is an internal feature of size with position tolerance at MMC. The inner worst-case boundary is the virtual condition, .592 \u2212 .040 = \u00d8.552. The tolerance grows as the hole departs from MMC, up to .054 at LMC (.606), but the second compartment \u00d8.045 MAX caps it. The outer worst-case boundary is therefore .606 + .045 = \u00d8.651. The nominal diameter is .594. There is no functional requirement to check, so passes_wc is true. Caveat: the \u00d8.045 MAX compartment is not a formally defined construct in the 1994 edition. I treated it as an explicit limit on the total position tolerance, as printed. If the cap were ignored, the outer boundary would be .660."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.594,\n  \"wc_min_gap\": 0.552,\n  \"wc_max_gap\": 0.651,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Hole size \u00d8.594 +.012/-.002 (MMC = .592, LMC = .606)\",\n      \"neg_mm\": -0.002,\n      \"pos_mm\": 0.012,\n      \"rule\": \"Limits of size. Values are in inches despite the field name. MMC of an internal feature is the smallest size, .592; LMC is the largest, .606.\"\n    },\n    {\n      \"link\": \"Position \u00d8.040 at MMC, capped by \u00d8.045 MAX, to A|B|C\",\n      \"neg_mm\": -0.040,\n      \"pos_mm\": 0.045,\n      \"rule\": \"Inner boundary (virtual condition) = MMC size \u2212 position tolerance = .592 \u2212 .040 = .552. Outer boundary = LMC size + the position tolerance available at LMC, capped at the MAX value. The uncapped value would be .040 + .014 bonus = .054, so the \u00d8.045 MAX limit governs. Outer boundary = .606 + .045 = .651.\"\n    }\n  ],\n  \"notes\": \"Y14.5M-1994 applies. The hole is an internal feature of size with position tolerance at MMC. The inner worst-case boundary is the virtual condition, .592 \u2212 .040 = \u00d8.552. The tolerance grows as the hole departs from MMC, up to .054 at LMC (.606), but the second compartment \u00d8.045 MAX caps it. The outer worst-case boundary is therefore .606 + .045 = \u00d8.651. The nominal diameter is .594. There is no functional requirement to check, so passes_wc is true. Caveat: the \u00d8.045 MAX compartment is not a formally defined construct in the 1994 edition. I treated it as an explicit limit on the total position tolerance, as printed. If the cap were ignored, the outer boundary would be .660.\"\n}\n```"
+  }
+}

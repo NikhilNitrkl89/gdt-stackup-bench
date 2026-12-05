@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 22.48,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.57,
+    "gt_max": 9.43,
+    "pred_min": 8.57,
+    "pred_max": 9.43,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 22.48
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.0,
+      "wc_min_gap": 8.57,
+      "wc_max_gap": 9.43,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1: Housing Cavity A (74.50 \u00b10.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        },
+        {
+          "link": "Part 2: Spacer B (17.00 \u00b10.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        },
+        {
+          "link": "Part 3: Gear C (39.50 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        },
+        {
+          "link": "Part 4: D (9.00 \u00b10.08)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        }
+      ],
+      "notes": "Loop equation: G = A - B - C - D. Nominal G = 74.50 - 17.00 - 39.50 - 9.00 = 9.00 mm. Under ASME Y14.5-2018 Rule #1, form is controlled within each feature's limits of size, and the drawing analysis basis specifies perfect form/orientation where uncontrolled. Total worst-case bilateral variation is \u00b1(0.10 + 0.10 + 0.15 + 0.08) = \u00b10.43 mm, giving WC Min Gap G = 8.57 mm and WC Max Gap G = 9.43 mm. Because 8.57 mm < 8.62 mm (Note 3), the assembly fails the worst-case minimum clearance specification by 0.05 mm. The overall housing length (94.50 \u00b10.50) and height (42.0 \u00b10.3 REF) are outside the Gap G loop."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 9.0,\n  \"wc_min_gap\": 8.57,\n  \"wc_max_gap\": 9.43,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: Housing Cavity A (74.50 \u00b10.10)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    },\n    {\n      \"link\": \"Part 2: Spacer B (17.00 \u00b10.10)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    },\n    {\n      \"link\": \"Part 3: Gear C (39.50 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    },\n    {\n      \"link\": \"Part 4: D (9.00 \u00b10.08)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    }\n  ],\n  \"notes\": \"Loop equation: G = A - B - C - D. Nominal G = 74.50 - 17.00 - 39.50 - 9.00 = 9.00 mm. Under ASME Y14.5-2018 Rule #1, form is controlled within each feature's limits of size, and the drawing analysis basis specifies perfect form/orientation where uncontrolled. Total worst-case bilateral variation is \u00b1(0.10 + 0.10 + 0.15 + 0.08) = \u00b10.43 mm, giving WC Min Gap G = 8.57 mm and WC Max Gap G = 9.43 mm. Because 8.57 mm < 8.62 mm (Note 3), the assembly fails the worst-case minimum clearance specification by 0.05 mm. The overall housing length (94.50 \u00b10.50) and height (42.0 \u00b10.3 REF) are outside the Gap G loop.\"\n}"
+  }
+}

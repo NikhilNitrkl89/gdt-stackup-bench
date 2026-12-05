@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 83.57,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 83.57
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 (Part 1 left wall inner face to stop face, 55.00 \u00b10.12)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5-2018 limits of size (\u00b10.12 mm); wall and stop are perfect perpendicular to Datum A per Note 4 and drawing note."
+        },
+        {
+          "link": "L2 (Part 2 width, 38.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (envelope at MMC 38.15 mm) and actual local size limits (37.85\u201338.15 mm)."
+        },
+        {
+          "link": "Part 1 pad [parallelism | 0.06 | A] projected over H/L2 (114.00/38.00 = 3.0)",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "ASME Y14.5-2018 orientation tolerance zone of 0.06 mm over 38.00 mm pad width produces \u00b1(0.06/38.00) rad tilt of Datum F, amplified by H = 114.00 mm (with stop height 0.50 MAX approaching 0 for max gap)."
+        },
+        {
+          "link": "Part 2 left face [perpendicularity | 0.10 | F]",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Subsumed/bounded by L2 limits of size and Rule #1: since Part 2 right face has no orientation control (perfect perpendicular to Datum F), local width at top H cannot exceed 38.15 mm or be less than 37.85 mm."
+        },
+        {
+          "link": "H (Part 2 height, 114.00 \u00b10.20)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "First-order worst-case sensitivity is zero because nominal tilt of the pad is zero."
+        }
+      ],
+      "notes": "Nominal Gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. The pad parallelism of 0.06 mm to Datum A across Part 2 base width (38.00 mm) tilts Part 2 by \u00b1(0.06/38.00) rad, shifting the top at H = 114.00 mm by \u00b10.18 mm (stop height is 0.50 MAX, so worst-case max gap occurs as contact height approaches 0). Because Part 2 right face is perpendicular to Datum F (no orientation control specified) and L2 = 38.00 \u00b10.15 governs actual local size at every height including the top (Rule #1 / local size limits, no independency modifier), the left face [perpendicularity | 0.10 | F] cannot extend the top-left corner beyond the 37.85\u201338.15 mm width envelope and adds 0.00 mm. Thus WC min Gap G = 17.00 - 0.12 - 0.15 - 0.18 = 16.55 mm, which meets the 16.50 mm minimum requirement, and WC max Gap G = 17.45 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1 (Part 1 left wall inner face to stop face, 55.00 \u00b10.12)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5-2018 limits of size (\u00b10.12 mm); wall and stop are perfect perpendicular to Datum A per Note 4 and drawing note.\"\n    },\n    {\n      \"link\": \"L2 (Part 2 width, 38.00 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (envelope at MMC 38.15 mm) and actual local size limits (37.85\u201338.15 mm).\"\n    },\n    {\n      \"link\": \"Part 1 pad [parallelism | 0.06 | A] projected over H/L2 (114.00/38.00 = 3.0)\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"ASME Y14.5-2018 orientation tolerance zone of 0.06 mm over 38.00 mm pad width produces \u00b1(0.06/38.00) rad tilt of Datum F, amplified by H = 114.00 mm (with stop height 0.50 MAX approaching 0 for max gap).\"\n    },\n    {\n      \"link\": \"Part 2 left face [perpendicularity | 0.10 | F]\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Subsumed/bounded by L2 limits of size and Rule #1: since Part 2 right face has no orientation control (perfect perpendicular to Datum F), local width at top H cannot exceed 38.15 mm or be less than 37.85 mm.\"\n    },\n    {\n      \"link\": \"H (Part 2 height, 114.00 \u00b10.20)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"First-order worst-case sensitivity is zero because nominal tilt of the pad is zero.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. The pad parallelism of 0.06 mm to Datum A across Part 2 base width (38.00 mm) tilts Part 2 by \u00b1(0.06/38.00) rad, shifting the top at H = 114.00 mm by \u00b10.18 mm (stop height is 0.50 MAX, so worst-case max gap occurs as contact height approaches 0). Because Part 2 right face is perpendicular to Datum F (no orientation control specified) and L2 = 38.00 \u00b10.15 governs actual local size at every height including the top (Rule #1 / local size limits, no independency modifier), the left face [perpendicularity | 0.10 | F] cannot extend the top-left corner beyond the 37.85\u201338.15 mm width envelope and adds 0.00 mm. Thus WC min Gap G = 17.00 - 0.12 - 0.15 - 0.18 = 16.55 mm, which meets the 16.50 mm minimum requirement, and WC max Gap G = 17.45 mm.\"\n}"
+  }
+}

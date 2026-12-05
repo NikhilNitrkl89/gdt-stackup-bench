@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 8.39,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.39,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 8641,
+      "output_tokens": 329,
+      "reasoning_tokens": 61,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "input_tokens": 8641,
+          "output_tokens": 329,
+          "reasoning_tokens": 61,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Thru-hole size",
+          "neg_mm": -0.2032,
+          "pos_mm": 0.2032,
+          "rule": "Diameter tolerance is \u00b10.008 in."
+        },
+        {
+          "link": "Thru-hole position relative to C|A|B",
+          "neg_mm": -0.381,
+          "pos_mm": 0.381,
+          "rule": "The \u00d80.015 in position zone permits 0.0075 in radial offset, changing each boundary diameter by 0.015 in."
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994, the unmodified thru-hole position tolerance applies RFS, with no bonus tolerance. In inches, the inner boundary is 0.554 \u2212 0.015 = 0.539; the outer boundary is 0.570 + 0.015 = 0.585. The counterbore has a separate position control."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Thru-hole size\", \"neg_mm\": -0.2032, \"pos_mm\": 0.2032, \"rule\": \"Diameter tolerance is \u00b10.008 in.\"},\n    {\"link\": \"Thru-hole position relative to C|A|B\", \"neg_mm\": -0.381, \"pos_mm\": 0.381, \"rule\": \"The \u00d80.015 in position zone permits 0.0075 in radial offset, changing each boundary diameter by 0.015 in.\"}\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994, the unmodified thru-hole position tolerance applies RFS, with no bonus tolerance. In inches, the inner boundary is 0.554 \u2212 0.015 = 0.539; the outer boundary is 0.570 + 0.015 = 0.585. The counterbore has a separate position control.\"\n}"
+  }
+}

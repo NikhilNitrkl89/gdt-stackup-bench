@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 294.85,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.50 U 0.15 | A | B(M))",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5-2018 unequally disposed profile (U): 0.15 mm adds material (reduces Gap G) and 0.50 - 0.15 = 0.35 mm removes material (increases Gap G)."
+        },
+        {
+          "link": "Part 1 Datum B Shift (B(M): \u00d814.00 \u00b10.06, Perp \u00d80.06(M) | A)",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "Secondary datum MMB equals Virtual Condition: MMB = MMC (13.94) - 0.06 = 13.88 mm. Linear datum shift at LMC (14.06) is \u00b1(14.06 - 13.88)/2 = \u00b10.09 mm."
+        },
+        {
+          "link": "Part 1 Bore (\u00d814.00 \u00b10.06) to Part 2 Dowel Pin (\u00d813.80 \u00b10.04) Clearance",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Maximum radial assembly float at LMC bore (14.06 mm) and LMC pin (13.76 mm): \u00b1(14.06 - 13.76)/2 = \u00b10.15 mm."
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder (18.00 \u00b10.12)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct linear bilateral tolerance; pin axis and stop face are perpendicular to Datum C."
+        },
+        {
+          "link": "Part 2 Top Pad Parallelism (// 0.05 | C over W = 25.00 mm) Amplified to H = 80.00 mm",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Parallelism refines top pad tilt within 14.0 \u00b10.15 thickness to \u03b8 = 0.05 / 25.00 = 0.002 rad, producing \u00b180.00 * (0.05 / 25.00) = \u00b10.16 mm horizontal tip shift."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width (22.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct feature-of-size bilateral tolerance (MMC = 22.15 mm, LMC = 21.85 mm) under Rule #1."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (Perp 0.10 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): surface perpendicularity of 0.10 mm refines orientation within the 22.00 \u00b10.15 size limits (0.30 mm zone) and cannot violate the 22.15 mm MMC or 21.85 mm LMC boundaries."
+        }
+      ],
+      "notes": "Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Under ASME Y14.5-2018, Datum B at MMB (13.88 mm = 13.94 MMC - 0.06 perp) provides \u00b10.09 mm linear datum shift at LMC (14.06 mm), which stacks physically with the \u00b10.15 mm LMC bore-to-pin radial float. Wall S1 profile 0.50 U 0.15 permits -0.15 mm material added and +0.35 mm material removed. Part 2 pad parallelism // 0.05 | C over W = 25.00 mm amplifies over H = 80.00 mm to \u00b10.16 mm. Part 3 left face perpendicularity 0.10 | F is contained within the 22.00 \u00b10.15 size envelope by Rule #1 (0.00 mm added). Distractor dimensions (Base L = 110.0 \u00b10.5, Base T = 22.0 \u00b10.2, Adapter Thick = 14.0 \u00b10.15) do not directly enter the horizontal loop. Worst-Case Min Gap is 11.18 mm (\u2265 11.10 mm spec, passes by 0.08 mm) and Worst-Case Max Gap is 13.02 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.50 U 0.15 | A | B(M))\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile (U): 0.15 mm adds material (reduces Gap G) and 0.50 - 0.15 = 0.35 mm removes material (increases Gap G).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift (B(M): \u00d814.00 \u00b10.06, Perp \u00d80.06(M) | A)\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Secondary datum MMB equals Virtual Condition: MMB = MMC (13.94) - 0.06 = 13.88 mm. Linear datum shift at LMC (14.06) is \u00b1(14.06 - 13.88)/2 = \u00b10.09 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Bore (\u00d814.00 \u00b10.06) to Part 2 Dowel Pin (\u00d813.80 \u00b10.04) Clearance\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Maximum radial assembly float at LMC bore (14.06 mm) and LMC pin (13.76 mm): \u00b1(14.06 - 13.76)/2 = \u00b10.15 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder (18.00 \u00b10.12)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct linear bilateral tolerance; pin axis and stop face are perpendicular to Datum C.\"\n    },\n    {\n      \"link\": \"Part 2 Top Pad Parallelism (// 0.05 | C over W = 25.00 mm) Amplified to H = 80.00 mm\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Parallelism refines top pad tilt within 14.0 \u00b10.15 thickness to \u03b8 = 0.05 / 25.00 = 0.002 rad, producing \u00b180.00 * (0.05 / 25.00) = \u00b10.16 mm horizontal tip shift.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width (22.00 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct feature-of-size bilateral tolerance (MMC = 22.15 mm, LMC = 21.85 mm) under Rule #1.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (Perp 0.10 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): surface perpendicularity of 0.10 mm refines orientation within the 22.00 \u00b10.15 size limits (0.30 mm zone) and cannot violate the 22.15 mm MMC or 21.85 mm LMC boundaries.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Under ASME Y14.5-2018, Datum B at MMB (13.88 mm = 13.94 MMC - 0.06 perp) provides \u00b10.09 mm linear datum shift at LMC (14.06 mm), which stacks physically with the \u00b10.15 mm LMC bore-to-pin radial float. Wall S1 profile 0.50 U 0.15 permits -0.15 mm material added and +0.35 mm material removed. Part 2 pad parallelism // 0.05 | C over W = 25.00 mm amplifies over H = 80.00 mm to \u00b10.16 mm. Part 3 left face perpendicularity 0.10 | F is contained within the 22.00 \u00b10.15 size envelope by Rule #1 (0.00 mm added). Distractor dimensions (Base L = 110.0 \u00b10.5, Base T = 22.0 \u00b10.2, Adapter Thick = 14.0 \u00b10.15) do not directly enter the horizontal loop. Worst-Case Min Gap is 11.18 mm (\u2265 11.10 mm spec, passes by 0.08 mm) and Worst-Case Max Gap is 13.02 mm.\"\n}"
+  }
+}

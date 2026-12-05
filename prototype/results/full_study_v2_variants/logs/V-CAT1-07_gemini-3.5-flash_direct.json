@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-07",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 8.9,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.16,
+    "gt_max": 7.84,
+    "pred_min": 7.16,
+    "pred_max": 7.84,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.9
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-07. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 7.5,
+      "wc_min_gap": 7.16,
+      "wc_max_gap": 7.84,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "CAVITY A",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral tolerance \u00b10.15"
+        },
+        {
+          "link": "B (Part 2: Spacer)",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "Bilateral tolerance \u00b10.04"
+        },
+        {
+          "link": "C (Part 3: Gear)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral tolerance \u00b10.10"
+        },
+        {
+          "link": "D (Part 4)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Bilateral tolerance \u00b10.05"
+        }
+      ],
+      "notes": "Gap G = Cavity A - (B + C + D). Nominal = 71.00 - (17.50 + 28.50 + 17.50) = 7.50 mm. Total equal bilateral tolerance sum = 0.15 + 0.04 + 0.10 + 0.05 = 0.34 mm. Worst-case minimum gap = 7.50 - 0.34 = 7.16 mm, maximum gap = 7.50 + 0.34 = 7.84 mm. The minimum gap of 7.16 mm meets the requirement of \u2265 7.11 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 7.5,\n  \"wc_min_gap\": 7.16,\n  \"wc_max_gap\": 7.84,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"CAVITY A\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Bilateral tolerance \u00b10.15\"\n    },\n    {\n      \"link\": \"B (Part 2: Spacer)\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Bilateral tolerance \u00b10.04\"\n    },\n    {\n      \"link\": \"C (Part 3: Gear)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Bilateral tolerance \u00b10.10\"\n    },\n    {\n      \"link\": \"D (Part 4)\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Bilateral tolerance \u00b10.05\"\n    }\n  ],\n  \"notes\": \"Gap G = Cavity A - (B + C + D). Nominal = 71.00 - (17.50 + 28.50 + 17.50) = 7.50 mm. Total equal bilateral tolerance sum = 0.15 + 0.04 + 0.10 + 0.05 = 0.34 mm. Worst-case minimum gap = 7.50 - 0.34 = 7.16 mm, maximum gap = 7.50 + 0.34 = 7.84 mm. The minimum gap of 7.16 mm meets the requirement of \u2265 7.11 mm.\"\n}"
+  }
+}

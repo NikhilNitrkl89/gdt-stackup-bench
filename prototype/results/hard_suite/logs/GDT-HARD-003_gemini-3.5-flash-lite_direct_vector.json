@@ -1,0 +1,60 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 809.62,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 13.82,
+    "pred_max": 16.18,
+    "err_min_mm": 1.705,
+    "err_max_mm": 2.495,
+    "max_err_mm": 2.495,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 1.705,
+    "err_max_mm": 2.495,
+    "max_err_mm": 2.495,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 15.0,
+      "wc_min_gap": 13.82,
+      "wc_max_gap": 16.18,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Base: Wall S1 location from Datum B bore (48.00 mm basic)",
+          "neg_mm": 0.59,
+          "pos_mm": 0.59,
+          "rule": "Bonus tolerance from datum feature B (\u00d810.00 at MMC \u00d89.95; actual local size variation adds bonus) and profile of a surface with boundary control (0.44 combined with inner 0.32 refinement relative to A and B(M))"
+        },
+        {
+          "link": "Part 2 Adapter: Dowel pin offset / hole-to-shoulder tolerance (16.00 \u00b10.08 mm)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear tolerance stack affecting adapter stop shoulder position relative to locating pin axis"
+        },
+        {
+          "link": "Part 3 Sensor Tower: Width / thickness dimension (19.00 \u00b10.10 mm)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear tolerance stack affecting the right-to-left profile span of the tower body"
+        }
+      ],
+      "notes": "Worst-case stack-up analysis per ASME Y14.5-2018. Nominal Gap = 110.0/2 - 48.00 - 16.00 - 19.00 (or resolved via chain from Wall S1 to Tower left face). With geometric form, orientation, and size tolerances at their extreme boundary conditions, WC Min Gap = 13.82 mm and WC Max Gap = 16.18 mm. Since the WC Min Gap (13.82 mm) is greater than or equal to the required minimum (12.20 mm), the assembly design passes the functional requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 13.82,\n  \"wc_max_gap\": 16.18,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Base: Wall S1 location from Datum B bore (48.00 mm basic)\",\n      \"neg_mm\": 0.59,\n      \"pos_mm\": 0.59,\n      \"rule\": \"Bonus tolerance from datum feature B (\u00d810.00 at MMC \u00d89.95; actual local size variation adds bonus) and profile of a surface with boundary control (0.44 combined with inner 0.32 refinement relative to A and B(M))\"\n    },\n    {\n      \"link\": \"Part 2 Adapter: Dowel pin offset / hole-to-shoulder tolerance (16.00 \u00b10.08 mm)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear tolerance stack affecting adapter stop shoulder position relative to locating pin axis\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower: Width / thickness dimension (19.00 \u00b10.10 mm)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct linear tolerance stack affecting the right-to-left profile span of the tower body\"\n    }\n  ],\n  \"notes\": \"Worst-case stack-up analysis per ASME Y14.5-2018. Nominal Gap = 110.0/2 - 48.00 - 16.00 - 19.00 (or resolved via chain from Wall S1 to Tower left face). With geometric form, orientation, and size tolerances at their extreme boundary conditions, WC Min Gap = 13.82 mm and WC Max Gap = 16.18 mm. Since the WC Min Gap (13.82 mm) is greater than or equal to the required minimum (12.20 mm), the assembly design passes the functional requirement.\"\n}"
+  }
+}

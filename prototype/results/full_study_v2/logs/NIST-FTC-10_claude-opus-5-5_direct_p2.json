@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-10",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 13.7,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 2.9,
+    "gt_max": 3.7,
+    "pred_min": 2.9,
+    "pred_max": 3.7,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.7
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 5-page official NIST MBE PMI drawing (nist_ftc_10.pdf, units: mm). On View C (page 3), locate the 3X \u00d83.5 holes in the top of the oval boss. Using the size tolerance and the positional tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 3.5,
+      "wc_min_gap": 2.9,
+      "wc_max_gap": 3.7,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size, 3X \u00d83.5 \u00b10.2 (MMC \u00d83.3, LMC \u00d83.7)",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "Directly toleranced size limits"
+        },
+        {
+          "link": "Position \u00d80 at LMC relative to H|K|L (bonus grows to \u00d80.4 at MMC \u00d83.3)",
+          "neg_mm": 0.4,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5M-1994 zero positional tolerance at LMC; tolerance equals departure from LMC toward MMC"
+        },
+        {
+          "link": "Second-row form control 0.1 (refinement)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Form refinement within the size/position boundaries; adds nothing to the worst-case boundaries"
+        }
+      ],
+      "notes": "This reads the View C callout as 3X \u00d83.5 \u00b10.2 with position \u00d80 at LMC to datums H, K, L; the image text is partly ambiguous, so confirm the \u00d80 value and LMC modifier against the drawing. Per ASME Y14.5M-1994, the outer boundary of a hole controlled at LMC is LMC + tolerance at LMC = 3.7 + 0 = \u00d83.7, which keeps the most wall material. The inner boundary is MMC - tolerance at MMC = 3.3 - (0 + 0.4 bonus) = \u00d82.9. A zero positional tolerance at LMC is legal in the 1994 standard. Note 4 (the hole must intersect the cross-drilled hole at its bottom) is a separate depth requirement and does not change these diameters."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 3.5,\n  \"wc_min_gap\": 2.9,\n  \"wc_max_gap\": 3.7,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole size, 3X \u00d83.5 \u00b10.2 (MMC \u00d83.3, LMC \u00d83.7)\", \"neg_mm\": 0.2, \"pos_mm\": 0.2, \"rule\": \"Directly toleranced size limits\"},\n    {\"link\": \"Position \u00d80 at LMC relative to H|K|L (bonus grows to \u00d80.4 at MMC \u00d83.3)\", \"neg_mm\": 0.4, \"pos_mm\": 0.0, \"rule\": \"ASME Y14.5M-1994 zero positional tolerance at LMC; tolerance equals departure from LMC toward MMC\"},\n    {\"link\": \"Second-row form control 0.1 (refinement)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Form refinement within the size/position boundaries; adds nothing to the worst-case boundaries\"}\n  ],\n  \"notes\": \"This reads the View C callout as 3X \u00d83.5 \u00b10.2 with position \u00d80 at LMC to datums H, K, L; the image text is partly ambiguous, so confirm the \u00d80 value and LMC modifier against the drawing. Per ASME Y14.5M-1994, the outer boundary of a hole controlled at LMC is LMC + tolerance at LMC = 3.7 + 0 = \u00d83.7, which keeps the most wall material. The inner boundary is MMC - tolerance at MMC = 3.3 - (0 + 0.4 bonus) = \u00d82.9. A zero positional tolerance at LMC is legal in the 1994 standard. Note 4 (the hole must intersect the cross-drilled hole at its bottom) is a separate depth requirement and does not change these diameters.\"\n}\n```"
+  }
+}

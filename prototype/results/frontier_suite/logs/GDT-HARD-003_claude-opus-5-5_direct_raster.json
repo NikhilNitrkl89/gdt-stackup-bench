@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 42.59,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.055,
+    "pred_max": 13.745,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.055,
+      "wc_max_gap": 13.745,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile 0.44 (U) 0.32 |A|B(M)|",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unilateral-unequal profile (Y14.5-2018 \u00a711.3.1.2): 0.32 toward added material (wall grows into gap), 0.12 toward removed material"
+        },
+        {
+          "link": "Part 1 datum B shift (\u00d810.00\u00b10.05 hole, \u22a5\u00d80.05(M) to A, referenced at MMB)",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "MMB = MMC \u2212 \u22a5 tol = 9.95 \u2212 0.05 = 9.90; shift = (LMC 10.05 \u2212 MMB 9.90)/2 = \u00b10.075"
+        },
+        {
+          "link": "Part 2 pin \u00d89.82\u00b10.03 float in Part 1 hole",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Max radial clearance (10.05 \u2212 9.79)/2 = 0.13, either direction; adds to the datum shift because the pin and the MMB simulator can sit on opposite sides of the hole"
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder 16.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus-minus linear dimension"
+        },
+        {
+          "link": "Part 2 pad parallelism 0.06 to C over PAD W 24.00, projected to H 72.00",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Orientation tilt of the seating surface amplified to tip height: 0.06 \u00d7 72/24 = 0.18"
+        },
+        {
+          "link": "Part 3 tower width 19.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus-minus size (Rule #1 envelope)"
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.06 to F at tip",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Orientation zone 0.06 wide at full height; the tip may lean either way relative to the base location"
+        }
+      ],
+      "notes": "Loop: G = 48.00 (basic, Wall S1 to datum B axis) \u2212 16.00 (pin to stop) \u2212 19.00 (tower width) = 13.00 nominal, which matches the (13.00) reference. Worst case is an arithmetic sum of all variations: \u22120.945 / +0.745, giving 12.055 to 13.745. The basic 48.00 carries no tolerance; its variation is governed by the profile. The B(M) reference adds a datum-feature shift based on MMB (the virtual condition including the \u22a5\u00d80.05(M) tolerance). Assembly float of the pin in the hole is added separately. Orientation errors (pad parallelism lever-arm and tower \u22a5) are projected to H = 72. Assumptions: the pad tilt is taken over the full 24.00 pad length; using the 19.00 tower footprint instead would give 0.227 and a lower minimum. The tower's \u22a5 tolerance is counted as \u00b10.06; if you count it in one direction only, the result still fails. The stop face \u22a5 C and the pin's \u22a5 to C are treated as perfect because no tolerance is given. WC min 12.055 < 12.20 required, so the design FAILS the worst-case functional spec."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.055,\n  \"wc_max_gap\": 13.745,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 profile 0.44 (U) 0.32 |A|B(M)|\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unilateral-unequal profile (Y14.5-2018 \u00a711.3.1.2): 0.32 toward added material (wall grows into gap), 0.12 toward removed material\"},\n    {\"link\": \"Part 1 datum B shift (\u00d810.00\u00b10.05 hole, \u22a5\u00d80.05(M) to A, referenced at MMB)\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"MMB = MMC \u2212 \u22a5 tol = 9.95 \u2212 0.05 = 9.90; shift = (LMC 10.05 \u2212 MMB 9.90)/2 = \u00b10.075\"},\n    {\"link\": \"Part 2 pin \u00d89.82\u00b10.03 float in Part 1 hole\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Max radial clearance (10.05 \u2212 9.79)/2 = 0.13, either direction; adds to the datum shift because the pin and the MMB simulator can sit on opposite sides of the hole\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder 16.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus-minus linear dimension\"},\n    {\"link\": \"Part 2 pad parallelism 0.06 to C over PAD W 24.00, projected to H 72.00\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Orientation tilt of the seating surface amplified to tip height: 0.06 \u00d7 72/24 = 0.18\"},\n    {\"link\": \"Part 3 tower width 19.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus-minus size (Rule #1 envelope)\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.06 to F at tip\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"Orientation zone 0.06 wide at full height; the tip may lean either way relative to the base location\"}\n  ],\n  \"notes\": \"Loop: G = 48.00 (basic, Wall S1 to datum B axis) \u2212 16.00 (pin to stop) \u2212 19.00 (tower width) = 13.00 nominal, which matches the (13.00) reference. Worst case is an arithmetic sum of all variations: \u22120.945 / +0.745, giving 12.055 to 13.745. The basic 48.00 carries no tolerance; its variation is governed by the profile. The B(M) reference adds a datum-feature shift based on MMB (the virtual condition including the \u22a5\u00d80.05(M) tolerance). Assembly float of the pin in the hole is added separately. Orientation errors (pad parallelism lever-arm and tower \u22a5) are projected to H = 72. Assumptions: the pad tilt is taken over the full 24.00 pad length; using the 19.00 tower footprint instead would give 0.227 and a lower minimum. The tower's \u22a5 tolerance is counted as \u00b10.06; if you count it in one direction only, the result still fails. The stop face \u22a5 C and the pin's \u22a5 to C are treated as perfect because no tolerance is given. WC min 12.055 < 12.20 required, so the design FAILS the worst-case functional spec.\"\n}\n```"
+  }
+}

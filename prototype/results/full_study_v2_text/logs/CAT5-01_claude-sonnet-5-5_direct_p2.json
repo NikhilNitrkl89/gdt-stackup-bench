@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 60.01,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.495,
+    "pred_max": 10.705,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 60.01
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.495,
+      "wc_max_gap": 10.705,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face: profile 0.40 U 0.10 to A|B(M), basic 55.00 to bore centre line",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequal-disposition profile: 0.10 outside material (toward the gap, reduces G) and 0.30 inside material (into the wall, increases G). The 55.00 basic dimension contributes no tolerance."
+        },
+        {
+          "link": "Datum B shift at MMB (bore \u00d812.00\u00b10.05, perpendicularity \u00d80.04 M to A)",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum feature of size referenced at MMB. The simulator is the virtual condition 11.95 - 0.04 = 11.91. The bore at LMC (12.05) can shift (12.05 - 11.91)/2 = 0.07 radially."
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 floating in bore \u00d812.00\u00b10.05",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance at worst case: (12.05 - 11.82)/2 = 0.115. The pin is a rigid, unlocated float within the bore."
+        },
+        {
+          "link": "Shoulder step face to pin centre line 15.00\u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension used directly. A larger value moves the step face and Part 3 left, which reduces G."
+        },
+        {
+          "link": "Part 3 width 30.00\u00b10.12 (right face on shoulder step face, left face at top)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Rule #1 limits of size. The 0.08 perpendicularity of the left face to F lies inside the \u00b10.12 size band, so it adds nothing at the top. The right-face contact with the shoulder is zero."
+        }
+      ],
+      "notes": "Loop: G = (wall inner face to pin centre line) - (15.00 step face to pin) - (30.00 Part 3 width). Nominal is 55.00 - 15.00 - 30.00 = 10.00, which matches the reference (10.00). Worst-case minimum is 55 - 0.10 - 0.07 - 0.115 - 15.10 - 30.12 = 9.495. Worst-case maximum is 55 + 0.30 + 0.07 + 0.115 - 14.90 - 29.88 = 10.705. The minimum of 9.495 is at least 9.40, so the requirement is met with 0.095 mm margin. Not in the loop: H = 75, base and plate thicknesses, pad parallelism, the Part 2 PAD W (redundant with the 15.00 and the Part 3 width), the 0.25 edge breaks, and the shoulder height (0.5 max, vertical only). The drawing is valid: the loop closes, the callouts are legal, and there is no interference at worst case (pin max 11.88 < bore min 11.95, and gap minimum is greater than 0). The 75.00 shown without tolerance in the assembled view is a minor inconsistency with 75.00\u00b10.20 in Detail 3 but does not affect G. Assumes the \u24ca value (0.10) is the outside-material portion, per my recollection of the Y14.5-2018 convention rather than a check against the standard. If it were the inside-material portion, the wall contribution would reverse to -0.30/+0.10, giving a minimum of 9.295 and a failing result."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.00,\n  \"wc_min_gap\": 9.495,\n  \"wc_max_gap\": 10.705,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face: profile 0.40 U 0.10 to A|B(M), basic 55.00 to bore centre line\", \"neg_mm\": -0.10, \"pos_mm\": 0.30, \"rule\": \"Unequal-disposition profile: 0.10 outside material (toward the gap, reduces G) and 0.30 inside material (into the wall, increases G). The 55.00 basic dimension contributes no tolerance.\"},\n    {\"link\": \"Datum B shift at MMB (bore \u00d812.00\u00b10.05, perpendicularity \u00d80.04 M to A)\", \"neg_mm\": -0.07, \"pos_mm\": 0.07, \"rule\": \"Datum feature of size referenced at MMB. The simulator is the virtual condition 11.95 - 0.04 = 11.91. The bore at LMC (12.05) can shift (12.05 - 11.91)/2 = 0.07 radially.\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 floating in bore \u00d812.00\u00b10.05\", \"neg_mm\": -0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance at worst case: (12.05 - 11.82)/2 = 0.115. The pin is a rigid, unlocated float within the bore.\"},\n    {\"link\": \"Shoulder step face to pin centre line 15.00\u00b10.10\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size dimension used directly. A larger value moves the step face and Part 3 left, which reduces G.\"},\n    {\"link\": \"Part 3 width 30.00\u00b10.12 (right face on shoulder step face, left face at top)\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Rule #1 limits of size. The 0.08 perpendicularity of the left face to F lies inside the \u00b10.12 size band, so it adds nothing at the top. The right-face contact with the shoulder is zero.\"}\n  ],\n  \"notes\": \"Loop: G = (wall inner face to pin centre line) - (15.00 step face to pin) - (30.00 Part 3 width). Nominal is 55.00 - 15.00 - 30.00 = 10.00, which matches the reference (10.00). Worst-case minimum is 55 - 0.10 - 0.07 - 0.115 - 15.10 - 30.12 = 9.495. Worst-case maximum is 55 + 0.30 + 0.07 + 0.115 - 14.90 - 29.88 = 10.705. The minimum of 9.495 is at least 9.40, so the requirement is met with 0.095 mm margin. Not in the loop: H = 75, base and plate thicknesses, pad parallelism, the Part 2 PAD W (redundant with the 15.00 and the Part 3 width), the 0.25 edge breaks, and the shoulder height (0.5 max, vertical only). The drawing is valid: the loop closes, the callouts are legal, and there is no interference at worst case (pin max 11.88 < bore min 11.95, and gap minimum is greater than 0). The 75.00 shown without tolerance in the assembled view is a minor inconsistency with 75.00\u00b10.20 in Detail 3 but does not affect G. Assumes the \u24ca value (0.10) is the outside-material portion, per my recollection of the Y14.5-2018 convention rather than a check against the standard. If it were the inside-material portion, the wall contribution would reverse to -0.30/+0.10, giving a minimum of 9.295 and a failing result.\"\n}\n```"
+  }
+}

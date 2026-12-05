@@ -1,0 +1,12 @@
+TEXT TRANSCRIPT (EXCERPT) OF NIST MBE PMI DRAWING nist_ftc_06.pdf. A full transcript of this production drawing is impractical, so this excerpt gives, exactly as printed, the callout on the features named in the task, plus the standard and units that apply. Feature control frames are written [symbol name | tolerance and modifiers | datums].
+
+STANDARD: ASME Y14.5M-1994 (cited in note 3 on page 1)
+UNITS: inches
+
+NOTE 3 (PAGE 1): APPLICABLE STANDARDS: ASME Y14.41-2003 APPLIES TO DATASET. ASME Y14.5M-1994 APPLIES TO DIMENSIONING AND TOLERANCING.
+
+VIEW A (PAGE 1), STACKED CALLOUT ON THE 2X HOLES WITH COUNTERBORES (top to bottom):
+- Line 1: 2X Ø.562 ±.008
+- Line 2: [position | Ø.015 | C | A | B]
+- Line 3: 2X ⌴ (counterbore) Ø.812 ±.020 ↧ (depth) .56 ±.02
+- Line 4: [position | Ø.025 Ⓜ | C | A | B]

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 7.08,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The MMC modifier is illegal on the flatness control of a single planar face. Datum B is referenced but not identified. The size limits permit up to 0.20 mm diametral interference, so the required clearance fit is not guaranteed.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "The theoretical centered gap is 40.00 \u2212 25.00 = 15.00 mm, not a realizable gap at nominal diameters. Hole-minus-pin diametral clearance ranges from \u22120.20 to +0.10 mm; interference is possible but not universal. Because permitted parts can fail to assemble, worst-case assembled gap limits cannot be certified."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The MMC modifier is illegal on the flatness control of a single planar face. Datum B is referenced but not identified. The size limits permit up to 0.20 mm diametral interference, so the required clearance fit is not guaranteed.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"The theoretical centered gap is 40.00 \u2212 25.00 = 15.00 mm, not a realizable gap at nominal diameters. Hole-minus-pin diametral clearance ranges from \u22120.20 to +0.10 mm; interference is possible but not universal. Because permitted parts can fail to assemble, worst-case assembled gap limits cannot be certified.\"\n}"
+  }
+}

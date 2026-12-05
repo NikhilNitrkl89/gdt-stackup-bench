@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 10.02,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.02
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Bracket edge to pin axis (L2)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "L2 is subtracted from the pin-axis location; maximum L2 gives minimum gap."
+        },
+        {
+          "link": "Hole-axis position relative to datum B",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "At the largest hole, the MMC bonus is 12.42 - 12.18 = 0.24 mm. The one-sided axis displacement is (0.24 + 0.24)/2 = 0.24 mm."
+        },
+        {
+          "link": "Pin-axis float within hole",
+          "neg_mm": -0.335,
+          "pos_mm": 0.335,
+          "rule": "Maximum radial float is half the diametral clearance: (12.42 - 11.75)/2 = 0.335 mm."
+        }
+      ],
+      "notes": "The nominal gap is 55.00 - 36.00 = 19.00 mm. Maximum position bonus and maximum pin float can occur at the same hole size and act in the same direction. The worst-case minimum exceeds the 18.20 mm requirement by 0.105 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Bracket edge to pin axis (L2)\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"L2 is subtracted from the pin-axis location; maximum L2 gives minimum gap.\"},\n    {\"link\": \"Hole-axis position relative to datum B\", \"neg_mm\": -0.24, \"pos_mm\": 0.24, \"rule\": \"At the largest hole, the MMC bonus is 12.42 - 12.18 = 0.24 mm. The one-sided axis displacement is (0.24 + 0.24)/2 = 0.24 mm.\"},\n    {\"link\": \"Pin-axis float within hole\", \"neg_mm\": -0.335, \"pos_mm\": 0.335, \"rule\": \"Maximum radial float is half the diametral clearance: (12.42 - 11.75)/2 = 0.335 mm.\"}\n  ],\n  \"notes\": \"The nominal gap is 55.00 - 36.00 = 19.00 mm. Maximum position bonus and maximum pin float can occur at the same hole size and act in the same direction. The worst-case minimum exceeds the 18.20 mm requirement by 0.105 mm.\"\n}"
+  }
+}

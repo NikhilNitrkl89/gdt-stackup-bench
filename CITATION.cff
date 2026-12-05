@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "GDT-StackUp-Bench: AI models on ASME Y14.5 tolerance stack-ups"
+type: dataset
+authors:
+  - family-names: Kumar
+    given-names: Nikhil
+  - family-names: Kumar
+    given-names: Nilesh
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/NikhilNitrkl89/gdt-stackup-bench"
+keywords:
+  - GD&T
+  - ASME Y14.5
+  - tolerance stack-up
+  - benchmark
+  - large language models
+  - engineering drawings

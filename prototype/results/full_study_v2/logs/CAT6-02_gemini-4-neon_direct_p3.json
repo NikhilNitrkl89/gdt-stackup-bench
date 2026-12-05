@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 26.78,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 26.78
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Two defects invalidate the drawing: (1) Illegal GD&T callout under ASME Y14.5-2018\u2014flatness tolerance (0.05) on planar bottom face Datum A improperly includes an MMC (M) modifier, which is only permitted on features of size; (2) Mating part interference\u2014the integral pin (\u00d810.10 \u00b10.05, MMC \u00d810.15) is larger than the mating hole (\u00d810.05 \u00b10.10, MMC \u00d89.95), causing 0.20 mm worst-case MMC interference (and 0.05 mm nominal interference), violating the clearance fit requirement.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "Under ASME Y14.5-2018, a material condition modifier (MMC) cannot be applied to a flatness control on a planar surface (Datum A is not a feature of size). Additionally, the pin-to-hole fit interferes at both nominal (\u00d810.10 pin vs. \u00d810.05 hole) and worst-case MMC (\u00d810.15 pin vs. \u00d89.95 hole, 0.20 mm interference), so the parts cannot assemble with clearance fit as required by Note 2 and no valid worst-case Gap G stack-up exists (despite the 15.00 mm reference center-distance difference 40.00 - 25.00)."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Two defects invalidate the drawing: (1) Illegal GD&T callout under ASME Y14.5-2018\u2014flatness tolerance (0.05) on planar bottom face Datum A improperly includes an MMC (M) modifier, which is only permitted on features of size; (2) Mating part interference\u2014the integral pin (\u00d810.10 \u00b10.05, MMC \u00d810.15) is larger than the mating hole (\u00d810.05 \u00b10.10, MMC \u00d89.95), causing 0.20 mm worst-case MMC interference (and 0.05 mm nominal interference), violating the clearance fit requirement.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"Under ASME Y14.5-2018, a material condition modifier (MMC) cannot be applied to a flatness control on a planar surface (Datum A is not a feature of size). Additionally, the pin-to-hole fit interferes at both nominal (\u00d810.10 pin vs. \u00d810.05 hole) and worst-case MMC (\u00d810.15 pin vs. \u00d89.95 hole, 0.20 mm interference), so the parts cannot assemble with clearance fit as required by Note 2 and no valid worst-case Gap G stack-up exists (despite the 15.00 mm reference center-distance difference 40.00 - 25.00).\"\n}"
+  }
+}

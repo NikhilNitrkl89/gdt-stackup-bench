@@ -1,0 +1,37 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "agentic",
+    "elapsed_s": 27.81,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "agentic",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The spacer axial width has no nominal dimension with an applicable tolerance or stated limits. The overall housing length does not constrain that width.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "With all dimensions in mm, G_min = 27.75 \u2212 spacer_width_max and G_max = 28.25 \u2212 spacer_width_min. Neither bound is numerically determined. Guaranteeing G_min \u2265 2.00 mm requires spacer_width_max \u2264 25.75 mm."
+    },
+    "stage1_extraction": "{\n  \"drawing_id\": \"CAT6-01\",\n  \"standard\": \"ASME Y14.5-2018\",\n  \"units\": \"mm\",\n  \"is_valid_drawing\": false,\n  \"parts\": [\n    {\n      \"name\": \"Housing\",\n      \"features\": [\n        {\n          \"name\": \"Axial cavity length between inner end faces\",\n          \"nominal\": 50.00,\n          \"tolerance_plus_minus\": 0.15,\n          \"in_gap_loop\": true\n        },\n        {\n          \"name\": \"Overall housing length\",\n          \"nominal\": 70.00,\n          \"tolerance_plus_minus\": 0.40,\n          \"in_gap_loop\": false\n        }\n      ]\n    },\n    {\n      \"name\": \"Spacer (Part 2)\",\n      \"features\": [\n        {\n          \"name\": \"Axial width between housing-contact and gear-contact faces\",\n          \"nominal\": null,\n          \"tolerance_plus_minus\": null,\n          \"in_gap_loop\": true\n        }\n      ]\n    },\n    {\n      \"name\": \"Gear (Part 3)\",\n      \"features\": [\n        {\n          \"name\": \"Axial gear width\",\n          \"nominal\": 22.00,\n          \"tolerance_plus_minus\": 0.10,\n          \"in_gap_loop\": true\n        }\n      ]\n    }\n  ],\n  \"datums\": [],\n  \"basic_dimensions\": [],\n  \"feature_control_frames\": [],\n  \"explicit_gdt_modifiers\": [],\n  \"audit\": {\n    \"missing_loop_dimension\": \"The spacer axial width has neither a nominal dimension and tolerance nor stated limits. The overall housing length does not constrain the spacer width.\",\n    \"illegal_gdt_modifier_found\": false,\n    \"pin_mmc_vs_hole_virtual_condition\": \"Not applicable: no mating pin or hole is specified.\"\n  },\n  \"gap_G\": {\n    \"feature\": \"Axial clearance from the right gear face to the right inner housing face\",\n    \"loop_equation\": \"G = cavity_length - spacer_width - gear_width\",\n    \"worst_case_min_expression\": \"49.85 - spacer_width_max - 22.10 = 27.75 - spacer_width_max\",\n    \"worst_case_max_expression\": \"50.15 - spacer_width_min - 21.90 = 28.25 - spacer_width_min\",\n    \"worst_case_min_mm\": null,\n    \"worst_case_max_mm\": null,\n    \"required_worst_case_min_mm\": 2.00,\n    \"requirement_status\": \"Cannot verify. To guarantee the specified minimum gap, the spacer maximum width must not exceed 25.75 mm.\"\n  }\n}",
+    "stage2_code": "from decimal import Decimal as D\n\n# CAT6-01: only these three dimensions occur in G = cavity - spacer - gear.\n# The 70.00 +/- 0.40 overall housing length is outside the clearance loop.\n# Each entry is (nominal, bilateral tolerance, explicit lower and upper limits).\nFEATURES = {\n    \"cavity\": (D(\"50.00\"), D(\"0.15\"), None),\n    \"spacer\": (None, None, None),\n    \"gear\": (D(\"22.00\"), D(\"0.10\"), None),\n}\nREQUIRED_GAP = D(\"2.00\")\n\n\ndef limits(nominal, tolerance, explicit):\n    if explicit is not None:\n        return explicit\n    if nominal is None or tolerance is None:\n        return None\n    return nominal - tolerance, nominal + tolerance\n\n\ndef main():\n    # Rule #1 is an envelope constraint for applicable features of size,\n    # not an extra additive form allowance or a source of missing size limits.\n    # No profile control (unequal or otherwise), material-condition control,\n    # mating pin/hole, datum reference, or angular lever-arm relation is given.\n    # Thus no bonus, virtual/resultant boundary adjustment, datum shift, or\n    # tilt term is specified for this loop.\n    cavity_min, cavity_max = limits(*FEATURES[\"cavity\"])\n    gear_min, gear_max = limits(*FEATURES[\"gear\"])\n    spacer_limits = limits(*FEATURES[\"spacer\"])\n\n    low_base = cavity_min - gear_max\n    high_base = cavity_max - gear_min\n\n    if spacer_limits is None:\n        print(\"INVALID\")\n        print(\"The spacer axial width has neither a nominal dimension and \"\n              \"tolerance nor stated limits. The overall housing length does \"\n              \"not constrain the spacer width.\")\n        print(f\"G_min = {low_base} mm - spacer_width_max\")\n        print(f\"G_max = {high_base} mm - spacer_width_min\")\n        print(f\"Neither numerical bound is determined. To guarantee \"\n              f\"G_min >= {REQUIRED_GAP} mm, spacer_width_max must not exceed \"\n              f\"{low_base - REQUIRED_GAP} mm.\")\n        return\n\n    spacer_min, spacer_max = spacer_limits\n    g_min = low_base - spacer_max\n    g_max = high_base - spacer_min\n    if g_min < REQUIRED_GAP:\n        print(\"INVALID\")\n        if g_min < 0:\n            print(f\"Worst-case interference is {-g_min} mm.\")\n        print(f\"Minimum clearance is below the required {REQUIRED_GAP} mm.\")\n    else:\n        print(\"VALID\")\n    print(f\"G_min = {g_min} mm\")\n    print(f\"G_max = {g_max} mm\")\n\n\nif __name__ == \"__main__\":\n    main()",
+    "stage2_stdout": "INVALID\nThe spacer axial width has neither a nominal dimension and tolerance nor stated limits. The overall housing length does not constrain the spacer width.\nG_min = 27.75 mm - spacer_width_max\nG_max = 28.25 mm - spacer_width_min\nNeither numerical bound is determined. To guarantee G_min >= 2.00 mm, spacer_width_max must not exceed 25.75 mm.",
+    "stage2_stderr": "",
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The spacer axial width has no nominal dimension with an applicable tolerance or stated limits. The overall housing length does not constrain that width.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"With all dimensions in mm, G_min = 27.75 \u2212 spacer_width_max and G_max = 28.25 \u2212 spacer_width_min. Neither bound is numerically determined. Guaranteeing G_min \u2265 2.00 mm requires spacer_width_max \u2264 25.75 mm.\"\n}"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 38.38,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.07,
+    "gt_max": 12.93,
+    "pred_min": 11.97,
+    "pred_max": 13.03,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 38.38
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 11.97,
+      "wc_max_gap": 13.03,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 36.50 \u00b10.08 (inner face of Part 1 left wall to the stop)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Size tolerance, worst case, taken as the full \u00b1 value. It adds to the gap at the high limit and subtracts at the low limit."
+        },
+        {
+          "link": "L2 = 24.00 \u00b10.15 (Part 2 width)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Size tolerance, worst case. Part 2 is subtracted from L1, so the gap is smallest when L2 is at its maximum."
+        },
+        {
+          "link": "Perpendicularity 0.10 to F on the Part 2 left face",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The 0.10 zone is a full-width zone. The face can lean by up to 0.10 at the top relative to its bottom edge, in either direction."
+        },
+        {
+          "link": "Parallelism 0.08 to A on the pad under Part 2, giving a tilt of Part 2 (datum F) of about 0.08/24 over H = 60.20",
+          "neg_mm": 0.2008,
+          "pos_mm": 0.2008,
+          "rule": "Part 2 sits flat on the 24 mm pad contact, so the pad error tilts it by up to 0.08/24 rad. The Part 1 left wall is perfectly perpendicular to A, so this tilt moves the top face by 0.08 \u00d7 60.20 / 24 \u2248 0.20 at the top. The lever arm uses the maximum height."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance at the top of Part 2 from the Part 1 left wall to the Part 2 left face. Nominal G = L1 \u2212 L2 = 36.50 \u2212 24.00 = 12.50, which matches the 12.50 REF. Worst case is linear: WC min = 12.50 \u2212 (0.08 + 0.15 + 0.10 + 0.2008) = 11.97 mm. WC max = 12.50 + 0.5308 = 13.03 mm. The requirement is G \u2265 12.17, and 11.97 is below it, so the drawing fails the worst-case requirement. The drawing is still valid, because the loop closes, the callouts are legal (parallelism to A and perpendicularity to F), and nothing interferes. I took the 0.50 max stop height as a bearing detail that does not change the stack. The parallelism term is a judgment: it is the one contributor that depends on the assumed 24 mm contact width. If it were left out, the minimum would be exactly 12.17 and the part would just meet the requirement."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.5,\n  \"wc_min_gap\": 11.97,\n  \"wc_max_gap\": 13.03,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 = 36.50 \u00b10.08 (inner face of Part 1 left wall to the stop)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Size tolerance, worst case, taken as the full \u00b1 value. It adds to the gap at the high limit and subtracts at the low limit.\"},\n    {\"link\": \"L2 = 24.00 \u00b10.15 (Part 2 width)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Size tolerance, worst case. Part 2 is subtracted from L1, so the gap is smallest when L2 is at its maximum.\"},\n    {\"link\": \"Perpendicularity 0.10 to F on the Part 2 left face\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The 0.10 zone is a full-width zone. The face can lean by up to 0.10 at the top relative to its bottom edge, in either direction.\"},\n    {\"link\": \"Parallelism 0.08 to A on the pad under Part 2, giving a tilt of Part 2 (datum F) of about 0.08/24 over H = 60.20\", \"neg_mm\": 0.2008, \"pos_mm\": 0.2008, \"rule\": \"Part 2 sits flat on the 24 mm pad contact, so the pad error tilts it by up to 0.08/24 rad. The Part 1 left wall is perfectly perpendicular to A, so this tilt moves the top face by 0.08 \u00d7 60.20 / 24 \u2248 0.20 at the top. The lever arm uses the maximum height.\"}\n  ],\n  \"notes\": \"Gap G is the horizontal distance at the top of Part 2 from the Part 1 left wall to the Part 2 left face. Nominal G = L1 \u2212 L2 = 36.50 \u2212 24.00 = 12.50, which matches the 12.50 REF. Worst case is linear: WC min = 12.50 \u2212 (0.08 + 0.15 + 0.10 + 0.2008) = 11.97 mm. WC max = 12.50 + 0.5308 = 13.03 mm. The requirement is G \u2265 12.17, and 11.97 is below it, so the drawing fails the worst-case requirement. The drawing is still valid, because the loop closes, the callouts are legal (parallelism to A and perpendicularity to F), and nothing interferes. I took the 0.50 max stop height as a bearing detail that does not change the stack. The parallelism term is a judgment: it is the one contributor that depends on the assumed 24 mm contact width. If it were left out, the minimum would be exactly 12.17 and the part would just meet the requirement.\"\n}\n```"
+  }
+}

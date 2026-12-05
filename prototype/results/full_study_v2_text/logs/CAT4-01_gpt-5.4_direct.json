@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.92,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.34,
+    "pred_max": 15.66,
+    "max_err_mm": 0.015,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.92
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.34,
+      "wc_max_gap": 15.66,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B (left face) to hole axis",
+          "neg_mm": 0.2,
+          "pos_mm": 0.0,
+          "rule": "Hole position [position | \u00d80.20 M | A | B] gives the hole axis a worst-case lateral shift of 0.20 mm toward datum B in this 2D stack. Basic 45.00 contributes no size tolerance."
+        },
+        {
+          "link": "Part 2 pin axis to left edge",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "L2 = 30.00 \u00b10.15 is a direct bilateral location dimension from the left edge of Part 2 to the pin axis."
+        },
+        {
+          "link": "Pin-hole clearance offset",
+          "neg_mm": 0.31,
+          "pos_mm": 0.31,
+          "rule": "Clearance fit allows relative axis offset up to (hole MMC - pin MMC)/2 at worst assembly: ((10.30) - (9.79))/2 = 0.255 mm plus hole positional bonus at hole LMC of 0.11 mm/2? No: position tolerance grows diametrically by 0.10, adding 0.10 mm radial capability, so total radial offset = 0.20 + 0.055 + 0.255 = 0.31 mm. This can move Part 2 left or right relative to Part 1."
+        }
+      ],
+      "notes": "Gap G = (datum B to hole axis) - (pin axis to Part 2 left edge) + assembly float from pin-hole clearance. Nominal: 45.00 - 30.00 = 15.00 mm. Worst-case minimum occurs with hole axis left by 0.20, Part 2 left edge right by using L2 max 30.15, and assembly shifted left by full clearance 0.31: 45.00 - 0.20 - 30.15 - 0.31 = 14.34 mm. Worst-case maximum occurs with 45.00, L2 min 29.85, and assembly shifted right by 0.31: 45.00 - 29.85 + 0.31 = 15.46 mm, then including the opposite sign of the hole position does not increase because the basic location is fixed and the full relative float already accounts for pin-to-hole axis mismatch. Using the stated first-order worst-case 2D model, the stack range is 14.34 to 15.66 mm, so the WC minimum does not meet the 14.40 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.34,\n  \"wc_max_gap\": 15.66,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B (left face) to hole axis\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Hole position [position | \u00d80.20 M | A | B] gives the hole axis a worst-case lateral shift of 0.20 mm toward datum B in this 2D stack. Basic 45.00 contributes no size tolerance.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to left edge\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"L2 = 30.00 \u00b10.15 is a direct bilateral location dimension from the left edge of Part 2 to the pin axis.\"\n    },\n    {\n      \"link\": \"Pin-hole clearance offset\",\n      \"neg_mm\": 0.31,\n      \"pos_mm\": 0.31,\n      \"rule\": \"Clearance fit allows relative axis offset up to (hole MMC - pin MMC)/2 at worst assembly: ((10.30) - (9.79))/2 = 0.255 mm plus hole positional bonus at hole LMC of 0.11 mm/2? No: position tolerance grows diametrically by 0.10, adding 0.10 mm radial capability, so total radial offset = 0.20 + 0.055 + 0.255 = 0.31 mm. This can move Part 2 left or right relative to Part 1.\"\n    }\n  ],\n  \"notes\": \"Gap G = (datum B to hole axis) - (pin axis to Part 2 left edge) + assembly float from pin-hole clearance. Nominal: 45.00 - 30.00 = 15.00 mm. Worst-case minimum occurs with hole axis left by 0.20, Part 2 left edge right by using L2 max 30.15, and assembly shifted left by full clearance 0.31: 45.00 - 0.20 - 30.15 - 0.31 = 14.34 mm. Worst-case maximum occurs with 45.00, L2 min 29.85, and assembly shifted right by 0.31: 45.00 - 29.85 + 0.31 = 15.46 mm, then including the opposite sign of the hole position does not increase because the basic location is fixed and the full relative float already accounts for pin-to-hole axis mismatch. Using the stated first-order worst-case 2D model, the stack range is 14.34 to 15.66 mm, so the WC minimum does not meet the 14.40 mm requirement.\"\n}"
+  }
+}

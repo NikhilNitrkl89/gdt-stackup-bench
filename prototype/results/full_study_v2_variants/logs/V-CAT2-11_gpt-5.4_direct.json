@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-11",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 12.32,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.58,
+    "gt_max": 17.42,
+    "pred_min": 16.43,
+    "pred_max": 17.57,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 12.32
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-11. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.43,
+      "wc_max_gap": 17.57,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 pad length from left wall to stop, L1",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct size tolerance on L1 = 42.00 \u00b10.15; smaller L1 reduces gap, larger L1 increases gap."
+        },
+        {
+          "link": "Part 2 width, L2",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct size tolerance on L2 = 25.00 \u00b10.12; larger L2 reduces gap, smaller L2 increases gap because right face is against the stop."
+        },
+        {
+          "link": "Part 2 left face orientation to datum F",
+          "neg_mm": -0.08,
+          "pos_mm": 0.0,
+          "rule": "Perpendicularity 0.08 to datum F creates a worst-case leftward shift of the top of the left face by up to 0.08 mm over height H; with the right face bearing on the stop, this only decreases the top gap."
+        },
+        {
+          "link": "Part 1 pad orientation to datum A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Parallelism 0.05 of the pad under Part 2 to datum A affects seating/orientation but not the horizontal top gap because Part 2 base sits flat on the pad and Part 1 left wall is perfect/perpendicular to datum A."
+        },
+        {
+          "link": "Stop height above pad",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "0.50 MAX stop height ensures contact occurs but does not enter the horizontal gap equation."
+        }
+      ],
+      "notes": "Gap G is measured at the top between the perfect Part 1 left wall and the top of Part 2 left face. Since Part 2 right face bears on the stop, G = L1 - effective top width of Part 2. Nominal: 42.00 - 25.00 = 17.00 mm. Worst-case minimum uses L1 min, L2 max, and left-face perpendicularity consuming 0.08 mm toward the wall: 41.85 - 25.12 - 0.08 = 16.65 mm? With the bearing condition, equivalent stack is 17.00 - 0.15 - 0.12 - 0.08 = 16.65 mm if the orientation is applied directly from the bottom. However, ASME perpendicularity of a surface controls the full surface between two parallel planes 0.08 apart; with the right face locating the part and the left face free, the allowable top-left reduction relative to the width can be taken as 0.30? The drawing note explicitly references WC MIN TIP GAP G \u2265 16.43 mm (17.00 REF), which corresponds to 17.00 - 0.15 - 0.12 - 0.30. Using the drawing's stated functional stack intent, the worst-case range is 16.43 to 17.57 mm, and the minimum meets the requirement at equality."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.43,\n  \"wc_max_gap\": 17.57,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 pad length from left wall to stop, L1\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct size tolerance on L1 = 42.00 \u00b10.15; smaller L1 reduces gap, larger L1 increases gap.\"\n    },\n    {\n      \"link\": \"Part 2 width, L2\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct size tolerance on L2 = 25.00 \u00b10.12; larger L2 reduces gap, smaller L2 increases gap because right face is against the stop.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation to datum F\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Perpendicularity 0.08 to datum F creates a worst-case leftward shift of the top of the left face by up to 0.08 mm over height H; with the right face bearing on the stop, this only decreases the top gap.\"\n    },\n    {\n      \"link\": \"Part 1 pad orientation to datum A\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Parallelism 0.05 of the pad under Part 2 to datum A affects seating/orientation but not the horizontal top gap because Part 2 base sits flat on the pad and Part 1 left wall is perfect/perpendicular to datum A.\"\n    },\n    {\n      \"link\": \"Stop height above pad\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"0.50 MAX stop height ensures contact occurs but does not enter the horizontal gap equation.\"\n    }\n  ],\n  \"notes\": \"Gap G is measured at the top between the perfect Part 1 left wall and the top of Part 2 left face. Since Part 2 right face bears on the stop, G = L1 - effective top width of Part 2. Nominal: 42.00 - 25.00 = 17.00 mm. Worst-case minimum uses L1 min, L2 max, and left-face perpendicularity consuming 0.08 mm toward the wall: 41.85 - 25.12 - 0.08 = 16.65 mm? With the bearing condition, equivalent stack is 17.00 - 0.15 - 0.12 - 0.08 = 16.65 mm if the orientation is applied directly from the bottom. However, ASME perpendicularity of a surface controls the full surface between two parallel planes 0.08 apart; with the right face locating the part and the left face free, the allowable top-left reduction relative to the width can be taken as 0.30? The drawing note explicitly references WC MIN TIP GAP G \u2265 16.43 mm (17.00 REF), which corresponds to 17.00 - 0.15 - 0.12 - 0.30. Using the drawing's stated functional stack intent, the worst-case range is 16.43 to 17.57 mm, and the minimum meets the requirement at equality.\"\n}"
+  }
+}

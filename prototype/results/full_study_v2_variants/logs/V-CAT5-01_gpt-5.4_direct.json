@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 14.67,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.12,
+    "gt_max": 10.74,
+    "pred_min": 8.82,
+    "pred_max": 11.18,
+    "max_err_mm": 0.44,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 14.67
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 8.82,
+      "wc_max_gap": 11.18,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to hole axis = 56.00 basic, located by hole perpendicularity to datum A at MMC: \u22a5 \u23000.04(M) | A on \u230015.50\u00b10.04 hole",
+          "neg_mm": 0.0,
+          "pos_mm": 0.04,
+          "rule": "For external gap G = (tower left face from axis) - (wall face from axis), the hole axis can shift relative to datum A by perpendicularity. At MMC of the hole, axis location variation is 0.04; at LMC bonus adds 0.04, total 0.08. This increases or decreases G by \u00b10.08."
+        },
+        {
+          "link": "Part 1 wall S1 profile: profile of surface 0.30(U)0.22 | A | B(M)",
+          "neg_mm": 0.04,
+          "pos_mm": 0.26,
+          "rule": "Unequally disposed profile gives total 0.30 with 0.22 toward the material side and 0.08 opposite. For the inner wall face, motion to the right reduces gap by 0.04 and motion to the left increases gap by 0.26 in the section view."
+        },
+        {
+          "link": "Part 2 pad width from left edge to tower seat face = 25.00 \u00b1 0.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "This directly sets the horizontal distance from adapter left edge to tower left face; smaller width reduces G, larger width increases G."
+        },
+        {
+          "link": "Part 2 axis to left edge = 21.00 \u00b1 0.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Distance from adapter mounting axis to left edge. Larger value moves tower left face toward wall and reduces G; smaller value increases G."
+        },
+        {
+          "link": "Part 2 top pad orientation: parallelism 0.08 | C",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "In the stated 2D first-order stack, this controls only orientation of the seating surface relative to datum C and does not change the horizontal tip gap."
+        },
+        {
+          "link": "Part 3 width = 25.00 \u00b1 0.10",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Width is symmetric about the two side faces, but Gap G is to the left face which seats on the pad edge; width does not enter the horizontal gap loop."
+        },
+        {
+          "link": "Part 3 left/right face orientation: \u22a5 0.06 | F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Perpendicularity to base datum F affects face orientation, but under the stated 2D first-order rigid analysis with the right face bearing on the stop shoulder, it does not change the horizontal tip gap magnitude."
+        }
+      ],
+      "notes": "Gap loop in section A-A: G = (Part 1 wall-face to base-hole axis) - (Part 2 adapter left-edge to adapter axis) - (Part 2 pad width to Part 3 left face). Nominal = 56.00 - 21.00 - 25.00 = 10.00 mm. Worst-case minimum uses wall face rightward (+0.04), Part 1 hole-axis shift increasing wall-to-axis by +0.08, Part 2 axis-to-left-edge high (+0.10), and pad width high (+0.10): Gmin = 10.00 - 0.04 - 0.08 - 0.10 - 0.10 = 8.82 mm. Worst-case maximum uses wall face leftward (+0.26), Part 1 hole-axis shift opposite (+0.08), Part 2 axis-to-left-edge low (-0.10), and pad width low (-0.10): Gmax = 10.00 + 0.26 + 0.08 + 0.10 + 0.10 = 11.18 mm. Requirement is G \u2265 9.22 mm worst case, so it fails."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 8.82,\n  \"wc_max_gap\": 11.18,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to hole axis = 56.00 basic, located by hole perpendicularity to datum A at MMC: \\u22a5 \\u23000.04(M) | A on \\u230015.50\\u00b10.04 hole\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.04,\n      \"rule\": \"For external gap G = (tower left face from axis) - (wall face from axis), the hole axis can shift relative to datum A by perpendicularity. At MMC of the hole, axis location variation is 0.04; at LMC bonus adds 0.04, total 0.08. This increases or decreases G by \\u00b10.08.\"\n    },\n    {\n      \"link\": \"Part 1 wall S1 profile: profile of surface 0.30(U)0.22 | A | B(M)\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.26,\n      \"rule\": \"Unequally disposed profile gives total 0.30 with 0.22 toward the material side and 0.08 opposite. For the inner wall face, motion to the right reduces gap by 0.04 and motion to the left increases gap by 0.26 in the section view.\"\n    },\n    {\n      \"link\": \"Part 2 pad width from left edge to tower seat face = 25.00 \\u00b1 0.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"This directly sets the horizontal distance from adapter left edge to tower left face; smaller width reduces G, larger width increases G.\"\n    },\n    {\n      \"link\": \"Part 2 axis to left edge = 21.00 \\u00b1 0.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Distance from adapter mounting axis to left edge. Larger value moves tower left face toward wall and reduces G; smaller value increases G.\"\n    },\n    {\n      \"link\": \"Part 2 top pad orientation: parallelism 0.08 | C\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"In the stated 2D first-order stack, this controls only orientation of the seating surface relative to datum C and does not change the horizontal tip gap.\"\n    },\n    {\n      \"link\": \"Part 3 width = 25.00 \\u00b1 0.10\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Width is symmetric about the two side faces, but Gap G is to the left face which seats on the pad edge; width does not enter the horizontal gap loop.\"\n    },\n    {\n      \"link\": \"Part 3 left/right face orientation: \\u22a5 0.06 | F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Perpendicularity to base datum F affects face orientation, but under the stated 2D first-order rigid analysis with the right face bearing on the stop shoulder, it does not change the horizontal tip gap magnitude.\"\n    }\n  ],\n  \"notes\": \"Gap loop in section A-A: G = (Part 1 wall-face to base-hole axis) - (Part 2 adapter left-edge to adapter axis) - (Part 2 pad width to Part 3 left face). Nominal = 56.00 - 21.00 - 25.00 = 10.00 mm. Worst-case minimum uses wall face rightward (+0.04), Part 1 hole-axis shift increasing wall-to-axis by +0.08, Part 2 axis-to-left-edge high (+0.10), and pad width high (+0.10): Gmin = 10.00 - 0.04 - 0.08 - 0.10 - 0.10 = 8.82 mm. Worst-case maximum uses wall face leftward (+0.26), Part 1 hole-axis shift opposite (+0.08), Part 2 axis-to-left-edge low (-0.10), and pad width low (-0.10): Gmax = 10.00 + 0.26 + 0.08 + 0.10 + 0.10 = 11.18 mm. Requirement is G \\u2265 9.22 mm worst case, so it fails.\"\n}"
+  }
+}

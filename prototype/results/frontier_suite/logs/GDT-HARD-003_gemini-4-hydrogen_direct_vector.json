@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 82.25,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile (0.44 U 0.32 | A | B(M))",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5-2018 unequal profile: 0.32 mm adds material into gap; 0.12 mm removes material"
+        },
+        {
+          "link": "Part 1 Datum B(M) shift (\u00d810.00 \u00b10.05, \u22a5 \u00d80.05(M) | A)",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum B MMB = 9.95 - 0.05 = 9.90 mm; max radial datum shift at LMC (10.05 mm) = \u00b1(10.05 - 9.90)/2"
+        },
+        {
+          "link": "Part 1 bore to Part 2 pin radial clearance (\u00d810.00 \u00b10.05 vs \u00d89.82 \u00b10.03)",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial clearance at bore LMC (10.05 mm) and pin LMC (9.79 mm) = \u00b1(10.05 - 9.79)/2"
+        },
+        {
+          "link": "Part 2 stop shoulder location (16.00 \u00b10.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Bilateral linear tolerance \u00b10.08 mm"
+        },
+        {
+          "link": "Part 2 top pad parallelism tilt (// 0.06 | C over W = 24.00 at H = 72.00)",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Angular tilt amplification: \u00b10.06 * (72.00 / 24.00) = \u00b10.18 mm"
+        },
+        {
+          "link": "Part 3 tower width (19.00 \u00b10.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Rule #1 envelope limits width to 18.90\u201319.10 mm"
+        },
+        {
+          "link": "Part 3 left face perpendicularity (\u22a5 0.06 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Rule #1 refinement: bounded within 19.00 \u00b10.10 mm size limits relative to Datum G"
+        }
+      ],
+      "notes": "Nominal Gap G = 48.00 - 16.00 - 19.00 = 13.00 mm (distractors L=110.0\u00b10.5, T=22.0\u00b10.2 excluded). Under ASME Y14.5-2018, Wall S1 unequal profile (U 0.32) shifts 0.32 mm into the gap and 0.12 mm away. At bore LMC (10.05 mm) and pin LMC (9.79 mm), Datum B(M) shift (\u00b10.075 mm from MMB 9.90 mm) and assembly pin clearance (\u00b10.130 mm) combine for \u00b10.205 mm. Part 2 pad parallelism (0.06 mm over W=24.00 mm) tilts Part 3 by \u00b10.18 mm at H=72.00 mm. Part 3 left face \u22a5 0.06 | F is a refinement contained within Rule #1 on 19.00 \u00b10.10 mm. Worst-case Min Gap = 12.115 mm (< 12.20 mm requirement, FAILS); Max Gap = 13.685 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile (0.44 U 0.32 | A | B(M))\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5-2018 unequal profile: 0.32 mm adds material into gap; 0.12 mm removes material\"\n    },\n    {\n      \"link\": \"Part 1 Datum B(M) shift (\u00d810.00 \u00b10.05, \u22a5 \u00d80.05(M) | A)\",\n      \"neg_mm\": 0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Datum B MMB = 9.95 - 0.05 = 9.90 mm; max radial datum shift at LMC (10.05 mm) = \u00b1(10.05 - 9.90)/2\"\n    },\n    {\n      \"link\": \"Part 1 bore to Part 2 pin radial clearance (\u00d810.00 \u00b10.05 vs \u00d89.82 \u00b10.03)\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Worst-case radial clearance at bore LMC (10.05 mm) and pin LMC (9.79 mm) = \u00b1(10.05 - 9.79)/2\"\n    },\n    {\n      \"link\": \"Part 2 stop shoulder location (16.00 \u00b10.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Bilateral linear tolerance \u00b10.08 mm\"\n    },\n    {\n      \"link\": \"Part 2 top pad parallelism tilt (// 0.06 | C over W = 24.00 at H = 72.00)\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Angular tilt amplification: \u00b10.06 * (72.00 / 24.00) = \u00b10.18 mm\"\n    },\n    {\n      \"link\": \"Part 3 tower width (19.00 \u00b10.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Rule #1 envelope limits width to 18.90\u201319.10 mm\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity (\u22a5 0.06 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Rule #1 refinement: bounded within 19.00 \u00b10.10 mm size limits relative to Datum G\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 48.00 - 16.00 - 19.00 = 13.00 mm (distractors L=110.0\u00b10.5, T=22.0\u00b10.2 excluded). Under ASME Y14.5-2018, Wall S1 unequal profile (U 0.32) shifts 0.32 mm into the gap and 0.12 mm away. At bore LMC (10.05 mm) and pin LMC (9.79 mm), Datum B(M) shift (\u00b10.075 mm from MMB 9.90 mm) and assembly pin clearance (\u00b10.130 mm) combine for \u00b10.205 mm. Part 2 pad parallelism (0.06 mm over W=24.00 mm) tilts Part 3 by \u00b10.18 mm at H=72.00 mm. Part 3 left face \u22a5 0.06 | F is a refinement contained within Rule #1 on 19.00 \u00b10.10 mm. Worst-case Min Gap = 12.115 mm (< 12.20 mm requirement, FAILS); Max Gap = 13.685 mm.\"\n}"
+  }
+}

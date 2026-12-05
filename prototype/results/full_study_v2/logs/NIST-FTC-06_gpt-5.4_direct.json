@@ -1,0 +1,44 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 6.91,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.78,
+    "pred_max": 0.87,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 6.91
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.825,
+      "wc_min_gap": 0.78,
+      "wc_max_gap": 0.87,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "View A: 4X \u2300.415 \u2193.500 / \u2300.825 \u00b1.020 counterbore with position \u23000.020(M) |A|B|C",
+          "neg_mm": -0.045,
+          "pos_mm": 0.045,
+          "rule": "ASME Y14.5M-1994 virtual condition for an internal feature of size: inner boundary = MMC - positional tol at MMC; outer boundary = LMC + positional tol at MMC"
+        }
+      ],
+      "notes": "The counterbore is an internal feature of size, \u2300.825 \u00b1.020, with positional tolerance \u23000.020 at MMC referenced to A|B|C. Per ASME Y14.5M-1994, its worst-case boundaries are the feature's virtual-condition style limits: minimum internal boundary at MMC minus the geometric tolerance (0.805 - 0.020 = 0.785), and maximum outer boundary at LMC plus the geometric tolerance (0.845 + 0.020 = 0.865). Rounded to the requested decimal style."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.825,\n  \"wc_min_gap\": 0.78,\n  \"wc_max_gap\": 0.87,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"View A: 4X \\u2300.415 \\u2193.500 / \\u2300.825 \\u00b1.020 counterbore with position \\u23000.020(M) |A|B|C\",\n      \"neg_mm\": -0.045,\n      \"pos_mm\": 0.045,\n      \"rule\": \"ASME Y14.5M-1994 virtual condition for an internal feature of size: inner boundary = MMC - positional tol at MMC; outer boundary = LMC + positional tol at MMC\"\n    }\n  ],\n  \"notes\": \"The counterbore is an internal feature of size, \\u2300.825 \\u00b1.020, with positional tolerance \\u23000.020 at MMC referenced to A|B|C. Per ASME Y14.5M-1994, its worst-case boundaries are the feature's virtual-condition style limits: minimum internal boundary at MMC minus the geometric tolerance (0.805 - 0.020 = 0.785), and maximum outer boundary at LMC plus the geometric tolerance (0.845 + 0.020 = 0.865). Rounded to the requested decimal style.\"\n}"
+  }
+}

@@ -1,0 +1,30 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — CAT3-02: PRESS-FIT PIN & PROFILED WALL
+VIEW: ASSEMBLED VIEW — FIND HORIZONTAL GAP G
+
+GEOMETRY AS DRAWN:
+- Part 1 ("PART 1: HOUSING") is a horizontal base with a wall rising at its left end. To the right of the wall the top of the base is flat and runs to the right end face of Part 1. A vertical bore goes down into the base near its right end (centre line drawn).
+- Part 2 ("PART 2 (PRESS-FIT PIN)") is a horizontal arm resting on the top of the Part 1 base, with a cylindrical pin projecting down from its underside into the bore. The arm's left face is to the right of the wall; its right end is just short of the right end of Part 1.
+- Gap G (red dimension "GAP G") is the horizontal distance between the inner (right-hand) face of the left wall of Part 1 and the left face of Part 2.
+
+DIMENSIONS:
+- [BASIC 50.00]: from the inner face of the left wall of Part 1 to the bore centre line.
+- [BASIC 13.00]: from the bore centre line to the right end face of Part 1.
+- L2 = 32.00 ±0.10: from the left face of Part 2 to the pin centre line.
+
+DATUM FEATURE SYMBOLS:
+- A: on the bottom face of Part 1.
+- B: on the right end face of Part 1.
+
+FEATURE CONTROL FRAMES AND CALLOUTS:
+- [profile of a surface | 0.36 Ⓤ 0.28 | A | B], leader to the inner face of the left wall of Part 1.
+- Callout "BORE Ø10.00 ±0.05" with [position | Ø0.16 | A | B], leader to the bore.
+
+GENERAL NOTES (VERBATIM):
+- 1. INTERPRET PER ASME Y14.5-2018. UNITS: mm.
+- 2. PART 2 PIN IS ZERO-CLEARANCE PRESS FIT IN BORE.
+- 3. SPEC: WC MIN GAP G ≥ 17.50 mm. (18.00 REF).
+
+PRINTED BELOW THE VIEW: ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+TITLE BLOCK: DWG NO: CAT3-02  |  ASME Y14.5-2018  |  UNITS: mm

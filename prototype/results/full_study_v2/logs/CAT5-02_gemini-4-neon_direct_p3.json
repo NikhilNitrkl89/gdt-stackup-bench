@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 239.7,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 239.7
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile [0.44 (U) 0.32 | A | B(M)]",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5-2018 unequally disposed profile (U): 0.32 mm adds material (moves Wall S1 right, reducing Gap G); remaining 0.44 - 0.32 = 0.12 mm removes material (increasing Gap G)."
+        },
+        {
+          "link": "Part 1 Datum B (M) datum shift",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Hole B is \u00d810.00 \u00b10.05 with \u22a5 \u00d80.05(M) A, giving MMB = 9.95 - 0.05 = 9.90 mm and LMC = 10.05 mm. Max radial datum shift = (10.05 - 9.90) / 2 = \u00b10.075 mm."
+        },
+        {
+          "link": "Part 1 Hole B / Part 2 Pin radial clearance",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Part 2 pin is \u00d89.82 \u00b10.03 (MMC 9.85 mm < Hole MMB 9.90 mm, min clearance 0.05 mm, no interference; LMC 9.79 mm). Max radial assembly play at both LMC = (10.05 - 9.79) / 2 = \u00b10.130 mm."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder (16.00 \u00b10.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear tolerance \u00b10.08 mm; pin and shoulder have no form/orientation controls so are perfect per Note 6."
+        },
+        {
+          "link": "Part 2 pad parallelism [// 0.06 | C] tilting Part 3",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "First-order angular amplification across nominal pad width W = 24.00 mm to tower height H = 72.00 mm: \u00b10.06 * (72.00 / 24.00) = \u00b10.180 mm."
+        },
+        {
+          "link": "Part 3 tower width (24.00 \u00b10.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size tolerance \u00b10.10 mm under Rule #1 (MMC = 24.10 mm, LMC = 23.90 mm)."
+        },
+        {
+          "link": "Part 3 left face perpendicularity [\u22a5 0.06 | F]",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Contained within the 24.00 \u00b10.10 limits of size by ASME Y14.5-2018 Rule #1 (Envelope Principle): Datum G (right face) is perfect in form and orientation per Note 6, so the left face cannot exceed the 24.10 mm MMC boundary or fall below the 23.90 mm LMC local size."
+        }
+      ],
+      "notes": "Drawing GDT-HARD-003 is valid under ASME Y14.5-2018 (all callouts legal, loop closed, and Hole B MMB 9.90 mm > Pin MMC 9.85 mm ensures 0.05 mm minimum clearance). Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case negative stack = 0.320 + 0.075 + 0.130 + 0.080 + 0.180 + 0.100 = 0.885 mm, giving wc_min_gap = 12.115 mm. Worst-case positive stack = 0.120 + 0.075 + 0.130 + 0.080 + 0.180 + 0.100 = 0.685 mm, giving wc_max_gap = 13.685 mm. Because 12.115 mm < 12.20 mm required, the design fails the worst-case functional requirement by 0.085 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile [0.44 (U) 0.32 | A | B(M)]\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile (U): 0.32 mm adds material (moves Wall S1 right, reducing Gap G); remaining 0.44 - 0.32 = 0.12 mm removes material (increasing Gap G).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (M) datum shift\",\n      \"neg_mm\": 0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Hole B is \u00d810.00 \u00b10.05 with \u22a5 \u00d80.05(M) A, giving MMB = 9.95 - 0.05 = 9.90 mm and LMC = 10.05 mm. Max radial datum shift = (10.05 - 9.90) / 2 = \u00b10.075 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Hole B / Part 2 Pin radial clearance\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Part 2 pin is \u00d89.82 \u00b10.03 (MMC 9.85 mm < Hole MMB 9.90 mm, min clearance 0.05 mm, no interference; LMC 9.79 mm). Max radial assembly play at both LMC = (10.05 - 9.79) / 2 = \u00b10.130 mm.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder (16.00 \u00b10.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear tolerance \u00b10.08 mm; pin and shoulder have no form/orientation controls so are perfect per Note 6.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism [// 0.06 | C] tilting Part 3\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"First-order angular amplification across nominal pad width W = 24.00 mm to tower height H = 72.00 mm: \u00b10.06 * (72.00 / 24.00) = \u00b10.180 mm.\"\n    },\n    {\n      \"link\": \"Part 3 tower width (24.00 \u00b10.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size tolerance \u00b10.10 mm under Rule #1 (MMC = 24.10 mm, LMC = 23.90 mm).\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity [\u22a5 0.06 | F]\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Contained within the 24.00 \u00b10.10 limits of size by ASME Y14.5-2018 Rule #1 (Envelope Principle): Datum G (right face) is perfect in form and orientation per Note 6, so the left face cannot exceed the 24.10 mm MMC boundary or fall below the 23.90 mm LMC local size.\"\n    }\n  ],\n  \"notes\": \"Drawing GDT-HARD-003 is valid under ASME Y14.5-2018 (all callouts legal, loop closed, and Hole B MMB 9.90 mm > Pin MMC 9.85 mm ensures 0.05 mm minimum clearance). Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case negative stack = 0.320 + 0.075 + 0.130 + 0.080 + 0.180 + 0.100 = 0.885 mm, giving wc_min_gap = 12.115 mm. Worst-case positive stack = 0.120 + 0.075 + 0.130 + 0.080 + 0.180 + 0.100 = 0.685 mm, giving wc_max_gap = 13.685 mm. Because 12.115 mm < 12.20 mm required, the design fails the worst-case functional requirement by 0.085 mm.\"\n}"
+  }
+}

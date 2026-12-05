@@ -1,0 +1,21 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 110.82,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "reused_from": "/Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite/logs/GDT-HARD-003_gemini-4-hydrogen_direct_raster.json"
+}

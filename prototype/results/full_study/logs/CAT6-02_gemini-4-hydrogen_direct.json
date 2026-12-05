@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 7.93,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Illegal ASME Y14.5-2018 callouts, guaranteed interference, and underspecified datums/geometry: (1) Flatness 0.05 (M) illegally applies an MMC modifier to a planar surface (non-FOS); (2) Integral pin (\u00d810.10 \u00b10.05, MMC \u00d810.15) is larger than the hole (\u00d810.05 \u00b10.10, MMC \u00d89.95), causing guaranteed interference and violating the required clearance fit; (3) Datum A and Datum B lack datum feature symbols (Datum B is undefined), and the integral pin is not located relative to the top plate (L2 = 25.00 \u00b10.10).",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Per ASME Y14.5-2018, material condition modifiers like (M) cannot be applied to flatness of a planar surface (only to features of size). Additionally, Hole MMC (\u00d89.95) < Pin MMC (\u00d810.15) creates 0.20 mm worst-case interference (and 0.05 mm nominal interference), making clearance assembly impossible, and Datum B referenced in the hole position FCF is not defined on the drawing."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Illegal ASME Y14.5-2018 callouts, guaranteed interference, and underspecified datums/geometry: (1) Flatness 0.05 (M) illegally applies an MMC modifier to a planar surface (non-FOS); (2) Integral pin (\u00d810.10 \u00b10.05, MMC \u00d810.15) is larger than the hole (\u00d810.05 \u00b10.10, MMC \u00d89.95), causing guaranteed interference and violating the required clearance fit; (3) Datum A and Datum B lack datum feature symbols (Datum B is undefined), and the integral pin is not located relative to the top plate (L2 = 25.00 \u00b10.10).\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Per ASME Y14.5-2018, material condition modifiers like (M) cannot be applied to flatness of a planar surface (only to features of size). Additionally, Hole MMC (\u00d89.95) < Pin MMC (\u00d810.15) creates 0.20 mm worst-case interference (and 0.05 mm nominal interference), making clearance assembly impossible, and Datum B referenced in the hole position FCF is not defined on the drawing.\"\n}"
+  }
+}

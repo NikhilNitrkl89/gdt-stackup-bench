@@ -1,0 +1,62 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 12.23,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.65,
+    "pred_max": 19.35,
+    "max_err_mm": 0.345,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 12.23
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.65,
+      "wc_max_gap": 19.35,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "B to pin center = 55.00",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension from datum B to true position of Part 1 hole/pin axis."
+        },
+        {
+          "link": "Part 1 hole position to A|B",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Position tolerance \u23000.24(M) on hole; projected into this 2D stack as \u00b10.12 at MMC plus bonus from hole size. Hole size is \u00d812.30 \u00b10.12, so at LMC bonus = 0.24, giving total diametral position = 0.48 and radial/linear shift = \u00b10.24."
+        },
+        {
+          "link": "Pin-to-hole clearance centering shift",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "Clearance fit allows Part 2 pin axis to shift relative to Part 1 hole axis by radial clearance = (hole - pin)/2. With hole \u00d812.18 to \u00d812.42 and pin \u00d811.75 to \u00d811.85, min/max radial clearance = 0.165 to 0.335; nominal radial shift contribution about basic alignment is \u00b10.07 from size variation about nominal."
+        },
+        {
+          "link": "Part 2 left edge to pin center (L2)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct size dimension L2 = 36.00 \u00b10.12 from Part 2 left edge to pin centerline."
+        }
+      ],
+      "notes": "Gap G = (B to Part 2 pin center) - (Part 2 left edge to pin center). Using the basic 55.00 from datum B to Part 1 axis and rigid assembly with clearance fit, nominal G = 55.00 - 36.00 = 19.00 mm. For worst-case min gap, shift Part 2 left edge rightward as much as possible: Part 1 hole axis right by +0.24 from position at LMC, Part 2 pin axis right within hole by +0.165 minimum clearance-fit offset relative to hole at the condition that minimizes gap, and L2 at +0.12. Thus Gmin = 55.00 + 0.24 + 0.165 - 36.12 = 18.65 mm. For worst-case max gap, reverse directions with hole axis left by -0.24, pin axis left by -0.335, and L2 at -0.12: Gmax = 55.00 - 0.24 - 0.335 - 35.88 = 19.35 mm. The worst-case minimum 18.65 mm meets the requirement G \u2265 18.20 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.65,\n  \"wc_max_gap\": 19.35,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"B to pin center = 55.00\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension from datum B to true position of Part 1 hole/pin axis.\"\n    },\n    {\n      \"link\": \"Part 1 hole position to A|B\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Position tolerance \u23000.24(M) on hole; projected into this 2D stack as \u00b10.12 at MMC plus bonus from hole size. Hole size is \u00d812.30 \u00b10.12, so at LMC bonus = 0.24, giving total diametral position = 0.48 and radial/linear shift = \u00b10.24.\"\n    },\n    {\n      \"link\": \"Pin-to-hole clearance centering shift\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"Clearance fit allows Part 2 pin axis to shift relative to Part 1 hole axis by radial clearance = (hole - pin)/2. With hole \u00d812.18 to \u00d812.42 and pin \u00d811.75 to \u00d811.85, min/max radial clearance = 0.165 to 0.335; nominal radial shift contribution about basic alignment is \u00b10.07 from size variation about nominal.\"\n    },\n    {\n      \"link\": \"Part 2 left edge to pin center (L2)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct size dimension L2 = 36.00 \u00b10.12 from Part 2 left edge to pin centerline.\"\n    }\n  ],\n  \"notes\": \"Gap G = (B to Part 2 pin center) - (Part 2 left edge to pin center). Using the basic 55.00 from datum B to Part 1 axis and rigid assembly with clearance fit, nominal G = 55.00 - 36.00 = 19.00 mm. For worst-case min gap, shift Part 2 left edge rightward as much as possible: Part 1 hole axis right by +0.24 from position at LMC, Part 2 pin axis right within hole by +0.165 minimum clearance-fit offset relative to hole at the condition that minimizes gap, and L2 at +0.12. Thus Gmin = 55.00 + 0.24 + 0.165 - 36.12 = 18.65 mm. For worst-case max gap, reverse directions with hole axis left by -0.24, pin axis left by -0.335, and L2 at -0.12: Gmax = 55.00 - 0.24 - 0.335 - 35.88 = 19.35 mm. The worst-case minimum 18.65 mm meets the requirement G \u2265 18.20 mm.\"\n}"
+  }
+}

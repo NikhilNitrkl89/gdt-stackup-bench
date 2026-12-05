@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-14",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 280.18,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.58,
+    "gt_max": 12.42,
+    "pred_min": 11.58,
+    "pred_max": 12.42,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 280.18
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-14. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.58,
+      "wc_max_gap": 12.42,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 step length L1 (37.00 \u00b1 0.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear tolerance on Part 1 distance from left wall to right stop"
+        },
+        {
+          "link": "Part 2 width L2 (25.00 \u00b1 0.08)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): MMC = 25.08 mm reduces gap by 0.08 mm; LMC = 24.92 mm increases gap by 0.08 mm"
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.08 A) amplified over Part 2 height",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "Angular amplification of orientation zone across Part 2 base width L2 = 25.00 mm (Note 2): \u00b1(0.08 / 25.00) * 75.00 = \u00b10.24 mm (first-order stack; stop height 0.50 max gives negligible second-order reduction at CW tilt)"
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.06 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 refinement: with the opposing right face perfect in form and orientation per drawing note, \u22a5 0.06 F refines orientation within the 0.16 mm size tolerance of L2 (24.92 to 25.08 mm) and cannot violate MMC or LMC"
+        },
+        {
+          "link": "Part 2 height H (75.00 \u00b1 0.20)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "First-order analysis basis: \u00b10.20 mm height variation only produces a negligible second-order cross-term (\u00b10.00064 mm) with pad tilt"
+        }
+      ],
+      "notes": "Nominal Gap G = L1 - L2 = 37.00 - 25.00 = 12.00 mm. The Part 1 pad parallelism (0.08 mm to Datum A) tilts Part 2 across its full 25.00 mm base width by up to \u00b10.08/25.00 = \u00b10.0032 rad, amplifying over H = 75.00 mm (3:1 ratio) to \u00b10.24 mm at the top tip. Under ASME Y14.5-2018 Rule #1, the \u22a5 0.06 F callout on the left face of Part 2 is a refinement strictly contained within the L2 = 25.00 \u00b1 0.08 mm size limits (since the right face is perfect in form and orientation) and adds 0.00 mm to the worst-case boundary. Thus WC min Gap G = 12.00 - 0.10 - 0.08 - 0.24 = 11.58 mm (passes the >= 11.43 mm spec by 0.15 mm) and WC max Gap G = 12.00 + 0.10 + 0.08 + 0.24 = 12.42 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.58,\n  \"wc_max_gap\": 12.42,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 step length L1 (37.00 \u00b1 0.10)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct linear tolerance on Part 1 distance from left wall to right stop\"\n    },\n    {\n      \"link\": \"Part 2 width L2 (25.00 \u00b1 0.08)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): MMC = 25.08 mm reduces gap by 0.08 mm; LMC = 24.92 mm increases gap by 0.08 mm\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.08 A) amplified over Part 2 height\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Angular amplification of orientation zone across Part 2 base width L2 = 25.00 mm (Note 2): \u00b1(0.08 / 25.00) * 75.00 = \u00b10.24 mm (first-order stack; stop height 0.50 max gives negligible second-order reduction at CW tilt)\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.06 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 refinement: with the opposing right face perfect in form and orientation per drawing note, \u22a5 0.06 F refines orientation within the 0.16 mm size tolerance of L2 (24.92 to 25.08 mm) and cannot violate MMC or LMC\"\n    },\n    {\n      \"link\": \"Part 2 height H (75.00 \u00b1 0.20)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"First-order analysis basis: \u00b10.20 mm height variation only produces a negligible second-order cross-term (\u00b10.00064 mm) with pad tilt\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = L1 - L2 = 37.00 - 25.00 = 12.00 mm. The Part 1 pad parallelism (0.08 mm to Datum A) tilts Part 2 across its full 25.00 mm base width by up to \u00b10.08/25.00 = \u00b10.0032 rad, amplifying over H = 75.00 mm (3:1 ratio) to \u00b10.24 mm at the top tip. Under ASME Y14.5-2018 Rule #1, the \u22a5 0.06 F callout on the left face of Part 2 is a refinement strictly contained within the L2 = 25.00 \u00b1 0.08 mm size limits (since the right face is perfect in form and orientation) and adds 0.00 mm to the worst-case boundary. Thus WC min Gap G = 12.00 - 0.10 - 0.08 - 0.24 = 11.58 mm (passes the >= 11.43 mm spec by 0.15 mm) and WC max Gap G = 12.00 + 0.10 + 0.08 + 0.24 = 12.42 mm.\"\n}"
+  }
+}

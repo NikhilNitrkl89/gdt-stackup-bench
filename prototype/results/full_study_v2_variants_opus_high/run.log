@@ -1,0 +1,25 @@
+Running 20 evaluations (20 problems x 1 models x 1 modes x 1 passes)...
+[OK]    V-CAT2-04   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.1 | valid=True/True (25.82s)
+[OK]    V-CAT2-02   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.1 | valid=True/True (28.97s)
+[OK]    V-CAT2-01   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (29.14s)
+[OK]    V-CAT2-03   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (40.01s)
+[OK]    V-CAT2-05   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (28.43s)
+[OK]    V-CAT2-06   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (33.54s)
+[OK]    V-CAT2-08   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.08 | valid=True/True (26.06s)
+[OK]    V-CAT2-07   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.06 | valid=True/True (37.13s)
+[OK]    V-CAT2-10   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (23.67s)
+[OK]    V-CAT2-09   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (41.56s)
+[OK]    V-CAT2-11   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.08 | valid=True/True (32.42s)
+[OK]    V-CAT2-12   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (38.21s)
+[OK]    V-CAT2-15   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.1 | valid=True/True (26.08s)
+[OK]    V-CAT2-16   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (26.13s)
+[OK]    V-CAT2-13   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (44.61s)
+[OK]    V-CAT2-14   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (46.05s)
+[OK]    V-CAT2-17   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.06 | valid=True/True (27.63s)
+[OK]    V-CAT2-19   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (30.01s)
+[OK]    V-CAT2-18   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (34.4s)
+[OK]    V-CAT2-20   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (29.57s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants_opus_high/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants_opus_high/full_study_report.md
+API errors (rerun to retry): 0

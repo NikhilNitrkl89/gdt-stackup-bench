@@ -1,0 +1,118 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 84.24,
+    "wall_s": 84.24,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5067,
+      "output_tokens": 8451,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 5067,
+          "output_tokens": 8451,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile of a line 0.44 (U) 0.32 |A|B(M)| about basic 53.00 from datum B",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile (Y14.5-2018 para 11.3.1.2). 0.32 lies on the add-material side, moving the face toward the tower and closing G. 0.12 lies on the remove-material side, opening G. Basic 53.00 carries no tolerance of its own."
+        },
+        {
+          "link": "Datum B shift (hole \u00d810.00\u00b10.05 referenced at MMB)",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "MMB equals the virtual condition relative to A: 9.95 - 0.05 = 9.90. At hole LMC 10.05, shift = (10.05 - 9.90)/2 = \u00b10.075 radial."
+        },
+        {
+          "link": "Part 2 pin \u00d89.82\u00b10.03 float in Part 1 hole",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Radial clearance at LMC/LMC: (10.05 - 9.79)/2 = \u00b10.13."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder 16.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced linear dimension in the loop."
+        },
+        {
+          "link": "Part 3 width 24.00\u00b10.10 (right face seated on shoulder, left face perfect per Note 6)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size limits apply at the bottom contact. Left face is perfectly perpendicular to F per Note 6."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.06 to C, amplified at the tower top",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Pad slope up to 0.06/24 (pad W) tilts the seated tower. Lateral shift at top = 0.06 x 72/24 = \u00b10.18 (first-order)."
+        },
+        {
+          "link": "Part 3 right face perpendicularity 0.06 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the loop. Contact is within 0.50 of the base, the left face is perfect, and F is seated flat, so the top-left corner is unaffected."
+        },
+        {
+          "link": "Pad W 24.00\u00b10.10, thickness 14.0, base thickness 22.0, overall length 110.0",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the horizontal loop. Pad W serves only as the lever for the parallelism tilt."
+        }
+      ],
+      "notes": "Loop: G = 53.00 (basic, wall to datum B) - 16.00 (pin to shoulder) - 24.00 (tower width) = 13.00 nominal, matching reference (13.00). Under Y14.5-2018 the wall profile is unequally disposed: 0.32 toward the gap (add material) and 0.12 away. Because B is referenced at MMB, a datum shift of \u00b10.075 is added (MMB = virtual condition 9.90). Pin/hole float adds \u00b10.13. Linear tolerances add \u00b10.08 (shoulder) and \u00b10.10 (tower width). The pad parallelism of 0.06 over the 24 mm pad tilts the 72 mm tower, giving \u00b10.18 at the tip. The tower right-face perpendicularity is non-contributing because the bearing contact is at the base (shoulder \u22640.50) and the left face is perfect per Note 6. WC min = 13.00 - 0.885 = 12.115 and WC max = 13.00 + 0.685 = 13.685. The minimum is below the required G \u2265 12.20, so the design FAILS worst case. Removing the parallelism tilt would give 12.295, so the pad parallelism amplification is the deciding contributor."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile of a line 0.44 (U) 0.32 |A|B(M)| about basic 53.00 from datum B\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequally disposed profile (Y14.5-2018 para 11.3.1.2). 0.32 lies on the add-material side, moving the face toward the tower and closing G. 0.12 lies on the remove-material side, opening G. Basic 53.00 carries no tolerance of its own.\"},\n    {\"link\": \"Datum B shift (hole \u00d810.00\u00b10.05 referenced at MMB)\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"MMB equals the virtual condition relative to A: 9.95 - 0.05 = 9.90. At hole LMC 10.05, shift = (10.05 - 9.90)/2 = \u00b10.075 radial.\"},\n    {\"link\": \"Part 2 pin \u00d89.82\u00b10.03 float in Part 1 hole\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Radial clearance at LMC/LMC: (10.05 - 9.79)/2 = \u00b10.13.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder 16.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced linear dimension in the loop.\"},\n    {\"link\": \"Part 3 width 24.00\u00b10.10 (right face seated on shoulder, left face perfect per Note 6)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size limits apply at the bottom contact. Left face is perfectly perpendicular to F per Note 6.\"},\n    {\"link\": \"Part 2 pad parallelism 0.06 to C, amplified at the tower top\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Pad slope up to 0.06/24 (pad W) tilts the seated tower. Lateral shift at top = 0.06 x 72/24 = \u00b10.18 (first-order).\"},\n    {\"link\": \"Part 3 right face perpendicularity 0.06 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the loop. Contact is within 0.50 of the base, the left face is perfect, and F is seated flat, so the top-left corner is unaffected.\"},\n    {\"link\": \"Pad W 24.00\u00b10.10, thickness 14.0, base thickness 22.0, overall length 110.0\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the horizontal loop. Pad W serves only as the lever for the parallelism tilt.\"}\n  ],\n  \"notes\": \"Loop: G = 53.00 (basic, wall to datum B) - 16.00 (pin to shoulder) - 24.00 (tower width) = 13.00 nominal, matching reference (13.00). Under Y14.5-2018 the wall profile is unequally disposed: 0.32 toward the gap (add material) and 0.12 away. Because B is referenced at MMB, a datum shift of \u00b10.075 is added (MMB = virtual condition 9.90). Pin/hole float adds \u00b10.13. Linear tolerances add \u00b10.08 (shoulder) and \u00b10.10 (tower width). The pad parallelism of 0.06 over the 24 mm pad tilts the 72 mm tower, giving \u00b10.18 at the tip. The tower right-face perpendicularity is non-contributing because the bearing contact is at the base (shoulder \u22640.50) and the left face is perfect per Note 6. WC min = 13.00 - 0.885 = 12.115 and WC max = 13.00 + 0.685 = 13.685. The minimum is below the required G \u2265 12.20, so the design FAILS worst case. Removing the parallelism tilt would give 12.295, so the pad parallelism amplification is the deciding contributor.\"\n}\n```"
+  }
+}

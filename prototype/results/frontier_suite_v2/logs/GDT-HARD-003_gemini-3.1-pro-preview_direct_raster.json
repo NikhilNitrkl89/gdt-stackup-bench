@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 136.05,
+    "wall_s": 136.05,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 44.32,
+    "pred_max": 45.48,
+    "err_min_mm": 32.205,
+    "err_max_mm": 31.795,
+    "max_err_mm": 32.205,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 32.205,
+    "err_max_mm": 31.795,
+    "max_err_mm": 32.205,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 45.0,
+      "wc_min_gap": 44.32,
+      "wc_max_gap": 45.48,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "0.44 (U) 0.32"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Datum B(M) shift"
+        },
+        {
+          "link": "Part 1/2 Pin Clearance",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Hole \u00d810.00\u00b10.05, Pin \u00d89.82\u00b10.03"
+        },
+        {
+          "link": "Part 2 Stop Shoulder Loc",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "16.00 \u00b10.08"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "24.00 \u00b10.10"
+        }
+      ],
+      "notes": "Nominal gap = 53.00 - (24.00 - 16.00) = 45.00 mm. The stack includes the Wall S1 profile (unequally disposed, adding 0.32 mm material decreases the gap), Datum B shift at MMC, pin/hole clearance, stop shoulder location, and Part 3 width. Part 3 sits flat on the pad, preventing tilt. Form and orientation tolerances (perpendicularity, parallelism) do not expand the worst-case boundaries established by size and location limits per Rule #1."
+    },
+    "raw": "{\n  \"nominal_gap\": 45.0,\n  \"wc_min_gap\": 44.32,\n  \"wc_max_gap\": 45.48,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"0.44 (U) 0.32\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Datum B(M) shift\"\n    },\n    {\n      \"link\": \"Part 1/2 Pin Clearance\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Hole \u00d810.00\u00b10.05, Pin \u00d89.82\u00b10.03\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Loc\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"16.00 \u00b10.08\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"24.00 \u00b10.10\"\n    }\n  ],\n  \"notes\": \"Nominal gap = 53.00 - (24.00 - 16.00) = 45.00 mm. The stack includes the Wall S1 profile (unequally disposed, adding 0.32 mm material decreases the gap), Datum B shift at MMC, pin/hole clearance, stop shoulder location, and Part 3 width. Part 3 sits flat on the pad, preventing tilt. Form and orientation tolerances (perpendicularity, parallelism) do not expand the worst-case boundaries established by size and location limits per Rule #1.\"\n}"
+  }
+}

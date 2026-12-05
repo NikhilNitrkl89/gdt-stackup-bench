@@ -1,0 +1,24 @@
+{
+  "problem_id": "V-CAT3-10",
+  "category": "Cat 3: Position & Profile (RFS)",
+  "is_valid_drawing": true,
+  "worst_case": {
+    "nominal_gap": 8.5,
+    "min_gap": 8.09,
+    "max_gap": 8.83,
+    "min_required_gap": 8.11,
+    "passes_wc": false
+  },
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "template": "cat3",
+  "params": {
+    "L1": 36.0,
+    "prof_tot": 0.24,
+    "prof_out": 0.16,
+    "L2": 27.5,
+    "tL2": 0.1,
+    "pos_rfs": 0.3,
+    "req": 8.11
+  },
+  "seed": 20261204
+}

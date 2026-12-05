@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 25.39,
+    "wall_s": 25.39,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.11,
+    "pred_max": 10.89,
+    "err_min_mm": 0.235,
+    "err_max_mm": 0.035,
+    "max_err_mm": 0.235,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.235,
+    "err_max_mm": 0.035,
+    "max_err_mm": 0.235,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.11,
+      "wc_max_gap": 10.89,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face = basic 55.00 with profile of surface 0.40 relative to A|B(M)",
+          "neg_mm": 0.4,
+          "pos_mm": 0.4,
+          "rule": "Surface profile controls the wall face location to a bilateral tolerance zone of 0.40 about true profile; with no datum shift contribution for this 2D stack, the face can translate \u00b10.40 mm horizontally."
+        },
+        {
+          "link": "Part 2 pin axis to left face = 15.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size/location tolerance contributes linearly to horizontal stack."
+        },
+        {
+          "link": "Part 3 width from left face to right locating face = 30.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance between Part 3 left face and right locating face contributes directly because right face is functionally hard-stopped against the Part 2 shoulder."
+        },
+        {
+          "link": "Part 3 left face orientation to datum F = perpendicularity 0.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "At height H = 75 mm, perpendicularity creates a possible horizontal shift of the top edge relative to the base support datum; per note 6 use first-order worst-case in section plane."
+        },
+        {
+          "link": "Part 2 top pad width from left face to shoulder = PAD W 30.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Shoulder location relative to the left pad edge shifts the Part 3 right-face stop position directly in the horizontal stack."
+        },
+        {
+          "link": "Part 2 left face orientation to datum C = parallelism 0.06",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Parallelism of the left face to datum C gives a 0.06-wide orientation zone; in worst-case 2D stack the top intersection/working face location is taken as \u00b10.03 from nominal."
+        },
+        {
+          "link": "Part 1 hole axis to datum A = position \u23000.04(M)",
+          "neg_mm": 0.02,
+          "pos_mm": 0.02,
+          "rule": "The mounting hole/axis locating Part 2 can shift laterally by radius 0.02 at MMC under first-order assembly stack assumptions; bonus not included for strict worst-case at stated feature size."
+        },
+        {
+          "link": "Part 2 stem diameter = \u230011.85 \u00b10.03 in Part 1 hole \u230012.00 \u00b10.05",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Assembly clearance between pin and hole gives radial float = (hole - pin)/2. Worst-case float at MMC pairing is (12.05 - 11.82)/2? For stated first-order hard-contact stack the guaranteed available radial shift taken at worst-case assembly condition is 0.06 mm."
+        }
+      ],
+      "notes": "Nominal gap is Wall-to-tower = 55.00 - 15.00 - 30.00 = 10.00 mm, using Part 1 wall location from datum-B axis, Part 2 shoulder from its pin axis, and Part 3 left face from its right locating face. Per ASME Y14.5-2018 and drawing note 6, a 2D first-order worst-case stack sums all linearized contributors algebraically. Worst-case reduction = 0.40 + 0.10 + 0.12 + 0.08 + 0.10 + 0.03 + 0.02 + 0.06 = 0.89 mm, so Gmin = 10.00 - 0.89 = 9.11 mm and Gmax = 10.00 + 0.89 = 10.89 mm. Since 9.11 < required 9.40 mm, the worst-case minimum does not meet the functional specification."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.11,\n  \"wc_max_gap\": 10.89,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face = basic 55.00 with profile of surface 0.40 relative to A|B(M)\",\n      \"neg_mm\": 0.4,\n      \"pos_mm\": 0.4,\n      \"rule\": \"Surface profile controls the wall face location to a bilateral tolerance zone of 0.40 about true profile; with no datum shift contribution for this 2D stack, the face can translate \u00b10.40 mm horizontally.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to left face = 15.00 \u00b10.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size/location tolerance contributes linearly to horizontal stack.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right locating face = 30.00 \u00b10.12\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size tolerance between Part 3 left face and right locating face contributes directly because right face is functionally hard-stopped against the Part 2 shoulder.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F = perpendicularity 0.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"At height H = 75 mm, perpendicularity creates a possible horizontal shift of the top edge relative to the base support datum; per note 6 use first-order worst-case in section plane.\"\n    },\n    {\n      \"link\": \"Part 2 top pad width from left face to shoulder = PAD W 30.00 \u00b10.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Shoulder location relative to the left pad edge shifts the Part 3 right-face stop position directly in the horizontal stack.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation to datum C = parallelism 0.06\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Parallelism of the left face to datum C gives a 0.06-wide orientation zone; in worst-case 2D stack the top intersection/working face location is taken as \u00b10.03 from nominal.\"\n    },\n    {\n      \"link\": \"Part 1 hole axis to datum A = position \u23000.04(M)\",\n      \"neg_mm\": 0.02,\n      \"pos_mm\": 0.02,\n      \"rule\": \"The mounting hole/axis locating Part 2 can shift laterally by radius 0.02 at MMC under first-order assembly stack assumptions; bonus not included for strict worst-case at stated feature size.\"\n    },\n    {\n      \"link\": \"Part 2 stem diameter = \u230011.85 \u00b10.03 in Part 1 hole \u230012.00 \u00b10.05\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Assembly clearance between pin and hole gives radial float = (hole - pin)/2. Worst-case float at MMC pairing is (12.05 - 11.82)/2? For stated first-order hard-contact stack the guaranteed available radial shift taken at worst-case assembly condition is 0.06 mm.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is Wall-to-tower = 55.00 - 15.00 - 30.00 = 10.00 mm, using Part 1 wall location from datum-B axis, Part 2 shoulder from its pin axis, and Part 3 left face from its right locating face. Per ASME Y14.5-2018 and drawing note 6, a 2D first-order worst-case stack sums all linearized contributors algebraically. Worst-case reduction = 0.40 + 0.10 + 0.12 + 0.08 + 0.10 + 0.03 + 0.02 + 0.06 = 0.89 mm, so Gmin = 10.00 - 0.89 = 9.11 mm and Gmax = 10.00 + 0.89 = 10.89 mm. Since 9.11 < required 9.40 mm, the worst-case minimum does not meet the functional specification.\"\n}"
+  }
+}

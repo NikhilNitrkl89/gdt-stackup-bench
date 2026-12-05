@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-03",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 35.5,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.57,
+    "gt_max": 0.69,
+    "pred_min": 0.57,
+    "pred_max": 0.69,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 35.5,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 1149,
+      "output_tokens": 4240,
+      "reasoning_tokens": 3632,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "STOP"
+      ],
+      "per_call": [
+        {
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "input_tokens": 1149,
+          "output_tokens": 4240,
+          "reasoning_tokens": 3632,
+          "cached_input_tokens": 0,
+          "stop_reason": "STOP"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X \u00d8.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.57,
+      "wc_max_gap": 0.69,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "4X hole size tolerance (0.625 +/-0.005 in)",
+          "neg_mm": -0.005,
+          "pos_mm": 0.005,
+          "rule": "ASME Y14.5M-1994 Rule #1 size limits: MMC = 0.620 in, LMC = 0.630 in (values in inches)"
+        },
+        {
+          "link": "4X hole position tolerance at MMC (Dia 0.05 M | D | B | C)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "ASME Y14.5M-1994 Virtual Condition (IB = MMC - t_MMC) and base geometric tolerance for Resultant Condition; datums D, B, C are RFS (no datum shift) (values in inches)"
+        },
+        {
+          "link": "MMC bonus tolerance at LMC (LMC - MMC = 0.010 in)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.01,
+          "rule": "ASME Y14.5M-1994 MMC modifier allows additional position tolerance equal to departure from MMC, expanding the outer boundary (Resultant Condition) at LMC while leaving the inner boundary unchanged (values in inches)"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, the 4X Dia 0.625 +/-0.005 in switch mounting holes have MMC = 0.620 in, LMC = 0.630 in, and a position tolerance of Dia 0.05 in at MMC relative to datums D, B, C (RFS, so no datum shift). Worst-case inner boundary (Virtual Condition) = MMC - t_MMC = 0.620 - 0.050 = 0.570 in. Worst-case outer boundary (Resultant Condition) = LMC + t_MMC + bonus = 0.630 + 0.050 + 0.010 = 0.690 in. All values are reported in inches."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.57,\n  \"wc_max_gap\": 0.69,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"4X hole size tolerance (0.625 +/-0.005 in)\",\n      \"neg_mm\": -0.005,\n      \"pos_mm\": 0.005,\n      \"rule\": \"ASME Y14.5M-1994 Rule #1 size limits: MMC = 0.620 in, LMC = 0.630 in (values in inches)\"\n    },\n    {\n      \"link\": \"4X hole position tolerance at MMC (Dia 0.05 M | D | B | C)\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"ASME Y14.5M-1994 Virtual Condition (IB = MMC - t_MMC) and base geometric tolerance for Resultant Condition; datums D, B, C are RFS (no datum shift) (values in inches)\"\n    },\n    {\n      \"link\": \"MMC bonus tolerance at LMC (LMC - MMC = 0.010 in)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.01,\n      \"rule\": \"ASME Y14.5M-1994 MMC modifier allows additional position tolerance equal to departure from MMC, expanding the outer boundary (Resultant Condition) at LMC while leaving the inner boundary unchanged (values in inches)\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994, the 4X Dia 0.625 +/-0.005 in switch mounting holes have MMC = 0.620 in, LMC = 0.630 in, and a position tolerance of Dia 0.05 in at MMC relative to datums D, B, C (RFS, so no datum shift). Worst-case inner boundary (Virtual Condition) = MMC - t_MMC = 0.620 - 0.050 = 0.570 in. Worst-case outer boundary (Resultant Condition) = LMC + t_MMC + bonus = 0.630 + 0.050 + 0.010 = 0.690 in. All values are reported in inches.\"\n}"
+  }
+}

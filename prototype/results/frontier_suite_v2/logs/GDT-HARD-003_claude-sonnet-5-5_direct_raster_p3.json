@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 45.45,
+    "wall_s": 45.45,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 profile of a surface 0.44 with unequal disposition U0.32, located by basic 53.00 from datum B (the hole axis). The 0.32 is taken as the outside-material portion, toward the gap; the other 0.12 is into the wall.",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "The 53.00 is a basic dimension and adds no tolerance. The unequal profile zone is not symmetric: -0.32 / +0.12 on the gap."
+        },
+        {
+          "link": "Datum B at MMB: shift of the hole axis relative to the datum feature simulator",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Because B is referenced at MMB and the hole has a perpendicularity tolerance, the MMB is the virtual condition: 9.95 - 0.05 = 9.90. Shift = (10.05 - 9.90)/2 = \u00b10.075."
+        },
+        {
+          "link": "Part 2 stem \u00d89.82\u00b10.03 floating in the \u00d810.00\u00b10.05 hole",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Radial clearance at worst case = (10.05 - 9.79)/2 = \u00b10.13."
+        },
+        {
+          "link": "Stem axis to the Part 2 stop shoulder, 16.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus tolerance, applied directly. The shoulder is closer to the wall when the dimension is smaller... the gap sign is handled by the worst-case sum, so \u00b10.08 on the gap."
+        },
+        {
+          "link": "Part 3 tower width 24.00\u00b10.10 (right face on the shoulder, left face forms the gap)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, applied directly (Rule #1 envelope)."
+        }
+      ],
+      "notes": "Loop: G = 53.00 (basic, wall S1 to hole axis B) - 16.00 (hole/stem axis to shoulder) - 24.00 (tower width, right face on shoulder) = 13.00, matching the reference (13.00). Worst-case contributors are summed arithmetically. Wall profile: -0.32/+0.12 (U0.32 taken as the outside-material portion). Datum B shift at MMB: \u00b10.075 (virtual condition 9.90). Stem-in-hole float: \u00b10.13. 16.00 dimension: \u00b10.08. Tower width: \u00b10.10. Total: -0.705/+0.505, so the gap ranges from 12.295 to 13.505. Not in the loop: the pad width 24.00\u00b10.10, which does not locate the tower because the tower's right face bears on the stop shoulder; the parallelism 0.06 to C; the shoulder height (vertical); and the tower perpendicularity 0.06 to F, which is a refinement of orientation inside the size limits and adds nothing beyond the 24.00\u00b10.10 envelope. The 72.00 height and the hole \u00d810 are not in the horizontal loop except through the clearance term. The requirement G \u2265 12.20 is met, with 0.095 mm of margin at worst case."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile of a surface 0.44 with unequal disposition U0.32, located by basic 53.00 from datum B (the hole axis). The 0.32 is taken as the outside-material portion, toward the gap; the other 0.12 is into the wall.\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"The 53.00 is a basic dimension and adds no tolerance. The unequal profile zone is not symmetric: -0.32 / +0.12 on the gap.\"},\n    {\"link\": \"Datum B at MMB: shift of the hole axis relative to the datum feature simulator\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"Because B is referenced at MMB and the hole has a perpendicularity tolerance, the MMB is the virtual condition: 9.95 - 0.05 = 9.90. Shift = (10.05 - 9.90)/2 = \u00b10.075.\"},\n    {\"link\": \"Part 2 stem \u00d89.82\u00b10.03 floating in the \u00d810.00\u00b10.05 hole\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Radial clearance at worst case = (10.05 - 9.79)/2 = \u00b10.13.\"},\n    {\"link\": \"Stem axis to the Part 2 stop shoulder, 16.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus tolerance, applied directly. The shoulder is closer to the wall when the dimension is smaller... the gap sign is handled by the worst-case sum, so \u00b10.08 on the gap.\"},\n    {\"link\": \"Part 3 tower width 24.00\u00b10.10 (right face on the shoulder, left face forms the gap)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, applied directly (Rule #1 envelope).\"}\n  ],\n  \"notes\": \"Loop: G = 53.00 (basic, wall S1 to hole axis B) - 16.00 (hole/stem axis to shoulder) - 24.00 (tower width, right face on shoulder) = 13.00, matching the reference (13.00). Worst-case contributors are summed arithmetically. Wall profile: -0.32/+0.12 (U0.32 taken as the outside-material portion). Datum B shift at MMB: \u00b10.075 (virtual condition 9.90). Stem-in-hole float: \u00b10.13. 16.00 dimension: \u00b10.08. Tower width: \u00b10.10. Total: -0.705/+0.505, so the gap ranges from 12.295 to 13.505. Not in the loop: the pad width 24.00\u00b10.10, which does not locate the tower because the tower's right face bears on the stop shoulder; the parallelism 0.06 to C; the shoulder height (vertical); and the tower perpendicularity 0.06 to F, which is a refinement of orientation inside the size limits and adds nothing beyond the 24.00\u00b10.10 envelope. The 72.00 height and the hole \u00d810 are not in the horizontal loop except through the clearance term. The requirement G \u2265 12.20 is met, with 0.095 mm of margin at worst case.\"\n}\n```"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 67.71,
+    "wall_s": 67.71,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.27,
+    "pred_max": 12.93,
+    "err_min_mm": 0.09,
+    "err_max_mm": 0.09,
+    "max_err_mm": 0.09,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.09,
+    "err_max_mm": 0.09,
+    "max_err_mm": 0.09,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.27,
+      "wc_max_gap": 12.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Unequal Profile (0.50 (U) 0.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5 profile with (U) 0.15 allows 0.15 mm material addition towards gap and 0.35 mm removal away from gap relative to basic 55.00 mm."
+        },
+        {
+          "link": "Part 1 Datum B MMB Shift (Hole B \u00d814.00 \u00b10.06)",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Datum B(M) shift allowance = (LMC 14.06 - MMC 13.94) / 2 = 0.06 mm radial shift."
+        },
+        {
+          "link": "Part 1 Hole B / Part 2 Pin Radial Clearance Shift",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Maximum radial play between Hole B (LMC 14.06) and Pin (LMC 13.76) = (14.06 - 13.76) / 2 = 0.15 mm."
+        },
+        {
+          "link": "Part 2 Pin Center to Stop Shoulder Dimension (18.00 \u00b10.12)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct \u00b10.12 mm tolerance on location of Part 2 stop shoulder relative to pin axis."
+        },
+        {
+          "link": "Part 3 Tower Width (25.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct \u00b10.15 mm size tolerance on Part 3 width (larger width extends left face closer to Wall S1)."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity to Datum F (0.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Perpendicularity tolerance zone allows up to 0.10 mm horizontal tilt at the top tip of Part 3."
+        }
+      ],
+      "notes": "Nominal Gap G = 55.00 - 18.00 - 25.00 = 12.00 mm. Worst-case minimum gap is 12.00 - 0.73 = 11.27 mm (or 11.33 mm excluding MMB shift), which satisfies the functional requirement G \u2265 11.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.27,\n  \"wc_max_gap\": 12.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Unequal Profile (0.50 (U) 0.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5 profile with (U) 0.15 allows 0.15 mm material addition towards gap and 0.35 mm removal away from gap relative to basic 55.00 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Datum B MMB Shift (Hole B \u00d814.00 \u00b10.06)\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Datum B(M) shift allowance = (LMC 14.06 - MMC 13.94) / 2 = 0.06 mm radial shift.\"\n    },\n    {\n      \"link\": \"Part 1 Hole B / Part 2 Pin Radial Clearance Shift\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Maximum radial play between Hole B (LMC 14.06) and Pin (LMC 13.76) = (14.06 - 13.76) / 2 = 0.15 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Center to Stop Shoulder Dimension (18.00 \u00b10.12)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct \u00b10.12 mm tolerance on location of Part 2 stop shoulder relative to pin axis.\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (25.00 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct \u00b10.15 mm size tolerance on Part 3 width (larger width extends left face closer to Wall S1).\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity to Datum F (0.10)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Perpendicularity tolerance zone allows up to 0.10 mm horizontal tilt at the top tip of Part 3.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 55.00 - 18.00 - 25.00 = 12.00 mm. Worst-case minimum gap is 12.00 - 0.73 = 11.27 mm (or 11.33 mm excluding MMB shift), which satisfies the functional requirement G \u2265 11.10 mm.\"\n}"
+  }
+}

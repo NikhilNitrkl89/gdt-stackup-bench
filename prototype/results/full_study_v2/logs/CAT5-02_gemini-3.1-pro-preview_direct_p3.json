@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 125.98,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 44.139,
+    "pred_max": 45.661,
+    "max_err_mm": 32.024,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 125.98
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 45.0,
+      "wc_min_gap": 44.139,
+      "wc_max_gap": 45.661,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Profile of Wall S1 inner face 0.44 (U) 0.32"
+        },
+        {
+          "link": "Part 1",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Datum B shift at LMC (10.05 - 9.95)/2"
+        },
+        {
+          "link": "Assembly",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Pin/Hole clearance shift (10.05 - 9.79)/2"
+        },
+        {
+          "link": "Part 2",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Shoulder position 16.00 \u00b10.08"
+        },
+        {
+          "link": "Part 3",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Width 24.00 \u00b10.10"
+        },
+        {
+          "link": "Part 2",
+          "neg_mm": 0.181,
+          "pos_mm": 0.181,
+          "rule": "Pad parallelism 0.06 projected over Part 3 max height 72.20 and min width 23.90"
+        }
+      ],
+      "notes": "The unequally disposed profile tolerance allows 0.32 mm of material addition (moving the face right, decreasing the gap) and 0.12 mm of material removal. The pad parallelism creates a worst-case tilt angle of 0.06 / 23.90, which is projected over the maximum height of Part 3 (72.20 mm) to find the horizontal shift at the top."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 45.0,\n  \"wc_min_gap\": 44.139,\n  \"wc_max_gap\": 45.661,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Profile of Wall S1 inner face 0.44 (U) 0.32\"\n    },\n    {\n      \"link\": \"Part 1\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Datum B shift at LMC (10.05 - 9.95)/2\"\n    },\n    {\n      \"link\": \"Assembly\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Pin/Hole clearance shift (10.05 - 9.79)/2\"\n    },\n    {\n      \"link\": \"Part 2\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Shoulder position 16.00 \\u00b10.08\"\n    },\n    {\n      \"link\": \"Part 3\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Width 24.00 \\u00b10.10\"\n    },\n    {\n      \"link\": \"Part 2\",\n      \"neg_mm\": 0.181,\n      \"pos_mm\": 0.181,\n      \"rule\": \"Pad parallelism 0.06 projected over Part 3 max height 72.20 and min width 23.90\"\n    }\n  ],\n  \"notes\": \"The unequally disposed profile tolerance allows 0.32 mm of material addition (moving the face right, decreasing the gap) and 0.12 mm of material removal. The pad parallelism creates a worst-case tilt angle of 0.06 / 23.90, which is projected over the maximum height of Part 3 (72.20 mm) to find the horizontal shift at the top.\"\n}"
+  }
+}

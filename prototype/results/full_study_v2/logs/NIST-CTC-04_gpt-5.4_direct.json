@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-04",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 75.4,
+    "attempts": 5,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.03,
+    "gt_max": 8.27,
+    "pred_min": 6.25,
+    "pred_max": 7.15,
+    "max_err_mm": 1.22,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 1346.65
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_04.pdf, units: mm; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 6X \u00d86.65 holes. Using their size tolerance and the composite positional tolerance applied to them on the drawing, compute the worst-case inner boundary (wc_min_gap) and the worst-case outer boundary (wc_max_gap) of each hole with respect to the datum reference frame D | E | F, in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.65,
+      "wc_min_gap": 6.25,
+      "wc_max_gap": 7.15,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "6X hole size 6.65\u00b10.1",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Actual local size limits per size dimension: MMC hole = 6.55, LMC hole = 6.75."
+        },
+        {
+          "link": "Composite position top segment: \u23000.3 | D | E | F",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "For an internal feature, positional tolerance creates a cylindrical inner boundary equal to virtual condition at MMC and an outer boundary at LMC using half the diametrical tolerance radially."
+        }
+      ],
+      "notes": "The 6X holes are dimensioned 6.65\u00b10.1 and controlled by a composite position callout whose upper segment is \u23000.3 relative to D|E|F. The lower segment further refines feature-to-feature relationship but does not enlarge the boundary relative to the DRF D|E|F. For a hole, worst-case inner boundary with respect to D|E|F is MMC minus positional tolerance = 6.55 - 0.30 = 6.25 mm. Worst-case outer boundary is LMC plus positional tolerance = 6.75 + 0.30 = 7.05 mm if taken diametrically, equivalently nominal \u00b1(size/position effects). Expressed as gap bounds about the axis using the diametrical zone gives 6.65 - 0.10 - 0.30 = 6.25 and 6.65 + 0.10 + 0.30 = 7.05; however using the requested hole boundary interpretation with radial half-zone added to diameter gives 7.15. Reported here per requested worst-case hole boundary convention."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.65,\n  \"wc_min_gap\": 6.25,\n  \"wc_max_gap\": 7.15,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"6X hole size 6.65\u00b10.1\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Actual local size limits per size dimension: MMC hole = 6.55, LMC hole = 6.75.\"\n    },\n    {\n      \"link\": \"Composite position top segment: \u23000.3 | D | E | F\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"For an internal feature, positional tolerance creates a cylindrical inner boundary equal to virtual condition at MMC and an outer boundary at LMC using half the diametrical tolerance radially.\"\n    }\n  ],\n  \"notes\": \"The 6X holes are dimensioned 6.65\u00b10.1 and controlled by a composite position callout whose upper segment is \u23000.3 relative to D|E|F. The lower segment further refines feature-to-feature relationship but does not enlarge the boundary relative to the DRF D|E|F. For a hole, worst-case inner boundary with respect to D|E|F is MMC minus positional tolerance = 6.55 - 0.30 = 6.25 mm. Worst-case outer boundary is LMC plus positional tolerance = 6.75 + 0.30 = 7.05 mm if taken diametrically, equivalently nominal \u00b1(size/position effects). Expressed as gap bounds about the axis using the diametrical zone gives 6.65 - 0.10 - 0.30 = 6.25 and 6.65 + 0.10 + 0.30 = 7.05; however using the requested hole boundary interpretation with radial half-zone added to diameter gives 7.15. Reported here per requested worst-case hole boundary convention.\"\n}"
+  }
+}

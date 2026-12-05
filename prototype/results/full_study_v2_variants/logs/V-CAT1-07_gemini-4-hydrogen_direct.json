@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-07",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.93,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.16,
+    "gt_max": 7.84,
+    "pred_min": 7.16,
+    "pred_max": 7.84,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.93
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-07. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 7.5,
+      "wc_min_gap": 7.16,
+      "wc_max_gap": 7.84,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Cavity A (Part 1: Housing Cavity)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral linear tolerance (\u00b10.15 mm) per ASME Y14.5-2018; positive loop vector (+A)."
+        },
+        {
+          "link": "Dimension B (Part 2: Spacer)",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Bilateral linear tolerance (\u00b10.04 mm) per ASME Y14.5-2018; negative loop vector (-B)."
+        },
+        {
+          "link": "Dimension C (Part 3: Gear)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral linear tolerance (\u00b10.10 mm) per ASME Y14.5-2018; negative loop vector (-C)."
+        },
+        {
+          "link": "Dimension D (Part 4)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Bilateral linear tolerance (\u00b10.05 mm) per ASME Y14.5-2018; negative loop vector (-D)."
+        }
+      ],
+      "notes": "Loop equation: G = A - B - C - D. Nominal G = 71.00 - 17.50 - 28.50 - 17.50 = 7.50 mm. Total worst-case tolerance = \u00b1(0.15 + 0.04 + 0.10 + 0.05) = \u00b10.34 mm. WC Min G = 7.50 - 0.34 = 7.16 mm (>= 7.11 mm spec, passes). WC Max G = 7.50 + 0.34 = 7.84 mm. Overall housing length (91.00 \u00b10.50) and height (42.0 \u00b10.3 REF) are not in the axial end-play loop. Surfaces without form/orientation controls are treated as ideal per drawing analysis basis."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 7.5,\n  \"wc_min_gap\": 7.16,\n  \"wc_max_gap\": 7.84,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Cavity A (Part 1: Housing Cavity)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Bilateral linear tolerance (\u00b10.15 mm) per ASME Y14.5-2018; positive loop vector (+A).\"\n    },\n    {\n      \"link\": \"Dimension B (Part 2: Spacer)\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Bilateral linear tolerance (\u00b10.04 mm) per ASME Y14.5-2018; negative loop vector (-B).\"\n    },\n    {\n      \"link\": \"Dimension C (Part 3: Gear)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Bilateral linear tolerance (\u00b10.10 mm) per ASME Y14.5-2018; negative loop vector (-C).\"\n    },\n    {\n      \"link\": \"Dimension D (Part 4)\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Bilateral linear tolerance (\u00b10.05 mm) per ASME Y14.5-2018; negative loop vector (-D).\"\n    }\n  ],\n  \"notes\": \"Loop equation: G = A - B - C - D. Nominal G = 71.00 - 17.50 - 28.50 - 17.50 = 7.50 mm. Total worst-case tolerance = \u00b1(0.15 + 0.04 + 0.10 + 0.05) = \u00b10.34 mm. WC Min G = 7.50 - 0.34 = 7.16 mm (>= 7.11 mm spec, passes). WC Max G = 7.50 + 0.34 = 7.84 mm. Overall housing length (91.00 \u00b10.50) and height (42.0 \u00b10.3 REF) are not in the axial end-play loop. Surfaces without form/orientation controls are treated as ideal per drawing analysis basis.\"\n}"
+  }
+}

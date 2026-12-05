@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 51.54,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.24,
+    "pred_max": 12.96,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.24,
+      "wc_max_gap": 12.96,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile 0.50 U 0.15 to A|B(M), 52.00 basic to hole axis (B). The 0.15 is taken as the outside-material portion of the zone, so the wall face can move 0.15 toward the gap or 0.35 away from it",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Basic dimension plus unequally disposed profile (U modifier); worst case uses the full zone"
+        },
+        {
+          "link": "Datum B shift: hole \u00d814.00\u00b10.06 at MMB with \u22a5\u00d80.06 at MMC. MMB virtual condition is 13.94-0.06 = 13.88, and the hole at LMC is 14.06, so the shift is (14.06-13.88)/2",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum feature of size referenced at MMB, so datum shift applies (Y14.5-2018 \u00a77.11.9)"
+        },
+        {
+          "link": "Pin \u00d813.80\u00b10.04 in hole \u00d814.00\u00b10.06, radial clearance: (14.06-13.76)/2 = 0.15 max, (13.94-13.84)/2 = 0.05 min, so pin axis offset \u00b10.15 from hole axis",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Floating fit, worst-case radial clearance; the hole axis moves by the full radial clearance"
+        },
+        {
+          "link": "Part 2 pin axis to stop face 18.00\u00b10.12 (the stop face is 52-18 = 34 from Wall S1)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance, worst-case arithmetic stack"
+        },
+        {
+          "link": "Part 3 width 22.00\u00b10.15 (right face is flush on the stop shoulder, so the left face is at 34-22 = 12)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance (Rule #1 envelope), full limits"
+        },
+        {
+          "link": "Part 3 left face \u22a50.10 to F, tilt over H = 80 at the tip",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Orientation zone taken as \u00b10.10 at the tip, a conservative assumption, with no bonus because it is RFS"
+        }
+      ],
+      "notes": "Gap G = 52.00 (basic, Wall S1 to hole axis B) - 18.00 (pin axis to stop face) - 22.00 (tower width, flush on the stop) = 12.00 nominal. The 25.00 pad width, the 80.00 height, and the parallelism to C (a vertical effect) do not enter the horizontal stack. The wall profile's unequal disposition is assumed to put 0.15 outside the material and 0.35 inside. Worst-case sums are 0.76 negative and 0.96 positive. This gives Gmin = 12.00-0.76 = 11.24 mm and Gmax = 12.00+0.96 = 12.96 mm. Gmin of 11.24 is at least the required 11.10 mm, so it passes with 0.14 mm margin."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.24,\n  \"wc_max_gap\": 12.96,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 profile 0.50 U 0.15 to A|B(M), 52.00 basic to hole axis (B). The 0.15 is taken as the outside-material portion of the zone, so the wall face can move 0.15 toward the gap or 0.35 away from it\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Basic dimension plus unequally disposed profile (U modifier); worst case uses the full zone\"},\n    {\"link\": \"Datum B shift: hole \u00d814.00\u00b10.06 at MMB with \u22a5\u00d80.06 at MMC. MMB virtual condition is 13.94-0.06 = 13.88, and the hole at LMC is 14.06, so the shift is (14.06-13.88)/2\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"Datum feature of size referenced at MMB, so datum shift applies (Y14.5-2018 \u00a77.11.9)\"},\n    {\"link\": \"Pin \u00d813.80\u00b10.04 in hole \u00d814.00\u00b10.06, radial clearance: (14.06-13.76)/2 = 0.15 max, (13.94-13.84)/2 = 0.05 min, so pin axis offset \u00b10.15 from hole axis\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Floating fit, worst-case radial clearance; the hole axis moves by the full radial clearance\"},\n    {\"link\": \"Part 2 pin axis to stop face 18.00\u00b10.12 (the stop face is 52-18 = 34 from Wall S1)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance, worst-case arithmetic stack\"},\n    {\"link\": \"Part 3 width 22.00\u00b10.15 (right face is flush on the stop shoulder, so the left face is at 34-22 = 12)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance (Rule #1 envelope), full limits\"},\n    {\"link\": \"Part 3 left face \u22a50.10 to F, tilt over H = 80 at the tip\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"Orientation zone taken as \u00b10.10 at the tip, a conservative assumption, with no bonus because it is RFS\"}\n  ],\n  \"notes\": \"Gap G = 52.00 (basic, Wall S1 to hole axis B) - 18.00 (pin axis to stop face) - 22.00 (tower width, flush on the stop) = 12.00 nominal. The 25.00 pad width, the 80.00 height, and the parallelism to C (a vertical effect) do not enter the horizontal stack. The wall profile's unequal disposition is assumed to put 0.15 outside the material and 0.35 inside. Worst-case sums are 0.76 negative and 0.96 positive. This gives Gmin = 12.00-0.76 = 11.24 mm and Gmax = 12.00+0.96 = 12.96 mm. Gmin of 11.24 is at least the required 11.10 mm, so it passes with 0.14 mm margin.\"\n}\n```"
+  }
+}

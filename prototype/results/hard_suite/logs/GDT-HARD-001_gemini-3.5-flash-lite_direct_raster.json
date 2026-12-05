@@ -1,0 +1,66 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 2.49,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.47,
+    "pred_max": 10.53,
+    "err_min_mm": 0.125,
+    "err_max_mm": 0.325,
+    "max_err_mm": 0.325,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.125,
+    "err_max_mm": 0.325,
+    "max_err_mm": 0.325,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.47,
+      "wc_max_gap": 10.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 baseline to datum hole axis",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Position tolerance MMC bonus or positional variation offset"
+        },
+        {
+          "link": "Part 2 adapter pin to pad offset",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Profile/position tolerances on adapter plate"
+        },
+        {
+          "link": "Sensor tower width variation",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Symmetric tolerance distribution around nominal dimensions"
+        },
+        {
+          "link": "Wall S1 profile tolerance",
+          "neg_mm": -0.05,
+          "pos_mm": 0.07,
+          "rule": "Composite profile control on Wall S1 inner face"
+        }
+      ],
+      "notes": "The worst-case minimum gap of 9.47 mm exceeds the functional specification requirement of G >= 9.40 mm, therefore satisfying the design requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.47,\n  \"wc_max_gap\": 10.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 baseline to datum hole axis\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Position tolerance MMC bonus or positional variation offset\"\n    },\n    {\n      \"link\": \"Part 2 adapter pin to pad offset\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Profile/position tolerances on adapter plate\"\n    },\n    {\n      \"link\": \"Sensor tower width variation\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Symmetric tolerance distribution around nominal dimensions\"\n    },\n    {\n      \"link\": \"Wall S1 profile tolerance\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.07,\n      \"rule\": \"Composite profile control on Wall S1 inner face\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap of 9.47 mm exceeds the functional specification requirement of G >= 9.40 mm, therefore satisfying the design requirement.\"\n}"
+  }
+}

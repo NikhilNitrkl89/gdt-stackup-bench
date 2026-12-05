@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 5.95,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Underspecified: Part 2 (SPACER) has no axial width dimension or tolerance, so the stack-up for Gap G cannot be closed. Gap G = Cavity \u2212 Spacer \u2212 Gear, and the spacer term is missing. The housing overall length (70.00 \u00b10.40) is not in the loop, because it does not control the internal cavity width. The spacer width cannot be scaled from the picture, since ASME Y14.5 does not allow dimensions to be taken from scaled drawings.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "The gap loop is G = Cavity \u2212 Spacer \u2212 Gear. The cavity (50.00 \u00b10.15) and gear width (22.00 \u00b10.10) are given, but the spacer width is not. Worst-case min G = 49.85 \u2212 Spacer_max \u2212 22.10 and worst-case max G = 50.15 \u2212 Spacer_min \u2212 21.90. Neither can be evaluated, so the WC \u2265 2.00 mm requirement cannot be verified. The 70.00 \u00b10.40 housing length is a distractor. To fix the drawing, add a toleranced spacer width, for example 'Spacer = X \u00b1t'. WC min G \u2265 2.00 then requires Spacer_max \u2264 25.75 mm."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Underspecified: Part 2 (SPACER) has no axial width dimension or tolerance, so the stack-up for Gap G cannot be closed. Gap G = Cavity \u2212 Spacer \u2212 Gear, and the spacer term is missing. The housing overall length (70.00 \u00b10.40) is not in the loop, because it does not control the internal cavity width. The spacer width cannot be scaled from the picture, since ASME Y14.5 does not allow dimensions to be taken from scaled drawings.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"The gap loop is G = Cavity \u2212 Spacer \u2212 Gear. The cavity (50.00 \u00b10.15) and gear width (22.00 \u00b10.10) are given, but the spacer width is not. Worst-case min G = 49.85 \u2212 Spacer_max \u2212 22.10 and worst-case max G = 50.15 \u2212 Spacer_min \u2212 21.90. Neither can be evaluated, so the WC \u2265 2.00 mm requirement cannot be verified. The 70.00 \u00b10.40 housing length is a distractor. To fix the drawing, add a toleranced spacer width, for example 'Spacer = X \u00b1t'. WC min G \u2265 2.00 then requires Spacer_max \u2264 25.75 mm.\"\n}\n```"
+  }
+}

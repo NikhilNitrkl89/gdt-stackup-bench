@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT2-02--poor",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 40.05,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.451,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 40.05
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.451,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The wall-to-stop distance enters the gap directly."
+        },
+        {
+          "link": "L2: Part 2 width at the top",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The top width is subtracted from L1. The 0.10 perpendicularity tolerance limits the change in width from base to top; it does not allow the top width to exceed the L2 size limits."
+        },
+        {
+          "link": "Pad parallelism, block height, and stop contact",
+          "neg_mm": -0.180079,
+          "pos_mm": 0.18103,
+          "rule": "The 0.06 parallelism zone bounds the seating slope by 0.06 divided by the seating width. At the minimum gap, the 38.15 top width requires at least 38.05 at the base, and contact is at pad level. At the maximum gap, the base and top can both be 37.85; the upper gap bound uses the lowest allowed stop contact height. Both bounds use H = 114.20."
+        }
+      ],
+      "notes": "The first-order stack uses the full-width seat to transfer pad tilt to Part 2. ASME Y14.5 size limits and surface perpendicularity apply together, so adding 0.10 as a separate tip displacement would double-count width variation. The worst-case minimum exceeds the 16.50 mm requirement by about 0.05 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.550,\n  \"wc_max_gap\": 17.451,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The wall-to-stop distance enters the gap directly.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the top\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The top width is subtracted from L1. The 0.10 perpendicularity tolerance limits the change in width from base to top; it does not allow the top width to exceed the L2 size limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism, block height, and stop contact\",\n      \"neg_mm\": -0.180079,\n      \"pos_mm\": 0.181030,\n      \"rule\": \"The 0.06 parallelism zone bounds the seating slope by 0.06 divided by the seating width. At the minimum gap, the 38.15 top width requires at least 38.05 at the base, and contact is at pad level. At the maximum gap, the base and top can both be 37.85; the upper gap bound uses the lowest allowed stop contact height. Both bounds use H = 114.20.\"\n    }\n  ],\n  \"notes\": \"The first-order stack uses the full-width seat to transfer pad tilt to Part 2. ASME Y14.5 size limits and surface perpendicularity apply together, so adding 0.10 as a separate tip displacement would double-count width variation. The worst-case minimum exceeds the 16.50 mm requirement by about 0.05 mm.\"\n}"
+  }
+}

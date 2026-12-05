@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 19.38,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.68,
+    "pred_max": 14.52,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.68,
+      "wc_max_gap": 14.52,
+      "passes_wc": false,
+      "notes": "Per ASME Y14.5-2018: Nominal Gap G = 40.00 - 26.00 = 14.00 mm. The unequally disposed profile callout 0.40 (U) 0.10 allows +0.10 mm into the gap (adding material, reducing G) and -0.30 mm away from the gap (removing material, increasing G). The bore position \u00d80.20 RFS with zero-float press fit contributes \u00b10.10 mm regardless of bore size (\u00b10.05). Pin dimension L2 = 26.00 \u00b10.12 contributes \u00b10.12 mm. WC Min G = 14.00 - 0.10 - 0.10 - 0.12 = 13.68 mm (< 13.70 mm spec, fails). WC Max G = 14.00 + 0.30 + 0.10 + 0.12 = 14.52 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.68,\n  \"wc_max_gap\": 14.52,\n  \"passes_wc\": false,\n  \"notes\": \"Per ASME Y14.5-2018: Nominal Gap G = 40.00 - 26.00 = 14.00 mm. The unequally disposed profile callout 0.40 (U) 0.10 allows +0.10 mm into the gap (adding material, reducing G) and -0.30 mm away from the gap (removing material, increasing G). The bore position \u00d80.20 RFS with zero-float press fit contributes \u00b10.10 mm regardless of bore size (\u00b10.05). Pin dimension L2 = 26.00 \u00b10.12 contributes \u00b10.12 mm. WC Min G = 14.00 - 0.10 - 0.10 - 0.12 = 13.68 mm (< 13.70 mm spec, fails). WC Max G = 14.00 + 0.30 + 0.10 + 0.12 = 14.52 mm.\"\n}"
+  }
+}

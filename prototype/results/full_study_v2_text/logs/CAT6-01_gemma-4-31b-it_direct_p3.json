@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemma-4-31b-it",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 24.63,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 24.63
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Dimension for Part 2 (Spacer) width is missing.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "The width of the spacer (Part 2) is a necessary contributor to the axial stack-up for Gap G, but no dimension is provided for this feature in the drawing transcript."
+    },
+    "raw": "*   Goal: Perform a worst-case tolerance stack-up for Gap G.\n    *   Drawing: CAT6-01 (3-part axial stack-up).\n    *   Geometry:\n        *   Part 1: U-shaped housing (Cavity width = 50.00 \u00b10.15).\n        *   Part 2: Spacer.\n        *   Part 3: Gear (Gear width = 22.00 \u00b10.10).\n    *   Gap G: Distance from the right face of Part 3 to the inner face of the right housing wall.\n    *   Constraint: Part 2 touches the left wall, Part 3 touches Part 2.\n    *   Requirement: WC MIN GAP G \u2265 2.00 mm.\n\n    *   Gap G = Cavity Width - (Spacer Width + Gear Width).\n    *   Wait, let's check the dimensions provided:\n        *   Cavity = 50.00 \u00b10.15\n        *   Gear Width = 22.00 \u00b10.10\n        *   Spacer Width = ? (Looking at the transcript...)\n\n    *   \"CAVITY = 50.00 \u00b10.15\"\n    *   \"GEAR WIDTH = 22.00 \u00b10.10\"\n    *   \"HOUSING OVERALL LENGTH = 70.00 \u00b10.40\" (Irrelevant to Gap G)\n    *   \"PART 2: SPACER\" is mentioned, but its width is *not* provided in the dimensions list.\n\n    *   To calculate Gap G, I need:\n        1.  Cavity Width (Given: 50.00 \u00b10.15)\n        2.  Spacer Width (Missing)\n        3.  Gear Width (Given: 22.00 \u00b10.10)\n    *   Since the Spacer Width is missing, the loop cannot be closed.\n\n    *   `is_valid_drawing`: false\n    *   `defect_reason`: \"Dimension for Part 2 (Spacer) width is missing.\"\n    *   `nominal_gap`: null\n    *   `wc_min_gap`: null\n    *   `wc_max_gap`: null\n    *   `passes_wc`: null\n    *   `contributors`: []\n    *   `notes`: \"The width of the spacer (Part 2) is required to calculate the axial gap G, but it is not provided in the drawing transcript.\"\n\n    *   Did I miss any text?\n        *   \"Part 1 (no label) is a U-shaped housing...\"\n        *   \"Inside the cavity... Part 2 ('PART 2: SPACER') and Part 3 ('PART 3: GEAR').\"\n        *   \"Gap G... is the horizontal distance from the right face of Part 3 to the inner face of the right housing wall.\"\n        *   \"DIMENSIONS: CAVITY = 50.00 \u00b10.15, GEAR WIDTH = 22.00 \u00b10.10.\"\n        *   \"GENERAL NOTES: ... HOUSING OVERALL LENGTH = 70.00 \u00b10.40.\"\n    *   Confirmed: Spacer width is missing.\n```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Dimension for Part 2 (Spacer) width is missing.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"The width of the spacer (Part 2) is a necessary contributor to the axial stack-up for Gap G, but no dimension is provided for this feature in the drawing transcript.\"\n}\n```"
+  }
+}

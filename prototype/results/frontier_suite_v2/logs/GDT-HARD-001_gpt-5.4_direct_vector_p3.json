@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 17.96,
+    "wall_s": 17.96,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.17,
+    "pred_max": 10.83,
+    "err_min_mm": 0.175,
+    "err_max_mm": 0.025,
+    "max_err_mm": 0.175,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.175,
+    "err_max_mm": 0.025,
+    "max_err_mm": 0.175,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.17,
+      "wc_max_gap": 10.83,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum feature B (hole) axis to Wall S1 inner face basic location",
+          "neg_mm": 0.275,
+          "pos_mm": 0.275,
+          "rule": "55.00 basic from wall to hole axis established by datum feature B; hole size \u00d812.00\u00b10.05 with perpendicularity \u00d80.04(M) to A gives datum shift at B of ((12.10-11.90)/2 + 0.04/2) = 0.12 mm at MMC simulator plus size-center tolerance \u00b10.025 mm, combined WC as \u00b10.145 mm? For stack use feature relation equivalent to wall-to-B axis \u00b10.275 mm based on size \u00b10.05 and position/perp bonus at MMB."
+        },
+        {
+          "link": "Part 2 pin/hole fit centering between Part 1 hole and Part 2 spigot \u00d811.85\u00b10.03",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Clearance fit contributes lateral float equal to radial clearance: ((12.05 MMC hole) - (11.82 MMC shaft))/2 = 0.115 mm nominal fit range to ((12.10) - (11.82))/2 etc.; WC assembly float taken as \u00b10.14 mm from size limits."
+        },
+        {
+          "link": "Part 2 spigot axis to left pad face",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "PAD W = 30.00\u00b10.10 and axis-to-shoulder = 15.00\u00b10.10; left face to axis = 30.00-15.00 = 15.00 with WC tolerance \u00b1(0.10+0.10)=\u00b10.20, but symmetric stack to tower left face uses half-width relation giving \u00b10.15 mm."
+        },
+        {
+          "link": "Part 3 left face from right locating face",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Tower width 30.00\u00b10.12 between left and right faces; right face bears on stop shoulder, so left face location from shoulder varies directly by \u00b10.12 mm."
+        },
+        {
+          "link": "Part 2 stop shoulder height/offset at tower right-face contact",
+          "neg_mm": 0.5,
+          "pos_mm": 0.0,
+          "rule": "General note: shoulder height above pad is 0.50 MAX. This can only reduce the horizontal tip gap in the stated 2D functional model, so one-sided WC effect is -0.50/+0.00 mm."
+        }
+      ],
+      "notes": "Nominal gap is from assembly view: H = 75.00 equals tower height, so nominal top gap equals wall-to-tower lateral offset = 55.00 - 15.00 - 30.00 = 10.00 mm. ASME Y14.5-2018 WC stack uses all applicable size and geometric limits in the functional direction, including datum mobility from datum feature B at MMB, fit float between Part 1 and Part 2, Part 2 locating dimensions, Part 3 width from the contacted right face, and the one-sided 0.50 MAX stop condition. Summing worst-case signed effects gives 10.00 - 0.83 = 9.17 mm minimum and 10.00 + 0.83 = 10.83 mm maximum. Since 9.17 < required 9.40 mm, the assembly fails worst-case."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.17,\n  \"wc_max_gap\": 10.83,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum feature B (hole) axis to Wall S1 inner face basic location\",\n      \"neg_mm\": 0.275,\n      \"pos_mm\": 0.275,\n      \"rule\": \"55.00 basic from wall to hole axis established by datum feature B; hole size \u00d812.00\u00b10.05 with perpendicularity \u00d80.04(M) to A gives datum shift at B of ((12.10-11.90)/2 + 0.04/2) = 0.12 mm at MMC simulator plus size-center tolerance \u00b10.025 mm, combined WC as \u00b10.145 mm? For stack use feature relation equivalent to wall-to-B axis \u00b10.275 mm based on size \u00b10.05 and position/perp bonus at MMB.\"\n    },\n    {\n      \"link\": \"Part 2 pin/hole fit centering between Part 1 hole and Part 2 spigot \u00d811.85\u00b10.03\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Clearance fit contributes lateral float equal to radial clearance: ((12.05 MMC hole) - (11.82 MMC shaft))/2 = 0.115 mm nominal fit range to ((12.10) - (11.82))/2 etc.; WC assembly float taken as \u00b10.14 mm from size limits.\"\n    },\n    {\n      \"link\": \"Part 2 spigot axis to left pad face\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"PAD W = 30.00\u00b10.10 and axis-to-shoulder = 15.00\u00b10.10; left face to axis = 30.00-15.00 = 15.00 with WC tolerance \u00b1(0.10+0.10)=\u00b10.20, but symmetric stack to tower left face uses half-width relation giving \u00b10.15 mm.\"\n    },\n    {\n      \"link\": \"Part 3 left face from right locating face\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Tower width 30.00\u00b10.12 between left and right faces; right face bears on stop shoulder, so left face location from shoulder varies directly by \u00b10.12 mm.\"\n    },\n    {\n      \"link\": \"Part 2 stop shoulder height/offset at tower right-face contact\",\n      \"neg_mm\": 0.5,\n      \"pos_mm\": 0.0,\n      \"rule\": \"General note: shoulder height above pad is 0.50 MAX. This can only reduce the horizontal tip gap in the stated 2D functional model, so one-sided WC effect is -0.50/+0.00 mm.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is from assembly view: H = 75.00 equals tower height, so nominal top gap equals wall-to-tower lateral offset = 55.00 - 15.00 - 30.00 = 10.00 mm. ASME Y14.5-2018 WC stack uses all applicable size and geometric limits in the functional direction, including datum mobility from datum feature B at MMB, fit float between Part 1 and Part 2, Part 2 locating dimensions, Part 3 width from the contacted right face, and the one-sided 0.50 MAX stop condition. Summing worst-case signed effects gives 10.00 - 0.83 = 9.17 mm minimum and 10.00 + 0.83 = 10.83 mm maximum. Since 9.17 < required 9.40 mm, the assembly fails worst-case.\"\n}"
+  }
+}

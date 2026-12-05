@@ -1,0 +1,30 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — V-CAT4-01: PIN-LOCATED BRACKET ASSEMBLY
+VIEW: ASSEMBLED SECTION — FIND EDGE CLEARANCE GAP G FROM DATUM B TO PART 2 LEFT EDGE
+
+GEOMETRY AS DRAWN:
+- Part 1 ("PART 1: BASE") is a rectangular base with a vertical through hole (centre line drawn).
+- Part 2 ("PART 2: BRACKET + PIN") is a plate resting on the top of Part 1, with an integral cylindrical pin projecting down into the hole. The left edge of Part 2 is to the right of the left face of Part 1.
+- Gap G (red dimension "GAP G") is the horizontal distance from the left face of Part 1 to the left edge of Part 2.
+
+DIMENSIONS:
+- [BASIC 43.50]: from the left face of Part 1 to the hole centre line.
+- L2 = 26.50 ±0.10: from the left edge of Part 2 to the pin centre line.
+
+DATUM FEATURE SYMBOLS:
+- B: on the left face of Part 1.
+- A: on the bottom face of Part 1.
+
+FEATURE CONTROL FRAMES AND CALLOUTS:
+- Callout "HOLE: Ø15.65 ±0.08 THRU" with [position | Ø0.15 Ⓜ | A | B], leader to the hole.
+- Callout "INTEGRAL PIN: Ø15.12 ±0.05", leader to the pin.
+
+GENERAL NOTES (VERBATIM):
+- 1. INTERPRET PER ASME Y14.5-2018. UNITS: mm.
+- 2. PIN ENGAGES HOLE WITH CLEARANCE FIT.
+- 3. SPEC: WC MIN GAP G ≥ 16.43 mm.
+- 4. NOMINAL GAP: (17.00 REF).
+
+PRINTED BELOW THE VIEW: ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+TITLE BLOCK: DWG NO: V-CAT4-01  |  ASME Y14.5-2018  |  UNITS: mm

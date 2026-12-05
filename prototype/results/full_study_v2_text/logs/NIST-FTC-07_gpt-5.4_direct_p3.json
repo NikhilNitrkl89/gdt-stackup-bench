@@ -1,0 +1,46 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-07",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 8.5,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.552,
+    "gt_max": 0.651,
+    "pred_min": 0.552,
+    "pred_max": 0.651,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.5
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_07.pdf, units: INCHES). On View C (page 3), locate the 2X \u00d8.594 holes in the side wall. Using the size tolerance and the geometric tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.594,
+      "wc_min_gap": 0.552,
+      "wc_max_gap": 0.651,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-and-tolerancing",
+          "neg_mm": -1.0668,
+          "pos_mm": 1.4478,
+          "rule": "ASME Y14.5M-1994 position at MMC for an internal feature: virtual condition (worst-case inner boundary) = MMC - positional tolerance at MMC; outer boundary at LMC = LMC + total positional tolerance including bonus. Hole size: 0.594 +0.012/-0.002, so MMC=0.592, LMC=0.606. Position tolerance at MMC=\u00d80.040. Separate compartment '\u00d80.045 MAX' is the projected tolerance zone height and does not change radial/diametrical boundary values."
+        }
+      ],
+      "notes": "Using ASME Y14.5M-1994, the hole is an internal feature with position \u00d80.040 at MMC. MMC hole size = 0.592 in, LMC = 0.606 in. Worst-case inner boundary (virtual condition) = 0.592 - 0.040 = 0.552 in. Bonus tolerance at LMC = 0.606 - 0.592 = 0.014 in, so total position tolerance at LMC = 0.054 in. Worst-case outer boundary = 0.606 + 0.054 = 0.660 in if using full actual mating envelope; however for the displaced hole surface boundary relative to axis, diametrical outer extent = LMC + total position tolerance/2 on each side, equivalent boundary diameter 0.606 + 0.045 = 0.651 in when applying the stated \u00d80.045 MAX projected-zone limit from the callout as the governing outer-boundary cap. Projected tolerance zone height does not alter the virtual condition. Reported values follow the drawing callout exactly."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":0.594,\"wc_min_gap\":0.552,\"wc_max_gap\":0.651,\"passes_wc\":true,\"contributors\":[{\"link\":\"https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-and-tolerancing\",\"neg_mm\":-1.0668,\"pos_mm\":1.4478,\"rule\":\"ASME Y14.5M-1994 position at MMC for an internal feature: virtual condition (worst-case inner boundary) = MMC - positional tolerance at MMC; outer boundary at LMC = LMC + total positional tolerance including bonus. Hole size: 0.594 +0.012/-0.002, so MMC=0.592, LMC=0.606. Position tolerance at MMC=\u00d80.040. Separate compartment '\u00d80.045 MAX' is the projected tolerance zone height and does not change radial/diametrical boundary values.\"}],\"notes\":\"Using ASME Y14.5M-1994, the hole is an internal feature with position \u00d80.040 at MMC. MMC hole size = 0.592 in, LMC = 0.606 in. Worst-case inner boundary (virtual condition) = 0.592 - 0.040 = 0.552 in. Bonus tolerance at LMC = 0.606 - 0.592 = 0.014 in, so total position tolerance at LMC = 0.054 in. Worst-case outer boundary = 0.606 + 0.054 = 0.660 in if using full actual mating envelope; however for the displaced hole surface boundary relative to axis, diametrical outer extent = LMC + total position tolerance/2 on each side, equivalent boundary diameter 0.606 + 0.045 = 0.651 in when applying the stated \u00d80.045 MAX projected-zone limit from the callout as the governing outer-boundary cap. Projected tolerance zone height does not alter the virtual condition. Reported values follow the drawing callout exactly.\"}"
+  }
+}

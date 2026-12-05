@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 7.04,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.04
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Multiple defects invalidate the drawing: (1) Illegal GD&T callout: [flatness | 0.05 (M)] is applied to a planar surface (Datum A), which is invalid under ASME Y14.5-2018 because material condition modifiers cannot apply to a non-size planar surface. (2) Worst-case interference: the hole MMC is \u00d89.95 mm (10.05 - 0.10) while the pin MMC is \u00d810.15 mm (10.10 + 0.05), causing up to 0.20 mm interference despite the required clearance fit. (3) Ambiguous/missing loop dimension: 'L2 = 25.00 \u00b10.10' has no dimension or extension lines defining which features of Part 2 it spans (e.g., left edge to pin centerline).",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "Per ASME Y14.5-2018, MMC (M) cannot be applied to flatness of a planar surface (Datum A), only to a feature of size (derived median plane/axis). Additionally, the mating hole (\u00d89.95\u201310.15 mm) and pin (\u00d810.05\u201310.15 mm) interfere at worst case, and L2 lacks dimension lines to close the tolerance loop for Gap G."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Multiple defects invalidate the drawing: (1) Illegal GD&T callout: [flatness | 0.05 (M)] is applied to a planar surface (Datum A), which is invalid under ASME Y14.5-2018 because material condition modifiers cannot apply to a non-size planar surface. (2) Worst-case interference: the hole MMC is \u00d89.95 mm (10.05 - 0.10) while the pin MMC is \u00d810.15 mm (10.10 + 0.05), causing up to 0.20 mm interference despite the required clearance fit. (3) Ambiguous/missing loop dimension: 'L2 = 25.00 \u00b10.10' has no dimension or extension lines defining which features of Part 2 it spans (e.g., left edge to pin centerline).\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"Per ASME Y14.5-2018, MMC (M) cannot be applied to flatness of a planar surface (Datum A), only to a feature of size (derived median plane/axis). Additionally, the mating hole (\u00d89.95\u201310.15 mm) and pin (\u00d810.05\u201310.15 mm) interfere at worst case, and L2 lacks dimension lines to close the tolerance loop for Gap G.\"\n}"
+  }
+}

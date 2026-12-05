@@ -1,0 +1,21 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — V-CAT6A-07: 3-PART AXIAL STACK-UP
+VIEW: ASSEMBLED SECTION VIEW — FIND AXIAL CLEARANCE GAP G (mm)
+
+GEOMETRY AS DRAWN:
+- Part 1 (no label) is a U-shaped housing: a floor with a left wall and a right wall, open at the top.
+- Inside the cavity, standing on the floor from left to right: Part 2 ("PART 2: SPACER") and Part 3 ("PART 3: GEAR"). Part 2 touches the inner face of the left wall and Part 3 touches Part 2.
+- Gap G (red dimension "GAP G") is the horizontal distance from the right face of Part 3 to the inner face of the right housing wall.
+
+DIMENSIONS:
+- CAVITY = 69.50 ±0.10: from the inner face of the left wall to the inner face of the right wall.
+- GEAR WIDTH = 19.50 ±0.05: width of Part 3, left face to right face.
+
+GENERAL NOTES (VERBATIM):
+- 1. INTERPRET PER ASME Y14.5-2018. UNITS: mm.
+- 2. SPEC: WC MIN GAP G ≥ 3.50 mm.
+- 3. HOUSING OVERALL LENGTH = 89.50 ±0.40.
+
+PRINTED BELOW THE VIEW: ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+TITLE BLOCK: DWG NO: V-CAT6A-07  |  ASME Y14.5-2018  |  UNITS: mm

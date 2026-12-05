@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-10",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 284.86,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.11,
+    "gt_max": 10.89,
+    "pred_min": 10.11,
+    "pred_max": 10.89,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 284.86
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-10. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 10.11,
+      "wc_max_gap": 10.89,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 step length L1 (34.50 \u00b10.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct linear size tolerance"
+        },
+        {
+          "link": "Part 2 width L2 (24.00 \u00b10.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct feature-of-size tolerance (ASME Y14.5-2018 Rule #1 envelope applies)"
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.04 A under Part 2)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Angular tilt amplification over Part 2 base width: \u00b1t*(H/L2) = \u00b10.04*(72.00/24.00) = \u00b10.12 mm"
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.05 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 containment within L2 limits (23.85 to 24.15 mm) since opposing right face is perfect in orientation to Datum F"
+        },
+        {
+          "link": "Part 2 height H (72.00 \u00b10.20)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Zero first-order sensitivity at nominal tilt (used only as nominal lever arm H = 72.00 mm)"
+        }
+      ],
+      "notes": "Nominal Gap G = L1 - L2 = 34.50 - 24.00 = 10.50 mm. Under ASME Y14.5-2018, the Part 1 pad parallelism zone (0.04 mm relative to Datum A) allows a flat seating surface across Part 2's full base width (L2 = 24.00 mm) to slope by \u00b10.04/24.00 rad, tilting Part 2 and shifting its top edge horizontally by \u00b172.00*(0.04/24.00) = \u00b10.12 mm (with stop height 0.50 max, worst-case pivot occurs at pad level in both directions to first order). Part 2's left-face perpendicularity (0.05 mm to Datum F) is applied to a surface of feature of size L2 without an independency modifier; because the opposing right face has no orientation control and is therefore perfect in form and orientation to Datum F per the drawing's analysis basis, Rule #1 confines the left surface within L2's MMC envelope (24.15 mm) and LMC local size (23.85 mm) at all heights, contributing 0.00 mm to Gap G. Total first-order worst-case variation is \u00b1(0.12 + 0.15 + 0.12) = \u00b10.39 mm, yielding WC min Gap G = 10.11 mm and WC max Gap G = 10.89 mm. Because 10.11 mm < 10.13 mm, the assembly fails the minimum tip gap specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 10.11,\n  \"wc_max_gap\": 10.89,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 step length L1 (34.50 \u00b10.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct linear size tolerance\"\n    },\n    {\n      \"link\": \"Part 2 width L2 (24.00 \u00b10.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct feature-of-size tolerance (ASME Y14.5-2018 Rule #1 envelope applies)\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.04 A under Part 2)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Angular tilt amplification over Part 2 base width: \u00b1t*(H/L2) = \u00b10.04*(72.00/24.00) = \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.05 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 containment within L2 limits (23.85 to 24.15 mm) since opposing right face is perfect in orientation to Datum F\"\n    },\n    {\n      \"link\": \"Part 2 height H (72.00 \u00b10.20)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Zero first-order sensitivity at nominal tilt (used only as nominal lever arm H = 72.00 mm)\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = L1 - L2 = 34.50 - 24.00 = 10.50 mm. Under ASME Y14.5-2018, the Part 1 pad parallelism zone (0.04 mm relative to Datum A) allows a flat seating surface across Part 2's full base width (L2 = 24.00 mm) to slope by \u00b10.04/24.00 rad, tilting Part 2 and shifting its top edge horizontally by \u00b172.00*(0.04/24.00) = \u00b10.12 mm (with stop height 0.50 max, worst-case pivot occurs at pad level in both directions to first order). Part 2's left-face perpendicularity (0.05 mm to Datum F) is applied to a surface of feature of size L2 without an independency modifier; because the opposing right face has no orientation control and is therefore perfect in form and orientation to Datum F per the drawing's analysis basis, Rule #1 confines the left surface within L2's MMC envelope (24.15 mm) and LMC local size (23.85 mm) at all heights, contributing 0.00 mm to Gap G. Total first-order worst-case variation is \u00b1(0.12 + 0.15 + 0.12) = \u00b10.39 mm, yielding WC min Gap G = 10.11 mm and WC max Gap G = 10.89 mm. Because 10.11 mm < 10.13 mm, the assembly fails the minimum tip gap specification.\"\n}"
+  }
+}

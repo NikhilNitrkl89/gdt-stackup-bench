@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 11.06,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.45,
+    "pred_max": 17.55,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.45,
+      "wc_max_gap": 17.55,
+      "passes_wc": false,
+      "notes": "Assumed stack-up: the gap is measured from the Part 1 left wall, which is perfectly perpendicular to A per Note 3. Part 2's right face is assumed to butt the stop located L1 from that wall. Nominal G = L1 - L2 = 55.00 - 38.00 = 17.00. Contributors, each taken at its worst-case extreme: (1) L1 = 55.00 \u00b10.12 gives \u00b10.12. (2) L2 = 38.00 \u00b10.15 gives \u00b10.15. (3) The Part 2 left face is perpendicular within 0.10 to datum F. That zone is a fixed width over the full face, so it gives \u00b10.10 at the tip. (4) The pad is parallel within 0.06 to A over W = 30.00. Part 2 clamps flat on the pad, so the whole block rotates with the pad. This lever arm gives 0.06 x 90/30 = \u00b10.18 at H = 90. Total = \u00b10.55. WC min = 17.00 - 0.55 = 16.45 and WC max = 17.00 + 0.55 = 17.55. Rule #1 controls form within the size limits only, not orientation, so the orientation tilts add on top of the size tolerances. 16.45 < 16.50, so the design fails the worst-case spec."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.45,\n  \"wc_max_gap\": 17.55,\n  \"passes_wc\": false,\n  \"notes\": \"Assumed stack-up: the gap is measured from the Part 1 left wall, which is perfectly perpendicular to A per Note 3. Part 2's right face is assumed to butt the stop located L1 from that wall. Nominal G = L1 - L2 = 55.00 - 38.00 = 17.00. Contributors, each taken at its worst-case extreme: (1) L1 = 55.00 \u00b10.12 gives \u00b10.12. (2) L2 = 38.00 \u00b10.15 gives \u00b10.15. (3) The Part 2 left face is perpendicular within 0.10 to datum F. That zone is a fixed width over the full face, so it gives \u00b10.10 at the tip. (4) The pad is parallel within 0.06 to A over W = 30.00. Part 2 clamps flat on the pad, so the whole block rotates with the pad. This lever arm gives 0.06 x 90/30 = \u00b10.18 at H = 90. Total = \u00b10.55. WC min = 17.00 - 0.55 = 16.45 and WC max = 17.00 + 0.55 = 17.55. Rule #1 controls form within the size limits only, not orientation, so the orientation tilts add on top of the size tolerances. 16.45 < 16.50, so the design fails the worst-case spec.\"\n}\n```"
+  }
+}

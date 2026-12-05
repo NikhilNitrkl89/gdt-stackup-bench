@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-23",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 58.45,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.58,
+    "gt_max": 10.1,
+    "pred_min": 8.58,
+    "pred_max": 10.1,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 58.45
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-23. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.5,
+      "wc_min_gap": 8.58,
+      "wc_max_gap": 10.1,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face: profile of a line 0.40 U 0.36 relative to A, B(M), located at basic 54.50 from datum axis B",
+          "neg_mm": 0.36,
+          "pos_mm": 0.04,
+          "rule": "Unequally disposed profile (Y14.5-2018 11.3.1.2). 0.36 lies toward added material, which moves the wall into the gap; 0.04 lies away from the gap."
+        },
+        {
+          "link": "Datum feature B shift: hole \u00d811.50\u00b10.05 (LMC 11.55) vs MMB = virtual condition 11.45-0.05 = 11.40",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum referenced at MMB, so datum feature shift = (11.55-11.40)/2 per side."
+        },
+        {
+          "link": "Part 2 pin \u00d811.32\u00b10.04 (min 11.28) floating in hole mating envelope (max 11.55)",
+          "neg_mm": 0.135,
+          "pos_mm": 0.135,
+          "rule": "Radial clearance float = (11.55-11.28)/2."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder, 20.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced dimension, full tolerance applied."
+        },
+        {
+          "link": "Part 3 tower width 25.00\u00b10.12 (G face to left face)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Local size applies at every cross-section, including the top. Face G is perfect per Note 6, so the 0.10 perpendicularity to F is only a refinement inside the size limits and adds nothing."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.05 to C over the 25 mm pad, tilting the 75 mm tower (75 x 0.05/25)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Orientation tolerance on the seating surface (datum F rests on the pad) rotates Part 3 rigidly. Amplified to the top of the tower as a first-order effect."
+        }
+      ],
+      "notes": "Loop is measured horizontally from datum axis B (pin/hole). Wall at -54.50 basic; tower right face at -20.00 (bearing on a shoulder no more than 0.50 high); tower left face at -45.00. Nominal G = 54.50 - 20.00 - 25.00 = 9.50, which matches reference (9.50). Worst case: min = 9.50 - (0.36 + 0.075 + 0.135 + 0.08 + 0.12 + 0.15) = 8.58; max = 9.50 + (0.04 + 0.075 + 0.135 + 0.08 + 0.12 + 0.15) = 10.10. Pad W 25.00\u00b10.10, height 75\u00b10.20 (second-order only) and the 0.05 parallelism's vertical effect are not in the horizontal loop. All callouts are legal (U value 0.36 <= 0.40; datum at MMB) and there is no interference. Without the pad-tilt term the minimum would be exactly 8.73. Including the 0.15 tilt amplification gives 8.58 < 8.73, so the design fails the functional requirement."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":9.5,\"wc_min_gap\":8.58,\"wc_max_gap\":10.1,\"passes_wc\":false,\"contributors\":[{\"link\":\"Part 1 wall S1 inner face: profile of a line 0.40 U 0.36 relative to A, B(M), located at basic 54.50 from datum axis B\",\"neg_mm\":0.36,\"pos_mm\":0.04,\"rule\":\"Unequally disposed profile (Y14.5-2018 11.3.1.2). 0.36 lies toward added material, which moves the wall into the gap; 0.04 lies away from the gap.\"},{\"link\":\"Datum feature B shift: hole \u00d811.50\u00b10.05 (LMC 11.55) vs MMB = virtual condition 11.45-0.05 = 11.40\",\"neg_mm\":0.075,\"pos_mm\":0.075,\"rule\":\"Datum referenced at MMB, so datum feature shift = (11.55-11.40)/2 per side.\"},{\"link\":\"Part 2 pin \u00d811.32\u00b10.04 (min 11.28) floating in hole mating envelope (max 11.55)\",\"neg_mm\":0.135,\"pos_mm\":0.135,\"rule\":\"Radial clearance float = (11.55-11.28)/2.\"},{\"link\":\"Part 2 pin axis to stop shoulder, 20.00\u00b10.08\",\"neg_mm\":0.08,\"pos_mm\":0.08,\"rule\":\"Directly toleranced dimension, full tolerance applied.\"},{\"link\":\"Part 3 tower width 25.00\u00b10.12 (G face to left face)\",\"neg_mm\":0.12,\"pos_mm\":0.12,\"rule\":\"Local size applies at every cross-section, including the top. Face G is perfect per Note 6, so the 0.10 perpendicularity to F is only a refinement inside the size limits and adds nothing.\"},{\"link\":\"Part 2 pad parallelism 0.05 to C over the 25 mm pad, tilting the 75 mm tower (75 x 0.05/25)\",\"neg_mm\":0.15,\"pos_mm\":0.15,\"rule\":\"Orientation tolerance on the seating surface (datum F rests on the pad) rotates Part 3 rigidly. Amplified to the top of the tower as a first-order effect.\"}],\"notes\":\"Loop is measured horizontally from datum axis B (pin/hole). Wall at -54.50 basic; tower right face at -20.00 (bearing on a shoulder no more than 0.50 high); tower left face at -45.00. Nominal G = 54.50 - 20.00 - 25.00 = 9.50, which matches reference (9.50). Worst case: min = 9.50 - (0.36 + 0.075 + 0.135 + 0.08 + 0.12 + 0.15) = 8.58; max = 9.50 + (0.04 + 0.075 + 0.135 + 0.08 + 0.12 + 0.15) = 10.10. Pad W 25.00\u00b10.10, height 75\u00b10.20 (second-order only) and the 0.05 parallelism's vertical effect are not in the horizontal loop. All callouts are legal (U value 0.36 <= 0.40; datum at MMB) and there is no interference. Without the pad-tilt term the minimum would be exactly 8.73. Including the 0.15 tilt amplification gives 8.58 < 8.73, so the design fails the functional requirement.\"}"
+  }
+}

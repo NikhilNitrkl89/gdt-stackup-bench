@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.84,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.84
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ctc_02.pdf, units: mm). On View 1 (page 1), locate the 2X \u00d852 internal bores. Using the size tolerance and the geometric tolerance applied to these bores on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the bore (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal bore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Bore Size Tolerance",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Limits of Size (MMC = 51.85 mm, LMC = 52.15 mm)"
+        },
+        {
+          "link": "Position Tolerance at LMC",
+          "neg_mm": -1.0,
+          "pos_mm": 1.0,
+          "rule": "Position at LMC allows 1.0 mm tol at LMC (52.15 mm) and 1.30 mm tol at MMC (51.85 mm)"
+        }
+      ],
+      "notes": "For an internal feature (bore) with position tolerance specified at LMC: The Outer Boundary (Virtual Condition at LMC) = LMC + Geo_Tol_LMC = 52.15 + 1.0 = 53.15 mm. The Inner Boundary (Resultant Condition) = MMC - Geo_Tol_MMC = 51.85 - (1.0 + 0.30) = 50.55 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Bore Size Tolerance\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Limits of Size (MMC = 51.85 mm, LMC = 52.15 mm)\"\n    },\n    {\n      \"link\": \"Position Tolerance at LMC\",\n      \"neg_mm\": -1.0,\n      \"pos_mm\": 1.0,\n      \"rule\": \"Position at LMC allows 1.0 mm tol at LMC (52.15 mm) and 1.30 mm tol at MMC (51.85 mm)\"\n    }\n  ],\n  \"notes\": \"For an internal feature (bore) with position tolerance specified at LMC: The Outer Boundary (Virtual Condition at LMC) = LMC + Geo_Tol_LMC = 52.15 + 1.0 = 53.15 mm. The Inner Boundary (Resultant Condition) = MMC - Geo_Tol_MMC = 51.85 - (1.0 + 0.30) = 50.55 mm.\"\n}"
+  }
+}

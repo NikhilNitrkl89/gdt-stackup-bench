@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 24.43,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.225,
+    "gt_max": 19.775,
+    "pred_min": 19.22475,
+    "pred_max": 19.77556,
+    "max_err_mm": 0.0006,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 24.43
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 19.22475,
+      "wc_max_gap": 19.77556,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Use the minimum stop distance for the minimum gap and the maximum stop distance for the maximum gap."
+        },
+        {
+          "link": "L2: Part 2 width at the top",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtract the local top width. The size limits bound this width; left-face perpendicularity is not a separate additive tip offset."
+        },
+        {
+          "link": "Pad parallelism to datum A",
+          "neg_mm": -0.07525,
+          "pos_mm": 0.07556,
+          "rule": "Full-width seating bounds the pad slope by 0.03 divided by the seated base width. At the 24.10 mm top width, the 0.10 mm perpendicularity zone requires a base width of at least 24.00 mm. At the 23.90 mm top width, a 23.90 mm base width is possible."
+        }
+      ],
+      "notes": "The first-order tilt bounds use H = 60.20 mm. The minimum gap occurs with contact at the foot of the stop; the upper gap bound is approached as the stop height tends to zero because 0.50 mm is a maximum, not a fixed height. The minimum clears the wall but falls below the 19.38 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.50,\n  \"wc_min_gap\": 19.22475,\n  \"wc_max_gap\": 19.77556,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Use the minimum stop distance for the minimum gap and the maximum stop distance for the maximum gap.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the top\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Subtract the local top width. The size limits bound this width; left-face perpendicularity is not a separate additive tip offset.\"\n    },\n    {\n      \"link\": \"Pad parallelism to datum A\",\n      \"neg_mm\": -0.07525,\n      \"pos_mm\": 0.07556,\n      \"rule\": \"Full-width seating bounds the pad slope by 0.03 divided by the seated base width. At the 24.10 mm top width, the 0.10 mm perpendicularity zone requires a base width of at least 24.00 mm. At the 23.90 mm top width, a 23.90 mm base width is possible.\"\n    }\n  ],\n  \"notes\": \"The first-order tilt bounds use H = 60.20 mm. The minimum gap occurs with contact at the foot of the stop; the upper gap bound is approached as the stop height tends to zero because 0.50 mm is a maximum, not a fixed height. The minimum clears the wall but falls below the 19.38 mm requirement.\"\n}"
+  }
+}

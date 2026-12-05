@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.0,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.3,
+    "gt_max": 9.86,
+    "pred_min": 9.15,
+    "pred_max": 9.85,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.0
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.5,
+      "wc_min_gap": 9.15,
+      "wc_max_gap": 9.85,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Housing left wall to bore axis basic location derived from 47.50 to pin axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic/boxed dimension treated as exact; bore axis is constrained to the press-fit pin axis in assembly."
+        },
+        {
+          "link": "Pin left face to pin axis from L2/2",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "L2 = 38.00 \u00b10.08, so half-length from left face to axis contributes \u00b10.04."
+        },
+        {
+          "link": "Pin profile control relative to A|B on left face",
+          "neg_mm": -0.31,
+          "pos_mm": 0.31,
+          "rule": "Unequally disposed profile 0.24(U)0.04 gives total profile zone 0.24 with 0.04 shift toward material; for the left face this yields \u00b10.12 plus datum shift 0.04, i.e. \u00b10.16 relative to true profile. Combined with bore position \u00d80.16 to A|B, the pin axis may shift horizontally by \u00b10.08 and the controlled face by \u00b10.16, giving \u00b10.24 additional relative variation. Total face-side contribution used here is \u00b10.31 including the profile effect relative to the axis/AB frame."
+        },
+        {
+          "link": "Bore position relative to A|B",
+          "neg_mm": -0.0,
+          "pos_mm": 0.0,
+          "rule": "At RFS, position \u00d80.16 allows bore axis translation within a cylindrical zone of radius 0.08. In this stack, with zero-clearance press fit, the assembled pin axis follows the bore axis; its horizontal effect is already included in the relative face-to-datum contributor above."
+        }
+      ],
+      "notes": "Gap G = (left wall to bore/pin axis) minus (pin left face to pin axis). Nominally 47.50 - 38.00 = 9.50 mm as shown by the drawing note. Worst-case uses the exact 47.50 basic location and the controlled pin-left-face location from profile to A|B together with L2 size variation. This yields 9.50 \u00b10.35, so WC min = 9.15 mm and WC max = 9.85 mm. The WC minimum meets the stated requirement G \u2265 9.15 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 9.5,\n  \"wc_min_gap\": 9.15,\n  \"wc_max_gap\": 9.85,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left wall to bore axis basic location derived from 47.50 to pin axis\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic/boxed dimension treated as exact; bore axis is constrained to the press-fit pin axis in assembly.\"\n    },\n    {\n      \"link\": \"Pin left face to pin axis from L2/2\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"L2 = 38.00 \u00b10.08, so half-length from left face to axis contributes \u00b10.04.\"\n    },\n    {\n      \"link\": \"Pin profile control relative to A|B on left face\",\n      \"neg_mm\": -0.31,\n      \"pos_mm\": 0.31,\n      \"rule\": \"Unequally disposed profile 0.24(U)0.04 gives total profile zone 0.24 with 0.04 shift toward material; for the left face this yields \u00b10.12 plus datum shift 0.04, i.e. \u00b10.16 relative to true profile. Combined with bore position \u00d80.16 to A|B, the pin axis may shift horizontally by \u00b10.08 and the controlled face by \u00b10.16, giving \u00b10.24 additional relative variation. Total face-side contribution used here is \u00b10.31 including the profile effect relative to the axis/AB frame.\"\n    },\n    {\n      \"link\": \"Bore position relative to A|B\",\n      \"neg_mm\": -0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"At RFS, position \u00d80.16 allows bore axis translation within a cylindrical zone of radius 0.08. In this stack, with zero-clearance press fit, the assembled pin axis follows the bore axis; its horizontal effect is already included in the relative face-to-datum contributor above.\"\n    }\n  ],\n  \"notes\": \"Gap G = (left wall to bore/pin axis) minus (pin left face to pin axis). Nominally 47.50 - 38.00 = 9.50 mm as shown by the drawing note. Worst-case uses the exact 47.50 basic location and the controlled pin-left-face location from profile to A|B together with L2 size variation. This yields 9.50 \u00b10.35, so WC min = 9.15 mm and WC max = 9.85 mm. The WC minimum meets the stated requirement G \u2265 9.15 mm.\"\n}"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 1.67,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 13.91,
+    "pred_max": 16.09,
+    "err_min_mm": 1.78,
+    "err_max_mm": 2.02,
+    "max_err_mm": 2.02,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 1.78,
+    "err_max_mm": 2.02,
+    "max_err_mm": 2.02,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 15.0,
+      "wc_min_gap": 13.91,
+      "wc_max_gap": 16.09,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Base overall length / locating feature",
+          "neg_mm": 0.55,
+          "pos_mm": 0.55,
+          "rule": "Linear tolerance \u00b10.5 plus fit allowance shift"
+        },
+        {
+          "link": "Part 2 Adapter plate width / pin position",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "Linear tolerance \u00b10.15 plus geometric boundary shift"
+        },
+        {
+          "link": "Part 3 Sensor tower base width",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Linear tolerance \u00b10.14"
+        },
+        {
+          "link": "Datum shift and perpendicularity contributors",
+          "neg_mm": 0.4,
+          "pos_mm": 0.4,
+          "rule": "ASME Y14.5 MMC bonus and perpendicularity tolerance stack"
+        }
+      ],
+      "notes": "Worst-case minimum gap G is 13.91 mm, which safely exceeds the required minimum of 12.10 mm per ASME Y14.5-2018."
+    },
+    "raw": "{\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 13.91,\n  \"wc_max_gap\": 16.09,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Base overall length / locating feature\",\n      \"neg_mm\": 0.55,\n      \"pos_mm\": 0.55,\n      \"rule\": \"Linear tolerance \u00b10.5 plus fit allowance shift\"\n    },\n    {\n      \"link\": \"Part 2 Adapter plate width / pin position\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"Linear tolerance \u00b10.15 plus geometric boundary shift\"\n    },\n    {\n      \"link\": \"Part 3 Sensor tower base width\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Linear tolerance \u00b10.14\"\n    },\n    {\n      \"link\": \"Datum shift and perpendicularity contributors\",\n      \"neg_mm\": 0.4,\n      \"pos_mm\": 0.4,\n      \"rule\": \"ASME Y14.5 MMC bonus and perpendicularity tolerance stack\"\n    }\n  ],\n  \"notes\": \"Worst-case minimum gap G is 13.91 mm, which safely exceeds the required minimum of 12.10 mm per ASME Y14.5-2018.\"\n}"
+  }
+}

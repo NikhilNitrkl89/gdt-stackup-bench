@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 51.5,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 to Datum B axis: basic 48.00 with profile 0.44 unequally disposed (U 0.32 outside material)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Boxed 48.00 is basic, so it carries no tolerance of its own. The profile zone is 0.44 wide, with 0.32 outside the material (toward the gap) and 0.12 inside it. The wall can move 0.32 toward the tower, which reduces the gap, or 0.12 into the material, which increases it."
+        },
+        {
+          "link": "Datum feature B (\u00d810.00 \u00b10.05 hole) shift at MMB",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "The MMB virtual condition is 9.95 \u2212 0.05 = 9.90. At the LMC size of 10.05 the datum shift is 0.15 in diameter, which is \u00b10.075 on the axis, per the \u24c2 modifier on datum B."
+        },
+        {
+          "link": "Pin \u00d89.82 \u00b10.03 floating in hole \u00d810.00 \u00b10.05",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial clearance is (10.05 \u2212 9.79)/2 = 0.13 per side, treated as a bilateral position of the pin axis in the hole."
+        },
+        {
+          "link": "Pin axis to stop shoulder: 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size dimension, taken at its full limits in worst case."
+        },
+        {
+          "link": "Tower width: 19.00 \u00b10.10 (shoulder-flush right face to left face)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The tower is clamped flush to the shoulder, so its left face sits at shoulder \u2212 width. A wider tower reduces the gap. Perpendicularity 0.06 to F is an orientation refinement inside the size limits (Rule #1), so it adds nothing."
+        }
+      ],
+      "notes": "Gap G = 48.00 \u2212 16.00 \u2212 19.00 = 13.00. The (13.00) in the notes is a reference dimension only and was not used as an input. Worst-case stack: negative direction = 0.32 + 0.075 + 0.13 + 0.08 + 0.10 = 0.705, so the minimum gap is 12.295. Positive direction = 0.12 + 0.075 + 0.13 + 0.08 + 0.10 = 0.505, so the maximum gap is 13.505. The requirement is G \u2265 12.20 mm, and the worst-case minimum of 12.295 meets it with 0.095 mm margin. The pad parallelism 0.06 to C, the 14.0 \u00b10.15 thickness, the 24.00 pad width, the 72.00 height and the 110.0 and 22.0 base dimensions do not enter the horizontal loop. The shoulder perpendicularity 0.06 to C is treated as a refinement within the 16.00 \u00b10.08 limits (Rule #1), so it adds nothing."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 to Datum B axis: basic 48.00 with profile 0.44 unequally disposed (U 0.32 outside material)\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Boxed 48.00 is basic, so it carries no tolerance of its own. The profile zone is 0.44 wide, with 0.32 outside the material (toward the gap) and 0.12 inside it. The wall can move 0.32 toward the tower, which reduces the gap, or 0.12 into the material, which increases it.\"},\n    {\"link\": \"Datum feature B (\u00d810.00 \u00b10.05 hole) shift at MMB\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"The MMB virtual condition is 9.95 \u2212 0.05 = 9.90. At the LMC size of 10.05 the datum shift is 0.15 in diameter, which is \u00b10.075 on the axis, per the \u24c2 modifier on datum B.\"},\n    {\"link\": \"Pin \u00d89.82 \u00b10.03 floating in hole \u00d810.00 \u00b10.05\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Worst-case radial clearance is (10.05 \u2212 9.79)/2 = 0.13 per side, treated as a bilateral position of the pin axis in the hole.\"},\n    {\"link\": \"Pin axis to stop shoulder: 16.00 \u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size dimension, taken at its full limits in worst case.\"},\n    {\"link\": \"Tower width: 19.00 \u00b10.10 (shoulder-flush right face to left face)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The tower is clamped flush to the shoulder, so its left face sits at shoulder \u2212 width. A wider tower reduces the gap. Perpendicularity 0.06 to F is an orientation refinement inside the size limits (Rule #1), so it adds nothing.\"}\n  ],\n  \"notes\": \"Gap G = 48.00 \u2212 16.00 \u2212 19.00 = 13.00. The (13.00) in the notes is a reference dimension only and was not used as an input. Worst-case stack: negative direction = 0.32 + 0.075 + 0.13 + 0.08 + 0.10 = 0.705, so the minimum gap is 12.295. Positive direction = 0.12 + 0.075 + 0.13 + 0.08 + 0.10 = 0.505, so the maximum gap is 13.505. The requirement is G \u2265 12.20 mm, and the worst-case minimum of 12.295 meets it with 0.095 mm margin. The pad parallelism 0.06 to C, the 14.0 \u00b10.15 thickness, the 24.00 pad width, the 72.00 height and the 110.0 and 22.0 base dimensions do not enter the horizontal loop. The shoulder perpendicularity 0.06 to C is treated as a refinement within the 16.00 \u00b10.08 limits (Rule #1), so it adds nothing.\"\n}\n```"
+  }
+}

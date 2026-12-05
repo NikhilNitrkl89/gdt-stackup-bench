@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 98.32,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.265,
+    "pred_max": 10.935,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 98.32
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.265,
+      "wc_max_gap": 10.935,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to datum B axis: 55.00 basic with profile 0.40 U0.10 | A | B(M). Zone is 0.10 outside material and 0.30 inside material. Nominal gap = 55 - 15 - 30 = 10.00 (basic, no tolerance).",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Boxed basic dimension plus unequally disposed profile zone. Y14.5-2018 treats the value after U as the outside-material portion. Wall moving into the gap reduces G."
+        },
+        {
+          "link": "Datum B shift: hole at MMB, virtual condition 11.95 - 0.04 = 11.91, versus largest hole 12.05",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum feature of size referenced at MMB. Axis can shift by (12.05 - 11.91)/2 radially."
+        },
+        {
+          "link": "Stem \u00d811.85\u00b10.03 floating in hole \u00d812.00\u00b10.05: (12.05 - 11.82)/2",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case radial clearance at LMC of both parts. Hole min 11.95 > stem max 11.88, so there is no interference."
+        },
+        {
+          "link": "Stem axis to stop shoulder: 15.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus dimension, worst-case arithmetic."
+        },
+        {
+          "link": "Tower width, right face (on shoulder) to left face: 30.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance, worst-case arithmetic."
+        },
+        {
+          "link": "Perpendicularity 0.08 of tower left face to F, evaluated at the top of Part 3",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation zone 0.08 wide. The face can lean up to the full zone width at the tip."
+        },
+        {
+          "link": "Pad parallelism 0.06 to C tilts the tower base F: 0.06 \u00d7 75 / 30 at the tip",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "First-order tilt amplification. The perfect tower base F seats on the pad, and the 0.06 zone over a 30 mm length is projected to the 75 mm height."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance from wall S1 inner face to the tower left face at the top. The loop is wall (55.00 basic from the datum B axis), then hole-to-stem float, then 15.00\u00b10.10 to the shoulder, then the 30.00\u00b10.12 tower width. Nominal G = 55 - 15 - 30 = 10.00. Worst-case arithmetic gives a reduction of 0.735 and an increase of 0.935. So G ranges from 9.265 to 10.935 mm. Worst-case minimum 9.265 is below the required G \u2265 9.40, so the requirement fails. The drawing itself is valid: the loop closes, the GD&T callouts are legal, and the stem (max 11.88) clears the hole (min 11.95) with no interference. Pad width 30.00\u00b10.10, plate thickness and shoulder height do not enter the horizontal loop. Assumptions: the value after U is the outside-material portion, and the tilt is evaluated with nominal H and L."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.265,\n  \"wc_max_gap\": 10.935,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to datum B axis: 55.00 basic with profile 0.40 U0.10 | A | B(M). Zone is 0.10 outside material and 0.30 inside material. Nominal gap = 55 - 15 - 30 = 10.00 (basic, no tolerance).\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Boxed basic dimension plus unequally disposed profile zone. Y14.5-2018 treats the value after U as the outside-material portion. Wall moving into the gap reduces G.\"},\n    {\"link\": \"Datum B shift: hole at MMB, virtual condition 11.95 - 0.04 = 11.91, versus largest hole 12.05\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"Datum feature of size referenced at MMB. Axis can shift by (12.05 - 11.91)/2 radially.\"},\n    {\"link\": \"Stem \u00d811.85\u00b10.03 floating in hole \u00d812.00\u00b10.05: (12.05 - 11.82)/2\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Worst-case radial clearance at LMC of both parts. Hole min 11.95 > stem max 11.88, so there is no interference.\"},\n    {\"link\": \"Stem axis to stop shoulder: 15.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus dimension, worst-case arithmetic.\"},\n    {\"link\": \"Tower width, right face (on shoulder) to left face: 30.00\u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size tolerance, worst-case arithmetic.\"},\n    {\"link\": \"Perpendicularity 0.08 of tower left face to F, evaluated at the top of Part 3\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Orientation zone 0.08 wide. The face can lean up to the full zone width at the tip.\"},\n    {\"link\": \"Pad parallelism 0.06 to C tilts the tower base F: 0.06 \u00d7 75 / 30 at the tip\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"First-order tilt amplification. The perfect tower base F seats on the pad, and the 0.06 zone over a 30 mm length is projected to the 75 mm height.\"}\n  ],\n  \"notes\": \"Gap G is the horizontal distance from wall S1 inner face to the tower left face at the top. The loop is wall (55.00 basic from the datum B axis), then hole-to-stem float, then 15.00\u00b10.10 to the shoulder, then the 30.00\u00b10.12 tower width. Nominal G = 55 - 15 - 30 = 10.00. Worst-case arithmetic gives a reduction of 0.735 and an increase of 0.935. So G ranges from 9.265 to 10.935 mm. Worst-case minimum 9.265 is below the required G \u2265 9.40, so the requirement fails. The drawing itself is valid: the loop closes, the GD&T callouts are legal, and the stem (max 11.88) clears the hole (min 11.95) with no interference. Pad width 30.00\u00b10.10, plate thickness and shoulder height do not enter the horizontal loop. Assumptions: the value after U is the outside-material portion, and the tilt is evaluated with nominal H and L.\"\n}\n```"
+  }
+}

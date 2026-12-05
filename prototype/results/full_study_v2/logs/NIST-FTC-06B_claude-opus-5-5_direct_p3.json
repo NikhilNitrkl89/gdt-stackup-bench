@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 8.52,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.52
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Thru-hole size \u00d8.562 \u00b1.008 (MMC \u00d8.554 / LMC \u00d8.570); values in inches despite the _mm field names",
+          "neg_mm": 0.008,
+          "pos_mm": 0.008,
+          "rule": "Size tolerance per Y14.5M-1994 Rule #1 (envelope)"
+        },
+        {
+          "link": "Position \u00d8.015 |C|A|B| (no material modifier, so RFS); values in inches",
+          "neg_mm": 0.015,
+          "pos_mm": 0.015,
+          "rule": "Y14.5M-1994 Rule #3: RFS applies by default, so the full tolerance subtracts at MMC and adds at LMC"
+        }
+      ],
+      "notes": "Note 3 cites ASME Y14.5M-1994. The 2X \u00d8.562 \u00b1.008 thru-hole position frame |\u00d8.015|C|A|B| has no material modifier, so it is RFS under Rule #3. (The \u00d8.812 counterbore frame does carry an M modifier, but it is excluded here.) The hole's MMC is \u00d8.554 and its LMC is \u00d8.570. Worst-case inner boundary = MMC - position tol = .554 - .015 = \u00d8.539. Worst-case outer boundary = LMC + position tol = .570 + .015 = \u00d8.585. Nominal is \u00d8.562. The datum reference sequence C, A, B is legal. No requirement is stated, so passes_wc is set to true."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Thru-hole size \u00d8.562 \u00b1.008 (MMC \u00d8.554 / LMC \u00d8.570); values in inches despite the _mm field names\", \"neg_mm\": 0.008, \"pos_mm\": 0.008, \"rule\": \"Size tolerance per Y14.5M-1994 Rule #1 (envelope)\"},\n    {\"link\": \"Position \u00d8.015 |C|A|B| (no material modifier, so RFS); values in inches\", \"neg_mm\": 0.015, \"pos_mm\": 0.015, \"rule\": \"Y14.5M-1994 Rule #3: RFS applies by default, so the full tolerance subtracts at MMC and adds at LMC\"}\n  ],\n  \"notes\": \"Note 3 cites ASME Y14.5M-1994. The 2X \u00d8.562 \u00b1.008 thru-hole position frame |\u00d8.015|C|A|B| has no material modifier, so it is RFS under Rule #3. (The \u00d8.812 counterbore frame does carry an M modifier, but it is excluded here.) The hole's MMC is \u00d8.554 and its LMC is \u00d8.570. Worst-case inner boundary = MMC - position tol = .554 - .015 = \u00d8.539. Worst-case outer boundary = LMC + position tol = .570 + .015 = \u00d8.585. Nominal is \u00d8.562. The datum reference sequence C, A, B is legal. No requirement is stated, so passes_wc is set to true.\"\n}\n```"
+  }
+}

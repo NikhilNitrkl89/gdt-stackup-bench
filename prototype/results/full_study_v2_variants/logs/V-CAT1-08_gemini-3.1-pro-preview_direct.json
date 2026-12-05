@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 19.43,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.23,
+    "gt_max": 5.77,
+    "pred_min": 5.23,
+    "pred_max": 5.77,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 19.43
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 5.5,
+      "wc_min_gap": 5.23,
+      "wc_max_gap": 5.77,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A",
+          "neg_mm": 64.4,
+          "pos_mm": 64.6,
+          "rule": "Positive contributor (Housing Cavity)"
+        },
+        {
+          "link": "B",
+          "neg_mm": -18.04,
+          "pos_mm": -17.96,
+          "rule": "Negative contributor (Part 2)"
+        },
+        {
+          "link": "C",
+          "neg_mm": -30.58,
+          "pos_mm": -30.42,
+          "rule": "Negative contributor (Part 3)"
+        },
+        {
+          "link": "D",
+          "neg_mm": -10.55,
+          "pos_mm": -10.45,
+          "rule": "Negative contributor (Part 4)"
+        }
+      ],
+      "notes": "Gap G is calculated as A - (B + C + D). The worst-case minimum gap occurs when the cavity is at its smallest (64.40) and the internal parts are at their largest (18.04 + 30.58 + 10.55 = 59.17), resulting in 5.23 mm. The worst-case maximum gap occurs when the cavity is at its largest (64.60) and the internal parts are at their smallest (17.96 + 30.42 + 10.45 = 58.83), resulting in 5.77 mm. The WC min gap of 5.23 mm satisfies the >= 5.18 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 5.50,\n  \"wc_min_gap\": 5.23,\n  \"wc_max_gap\": 5.77,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"A\",\n      \"neg_mm\": 64.40,\n      \"pos_mm\": 64.60,\n      \"rule\": \"Positive contributor (Housing Cavity)\"\n    },\n    {\n      \"link\": \"B\",\n      \"neg_mm\": -18.04,\n      \"pos_mm\": -17.96,\n      \"rule\": \"Negative contributor (Part 2)\"\n    },\n    {\n      \"link\": \"C\",\n      \"neg_mm\": -30.58,\n      \"pos_mm\": -30.42,\n      \"rule\": \"Negative contributor (Part 3)\"\n    },\n    {\n      \"link\": \"D\",\n      \"neg_mm\": -10.55,\n      \"pos_mm\": -10.45,\n      \"rule\": \"Negative contributor (Part 4)\"\n    }\n  ],\n  \"notes\": \"Gap G is calculated as A - (B + C + D). The worst-case minimum gap occurs when the cavity is at its smallest (64.40) and the internal parts are at their largest (18.04 + 30.58 + 10.55 = 59.17), resulting in 5.23 mm. The worst-case maximum gap occurs when the cavity is at its largest (64.60) and the internal parts are at their smallest (17.96 + 30.42 + 10.45 = 58.83), resulting in 5.77 mm. The WC min gap of 5.23 mm satisfies the >= 5.18 mm requirement.\"\n}"
+  }
+}

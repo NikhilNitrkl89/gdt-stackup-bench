@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 38.89,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.68,
+    "pred_max": 14.52,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.68,
+      "wc_max_gap": 14.52,
+      "passes_wc": false,
+      "notes": "Per ASME Y14.5-2018, nominal Gap G = 40.00 - 26.00 = 14.00 mm. Both the housing wall and bore are referenced to common datum frame A|B. The unequally disposed surface profile 0.40 (U) 0.10 allows +0.10 mm added material into the gap (decreasing G by 0.10 mm) and -0.30 mm removed material (increasing G by 0.30 mm). The bore position of \u00d80.20 at RFS (no bonus tolerance, zero-float press fit) contributes \u00b10.10 mm radially. Part 2 dimension L2 = 26.00 \u00b10.12 contributes \u00b10.12 mm. WC Min Gap G = 14.00 - 0.10 - 0.10 - 0.12 = 13.68 mm, which fails the >= 13.70 mm specification by 0.02 mm. WC Max Gap G = 14.00 + 0.30 + 0.10 + 0.12 = 14.52 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.68,\n  \"wc_max_gap\": 14.52,\n  \"passes_wc\": false,\n  \"notes\": \"Per ASME Y14.5-2018, nominal Gap G = 40.00 - 26.00 = 14.00 mm. Both the housing wall and bore are referenced to common datum frame A|B. The unequally disposed surface profile 0.40 (U) 0.10 allows +0.10 mm added material into the gap (decreasing G by 0.10 mm) and -0.30 mm removed material (increasing G by 0.30 mm). The bore position of \u00d80.20 at RFS (no bonus tolerance, zero-float press fit) contributes \u00b10.10 mm radially. Part 2 dimension L2 = 26.00 \u00b10.12 contributes \u00b10.12 mm. WC Min Gap G = 14.00 - 0.10 - 0.10 - 0.12 = 13.68 mm, which fails the >= 13.70 mm specification by 0.02 mm. WC Max Gap G = 14.00 + 0.30 + 0.10 + 0.12 = 14.52 mm.\"\n}"
+  }
+}

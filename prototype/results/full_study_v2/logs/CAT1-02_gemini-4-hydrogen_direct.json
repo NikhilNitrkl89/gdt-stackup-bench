@@ -1,0 +1,62 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 7.37,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": "",
+    "wall_s": 7.37
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Cavity A (Part 1 Housing Cavity)",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "Linear bilateral tolerance (\u00b10.20 mm); Rule #1 applies to internal feature of size, increasing cavity width increases Gap G."
+        },
+        {
+          "link": "Dimension B (Part 2 Spacer)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear bilateral tolerance (\u00b10.10 mm); Rule #1 applies to external feature of size, increasing part width decreases Gap G."
+        },
+        {
+          "link": "Dimension C (Part 3 Gear)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Linear bilateral tolerance (\u00b10.15 mm); Rule #1 applies to external feature of size, increasing part width decreases Gap G."
+        },
+        {
+          "link": "Dimension D (Part 4)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Linear bilateral tolerance (\u00b10.08 mm); Rule #1 applies to external feature of size, increasing part width decreases Gap G."
+        }
+      ],
+      "notes": "Loop equation: G = A - (B + C + D). Nominal G = 85.00 - (22.50 + 36.00 + 18.50) = 8.00 mm. Total worst-case tolerance = \u00b1(0.20 + 0.10 + 0.15 + 0.08) = \u00b10.53 mm, yielding WC Min G = 7.47 mm and WC Max G = 8.53 mm. Since 7.47 mm >= 7.40 mm, the design meets the worst-case minimum specification. Overall housing length (105.00 \u00b10.50) and housing height (42.0 \u00b10.3 REF) are outside the axial clearance loop."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Cavity A (Part 1 Housing Cavity)\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"Linear bilateral tolerance (\u00b10.20 mm); Rule #1 applies to internal feature of size, increasing cavity width increases Gap G.\"\n    },\n    {\n      \"link\": \"Dimension B (Part 2 Spacer)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Linear bilateral tolerance (\u00b10.10 mm); Rule #1 applies to external feature of size, increasing part width decreases Gap G.\"\n    },\n    {\n      \"link\": \"Dimension C (Part 3 Gear)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Linear bilateral tolerance (\u00b10.15 mm); Rule #1 applies to external feature of size, increasing part width decreases Gap G.\"\n    },\n    {\n      \"link\": \"Dimension D (Part 4)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Linear bilateral tolerance (\u00b10.08 mm); Rule #1 applies to external feature of size, increasing part width decreases Gap G.\"\n    }\n  ],\n  \"notes\": \"Loop equation: G = A - (B + C + D). Nominal G = 85.00 - (22.50 + 36.00 + 18.50) = 8.00 mm. Total worst-case tolerance = \u00b1(0.20 + 0.10 + 0.15 + 0.08) = \u00b10.53 mm, yielding WC Min G = 7.47 mm and WC Max G = 8.53 mm. Since 7.47 mm >= 7.40 mm, the design meets the worst-case minimum specification. Overall housing length (105.00 \u00b10.50) and housing height (42.0 \u00b10.3 REF) are outside the axial clearance loop.\"\n}"
+  }
+}

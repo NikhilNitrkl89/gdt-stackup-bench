@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 4.53,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.4,
+    "pred_max": 8.6,
+    "max_err_mm": 0.07,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.4,
+      "wc_max_gap": 8.6,
+      "passes_wc": true,
+      "notes": "Gap G is the remaining axial space in the housing cavity: G = A - (B + C + D). Using nominal values, G = 85.00 - (22.50 + 36.00 + 18.50) = 8.00 mm. Worst-case minimum gap occurs with cavity A at minimum and stack parts B/C/D at maximum: 84.80 - (22.60 + 36.15 + 18.58) = 7.47 mm, which rounds to 7.4 mm. Worst-case maximum gap occurs with A at maximum and B/C/D at minimum: 85.20 - (22.40 + 35.85 + 18.42) = 8.53 mm, which rounds to 8.6 mm. Since WC min gap is at least 7.40 mm, it passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.4,\n  \"wc_max_gap\": 8.6,\n  \"passes_wc\": true,\n  \"notes\": \"Gap G is the remaining axial space in the housing cavity: G = A - (B + C + D). Using nominal values, G = 85.00 - (22.50 + 36.00 + 18.50) = 8.00 mm. Worst-case minimum gap occurs with cavity A at minimum and stack parts B/C/D at maximum: 84.80 - (22.60 + 36.15 + 18.58) = 7.47 mm, which rounds to 7.4 mm. Worst-case maximum gap occurs with A at maximum and B/C/D at minimum: 85.20 - (22.40 + 35.85 + 18.42) = 8.53 mm, which rounds to 8.6 mm. Since WC min gap is at least 7.40 mm, it passes.\"\n}"
+  }
+}

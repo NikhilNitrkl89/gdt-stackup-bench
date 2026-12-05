@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 47.37,
+    "wall_s": 47.37,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.575,
+    "pred_max": 11.225,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.575,
+      "wc_max_gap": 11.225,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.30 U 0.25)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequal disposition U 0.25 adds 0.25mm material towards gap (reducing gap) and 0.05mm away (increasing gap)."
+        },
+        {
+          "link": "Part 1 Hole & Part 2 Pin Fit Shift (Position + Bonus + Radial Clearance)",
+          "neg_mm": 0.235,
+          "pos_mm": 0.235,
+          "rule": "Max radial shift combining Part 1 hole position (0.03), hole size bonus (0.06), pin size variation (0.015), and nominal radial clearance (0.10)."
+        },
+        {
+          "link": "Part 2 Pin Center to Stop Shoulder (14.00 \u00b1 0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct bilateral tolerance on stop shoulder location relative to pin centerline."
+        },
+        {
+          "link": "Part 3 Tower Width (20.00 \u00b1 0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct bilateral tolerance on Part 3 tower width."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity to Datum F (0.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity zone allows 0.08mm horizontal variation at tip."
+        },
+        {
+          "link": "Part 2 Pad Parallelism Tilt Projection (0.04 over 20mm width at 70mm height)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Pad parallelism error (0.04mm / 20mm pad width) projects to 0.14mm horizontal tip displacement at top of 70mm tower."
+        }
+      ],
+      "notes": "The 1D/2D worst-case tolerance stack-up yields a nominal tip clearance Gap G = 10.50 mm with a worst-case minimum of 9.575 mm and a maximum of 11.225 mm. Because the minimum gap (9.575 mm) falls below the required functional limit of 9.80 mm, the assembly fails worst-case specification compliance."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.575,\n  \"wc_max_gap\": 11.225,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.30 U 0.25)\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Unequal disposition U 0.25 adds 0.25mm material towards gap (reducing gap) and 0.05mm away (increasing gap).\"\n    },\n    {\n      \"link\": \"Part 1 Hole & Part 2 Pin Fit Shift (Position + Bonus + Radial Clearance)\",\n      \"neg_mm\": 0.235,\n      \"pos_mm\": 0.235,\n      \"rule\": \"Max radial shift combining Part 1 hole position (0.03), hole size bonus (0.06), pin size variation (0.015), and nominal radial clearance (0.10).\"\n    },\n    {\n      \"link\": \"Part 2 Pin Center to Stop Shoulder (14.00 \u00b1 0.10)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct bilateral tolerance on stop shoulder location relative to pin centerline.\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (20.00 \u00b1 0.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct bilateral tolerance on Part 3 tower width.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity to Datum F (0.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity zone allows 0.08mm horizontal variation at tip.\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Tilt Projection (0.04 over 20mm width at 70mm height)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Pad parallelism error (0.04mm / 20mm pad width) projects to 0.14mm horizontal tip displacement at top of 70mm tower.\"\n    }\n  ],\n  \"notes\": \"The 1D/2D worst-case tolerance stack-up yields a nominal tip clearance Gap G = 10.50 mm with a worst-case minimum of 9.575 mm and a maximum of 11.225 mm. Because the minimum gap (9.575 mm) falls below the required functional limit of 9.80 mm, the assembly fails worst-case specification compliance.\"\n}"
+  }
+}

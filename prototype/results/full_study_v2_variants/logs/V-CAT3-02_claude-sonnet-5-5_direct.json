@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 26.5,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.105,
+    "gt_max": 8.855,
+    "pred_min": 8.105,
+    "pred_max": 8.855,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 26.5
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.105,
+      "wc_max_gap": 8.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Housing wall face location (profile 0.20 U 0.12 to A|B, wall-to-bore 37.00 treated as basic)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.08,
+          "rule": "Unequally disposed profile: 0.12 of the zone lies outside the material (into the gap) and 0.08 inside the material. The wall can move 0.12 toward the pin (reduces G) or 0.08 away from it (increases G)."
+        },
+        {
+          "link": "Bore axis position (position \u00d80.25 to A|B, 13.00 treated as basic)",
+          "neg_mm": -0.125,
+          "pos_mm": 0.125,
+          "rule": "Position tolerance \u00d80.25 RFS gives \u00b10.125 in the gap direction. The pin is a zero-clearance press fit, so the pin axis coincides with the bore axis."
+        },
+        {
+          "link": "Pin length L2 = 28.50 \u00b10.15 (pin left face to pin/bore axis)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size/location dimension applied directly at worst case."
+        },
+        {
+          "link": "Bore diameter \u00d810.00 \u00b10.05",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "No contribution: zero-clearance press fit (Note 2), so the pin axis equals the bore axis and size variation does not shift the axis."
+        }
+      ],
+      "notes": "Loop: wall face to bore axis (37.00) minus pin left face to axis (28.50 \u00b10.15). Nominal G = 37.00 - 28.50 = 8.50, which matches the REF value. Worst-case minimum G = 8.50 - 0.12 - 0.125 - 0.15 = 8.105 mm. Worst-case maximum G = 8.50 + 0.08 + 0.125 + 0.15 = 8.855 mm. The requirement is G >= 8.12 mm, so the worst-case minimum of 8.105 fails by 0.015 mm. That is a functional failure, not a drawing defect. The 37.00 and 13.00 dimensions are not boxed, but they are used as basic dimensions locating features controlled by profile and position to A|B. The loop closes and no interference occurs. The result depends on reading the value after U as the zone outside the material, which is the gap side; if the 0.12 were taken as the inside-material portion, the minimum would be 8.145 and would pass."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.105,\n  \"wc_max_gap\": 8.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Housing wall face location (profile 0.20 U 0.12 to A|B, wall-to-bore 37.00 treated as basic)\", \"neg_mm\": -0.12, \"pos_mm\": 0.08, \"rule\": \"Unequally disposed profile: 0.12 of the zone lies outside the material (into the gap) and 0.08 inside the material. The wall can move 0.12 toward the pin (reduces G) or 0.08 away from it (increases G).\"},\n    {\"link\": \"Bore axis position (position \u00d80.25 to A|B, 13.00 treated as basic)\", \"neg_mm\": -0.125, \"pos_mm\": 0.125, \"rule\": \"Position tolerance \u00d80.25 RFS gives \u00b10.125 in the gap direction. The pin is a zero-clearance press fit, so the pin axis coincides with the bore axis.\"},\n    {\"link\": \"Pin length L2 = 28.50 \u00b10.15 (pin left face to pin/bore axis)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size/location dimension applied directly at worst case.\"},\n    {\"link\": \"Bore diameter \u00d810.00 \u00b10.05\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"No contribution: zero-clearance press fit (Note 2), so the pin axis equals the bore axis and size variation does not shift the axis.\"}\n  ],\n  \"notes\": \"Loop: wall face to bore axis (37.00) minus pin left face to axis (28.50 \u00b10.15). Nominal G = 37.00 - 28.50 = 8.50, which matches the REF value. Worst-case minimum G = 8.50 - 0.12 - 0.125 - 0.15 = 8.105 mm. Worst-case maximum G = 8.50 + 0.08 + 0.125 + 0.15 = 8.855 mm. The requirement is G >= 8.12 mm, so the worst-case minimum of 8.105 fails by 0.015 mm. That is a functional failure, not a drawing defect. The 37.00 and 13.00 dimensions are not boxed, but they are used as basic dimensions locating features controlled by profile and position to A|B. The loop closes and no interference occurs. The result depends on reading the value after U as the zone outside the material, which is the gap side; if the 0.12 were taken as the inside-material portion, the minimum would be 8.145 and would pass.\"\n}\n```"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 255.39,
+    "wall_s": 255.39,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Unequally Disposed Profile (0.50 (U) 0.15 | A | B(M))",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5-2018 Unequally Disposed Profile (U): 0.15 mm max outside true profile (+material, reduces Gap G) and 0.50 - 0.15 = 0.35 mm max inside true profile (-material, increases Gap G); perpendicularity and flatness of Wall S1 are contained within this zone."
+        },
+        {
+          "link": "Part 1 Datum B (M) Datum Shift (Hole \u00d814.00 \u00b10.06, \u22a5 \u00d80.06 (M) | A)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "ASME Y14.5-2018 MMB / Virtual Condition: Secondary datum B at MMB has boundary VC = MMC - perp = 13.94 - 0.06 = 13.88 mm. At hole LMC (14.06 mm) with zero perp error, radial datum shift = (14.06 - 13.88) / 2 = \u00b10.09 mm."
+        },
+        {
+          "link": "Part 1 Hole B to Part 2 Pin Assembly Clearance (Hole \u00d814.00 \u00b10.06, Pin \u00d813.80 \u00b10.04)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Worst-case radial mating float between Hole LMC (14.06 mm) and Pin LMC (13.76 mm) = (14.06 - 13.76) / 2 = \u00b10.15 mm, achieved simultaneously with max datum shift at Hole = 14.06 mm (AME perpendicular to A)."
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder (18.00 \u00b10.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct linear \u00b10.12 mm tolerance; stop shoulder has no orientation/form control so it is perfect per Note 6."
+        },
+        {
+          "link": "Part 2 Pad Parallelism Tilt Amplification (// 0.05 | C over PAD W = 25.00, H = 80.00)",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "2D first-order angular tilt of Part 3 seated on Part 2 pad: \u00b1(0.05 / 25.00) * 80.00 = \u00b10.16 mm horizontal tip shift at the top of the tower."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width (25.00 \u00b10.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct feature-of-size limits (24.85 mm LMC to 25.15 mm MMC) from Datum G (stop shoulder interface) to left vertical face."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (\u22a5 0.10 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): Width 25.00 \u00b10.15 is a regular feature of size and opposing face Datum G is perfect in form and perpendicularity to Datum F (Note 6), so the entire left face is bounded within [24.85, 25.15] mm from Datum G; \u22a5 0.10 | F only refines orientation within size limits and adds 0 to worst-case extremes."
+        }
+      ],
+      "notes": "Nominal Gap G = 55.00 - 18.00 - 25.00 = 12.00 mm (matching Note 5). Worst-case stack sums 0.82 mm negative and 1.02 mm positive variation, yielding WC min = 11.18 mm and WC max = 13.02 mm. Key ASME Y14.5-2018 provisions: (1) Wall S1 profile 0.50 (U) 0.15 allows only 0.15 mm toward the gap (+material) and 0.35 mm away (-material); (2) Datum B referenced at MMB uses VC = 13.88 mm, producing \u00b10.09 mm datum shift that stacks simultaneously with \u00b10.15 mm pin-hole clearance at hole LMC 14.06 mm and pin LMC 13.76 mm; (3) Part 2 pad parallelism 0.05 over 25.00 amplifies by H/W = 80/25 = 3.2x to \u00b10.16 mm to first order; (4) Part 3 left-face perpendicularity 0.10 to Datum F is contained within the 25.00 \u00b10.15 Rule #1 envelope relative to Datum G (perfect to F per Note 6) and adds 0. Since 11.18 mm >= 11.10 mm, the design passes the worst-case functional requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Unequally Disposed Profile (0.50 (U) 0.15 | A | B(M))\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5-2018 Unequally Disposed Profile (U): 0.15 mm max outside true profile (+material, reduces Gap G) and 0.50 - 0.15 = 0.35 mm max inside true profile (-material, increases Gap G); perpendicularity and flatness of Wall S1 are contained within this zone.\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (M) Datum Shift (Hole \u00d814.00 \u00b10.06, \u22a5 \u00d80.06 (M) | A)\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"ASME Y14.5-2018 MMB / Virtual Condition: Secondary datum B at MMB has boundary VC = MMC - perp = 13.94 - 0.06 = 13.88 mm. At hole LMC (14.06 mm) with zero perp error, radial datum shift = (14.06 - 13.88) / 2 = \u00b10.09 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Hole B to Part 2 Pin Assembly Clearance (Hole \u00d814.00 \u00b10.06, Pin \u00d813.80 \u00b10.04)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Worst-case radial mating float between Hole LMC (14.06 mm) and Pin LMC (13.76 mm) = (14.06 - 13.76) / 2 = \u00b10.15 mm, achieved simultaneously with max datum shift at Hole = 14.06 mm (AME perpendicular to A).\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder (18.00 \u00b10.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct linear \u00b10.12 mm tolerance; stop shoulder has no orientation/form control so it is perfect per Note 6.\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Tilt Amplification (// 0.05 | C over PAD W = 25.00, H = 80.00)\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"2D first-order angular tilt of Part 3 seated on Part 2 pad: \u00b1(0.05 / 25.00) * 80.00 = \u00b10.16 mm horizontal tip shift at the top of the tower.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width (25.00 \u00b10.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct feature-of-size limits (24.85 mm LMC to 25.15 mm MMC) from Datum G (stop shoulder interface) to left vertical face.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (\u22a5 0.10 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): Width 25.00 \u00b10.15 is a regular feature of size and opposing face Datum G is perfect in form and perpendicularity to Datum F (Note 6), so the entire left face is bounded within [24.85, 25.15] mm from Datum G; \u22a5 0.10 | F only refines orientation within size limits and adds 0 to worst-case extremes.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 55.00 - 18.00 - 25.00 = 12.00 mm (matching Note 5). Worst-case stack sums 0.82 mm negative and 1.02 mm positive variation, yielding WC min = 11.18 mm and WC max = 13.02 mm. Key ASME Y14.5-2018 provisions: (1) Wall S1 profile 0.50 (U) 0.15 allows only 0.15 mm toward the gap (+material) and 0.35 mm away (-material); (2) Datum B referenced at MMB uses VC = 13.88 mm, producing \u00b10.09 mm datum shift that stacks simultaneously with \u00b10.15 mm pin-hole clearance at hole LMC 14.06 mm and pin LMC 13.76 mm; (3) Part 2 pad parallelism 0.05 over 25.00 amplifies by H/W = 80/25 = 3.2x to \u00b10.16 mm to first order; (4) Part 3 left-face perpendicularity 0.10 to Datum F is contained within the 25.00 \u00b10.15 Rule #1 envelope relative to Datum G (perfect to F per Note 6) and adds 0. Since 11.18 mm >= 11.10 mm, the design passes the worst-case functional requirement.\"\n}"
+  }
+}

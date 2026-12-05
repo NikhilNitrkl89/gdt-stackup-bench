@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 99.72,
+    "wall_s": 99.72,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.15,
+    "pred_max": 14.05,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.02,
+    "max_err_mm": 0.02,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.15,
+      "wc_max_gap": 14.05,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to datum B axis: 66.00 basic, profile 0.36 U 0.08 to A|B(M). Material is on the left, so 0.08 of the zone lies outside the material (into the gap) and 0.28 inside the material",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile (U). Basic dimension adds no tolerance of its own. Only the 0.08 outside-material portion closes the gap and only the 0.28 inside-material portion opens it."
+        },
+        {
+          "link": "Datum shift of Part 1 hole B at MMB: (16.08 - 15.92)/2",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "B is referenced at MMB, so the hole can float on the MMB datum simulator (15.92) by half the size departure."
+        },
+        {
+          "link": "Part 2 pin \u00d815.80\u00b10.04 floating in Part 1 hole \u00d816.00\u00b10.08: (16.08 - 15.76)/2",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case radial clearance (hole LMC, pin LMC) in the plane of the view. The hole perpendicularity \u00d80.04 M only removes float, so it adds no further term."
+        },
+        {
+          "link": "Pin axis to stop shoulder: 21.00 \u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size dimension, taken at its full limits."
+        },
+        {
+          "link": "Part 3 width, right bearing face to left face: 32.00 \u00b10.14",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Part 3 is located by its right face on the shoulder, so its width counts. The Part 2 pad width 32.00\u00b10.10 is not in the chain. The Part 3 perpendicularity 0.08 to F is absorbed by the Rule #1 size limits, because the right face is perfect."
+        },
+        {
+          "link": "Part 3 tilt from pad parallelism 0.08 to C, amplified over the tower height: (0.08/32) x 96",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "First-order rigid-body rotation. Part 3 seats on the pad, which can tilt 0.08 over about 32 mm (0.0025 rad), and the tip sits about 96 mm above the pad. The shoulder is 0.50 max high and only slightly changes the pivot."
+        }
+      ],
+      "notes": "Loop: G = 66.00 (wall S1 to hole axis B) - 21.00 (pin axis to shoulder) - 32.00 (Part 3 width) = 13.00, which matches the reference dimension (13.00) in note 5. Worst case is the arithmetic sum of all contributors. Minimum: 13.00 - (0.08 + 0.08 + 0.16 + 0.15 + 0.14 + 0.24) = 12.15 mm. Maximum: 13.00 + (0.28 + 0.08 + 0.16 + 0.15 + 0.14 + 0.24) = 14.05 mm. The 12.15 mm minimum meets the G >= 12.10 requirement with 0.05 mm margin, so it passes. The U profile is read as the value after U being the outside-material portion (0.08), leaving 0.28 inside the material. The 96.00 height tolerance only changes the tilt term by about 0.001 mm, which is negligible."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.15,\n  \"wc_max_gap\": 14.05,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to datum B axis: 66.00 basic, profile 0.36 U 0.08 to A|B(M). Material is on the left, so 0.08 of the zone lies outside the material (into the gap) and 0.28 inside the material\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Unequally disposed profile (U). Basic dimension adds no tolerance of its own. Only the 0.08 outside-material portion closes the gap and only the 0.28 inside-material portion opens it.\"},\n    {\"link\": \"Datum shift of Part 1 hole B at MMB: (16.08 - 15.92)/2\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"B is referenced at MMB, so the hole can float on the MMB datum simulator (15.92) by half the size departure.\"},\n    {\"link\": \"Part 2 pin \u00d815.80\u00b10.04 floating in Part 1 hole \u00d816.00\u00b10.08: (16.08 - 15.76)/2\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Worst-case radial clearance (hole LMC, pin LMC) in the plane of the view. The hole perpendicularity \u00d80.04 M only removes float, so it adds no further term.\"},\n    {\"link\": \"Pin axis to stop shoulder: 21.00 \u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size dimension, taken at its full limits.\"},\n    {\"link\": \"Part 3 width, right bearing face to left face: 32.00 \u00b10.14\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Part 3 is located by its right face on the shoulder, so its width counts. The Part 2 pad width 32.00\u00b10.10 is not in the chain. The Part 3 perpendicularity 0.08 to F is absorbed by the Rule #1 size limits, because the right face is perfect.\"},\n    {\"link\": \"Part 3 tilt from pad parallelism 0.08 to C, amplified over the tower height: (0.08/32) x 96\", \"neg_mm\": 0.24, \"pos_mm\": 0.24, \"rule\": \"First-order rigid-body rotation. Part 3 seats on the pad, which can tilt 0.08 over about 32 mm (0.0025 rad), and the tip sits about 96 mm above the pad. The shoulder is 0.50 max high and only slightly changes the pivot.\"}\n  ],\n  \"notes\": \"Loop: G = 66.00 (wall S1 to hole axis B) - 21.00 (pin axis to shoulder) - 32.00 (Part 3 width) = 13.00, which matches the reference dimension (13.00) in note 5. Worst case is the arithmetic sum of all contributors. Minimum: 13.00 - (0.08 + 0.08 + 0.16 + 0.15 + 0.14 + 0.24) = 12.15 mm. Maximum: 13.00 + (0.28 + 0.08 + 0.16 + 0.15 + 0.14 + 0.24) = 14.05 mm. The 12.15 mm minimum meets the G >= 12.10 requirement with 0.05 mm margin, so it passes. The U profile is read as the value after U being the outside-material portion (0.08), leaving 0.28 inside the material. The 96.00 height tolerance only changes the tilt term by about 0.001 mm, which is negligible.\"\n}\n```"
+  }
+}

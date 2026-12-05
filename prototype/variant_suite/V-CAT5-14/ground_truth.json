@@ -1,0 +1,104 @@
+{
+  "problem_id": "V-CAT5-14",
+  "standard": "ASME Y14.5-2018",
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "notes": "Part 3 wall perpendicularity adds 0: Part 3 right face (no orientation control) is perfect per the analysis basis and bears on a stop shoulder at most 0.50 mm high, so the left face at the tip is located by the actual local size of L3 (Rule #1). Pad tilt = pad parallelism / contact span (tower width L3) x tower height. A tilt toward the shoulder moves contact to its top and lowers the maximum gap by at most 0.50 x tilt (<= 0.0013 mm); the key uses the worst case (low-shoulder limit).",
+  "spec": {
+    "problem_id": "V-CAT5-14",
+    "L1_basic": 48.5,
+    "Db_nom": 11.0,
+    "Db_tol": 0.04,
+    "perp_b_mmc": 0.04,
+    "profile_total": 0.4,
+    "profile_outward": 0.28,
+    "Dp_nom": 10.79,
+    "Dp_tol": 0.03,
+    "L2_nom": 13.5,
+    "L2_tol": 0.15,
+    "pad_width": 24.0,
+    "pad_parallelism": 0.08,
+    "tower_height": 84.0,
+    "L3_nom": 24.0,
+    "L3_tol": 0.1,
+    "wall_perp": 0.06,
+    "min_req_gap": 10.14
+  },
+  "gdt_limits": {
+    "Datum_B_MMC": 10.96,
+    "Datum_B_LMC": 11.04,
+    "Datum_B_VC_MMB": 10.92,
+    "Pin_MMC": 10.82,
+    "Pin_LMC": 10.76,
+    "lever_ratio": 3.5
+  },
+  "contributors_wc": [
+    {
+      "link": "Part 1 Wall S1 Profile (0.40 U 0.28)",
+      "neg_mm": -0.28,
+      "pos_mm": 0.12
+    },
+    {
+      "link": "Part 1 Datum B Shift at LMC (VC 10.92)",
+      "neg_mm": -0.06,
+      "pos_mm": 0.06
+    },
+    {
+      "link": "Part 1-2 Pin-in-Hole Radial Float (LMC/LMC)",
+      "neg_mm": -0.14,
+      "pos_mm": 0.14
+    },
+    {
+      "link": "Part 2 Linear L2 (13.50 \u00b10.15)",
+      "neg_mm": -0.15,
+      "pos_mm": 0.15
+    },
+    {
+      "link": "Part 2 Pad Parallelism Lever-Arm (0.08/24.00*84.00)",
+      "neg_mm": -0.28,
+      "pos_mm": 0.28
+    },
+    {
+      "link": "Part 3 Width L3 (24.00 \u00b10.10)",
+      "neg_mm": -0.1,
+      "pos_mm": 0.1
+    },
+    {
+      "link": "Part 3 Wall Perp (0.06 | F) [Rule #1 Absorbed]",
+      "neg_mm": 0.0,
+      "pos_mm": 0.0
+    }
+  ],
+  "worst_case": {
+    "nominal_gap": 11.0,
+    "total_neg_excursion": -1.01,
+    "total_pos_excursion": 0.85,
+    "min_gap": 9.99,
+    "max_gap": 11.85,
+    "min_required_gap": 10.14,
+    "passes_wc": false
+  },
+  "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+  "is_valid_drawing": true,
+  "template": "cat5",
+  "params": {
+    "problem_id": "V-CAT5-14",
+    "L1_basic": 48.5,
+    "Db_nom": 11.0,
+    "Db_tol": 0.04,
+    "perp_b_mmc": 0.04,
+    "profile_total": 0.4,
+    "profile_outward": 0.28,
+    "Dp_nom": 10.79,
+    "Dp_tol": 0.03,
+    "L2_nom": 13.5,
+    "L2_tol": 0.15,
+    "pad_width": 24.0,
+    "pad_parallelism": 0.08,
+    "tower_height": 84.0,
+    "L3_nom": 24.0,
+    "L3_tol": 0.1,
+    "wall_perp": 0.06,
+    "min_req_gap": 10.14
+  },
+  "seed": 20261204
+}

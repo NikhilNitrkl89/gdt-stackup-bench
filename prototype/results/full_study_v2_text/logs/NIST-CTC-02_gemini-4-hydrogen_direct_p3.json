@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 11.71,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 11.71
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ctc_02.pdf, units: mm). On View 1 (page 1), locate the 2X \u00d852 internal bores. Using the size tolerance and the geometric tolerance applied to these bores on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the bore (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal bore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "2X \u00d852 \u00b10.15 bore size",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5M-1994 limits of size (MMC = 51.85 mm, LMC = 52.15 mm)"
+        },
+        {
+          "link": "Position \u00d81 \u24c1",
+          "neg_mm": 1.0,
+          "pos_mm": 1.0,
+          "rule": "ASME Y14.5M-1994 positional tolerance at LMC"
+        },
+        {
+          "link": "LMC bonus tolerance",
+          "neg_mm": 0.3,
+          "pos_mm": 0.0,
+          "rule": "Bonus tolerance = LMC - MMC = 0.30 mm gained at MMC, reducing inner boundary (resultant condition)"
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994, for an internal feature of size (\u00d852 \u00b10.15, MMC = 51.85 mm, LMC = 52.15 mm) with position \u00d81 at LMC (\u24c1), the outer boundary (LMC virtual condition) is LMC + geometric tolerance = 52.15 + 1.00 = 53.15 mm. As the bore departs from LMC toward MMC, it gains up to 0.30 mm of bonus tolerance (total positional tolerance at MMC = 1.30 mm), yielding an inner boundary (resultant condition) of MMC - (1.00 + 0.30) = 51.85 - 1.30 = 50.55 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"2X \u00d852 \u00b10.15 bore size\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5M-1994 limits of size (MMC = 51.85 mm, LMC = 52.15 mm)\"\n    },\n    {\n      \"link\": \"Position \u00d81 \u24c1\",\n      \"neg_mm\": 1.0,\n      \"pos_mm\": 1.0,\n      \"rule\": \"ASME Y14.5M-1994 positional tolerance at LMC\"\n    },\n    {\n      \"link\": \"LMC bonus tolerance\",\n      \"neg_mm\": 0.3,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Bonus tolerance = LMC - MMC = 0.30 mm gained at MMC, reducing inner boundary (resultant condition)\"\n    }\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994, for an internal feature of size (\u00d852 \u00b10.15, MMC = 51.85 mm, LMC = 52.15 mm) with position \u00d81 at LMC (\u24c1), the outer boundary (LMC virtual condition) is LMC + geometric tolerance = 52.15 + 1.00 = 53.15 mm. As the bore departs from LMC toward MMC, it gains up to 0.30 mm of bonus tolerance (total positional tolerance at MMC = 1.30 mm), yielding an inner boundary (resultant condition) of MMC - (1.00 + 0.30) = 51.85 - 1.30 = 50.55 mm.\"\n}"
+  }
+}

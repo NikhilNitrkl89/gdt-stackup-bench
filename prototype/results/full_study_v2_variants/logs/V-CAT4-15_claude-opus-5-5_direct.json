@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 19.04,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 19.04
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Basic 42.00 (datum B to hole true position)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension, so no direct tolerance. Variation is carried by the position tolerance."
+        },
+        {
+          "link": "L2 = 25.00 \u00b10.15 (Part 2 left edge to pin axis)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus directly toleranced link, \u00b10.15."
+        },
+        {
+          "link": "Hole position \u00d80.10 at MMC relative to A|B",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Half the position tolerance at MMC (\u00d811.25) gives \u00b10.05 radial."
+        },
+        {
+          "link": "Hole position bonus (MMC modifier)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "At LMC (\u00d811.35) the bonus is 0.10 dia, adding \u00b10.05 radial. Total position at LMC is \u00d80.20, or \u00b10.10."
+        },
+        {
+          "link": "Pin-in-hole float (clearance fit)",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "(Hole LMC 11.35 - pin LMC 10.95)/2 = \u00b10.20. Equivalent to (hole resultant condition 11.55 - pin LMC 10.95)/2 = 0.30 total, including position."
+        }
+      ],
+      "notes": "Loop: G = 42.00 (basic, B to hole axis) - 25.00 (L2, pin axis to Part 2 left edge) = 17.00 nominal. Worst-case variation = L2 \u00b10.15 + hole position with bonus \u00b10.10 + pin float \u00b10.20 = \u00b10.45. This gives G min 16.55 and G max 17.45. The 0.30 maximum shift of the pin axis is cross-checked against the hole resultant condition (11.35 + 0.20 = 11.55) and pin LMC (10.95): (11.55 - 10.95)/2 = 0.30. Assembly is ensured because the hole virtual condition (11.25 - 0.10 = 11.15) is larger than pin MMC (11.05); the pin has no separate geometric tolerance and is located by L2. The worst-case minimum of 16.55 is at least the required 16.50, so the requirement is met with 0.05 margin."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Basic 42.00 (datum B to hole true position)\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"Basic dimension, so no direct tolerance. Variation is carried by the position tolerance.\"},\n    {\"link\": \"L2 = 25.00 \u00b10.15 (Part 2 left edge to pin axis)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus directly toleranced link, \u00b10.15.\"},\n    {\"link\": \"Hole position \u00d80.10 at MMC relative to A|B\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"Half the position tolerance at MMC (\u00d811.25) gives \u00b10.05 radial.\"},\n    {\"link\": \"Hole position bonus (MMC modifier)\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"At LMC (\u00d811.35) the bonus is 0.10 dia, adding \u00b10.05 radial. Total position at LMC is \u00d80.20, or \u00b10.10.\"},\n    {\"link\": \"Pin-in-hole float (clearance fit)\", \"neg_mm\": 0.20, \"pos_mm\": 0.20, \"rule\": \"(Hole LMC 11.35 - pin LMC 10.95)/2 = \u00b10.20. Equivalent to (hole resultant condition 11.55 - pin LMC 10.95)/2 = 0.30 total, including position.\"}\n  ],\n  \"notes\": \"Loop: G = 42.00 (basic, B to hole axis) - 25.00 (L2, pin axis to Part 2 left edge) = 17.00 nominal. Worst-case variation = L2 \u00b10.15 + hole position with bonus \u00b10.10 + pin float \u00b10.20 = \u00b10.45. This gives G min 16.55 and G max 17.45. The 0.30 maximum shift of the pin axis is cross-checked against the hole resultant condition (11.35 + 0.20 = 11.55) and pin LMC (10.95): (11.55 - 10.95)/2 = 0.30. Assembly is ensured because the hole virtual condition (11.25 - 0.10 = 11.15) is larger than pin MMC (11.05); the pin has no separate geometric tolerance and is located by L2. The worst-case minimum of 16.55 is at least the required 16.50, so the requirement is met with 0.05 margin.\"\n}\n```"
+  }
+}

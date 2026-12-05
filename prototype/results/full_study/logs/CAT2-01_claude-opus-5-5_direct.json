@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 9.11,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.55,
+    "pred_max": 15.45,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.55,
+      "wc_max_gap": 15.45,
+      "passes_wc": false,
+      "notes": "This uses a linear worst-case stack and assumes the block's right face reference stays at the stop. Size stack: G = L1 - L2 = 45.00 - 30.00 = 15.00 nominal, with size tolerance \u00b1(0.10 + 0.12) = \u00b10.22. Pad parallelism of 0.05 to datum A over W = 25.00 tilts Part 2; scaled by the lever arm, the tip shift at H = 75.00 is 0.05 \u00d7 75/25 = \u00b10.15. The left-face perpendicularity zone of 0.08 to datum F spans the full 75.00 face height, so it allows \u00b10.08 at the tip. Note 3 makes the Part 1 wall perfectly perpendicular, so it contributes 0. Total worst-case variation is \u00b1(0.22 + 0.15 + 0.08) = \u00b10.45, giving a gap of 14.55 to 15.45. The minimum of 14.55 is below the 14.65 spec, so the drawing fails worst case."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 14.55,\n  \"wc_max_gap\": 15.45,\n  \"passes_wc\": false,\n  \"notes\": \"This uses a linear worst-case stack and assumes the block's right face reference stays at the stop. Size stack: G = L1 - L2 = 45.00 - 30.00 = 15.00 nominal, with size tolerance \u00b1(0.10 + 0.12) = \u00b10.22. Pad parallelism of 0.05 to datum A over W = 25.00 tilts Part 2; scaled by the lever arm, the tip shift at H = 75.00 is 0.05 \u00d7 75/25 = \u00b10.15. The left-face perpendicularity zone of 0.08 to datum F spans the full 75.00 face height, so it allows \u00b10.08 at the tip. Note 3 makes the Part 1 wall perfectly perpendicular, so it contributes 0. Total worst-case variation is \u00b1(0.22 + 0.15 + 0.08) = \u00b10.45, giving a gap of 14.55 to 15.45. The minimum of 14.55 is below the 14.65 spec, so the drawing fails worst case.\"\n}\n```"
+  }
+}

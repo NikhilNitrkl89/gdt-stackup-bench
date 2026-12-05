@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 59.22,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.455,
+    "gt_max": 14.265,
+    "pred_min": 13.735,
+    "pred_max": 14.545,
+    "max_err_mm": 0.28,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 59.22
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.735,
+      "wc_max_gap": 14.545,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "PART 1 left face profile",
+          "neg_mm": 0.06,
+          "pos_mm": 0.34,
+          "rule": "Profile tolerance 0.40 (U) 0.34 adds 0.34 outward (increases gap) and 0.06 inward (decreases gap)"
+        },
+        {
+          "link": "PART 1 bore position",
+          "neg_mm": 0.125,
+          "pos_mm": 0.125,
+          "rule": "Position tolerance \u00d80.25 at RFS allows \u00b10.125 shift of the bore axis"
+        },
+        {
+          "link": "PART 2 L2 dimension",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Size tolerance \u00b10.08 on L2"
+        }
+      ],
+      "notes": "The nominal gap is 14.00 mm. The worst-case minimum gap is 13.735 mm, which meets the requirement of >= 13.51 mm. The profile tolerance 0.40 (U) 0.34 allows the surface to deviate 0.34 mm outward (increasing the gap) and 0.06 mm inward (decreasing the gap). The position tolerance \u00d80.25 allows the bore axis to shift \u00b10.125 mm. The zero-clearance press fit means the pin axis is coincident with the bore axis."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.735,\n  \"wc_max_gap\": 14.545,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"PART 1 left face profile\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.34,\n      \"rule\": \"Profile tolerance 0.40 (U) 0.34 adds 0.34 outward (increases gap) and 0.06 inward (decreases gap)\"\n    },\n    {\n      \"link\": \"PART 1 bore position\",\n      \"neg_mm\": 0.125,\n      \"pos_mm\": 0.125,\n      \"rule\": \"Position tolerance \u00d80.25 at RFS allows \u00b10.125 shift of the bore axis\"\n    },\n    {\n      \"link\": \"PART 2 L2 dimension\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Size tolerance \u00b10.08 on L2\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 14.00 mm. The worst-case minimum gap is 13.735 mm, which meets the requirement of >= 13.51 mm. The profile tolerance 0.40 (U) 0.34 allows the surface to deviate 0.34 mm outward (increasing the gap) and 0.06 mm inward (decreasing the gap). The position tolerance \u00d80.25 allows the bore axis to shift \u00b10.125 mm. The zero-clearance press fit means the pin axis is coincident with the bore axis.\"\n}"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 98.83,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.27,
+    "pred_max": 13.03,
+    "err_min_mm": 0.09,
+    "err_max_mm": 0.01,
+    "max_err_mm": 0.09,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.09,
+    "err_max_mm": 0.01,
+    "max_err_mm": 0.09,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.27,
+      "wc_max_gap": 13.03,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Unequal Profile (0.50 U 0.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5 profile with 0.15 mm adding material (towards Datum B) and 0.35 mm removing material"
+        },
+        {
+          "link": "Part 1 & Part 2 Pin-in-Hole Clearance Float",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Maximum radial float = (Hole LMC 14.06 - Pin LMC 13.76) / 2 = 0.15 mm"
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder Distance",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct tolerance 18.00 \u00b1 0.12 mm"
+        },
+        {
+          "link": "Part 2 Pad Parallelism Angular Tilt at H=80mm",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Parallelism 0.05 mm over Pad W=25.00 mm projected to height H=80.00 mm: 0.05 * (80/25) = 0.16 mm"
+        },
+        {
+          "link": "Part 3 Sensor Tower Thickness",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct tolerance 22.00 \u00b1 0.15 mm"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity to Datum F",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Perpendicularity tolerance zone of 0.10 mm"
+        }
+      ],
+      "notes": "Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Sum of worst-case negative variations is -0.73 mm (Min Gap = 11.27 mm) and positive variations is +1.03 mm (Max Gap = 13.03 mm). Worst-case min gap 11.27 mm exceeds the minimum requirement of 11.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.27,\n  \"wc_max_gap\": 13.03,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Unequal Profile (0.50 U 0.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5 profile with 0.15 mm adding material (towards Datum B) and 0.35 mm removing material\"\n    },\n    {\n      \"link\": \"Part 1 & Part 2 Pin-in-Hole Clearance Float\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Maximum radial float = (Hole LMC 14.06 - Pin LMC 13.76) / 2 = 0.15 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder Distance\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct tolerance 18.00 \u00b1 0.12 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Angular Tilt at H=80mm\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Parallelism 0.05 mm over Pad W=25.00 mm projected to height H=80.00 mm: 0.05 * (80/25) = 0.16 mm\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Thickness\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct tolerance 22.00 \u00b1 0.15 mm\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity to Datum F\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Perpendicularity tolerance zone of 0.10 mm\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Sum of worst-case negative variations is -0.73 mm (Min Gap = 11.27 mm) and positive variations is +1.03 mm (Max Gap = 13.03 mm). Worst-case min gap 11.27 mm exceeds the minimum requirement of 11.10 mm.\"\n}"
+  }
+}

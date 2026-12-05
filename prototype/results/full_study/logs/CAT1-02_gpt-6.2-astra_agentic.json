@@ -1,0 +1,37 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "agentic",
+    "elapsed_s": 32.68,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "agentic",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "notes": "For the stated flush, one-axis loop, Rule #1 adds no separate form allowance, and no geometric or datum adjustment applies. The reported limits are 8.00 \u00b1 0.53 mm; the minimum clears 7.40 mm by 0.07 mm. No defect is evident in Stage 2, but the drawing dimensions and tolerances were not supplied for independent verification."
+    },
+    "stage1_extraction": "{\n  \"drawing\": \"CAT1-02\",\n  \"standard\": \"ASME Y14.5-2018\",\n  \"units\": \"mm\",\n  \"parts\": [\n    {\n      \"id\": 1,\n      \"name\": \"Housing\",\n      \"features\": [\n        {\"feature\": \"Axial cavity length between inner walls\", \"symbol\": \"A\", \"nominal\": 85.00, \"plus_minus\": 0.20, \"in_gap_loop\": true},\n        {\"feature\": \"Overall external axial length\", \"nominal\": 105.00, \"plus_minus\": 0.50, \"in_gap_loop\": false},\n        {\"feature\": \"Housing height\", \"nominal\": 42.0, \"plus_minus_as_noted\": 0.3, \"reference\": true, \"in_gap_loop\": false}\n      ]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Spacer\",\n      \"features\": [\n        {\"feature\": \"Axial width\", \"symbol\": \"B\", \"nominal\": 22.50, \"plus_minus\": 0.10, \"in_gap_loop\": true}\n      ]\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Gear\",\n      \"features\": [\n        {\"feature\": \"Axial width\", \"symbol\": \"C\", \"nominal\": 36.00, \"plus_minus\": 0.15, \"in_gap_loop\": true}\n      ]\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Part 4 (no further designation)\",\n      \"features\": [\n        {\"feature\": \"Axial width\", \"symbol\": \"D\", \"nominal\": 18.50, \"plus_minus\": 0.08, \"in_gap_loop\": true}\n      ]\n    }\n  ],\n  \"datums\": [],\n  \"basic_dimensions\": [],\n  \"feature_control_frames\": [],\n  \"gdt_modifiers_or_explicit_RFS\": [],\n  \"validity_audit\": {\n    \"missing_loop_closing_dimension\": false,\n    \"loop_basis\": \"Parts 2, 3 and 4 stack flush from the left inner housing wall. The remaining distance to the right inner wall is G, so A = B + C + D + G.\",\n    \"illegal_gdt_modifier\": false,\n    \"pin_MMC_exceeds_hole_virtual_condition\": \"Not applicable: no mating pin or hole is specified.\"\n  },\n  \"axial_clearance_G\": {\n    \"equation\": \"G = A - B - C - D\",\n    \"nominal_reference\": 8.00,\n    \"worst_case_min_calculation\": \"84.80 - 22.60 - 36.15 - 18.58 = 7.47\",\n    \"worst_case_min\": 7.47,\n    \"worst_case_max_calculation\": \"85.20 - 22.40 - 35.85 - 18.42 = 8.53\",\n    \"worst_case_max\": 8.53,\n    \"required_min\": 7.40,\n    \"min_margin\": 0.07,\n    \"result\": \"PASS\"\n  }\n}",
+    "stage2_code": "from decimal import Decimal\nfrom itertools import product\n\n# CAT1-02, mm. Model: parts B, C, D stack flush along A's axis.\n# The external housing length and reference height are not in this loop.\nSIZE = {\n    # symbol: (nominal, bilateral tolerance)\n    \"A\": (\"85.00\", \"0.20\"),  # internal width\n    \"B\": (\"22.50\", \"0.10\"),  # external widths\n    \"C\": (\"36.00\", \"0.15\"),\n    \"D\": (\"18.50\", \"0.08\"),\n}\nLOOP = {\"A\": 1, \"B\": -1, \"C\": -1, \"D\": -1}\nREQUIRED_MIN = Decimal(\"7.40\")\n\n# Stage 1 reports none of these. This solver is specific to the supplied\n# scalar stack; it must not silently ignore additional geometric controls.\nGEOMETRY = {\n    \"datums\": [],\n    \"basic_dimensions\": [],\n    \"feature_control_frames\": [],\n    \"gdt_modifiers_or_explicit_RFS\": [],\n}\n\n\ndef solve():\n    for field, entries in GEOMETRY.items():\n        if entries:\n            raise ValueError(f\"{field} not accounted for in the flush axial model: {entries}\")\n\n    for symbol in LOOP:\n        if symbol not in SIZE:\n            raise ValueError(f\"missing loop-closing size limits for {symbol}\")\n\n    nominal_gap = Decimal(0)\n    limits = []\n    for symbol, sign in LOOP.items():\n        nominal, tol = map(Decimal, SIZE[symbol])\n        if tol < 0:\n            raise ValueError(f\"{symbol}: negative bilateral tolerance {tol} mm\")\n        lo, hi = nominal - tol, nominal + tol\n        if lo <= 0:\n            raise ValueError(f\"{symbol}: nonpositive lower size limit {lo} mm\")\n        nominal_gap += sign * nominal\n        limits.append((lo, hi))\n\n    # A linear loop on independent closed intervals attains its extrema at\n    # vertices. Perfect-form parts at each limiting size satisfy Rule #1.\n    gaps = [\n        sum(sign * size for sign, size in zip(LOOP.values(), corner))\n        for corner in product(*limits)\n    ]\n    low, high = min(gaps), max(gaps)\n    if low < 0:\n        raise ValueError(f\"worst-case axial interference {-low:.2f} mm (G_min={low:.2f} mm)\")\n\n    print(\"Rule #1: MMC envelope applies; no independent form allowance added.\")\n    print(\"Unequal profile direction: N/A (no profile control).\")\n    print(\"RFS/MMC/LMC bonus: N/A (no geometric tolerance).\")\n    print(\"Virtual/resultant condition: N/A (no applicable geometric control).\")\n    print(\"Datum shift: N/A (no datum references).\")\n    print(\"Lever-arm tilt: N/A in the specified flush, one-axis loop.\")\n    print(f\"G_nominal = {nominal_gap:.2f} mm\")\n    print(f\"G_min = {low:.2f} mm\")\n    print(f\"G_max = {high:.2f} mm\")\n    print(f\"Required minimum = {REQUIRED_MIN:.2f} mm\")\n    print(f\"Minimum margin = {low - REQUIRED_MIN:.2f} mm\")\n    print(\"PASS\" if low >= REQUIRED_MIN else \"FAIL: minimum clearance below requirement\")\n\n\nif __name__ == \"__main__\":\n    try:\n        solve()\n    except ValueError as defect:\n        print(f\"INVALID: {defect}\")",
+    "stage2_stdout": "Rule #1: MMC envelope applies; no independent form allowance added.\nUnequal profile direction: N/A (no profile control).\nRFS/MMC/LMC bonus: N/A (no geometric tolerance).\nVirtual/resultant condition: N/A (no applicable geometric control).\nDatum shift: N/A (no datum references).\nLever-arm tilt: N/A in the specified flush, one-axis loop.\nG_nominal = 8.00 mm\nG_min = 7.47 mm\nG_max = 8.53 mm\nRequired minimum = 7.40 mm\nMinimum margin = 0.07 mm\nPASS",
+    "stage2_stderr": "",
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"notes\": \"For the stated flush, one-axis loop, Rule #1 adds no separate form allowance, and no geometric or datum adjustment applies. The reported limits are 8.00 \u00b1 0.53 mm; the minimum clears 7.40 mm by 0.07 mm. No defect is evident in Stage 2, but the drawing dimensions and tolerances were not supplied for independent verification.\"\n}"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 94.15,
+    "wall_s": 94.15,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Profile tolerance 0.44 (U) 0.32 adds 0.32 material (decreases gap) and removes 0.12 material (increases gap)"
+        },
+        {
+          "link": "Part 1 to Part 2 assembly shift",
+          "neg_mm": 0.205,
+          "pos_mm": 0.205,
+          "rule": "Datum shift (Bore LMC 10.05 - Bore MMB 9.90)/2 = 0.075 plus clearance (Bore LMC 10.05 - Pin LMC 9.79)/2 = 0.13 gives total shift 0.205"
+        },
+        {
+          "link": "Part 2 shoulder step face position",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct dimension 16.00 \u00b10.08"
+        },
+        {
+          "link": "Part 3 width",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct dimension 24.00 \u00b10.10 (perpendicularity 0.06 is a refinement of size per Rule #1)"
+        },
+        {
+          "link": "Part 3 tilt due to Part 2 pad parallelism",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Pad parallelism 0.06 over 24.00 width causes Part 3 to tilt by 72.00 * (0.06 / 24.00) = 0.18 at the top"
+        }
+      ],
+      "notes": "The worst-case minimum gap is 12.115 mm, which is less than the required 12.20 mm. The stack includes the unequally disposed profile of Wall S1, the assembly shift (datum shift + pin clearance), the position of the shoulder, the width of Part 3, and the tilt of Part 3 caused by the pad's parallelism."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Profile tolerance 0.44 (U) 0.32 adds 0.32 material (decreases gap) and removes 0.12 material (increases gap)\"\n    },\n    {\n      \"link\": \"Part 1 to Part 2 assembly shift\",\n      \"neg_mm\": 0.205,\n      \"pos_mm\": 0.205,\n      \"rule\": \"Datum shift (Bore LMC 10.05 - Bore MMB 9.90)/2 = 0.075 plus clearance (Bore LMC 10.05 - Pin LMC 9.79)/2 = 0.13 gives total shift 0.205\"\n    },\n    {\n      \"link\": \"Part 2 shoulder step face position\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct dimension 16.00 \u00b10.08\"\n    },\n    {\n      \"link\": \"Part 3 width\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct dimension 24.00 \u00b10.10 (perpendicularity 0.06 is a refinement of size per Rule #1)\"\n    },\n    {\n      \"link\": \"Part 3 tilt due to Part 2 pad parallelism\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Pad parallelism 0.06 over 24.00 width causes Part 3 to tilt by 72.00 * (0.06 / 24.00) = 0.18 at the top\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap is 12.115 mm, which is less than the required 12.20 mm. The stack includes the unequally disposed profile of Wall S1, the assembly shift (datum shift + pin clearance), the position of the shoulder, the width of Part 3, and the tilt of Part 3 caused by the pad's parallelism.\"\n}"
+  }
+}

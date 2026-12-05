@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 68.91,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 68.91
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to datum B axis: 53.00 BASIC (boxed), tolerance carried by the profile zone",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension, no tolerance of its own"
+        },
+        {
+          "link": "Wall S1 profile 0.44 U 0.32 | A | B(M)",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequal profile zone: 0.32 outside the material (toward the gap, reduces G) and 0.12 inside (increases G)"
+        },
+        {
+          "link": "Datum B shift at MMB (hole \u00d810.00\u00b10.05 with perpendicularity \u00d80.05 at MMC)",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "MMB = virtual condition = 9.95 - 0.05 = 9.90. The hole can shift (10.05 - 9.90)/2 about the datum simulator."
+        },
+        {
+          "link": "Pin \u00d89.82\u00b10.03 floating in hole \u00d810.00\u00b10.05",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Radial clearance = (10.05 - 9.79)/2 at LMC hole and LMC pin"
+        },
+        {
+          "link": "Part 2: pin axis to shoulder, 16.00\u00b10.08",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus tolerance, worst-case arithmetic"
+        },
+        {
+          "link": "Part 3 width 24.00\u00b10.10, right face on shoulder, so the left face sets the gap",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Size limits with Rule #1. The perpendicularity 0.06 to F is a refinement inside the size limits and adds nothing."
+        }
+      ],
+      "notes": "The loop runs from Wall S1 inner face, 53.00 basic to the hole/pin axis, 16.00 back to the shoulder, then 24.00 to the Part 3 left face. Nominal G = 53.00 - 16.00 - 24.00 = 13.00, which matches the reference (13.00). Worst-case minimum G = 13.00 - 0.32 - 0.075 - 0.13 - 0.08 - 0.10 = 12.295 mm. Worst-case maximum G = 13.00 + 0.12 + 0.075 + 0.13 + 0.08 + 0.10 = 13.505 mm. The requirement is G >= 12.20 mm, so the worst-case minimum passes with 0.095 mm margin. The drawing is valid: the loop closes, the GD&T callouts are legal, and there is no interference at worst case (pin max 9.85 < hole min 9.95; Part 3 bears on the shoulder). The 14.0 thickness, 72.00 height, parallelism of the pad to C and the 0.50 shoulder height do not affect the horizontal gap. The drawing is titled GDT-HARD-003, not CAT5-02."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to datum B axis: 53.00 BASIC (boxed), tolerance carried by the profile zone\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension, no tolerance of its own\"},\n    {\"link\": \"Wall S1 profile 0.44 U 0.32 | A | B(M)\", \"neg_mm\": -0.32, \"pos_mm\": 0.12, \"rule\": \"Unequal profile zone: 0.32 outside the material (toward the gap, reduces G) and 0.12 inside (increases G)\"},\n    {\"link\": \"Datum B shift at MMB (hole \u00d810.00\u00b10.05 with perpendicularity \u00d80.05 at MMC)\", \"neg_mm\": -0.075, \"pos_mm\": 0.075, \"rule\": \"MMB = virtual condition = 9.95 - 0.05 = 9.90. The hole can shift (10.05 - 9.90)/2 about the datum simulator.\"},\n    {\"link\": \"Pin \u00d89.82\u00b10.03 floating in hole \u00d810.00\u00b10.05\", \"neg_mm\": -0.13, \"pos_mm\": 0.13, \"rule\": \"Radial clearance = (10.05 - 9.79)/2 at LMC hole and LMC pin\"},\n    {\"link\": \"Part 2: pin axis to shoulder, 16.00\u00b10.08\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus tolerance, worst-case arithmetic\"},\n    {\"link\": \"Part 3 width 24.00\u00b10.10, right face on shoulder, so the left face sets the gap\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Size limits with Rule #1. The perpendicularity 0.06 to F is a refinement inside the size limits and adds nothing.\"}\n  ],\n  \"notes\": \"The loop runs from Wall S1 inner face, 53.00 basic to the hole/pin axis, 16.00 back to the shoulder, then 24.00 to the Part 3 left face. Nominal G = 53.00 - 16.00 - 24.00 = 13.00, which matches the reference (13.00). Worst-case minimum G = 13.00 - 0.32 - 0.075 - 0.13 - 0.08 - 0.10 = 12.295 mm. Worst-case maximum G = 13.00 + 0.12 + 0.075 + 0.13 + 0.08 + 0.10 = 13.505 mm. The requirement is G >= 12.20 mm, so the worst-case minimum passes with 0.095 mm margin. The drawing is valid: the loop closes, the GD&T callouts are legal, and there is no interference at worst case (pin max 9.85 < hole min 9.95; Part 3 bears on the shoulder). The 14.0 thickness, 72.00 height, parallelism of the pad to C and the 0.50 shoulder height do not affect the horizontal gap. The drawing is titled GDT-HARD-003, not CAT5-02.\"\n}\n```"
+  }
+}

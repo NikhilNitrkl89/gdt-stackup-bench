@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 50.74,
+    "wall_s": 50.74,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to bore CL, BASIC 55.00",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension carries no tolerance. Its variation is carried by the profile tolerance."
+        },
+        {
+          "link": "Wall S1 profile 0.50 U 0.15 |A|B(M)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Unequally disposed profile: 0.15 lies in the direction that adds material, which moves the face toward Part 3 and reduces G. The other 0.35 moves the face away and increases G."
+        },
+        {
+          "link": "Datum B shift (referenced at MMB)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "MMB of B is its virtual condition: 13.94 - 0.06 = 13.88. At bore LMC 14.06 with perfect orientation, shift = (14.06 - 13.88)/2 = \u00b10.09 radial."
+        },
+        {
+          "link": "Pin \u00d813.80\u00b10.04 float in bore \u00d814.00\u00b10.06",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Maximum radial float = (14.06 - 13.76)/2 = 0.15. The pin has no orientation control, so per Note 6 it is perfect and perpendicular to C. The fit always clears: smallest mating envelope 13.88 > largest pin 13.84."
+        },
+        {
+          "link": "Part 2 shoulder step face to pin CL 18.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Toleranced linear dimension in the chain."
+        },
+        {
+          "link": "Part 3 width 25.00\u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Rule #1 size limits. The right face (G) has no orientation control, so it is perfect. The local size at the tip therefore sets the left-face position."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.10 |F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Orientation refinement lying within the size limits. With the right face perfect, the local size at the top is still 24.85-25.15, so it is not additive."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.05 |C -> tower tilt",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Tilt of 0.05 across the 25 mm seat, projected over H = 80: 0.05 x 80/25 = \u00b10.16 at the tip. Part 1 top and datum C have no form or orientation control, so per Note 6 they are perfect."
+        }
+      ],
+      "notes": "Loop: G = 55.00 (basic) + wall profile + datum B shift + pin/bore float - 18.00 - 25.00 + tip tilt, giving nominal 12.00 (matches ref 12.00). Worst-case min = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 11.18. Worst-case max = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 13.02. Per Y14.5-2018, the U modifier puts 0.15 of the 0.50 profile zone on the material-adding side, toward the gap. B(M) means MMB at virtual condition 13.88, which allows \u00b10.09 datum shift; this is separate from the pin's float inside the bore. The shoulder height (0.50 max) and the 80\u00b10.20 height tolerance have only second-order effects. The 0.10 perpendicularity on the left face is a refinement within the Rule #1 width limits and is not additive. Adding it as \u00b10.10 would wrongly give 11.08. Worst-case min 11.18 \u2265 11.10, so the design PASSES."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to bore CL, BASIC 55.00\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"Basic dimension carries no tolerance. Its variation is carried by the profile tolerance.\"},\n    {\"link\": \"Wall S1 profile 0.50 U 0.15 |A|B(M)\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Unequally disposed profile: 0.15 lies in the direction that adds material, which moves the face toward Part 3 and reduces G. The other 0.35 moves the face away and increases G.\"},\n    {\"link\": \"Datum B shift (referenced at MMB)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"MMB of B is its virtual condition: 13.94 - 0.06 = 13.88. At bore LMC 14.06 with perfect orientation, shift = (14.06 - 13.88)/2 = \u00b10.09 radial.\"},\n    {\"link\": \"Pin \u00d813.80\u00b10.04 float in bore \u00d814.00\u00b10.06\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Maximum radial float = (14.06 - 13.76)/2 = 0.15. The pin has no orientation control, so per Note 6 it is perfect and perpendicular to C. The fit always clears: smallest mating envelope 13.88 > largest pin 13.84.\"},\n    {\"link\": \"Part 2 shoulder step face to pin CL 18.00\u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Toleranced linear dimension in the chain.\"},\n    {\"link\": \"Part 3 width 25.00\u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Rule #1 size limits. The right face (G) has no orientation control, so it is perfect. The local size at the tip therefore sets the left-face position.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.10 |F\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"Orientation refinement lying within the size limits. With the right face perfect, the local size at the top is still 24.85-25.15, so it is not additive.\"},\n    {\"link\": \"Part 2 pad parallelism 0.05 |C -> tower tilt\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Tilt of 0.05 across the 25 mm seat, projected over H = 80: 0.05 x 80/25 = \u00b10.16 at the tip. Part 1 top and datum C have no form or orientation control, so per Note 6 they are perfect.\"}\n  ],\n  \"notes\": \"Loop: G = 55.00 (basic) + wall profile + datum B shift + pin/bore float - 18.00 - 25.00 + tip tilt, giving nominal 12.00 (matches ref 12.00). Worst-case min = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 11.18. Worst-case max = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 13.02. Per Y14.5-2018, the U modifier puts 0.15 of the 0.50 profile zone on the material-adding side, toward the gap. B(M) means MMB at virtual condition 13.88, which allows \u00b10.09 datum shift; this is separate from the pin's float inside the bore. The shoulder height (0.50 max) and the 80\u00b10.20 height tolerance have only second-order effects. The 0.10 perpendicularity on the left face is a refinement within the Rule #1 width limits and is not additive. Adding it as \u00b10.10 would wrongly give 11.08. Worst-case min 11.18 \u2265 11.10, so the design PASSES.\"\n}"
+  }
+}

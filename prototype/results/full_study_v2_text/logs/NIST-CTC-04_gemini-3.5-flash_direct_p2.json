@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-04",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 9.37,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.03,
+    "gt_max": 8.27,
+    "pred_min": 5.03,
+    "pred_max": 8.27,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.37
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_04.pdf, units: mm; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 6X \u00d86.65 holes. Using their size tolerance and the composite positional tolerance applied to them on the drawing, compute the worst-case inner boundary (wc_min_gap) and the worst-case outer boundary (wc_max_gap) of each hole with respect to the datum reference frame D | E | F, in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.65,
+      "wc_min_gap": 5.03,
+      "wc_max_gap": 8.27,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole Size Tolerance",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral size tolerance \u00b10.12 mm"
+        },
+        {
+          "link": "Positional Tolerance (D|E|F)",
+          "neg_mm": 1.5,
+          "pos_mm": 1.5,
+          "rule": "Upper segment composite positional tolerance zone of \u00d81.5 mm (RFS) relative to DRF D|E|F"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, for an internal feature (hole) controlled at RFS: MMC = 6.65 - 0.12 = 6.53 mm, LMC = 6.65 + 0.12 = 6.77 mm. Worst-case Inner Boundary (wc_min_gap) = MMC - Positional Tolerance = 6.53 - 1.50 = 5.03 mm. Worst-case Outer Boundary (wc_max_gap) = LMC + Positional Tolerance = 6.77 + 1.50 = 8.27 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.65,\n  \"wc_min_gap\": 5.03,\n  \"wc_max_gap\": 8.27,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Hole Size Tolerance\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Bilateral size tolerance \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Positional Tolerance (D|E|F)\",\n      \"neg_mm\": 1.5,\n      \"pos_mm\": 1.5,\n      \"rule\": \"Upper segment composite positional tolerance zone of \u00d81.5 mm (RFS) relative to DRF D|E|F\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994, for an internal feature (hole) controlled at RFS: MMC = 6.65 - 0.12 = 6.53 mm, LMC = 6.65 + 0.12 = 6.77 mm. Worst-case Inner Boundary (wc_min_gap) = MMC - Positional Tolerance = 6.53 - 1.50 = 5.03 mm. Worst-case Outer Boundary (wc_max_gap) = LMC + Positional Tolerance = 6.77 + 1.50 = 8.27 mm.\"\n}"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 193.94,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.365,
+    "pred_max": 10.835,
+    "max_err_mm": 0.02,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 193.94
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.365,
+      "wc_max_gap": 10.835,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Profile 0.40 (U) 0.10 adds 0.10 material (moves wall right, decreasing gap) and removes 0.30 material (moves wall left, increasing gap)"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Datum B at MMC allows shift: (Hole LMC 12.05 - Hole MMC 11.95) / 2 = 0.05"
+        },
+        {
+          "link": "Assembly Shift (Pin in Hole)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Clearance between Pin and Hole: (Hole LMC 12.05 - Pin LMC 11.82) / 2 = 0.115"
+        },
+        {
+          "link": "Part 2 Stop Shoulder Position",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Dimension 15.00 \u00b10.10 from pin axis"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Dimension 30.00 \u00b10.12 (perpendicularity 0.08 is a refinement and does not increase worst-case size limits)"
+        },
+        {
+          "link": "Part 2 Pad Tilt",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Pad parallelism 0.06 over 30.00 nominal width causes tilt shift at H=75.00: 75.00 * (0.06 / 30.00) = 0.15"
+        }
+      ],
+      "notes": "The worst-case minimum gap is 9.365 mm, which is less than the required 9.40 mm. The profile tolerance with unequal disposition (U) and the datum shift from B(M) are key contributors, along with the tilt induced by the pad's parallelism tolerance."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.365,\n  \"wc_max_gap\": 10.835,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"Profile 0.40 (U) 0.10 adds 0.10 material (moves wall right, decreasing gap) and removes 0.30 material (moves wall left, increasing gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Datum B at MMC allows shift: (Hole LMC 12.05 - Hole MMC 11.95) / 2 = 0.05\"\n    },\n    {\n      \"link\": \"Assembly Shift (Pin in Hole)\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Clearance between Pin and Hole: (Hole LMC 12.05 - Pin LMC 11.82) / 2 = 0.115\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Position\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Dimension 15.00 \\u00b10.10 from pin axis\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Dimension 30.00 \\u00b10.12 (perpendicularity 0.08 is a refinement and does not increase worst-case size limits)\"\n    },\n    {\n      \"link\": \"Part 2 Pad Tilt\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Pad parallelism 0.06 over 30.00 nominal width causes tilt shift at H=75.00: 75.00 * (0.06 / 30.00) = 0.15\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap is 9.365 mm, which is less than the required 9.40 mm. The profile tolerance with unequal disposition (U) and the datum shift from B(M) are key contributors, along with the tilt induced by the pad's parallelism tolerance.\"\n}"
+  }
+}

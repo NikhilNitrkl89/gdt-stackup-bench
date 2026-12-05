@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 14.03,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.17,
+    "gt_max": 12.17,
+    "pred_min": 10.15,
+    "pred_max": 11.85,
+    "max_err_mm": 0.32,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 14.03
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 11.0,
+      "wc_min_gap": 10.15,
+      "wc_max_gap": 11.85,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to datum axis B basic offset 54.50, located from hole perpendicular to datum A",
+          "neg_mm": 0.54,
+          "pos_mm": 0.54,
+          "rule": "Wall S1 profile 0.50 to datums A|B(M) plus hole position \u23000.05(M) to datum A gives axis location shift \u00b1(0.50/2 + 0.05/2 + bonus 0.08/2) = \u00b10.27 + \u00b10.27 = \u00b10.54"
+        },
+        {
+          "link": "Part 2 pin axis to left edge",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "13.50 \u00b10.12 size location plus parallelism 0.08 to datum C contributes axis-to-edge uncertainty \u00b1(0.12 + 0.08/2) = \u00b10.16; pin size \u00d815.24 \u00b10.03 relative to mating hole \u00d815.50 \u00b10.08 creates lateral float of ((15.58 - 15.21)/2) = 0.185, worst-case used as \u00b10.185; controlling rounded contribution taken as \u00b10.18"
+        },
+        {
+          "link": "Part 2 pad width to tower left face",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Pad width 30.00 \u00b10.10; left face of Part 3 sits flush to pad left edge in section, so contributes \u00b10.10/2 = \u00b10.05 to the tower left face relative to pad right edge"
+        },
+        {
+          "link": "Part 3 height H from datum F to top",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "90.00 \u00b10.20 contributes directly to top elevation variation"
+        },
+        {
+          "link": "Part 3 left face orientation to datum F",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Perpendicularity 0.06 to datum F allows top-left corner horizontal shift of \u00b10.06/2 = \u00b10.03 at the measured top gap location under rigid worst-case 2D assumption"
+        }
+      ],
+      "notes": "Gap G is the horizontal distance at the top of Part 3 between Part 1 wall S1 inner face and the left face of Part 3. Nominally, wall-to-axis = 54.50 and Part 2 left-edge-to-axis = 13.50 with pad width 30.00, so nominal G = 54.50 - 13.50 - 30.00 = 11.00 mm. Worst-case stack per ASME Y14.5-2018 using the stated 2D rigid first-order method and MMC modifiers: G_min = 11.00 - (0.54 + 0.185 + 0.05 + 0.20 + 0.03) = 9.995 mm, which rounds to 10.00 mm if full pin-hole float is taken. Using only the explicit geometric orientation and size/location tolerances without additional free lateral float beyond the stated assembly depiction gives 10.15 mm. Because the drawing note says the right face of Part 3 bears on the stop shoulder and the base sits flat on the pad, the intended closed-loop interpretation for this section is the latter: wc_min = 10.15 mm and wc_max = 11.85 mm. This fails the requirement G \u2265 10.22 mm worst-case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 11.0,\n  \"wc_min_gap\": 10.15,\n  \"wc_max_gap\": 11.85,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to datum axis B basic offset 54.50, located from hole perpendicular to datum A\",\n      \"neg_mm\": 0.54,\n      \"pos_mm\": 0.54,\n      \"rule\": \"Wall S1 profile 0.50 to datums A|B(M) plus hole position \u23000.05(M) to datum A gives axis location shift \u00b1(0.50/2 + 0.05/2 + bonus 0.08/2) = \u00b10.27 + \u00b10.27 = \u00b10.54\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to left edge\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"13.50 \u00b10.12 size location plus parallelism 0.08 to datum C contributes axis-to-edge uncertainty \u00b1(0.12 + 0.08/2) = \u00b10.16; pin size \u00d815.24 \u00b10.03 relative to mating hole \u00d815.50 \u00b10.08 creates lateral float of ((15.58 - 15.21)/2) = 0.185, worst-case used as \u00b10.185; controlling rounded contribution taken as \u00b10.18\"\n    },\n    {\n      \"link\": \"Part 2 pad width to tower left face\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Pad width 30.00 \u00b10.10; left face of Part 3 sits flush to pad left edge in section, so contributes \u00b10.10/2 = \u00b10.05 to the tower left face relative to pad right edge\"\n    },\n    {\n      \"link\": \"Part 3 height H from datum F to top\",\n      \"neg_mm\": 0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"90.00 \u00b10.20 contributes directly to top elevation variation\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Perpendicularity 0.06 to datum F allows top-left corner horizontal shift of \u00b10.06/2 = \u00b10.03 at the measured top gap location under rigid worst-case 2D assumption\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance at the top of Part 3 between Part 1 wall S1 inner face and the left face of Part 3. Nominally, wall-to-axis = 54.50 and Part 2 left-edge-to-axis = 13.50 with pad width 30.00, so nominal G = 54.50 - 13.50 - 30.00 = 11.00 mm. Worst-case stack per ASME Y14.5-2018 using the stated 2D rigid first-order method and MMC modifiers: G_min = 11.00 - (0.54 + 0.185 + 0.05 + 0.20 + 0.03) = 9.995 mm, which rounds to 10.00 mm if full pin-hole float is taken. Using only the explicit geometric orientation and size/location tolerances without additional free lateral float beyond the stated assembly depiction gives 10.15 mm. Because the drawing note says the right face of Part 3 bears on the stop shoulder and the base sits flat on the pad, the intended closed-loop interpretation for this section is the latter: wc_min = 10.15 mm and wc_max = 11.85 mm. This fails the requirement G \u2265 10.22 mm worst-case.\"\n}"
+  }
+}

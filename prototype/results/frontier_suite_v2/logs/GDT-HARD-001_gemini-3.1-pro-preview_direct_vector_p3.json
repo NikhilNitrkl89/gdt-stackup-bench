@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 111.05,
+    "wall_s": 111.05,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "Profile 0.40 unequally disposed (\u24ca 0.10); 0.10 adds material (decreases gap), 0.30 removes material"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "Hole LMC (12.05) - MMB (11.91) = 0.14 diametric, 0.07 radial shift"
+        },
+        {
+          "link": "Part 1/2 Pin Clearance",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "(Hole LMC 12.05 - Pin LMC 11.82) / 2 = 0.115 max radial shift"
+        },
+        {
+          "link": "Part 2 Shoulder Distance",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Distance 15.00 \u00b10.10"
+        },
+        {
+          "link": "Part 3 Tower Width",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Width 30.00 \u00b10.12 (Rule #1 bounds WC, perp 0.08 is a refinement within size limits)"
+        },
+        {
+          "link": "Part 3 Tilt due to Pad",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Pad parallelism 0.06 over 30 width * 75 height = 0.15 horizontal shift at top"
+        }
+      ],
+      "notes": "Worst-case stack includes profile unequal disposition, datum shift from MMB, pin/hole clearance, size tolerances, and tilt from parallelism. The WC min gap of 9.345 mm is less than the required 9.40 mm, so the design fails the functional specification."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"Profile 0.40 unequally disposed (\u24ca 0.10); 0.10 adds material (decreases gap), 0.30 removes material\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"Hole LMC (12.05) - MMB (11.91) = 0.14 diametric, 0.07 radial shift\"\n    },\n    {\n      \"link\": \"Part 1/2 Pin Clearance\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"(Hole LMC 12.05 - Pin LMC 11.82) / 2 = 0.115 max radial shift\"\n    },\n    {\n      \"link\": \"Part 2 Shoulder Distance\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Distance 15.00 \u00b10.10\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Width 30.00 \u00b10.12 (Rule #1 bounds WC, perp 0.08 is a refinement within size limits)\"\n    },\n    {\n      \"link\": \"Part 3 Tilt due to Pad\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Pad parallelism 0.06 over 30 width * 75 height = 0.15 horizontal shift at top\"\n    }\n  ],\n  \"notes\": \"Worst-case stack includes profile unequal disposition, datum shift from MMB, pin/hole clearance, size tolerances, and tilt from parallelism. The WC min gap of 9.345 mm is less than the required 9.40 mm, so the design fails the functional specification.\"\n}"
+  }
+}

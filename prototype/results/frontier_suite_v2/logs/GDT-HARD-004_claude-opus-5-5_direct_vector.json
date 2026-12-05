@@ -1,0 +1,89 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 50.4,
+    "wall_s": 50.4,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face profile 0.36 U 0.08 |A|B(M)| (basic 66.00 from datum B)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequal profile: 0.08 toward added material, which moves the wall into the gap; 0.28 away from it"
+        },
+        {
+          "link": "Part 1 datum B shift (hole \u00d816.00\u00b10.08, \u22a5 \u00d80.04(M) to A; MMB = VC 15.88)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Datum feature shift at MMB = (LMC 16.08 - MMB 15.88)/2"
+        },
+        {
+          "link": "Part 2 pin \u00d815.80\u00b10.04 float in Part 1 hole",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Radial clearance = (hole LMC 16.08 - pin LMC 15.76)/2"
+        },
+        {
+          "link": "Part 2 pin centerline to stop shoulder 21.00\u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Directly toleranced linear dimension"
+        },
+        {
+          "link": "Part 3 width 32.00\u00b10.14 (right face bears on shoulder)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Local size limits apply at every cross-section, including the tip"
+        },
+        {
+          "link": "Part 2 pad parallelism 0.08 to C, causing Part 3 tilt magnified to the tip",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "0.08 x 96/32 = 0.24 at the tip (first-order lever)"
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.08 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refinement within the 32\u00b10.14 local size; the right face is perfect per Note 6, so it adds nothing at the tip"
+        }
+      ],
+      "notes": "Nominal G = 66.00 (basic, wall to datum B) - 21.00 (pin to shoulder) - 32.00 (tower width) = 13.00, matching the reference (13.00). Worst case: G min = 13.00 - 0.87 = 12.13; G max = 13.00 + 1.07 = 14.07. The worst-case minimum meets the Note 4 spec G >= 12.10 with 0.03 mm margin. Wall S1 is located by profile from basic 66.00 with unequal disposition U 0.08 (Y14.5-2018 para 11.3.1.2). Datum B is referenced at MMB, which equals the hole virtual condition 15.88 because of the perpendicularity \u00d80.04(M) to A. This permits a 0.10 datum shift, and the pin-to-hole float adds 0.16 radially; both are worst case only when the hole is at LMC 16.08. The pad parallelism 0.08 over the 32 mm pad tilts the tower and is magnified 3x at the 96 mm tip. Shoulder contact is at most 0.50 above the pad, so the pivot effect is second-order and is neglected. The tower-face perpendicularity is treated as a refinement contained within the local size tolerance, so it is not added. If it were added as \u00b10.04 or 0.08, G min would fall to 12.09 or 12.05 and the design would fail."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face profile 0.36 U 0.08 |A|B(M)| (basic 66.00 from datum B)\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Unequal profile: 0.08 toward added material, which moves the wall into the gap; 0.28 away from it\"},\n    {\"link\": \"Part 1 datum B shift (hole \u00d816.00\u00b10.08, \u22a5 \u00d80.04(M) to A; MMB = VC 15.88)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Datum feature shift at MMB = (LMC 16.08 - MMB 15.88)/2\"},\n    {\"link\": \"Part 2 pin \u00d815.80\u00b10.04 float in Part 1 hole\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Radial clearance = (hole LMC 16.08 - pin LMC 15.76)/2\"},\n    {\"link\": \"Part 2 pin centerline to stop shoulder 21.00\u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Directly toleranced linear dimension\"},\n    {\"link\": \"Part 3 width 32.00\u00b10.14 (right face bears on shoulder)\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Local size limits apply at every cross-section, including the tip\"},\n    {\"link\": \"Part 2 pad parallelism 0.08 to C, causing Part 3 tilt magnified to the tip\", \"neg_mm\": 0.24, \"pos_mm\": 0.24, \"rule\": \"0.08 x 96/32 = 0.24 at the tip (first-order lever)\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.08 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refinement within the 32\u00b10.14 local size; the right face is perfect per Note 6, so it adds nothing at the tip\"}\n  ],\n  \"notes\": \"Nominal G = 66.00 (basic, wall to datum B) - 21.00 (pin to shoulder) - 32.00 (tower width) = 13.00, matching the reference (13.00). Worst case: G min = 13.00 - 0.87 = 12.13; G max = 13.00 + 1.07 = 14.07. The worst-case minimum meets the Note 4 spec G >= 12.10 with 0.03 mm margin. Wall S1 is located by profile from basic 66.00 with unequal disposition U 0.08 (Y14.5-2018 para 11.3.1.2). Datum B is referenced at MMB, which equals the hole virtual condition 15.88 because of the perpendicularity \u00d80.04(M) to A. This permits a 0.10 datum shift, and the pin-to-hole float adds 0.16 radially; both are worst case only when the hole is at LMC 16.08. The pad parallelism 0.08 over the 32 mm pad tilts the tower and is magnified 3x at the 96 mm tip. Shoulder contact is at most 0.50 above the pad, so the pivot effect is second-order and is neglected. The tower-face perpendicularity is treated as a refinement contained within the local size tolerance, so it is not added. If it were added as \u00b10.04 or 0.08, G min would fall to 12.09 or 12.05 and the design would fail.\"\n}\n```"
+  }
+}

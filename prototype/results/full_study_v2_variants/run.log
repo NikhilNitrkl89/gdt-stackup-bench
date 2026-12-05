@@ -1,0 +1,1361 @@
+Running 2600 evaluations (130 problems x 10 models x 2 modes x 1 passes)...
+[OK]    V-CAT1-01   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.63s)
+[OK]    V-CAT1-01   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.53s)
+[OK]    V-CAT1-01   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.18s)
+[OK]    V-CAT1-01   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.19s)
+[OK]    V-CAT1-01   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.5s)
+[OK]    V-CAT1-01   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.28s)
+[OK]    V-CAT1-01   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (31.76s)
+[OK]    V-CAT1-01   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.44s)
+[OK]    V-CAT1-01   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.89s)
+[OK]    V-CAT1-01   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.1s)
+[OK]    V-CAT1-01   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.7s)
+[OK]    V-CAT1-01   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.9s)
+[OK]    V-CAT1-01   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (47.77s)
+[OK]    V-CAT1-01   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.65s)
+[OK]    V-CAT1-01   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (21.32s)
+[OK]    V-CAT1-01   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (80.41s)
+[OK]    V-CAT1-02   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.69s)
+[OK]    V-CAT1-01   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.63s)
+[OK]    V-CAT1-01   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (48.2s)
+[OK]    V-CAT1-02   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.25s)
+[OK]    V-CAT1-02   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.66s)
+[OK]    V-CAT1-02   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.6s)
+[OK]    V-CAT1-02   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.64s)
+[OK]    V-CAT1-02   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.13s)
+[OK]    V-CAT1-01   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (64.62s)
+[OK]    V-CAT1-02   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (4.98s)
+[OK]    V-CAT1-02   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.52s)
+[OK]    V-CAT1-02   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (54.55s)
+[OK]    V-CAT1-02   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (5.53s)
+[OK]    V-CAT1-02   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.55s)
+[OK]    V-CAT1-02   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.3s)
+[OK]    V-CAT1-02   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.17s)
+[OK]    V-CAT1-02   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (46.84s)
+[OK]    V-CAT1-02   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.75s)
+[OK]    V-CAT1-02   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.47s)
+[OK]    V-CAT1-03   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.77s)
+[OK]    V-CAT1-02   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.22s)
+[OK]    V-CAT1-03   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.72s)
+[OK]    V-CAT1-03   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.62s)
+[OK]    V-CAT1-02   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (60.21s)
+[OK]    V-CAT1-03   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.56s)
+[OK]    V-CAT1-03   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.44s)
+[OK]    V-CAT1-02   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (65.41s)
+[OK]    V-CAT1-03   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.85s)
+[OK]    V-CAT1-03   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.22s)
+[OK]    V-CAT1-01   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (181.06s)
+[OK]    V-CAT1-03   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (4.88s)
+[OK]    V-CAT1-03   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.18s)
+[OK]    V-CAT1-03   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.1s)
+[OK]    V-CAT1-03   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (69.27s)
+[OK]    V-CAT1-03   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (45.83s)
+[OK]    V-CAT1-03   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.32s)
+[OK]    V-CAT1-03   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.42s)
+[OK]    V-CAT1-03   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.93s)
+[OK]    V-CAT1-03   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.53s)
+[OK]    V-CAT1-03   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (24.11s)
+[OK]    V-CAT1-04   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.03s)
+[OK]    V-CAT1-04   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.75s)
+[OK]    V-CAT1-03   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (49.63s)
+[OK]    V-CAT1-02   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (152.74s)
+[OK]    V-CAT1-03   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (54.23s)
+[OK]    V-CAT1-04   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (36.6s)
+[OK]    V-CAT1-04   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.61s)
+[OK]    V-CAT1-04   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.2s)
+[OK]    V-CAT1-04   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.19s)
+[OK]    V-CAT1-04   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (4.65s)
+[OK]    V-CAT1-04   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.29s)
+[OK]    V-CAT1-04   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.34s)
+[OK]    V-CAT1-04   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.29s)
+[OK]    V-CAT1-04   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.23s)
+[OK]    V-CAT1-04   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (43.66s)
+[OK]    V-CAT1-04   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.55s)
+[OK]    V-CAT1-04   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (59.0s)
+[OK]    V-CAT1-04   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.94s)
+[OK]    V-CAT1-04   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.51s)
+[OK]    V-CAT1-04   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.25s)
+[OK]    V-CAT1-05   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.2s)
+[OK]    V-CAT1-04   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (49.97s)
+[OK]    V-CAT1-05   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.53s)
+[OK]    V-CAT1-05   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.59s)
+[OK]    V-CAT1-05   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.7s)
+[OK]    V-CAT1-03   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (155.73s)
+[OK]    V-CAT1-04   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (63.01s)
+[OK]    V-CAT1-05   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.91s)
+[OK]    V-CAT1-05   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.64s)
+[OK]    V-CAT1-05   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.12s)
+[OK]    V-CAT1-05   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.19s)
+[OK]    V-CAT1-05   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.51s)
+[OK]    V-CAT1-05   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.01s)
+[OK]    V-CAT1-05   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (24.6s)
+[OK]    V-CAT1-05   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.06s)
+[OK]    V-CAT1-05   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (47.64s)
+[OK]    V-CAT1-05   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.59s)
+[OK]    V-CAT1-05   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (69.5s)
+[OK]    V-CAT1-05   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.34s)
+[OK]    V-CAT1-05   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.18s)
+[OK]    V-CAT1-06   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.17s)
+[OK]    V-CAT1-06   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.86s)
+[OK]    V-CAT1-06   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.08s)
+[OK]    V-CAT1-05   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.59s)
+[OK]    V-CAT1-05   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (48.91s)
+[OK]    V-CAT1-06   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.18s)
+[OK]    V-CAT1-04   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (154.27s)
+[OK]    V-CAT1-06   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.15s)
+[OK]    V-CAT1-06   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.53s)
+[OK]    V-CAT1-06   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.29s)
+[OK]    V-CAT1-06   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.68s)
+[OK]    V-CAT1-06   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.74s)
+[OK]    V-CAT1-06   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.47s)
+[OK]    V-CAT1-06   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.13s)
+[OK]    V-CAT1-06   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (46.27s)
+[OK]    V-CAT1-06   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.15s)
+[OK]    V-CAT1-06   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.2s)
+[OK]    V-CAT1-06   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (76.25s)
+[OK]    V-CAT1-06   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (21.95s)
+[OK]    V-CAT1-06   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.25s)
+[OK]    V-CAT1-07   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.93s)
+[OK]    V-CAT1-07   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (23.81s)
+[OK]    V-CAT1-07   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (28.85s)
+[OK]    V-CAT1-06   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (56.92s)
+[OK]    V-CAT1-07   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.24s)
+[OK]    V-CAT1-06   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (60.39s)
+[OK]    V-CAT1-07   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.01s)
+[OK]    V-CAT1-07   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (4.96s)
+[OK]    V-CAT1-07   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.11s)
+[OK]    V-CAT1-05   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (191.81s)
+[OK]    V-CAT1-07   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.05s)
+[OK]    V-CAT1-07   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.24s)
+[OK]    V-CAT1-07   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.51s)
+[OK]    V-CAT1-07   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.9s)
+[OK]    V-CAT1-07   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (69.17s)
+[OK]    V-CAT1-07   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.19s)
+[OK]    V-CAT1-07   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (51.17s)
+[OK]    V-CAT1-07   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.4s)
+[OK]    V-CAT1-07   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (21.03s)
+[OK]    V-CAT1-07   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.17s)
+[OK]    V-CAT1-08   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.01s)
+[OK]    V-CAT1-08   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.18s)
+[OK]    V-CAT1-07   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (51.26s)
+[OK]    V-CAT1-08   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (25.06s)
+[OK]    V-CAT1-08   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.13s)
+[OK]    V-CAT1-06   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (169.98s)
+[OK]    V-CAT1-08   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.09s)
+[OK]    V-CAT1-07   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (72.36s)
+[OK]    V-CAT1-08   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.72s)
+[OK]    V-CAT1-08   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.37s)
+[OK]    V-CAT1-08   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.08s)
+[OK]    V-CAT1-08   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.9s)
+[OK]    V-CAT1-08   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.44s)
+[OK]    V-CAT1-08   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (61.38s)
+[OK]    V-CAT1-08   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (44.25s)
+[OK]    V-CAT1-08   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.41s)
+[OK]    V-CAT1-08   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.57s)
+[OK]    V-CAT1-08   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.56s)
+[OK]    V-CAT1-08   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (19.43s)
+[OK]    V-CAT1-08   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.55s)
+[OK]    V-CAT1-09   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.88s)
+[OK]    V-CAT1-08   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (51.53s)
+[OK]    V-CAT1-09   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.55s)
+[OK]    V-CAT1-09   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (26.65s)
+[OK]    V-CAT1-07   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (150.65s)
+[OK]    V-CAT1-09   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.55s)
+[OK]    V-CAT1-08   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (58.58s)
+[OK]    V-CAT1-09   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.34s)
+[OK]    V-CAT1-09   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.15s)
+[OK]    V-CAT1-09   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (4.9s)
+[OK]    V-CAT1-09   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.86s)
+[OK]    V-CAT1-09   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.14s)
+[OK]    V-CAT1-09   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.76s)
+[OK]    V-CAT1-09   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (41.66s)
+[OK]    V-CAT1-09   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.77s)
+[OK]    V-CAT1-09   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.62s)
+[OK]    V-CAT1-09   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (59.0s)
+[OK]    V-CAT1-09   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.16s)
+[OK]    V-CAT1-09   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.98s)
+[OK]    V-CAT1-10   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.55s)
+[OK]    V-CAT1-09   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.84s)
+[OK]    V-CAT1-09   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.8s)
+[OK]    V-CAT1-10   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.34s)
+[OK]    V-CAT1-10   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (26.16s)
+[OK]    V-CAT1-09   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (52.2s)
+[OK]    V-CAT1-08   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (157.51s)
+[OK]    V-CAT1-10   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.86s)
+[OK]    V-CAT1-10   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.84s)
+[OK]    V-CAT1-10   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.82s)
+[OK]    V-CAT1-10   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.9s)
+[OK]    V-CAT1-10   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.53s)
+[OK]    V-CAT1-10   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.03s)
+[OK]    V-CAT1-10   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.3s)
+[OK]    V-CAT1-10   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.05s)
+[OK]    V-CAT1-10   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.15s)
+[OK]    V-CAT1-10   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.57s)
+[OK]    V-CAT1-10   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.87s)
+[OK]    V-CAT1-10   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.69s)
+[OK]    V-CAT1-10   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.67s)
+[OK]    V-CAT1-10   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.63s)
+[OK]    V-CAT1-11   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.72s)
+[OK]    V-CAT1-11   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.88s)
+[OK]    V-CAT1-10   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (57.02s)
+[OK]    V-CAT1-11   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (19.78s)
+[OK]    V-CAT1-09   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (146.72s)
+[OK]    V-CAT1-11   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.23s)
+[OK]    V-CAT1-11   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.37s)
+[OK]    V-CAT1-11   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.97s)
+[OK]    V-CAT1-10   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (79.73s)
+[OK]    V-CAT1-11   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.0s)
+[OK]    V-CAT1-11   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.0s)
+[OK]    V-CAT1-11   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.62s)
+[OK]    V-CAT1-11   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.89s)
+[OK]    V-CAT1-11   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.04s)
+[OK]    V-CAT1-11   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.47s)
+[OK]    V-CAT1-11   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.11s)
+[OK]    V-CAT1-11   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (67.25s)
+[OK]    V-CAT1-11   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.52s)
+[OK]    V-CAT1-11   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.67s)
+[OK]    V-CAT1-12   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.76s)
+[OK]    V-CAT1-12   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.64s)
+[OK]    V-CAT1-11   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.46s)
+[OK]    V-CAT1-10   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (172.3s)
+[OK]    V-CAT1-12   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.48s)
+[OK]    V-CAT1-11   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (76.93s)
+[OK]    V-CAT1-12   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.11s)
+[OK]    V-CAT1-12   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.25s)
+[OK]    V-CAT1-12   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.89s)
+[OK]    V-CAT1-12   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.38s)
+[OK]    V-CAT1-12   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (54.48s)
+[OK]    V-CAT1-11   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (176.0s)
+[ERR]   V-CAT1-11   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT1-12   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[OK]    V-CAT1-12   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.54s)
+[ERR]   V-CAT1-12   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT1-12   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[OK]    V-CAT1-12   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.35s)
+[OK]    V-CAT1-12   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (23.84s)
+[ERR]   V-CAT1-12   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[OK]    V-CAT1-13   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.56s)
+[OK]    V-CAT1-13   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (23.83s)
+[OK]    V-CAT1-12   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (59.09s)
+[OK]    V-CAT1-12   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (48.76s)
+[ERR]   V-CAT1-12   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[OK]    V-CAT1-13   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.05s)
+[OK]    V-CAT1-13   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.69s)
+[OK]    V-CAT1-13   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.02s)
+[OK]    V-CAT1-13   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.62s)
+[OK]    V-CAT1-13   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (44.75s)
+[OK]    V-CAT1-13   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (71.23s)
+[OK]    V-CAT1-12   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (185.44s)
+[ERR]   V-CAT1-12   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT1-13   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[OK]    V-CAT1-13   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (12.22s)
+[ERR]   V-CAT1-13   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[OK]    V-CAT1-13   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.09s)
+[OK]    V-CAT1-13   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.4s)
+[ERR]   V-CAT1-13   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT1-13   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[OK]    V-CAT1-14   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.34s)
+[OK]    V-CAT1-14   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.75s)
+[OK]    V-CAT1-13   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (54.19s)
+[OK]    V-CAT1-13   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (61.93s)
+[OK]    V-CAT1-14   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (23.25s)
+[OK]    V-CAT1-14   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.61s)
+[OK]    V-CAT1-14   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.67s)
+[ERR]   V-CAT1-13   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[OK]    V-CAT1-14   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.11s)
+[OK]    V-CAT1-14   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (62.04s)
+[OK]    V-CAT1-14   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (45.84s)
+[OK]    V-CAT1-13   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (181.91s)
+[OK]    V-CAT1-14   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (70.81s)
+[OK]    V-CAT1-14   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (90.3s)
+[OK]    V-CAT1-14   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.44s)
+[OK]    V-CAT1-14   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (91.48s)
+[OK]    V-CAT1-14   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.82s)
+[OK]    V-CAT1-13   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (182.03s)
+[OK]    V-CAT1-14   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (19.76s)
+[OK]    V-CAT1-14   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.06s)
+[OK]    V-CAT1-15   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.56s)
+[OK]    V-CAT1-14   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (161.82s)
+[OK]    V-CAT1-14   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (69.36s)
+[OK]    V-CAT1-14   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (45.17s)
+[OK]    V-CAT1-15   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.0s)
+[OK]    V-CAT1-15   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.48s)
+[OK]    V-CAT1-15   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.1s)
+[OK]    V-CAT1-15   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.72s)
+[OK]    V-CAT1-15   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.14s)
+[OK]    V-CAT1-14   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (68.29s)
+[OK]    V-CAT1-15   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.84s)
+[OK]    V-CAT1-15   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.05s)
+[OK]    V-CAT1-15   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.55s)
+[OK]    V-CAT1-15   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.36s)
+[OK]    V-CAT1-15   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (39.39s)
+[OK]    V-CAT1-15   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (68.25s)
+[OK]    V-CAT1-15   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.53s)
+[OK]    V-CAT1-15   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.26s)
+[OK]    V-CAT1-15   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.13s)
+[OK]    V-CAT1-15   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.79s)
+[OK]    V-CAT1-15   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.68s)
+[OK]    V-CAT1-16   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.73s)
+[OK]    V-CAT1-16   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (25.49s)
+[OK]    V-CAT1-16   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (23.09s)
+[OK]    V-CAT1-15   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.17s)
+[OK]    V-CAT1-16   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.21s)
+[OK]    V-CAT1-14   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (150.98s)
+[OK]    V-CAT1-16   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.13s)
+[OK]    V-CAT1-16   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.43s)
+[OK]    V-CAT1-16   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.62s)
+[OK]    V-CAT1-16   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.06s)
+[OK]    V-CAT1-15   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (79.47s)
+[OK]    V-CAT1-16   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.25s)
+[OK]    V-CAT1-16   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.62s)
+[OK]    V-CAT1-16   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.91s)
+[OK]    V-CAT1-16   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.64s)
+[OK]    V-CAT1-16   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (52.3s)
+[OK]    V-CAT1-16   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.73s)
+[OK]    V-CAT1-16   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.57s)
+[OK]    V-CAT1-16   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (83.9s)
+[OK]    V-CAT1-16   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.35s)
+[OK]    V-CAT1-17   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.8s)
+[OK]    V-CAT1-16   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.79s)
+[OK]    V-CAT1-17   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (23.3s)
+[OK]    V-CAT1-17   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (27.75s)
+[OK]    V-CAT1-17   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.79s)
+[OK]    V-CAT1-17   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.5s)
+[OK]    V-CAT1-15   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (166.12s)
+[OK]    V-CAT1-16   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (60.47s)
+[OK]    V-CAT1-17   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.02s)
+[OK]    V-CAT1-17   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.31s)
+[OK]    V-CAT1-17   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.85s)
+[OK]    V-CAT1-17   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.13s)
+[OK]    V-CAT1-17   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (24.92s)
+[OK]    V-CAT1-17   | gemini-3.5-flash       | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.67s)
+[OK]    V-CAT1-17   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (68.56s)
+[OK]    V-CAT1-17   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.96s)
+[OK]    V-CAT1-17   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (47.36s)
+[OK]    V-CAT1-17   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.8s)
+[OK]    V-CAT1-17   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.18s)
+[OK]    V-CAT1-17   | gemini-3.5-flash       | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.92s)
+[OK]    V-CAT1-18   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (12.35s)
+[OK]    V-CAT1-17   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.31s)
+[OK]    V-CAT1-16   | gemma-4-31b-it         | agentic | p1 | pass=True | err=0.0 | valid=True/True (152.88s)
+[OK]    V-CAT1-18   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.67s)
+[OK]    V-CAT1-18   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (32.28s)
+[OK]    V-CAT1-18   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.63s)
+[OK]    V-CAT1-17   | gemma-4-31b-it         | direct  | p1 | pass=True | err=0.0 | valid=True/True (68.34s)
+[OK]    V-CAT1-18   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.03s)
+[ERR]   V-CAT1-18   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT1-18   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.37s)
+[OK]    V-CAT1-18   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.25s)
+[OK]    V-CAT1-18   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.27s)
+[OK]    V-CAT1-18   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.02s)
+[ERR]   V-CAT1-18   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT1-18   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[OK]    V-CAT1-18   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.56s)
+[ERR]   V-CAT1-18   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT1-18   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT1-18   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.24s)
+[OK]    V-CAT1-18   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.76s)
+[ERR]   V-CAT1-19   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT1-19   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT1-19   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT1-19   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.91s)
+[OK]    V-CAT1-18   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.73s)
+[OK]    V-CAT1-18   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.5s)
+[ERR]   V-CAT1-17   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT1-19   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.48s)
+[OK]    V-CAT1-19   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.52s)
+[ERR]   V-CAT1-19   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[OK]    V-CAT1-19   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.34s)
+[OK]    V-CAT1-19   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.65s)
+[OK]    V-CAT1-19   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.99s)
+[ERR]   V-CAT1-19   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT1-19   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT1-19   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT1-19   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT1-19   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT1-19   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT1-20   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT1-20   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT1-20   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT1-19   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.45s)
+[ERR]   V-CAT1-20   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT1-18   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT1-19   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.55s)
+[OK]    V-CAT1-20   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.71s)
+[OK]    V-CAT1-19   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.48s)
+[OK]    V-CAT1-20   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.08s)
+[OK]    V-CAT1-20   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.32s)
+[OK]    V-CAT1-20   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.22s)
+[OK]    V-CAT1-20   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.21s)
+[OK]    V-CAT1-19   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.33s)
+[ERR]   V-CAT1-20   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT1-20   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT1-20   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT1-20   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT1-20   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT1-20   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-01   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-01   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-01   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-01   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT1-20   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (30.24s)
+[OK]    V-CAT1-20   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (27.25s)
+[OK]    V-CAT1-20   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.71s)
+[OK]    V-CAT1-20   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (29.32s)
+[OK]    V-CAT2-01   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (19.99s)
+[OK]    V-CAT1-20   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.4s)
+[OK]    V-CAT2-01   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (46.73s)
+[OK]    V-CAT2-01   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0008 | valid=True/True (17.79s)
+[OK]    V-CAT2-01   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (28.03s)
+[OK]    V-CAT2-01   | gpt-5.4                | direct  | p1 | pass=False | err=0.07 | valid=True/True (10.93s)
+[ERR]   V-CAT2-01   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-01   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-01   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-01   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-01   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-01   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-02   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-02   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-02   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-02   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-01   | gpt-5.4                | agentic | p1 | pass=False | err=0.07 | valid=True/True (36.04s)
+[OK]    V-CAT2-02   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (33.7s)
+[OK]    V-CAT2-01   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (69.73s)
+[OK]    V-CAT2-01   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0008 | valid=True/True (58.91s)
+[OK]    V-CAT2-01   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.001 | valid=True/True (115.27s)
+[OK]    V-CAT2-02   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (25.66s)
+[OK]    V-CAT2-01   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (108.22s)
+[OK]    V-CAT2-02   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0006 | valid=True/True (15.3s)
+[OK]    V-CAT2-02   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (34.13s)
+[OK]    V-CAT2-02   | gpt-5.4                | direct  | p1 | pass=False | err=0.025 | valid=True/True (11.61s)
+[ERR]   V-CAT2-02   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-02   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-02   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-02   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-02   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-02   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-03   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-03   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-03   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-03   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-02   | gpt-5.4                | agentic | p1 | pass=False | err=0.075 | valid=True/True (35.67s)
+[OK]    V-CAT2-02   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0006 | valid=True/True (59.25s)
+[OK]    V-CAT2-03   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (34.9s)
+[OK]    V-CAT2-02   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (71.65s)
+[OK]    V-CAT2-02   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.1002 | valid=True/True (105.34s)
+[OK]    V-CAT2-03   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.08 | valid=True/True (19.8s)
+[OK]    V-CAT2-02   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (107.09s)
+[OK]    V-CAT2-03   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0007 | valid=True/True (20.08s)
+[OK]    V-CAT2-03   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0807 | valid=True/True (32.73s)
+[OK]    V-CAT2-03   | gpt-5.4                | direct  | p1 | pass=False | err=0.06 | valid=True/True (13.95s)
+[ERR]   V-CAT2-03   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-03   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-03   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-03   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-03   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-03   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-04   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-04   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-04   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-04   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-03   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (61.6s)
+[OK]    V-CAT2-03   | gpt-5.4                | agentic | p1 | pass=False | err=0.09 | valid=True/True (35.7s)
+[OK]    V-CAT2-03   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0007 | valid=True/True (59.5s)
+[OK]    V-CAT2-04   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.1 | valid=True/True (35.03s)
+[OK]    V-CAT2-03   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.001 | valid=True/True (105.1s)
+[OK]    V-CAT2-04   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.1 | valid=True/True (25.35s)
+[OK]    V-CAT2-03   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (107.49s)
+[OK]    V-CAT2-04   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0017 | valid=True/True (22.82s)
+[OK]    V-CAT2-04   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (9.46s)
+[OK]    V-CAT2-04   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (48.39s)
+[ERR]   V-CAT2-04   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-04   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-04   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-04   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-04   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-04   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-05   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-05   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-05   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-05   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-05   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.05 | valid=True/True (28.74s)
+[OK]    V-CAT2-04   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (75.59s)
+[OK]    V-CAT2-04   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0017 | valid=True/True (60.89s)
+[OK]    V-CAT2-04   | gpt-5.4                | agentic | p1 | pass=False | err=0.17 | valid=True/True (42.88s)
+[OK]    V-CAT2-04   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (112.33s)
+[OK]    V-CAT2-05   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (23.88s)
+[OK]    V-CAT2-04   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (112.8s)
+[OK]    V-CAT2-05   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (26.04s)
+[OK]    V-CAT2-05   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0004 | valid=True/True (16.03s)
+[OK]    V-CAT2-05   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (12.32s)
+[ERR]   V-CAT2-05   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-05   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-05   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-05   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-05   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-05   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-06   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-06   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-06   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-06   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-06   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.05 | valid=True/True (21.92s)
+[OK]    V-CAT2-05   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (59.46s)
+[OK]    V-CAT2-05   | gpt-5.4                | agentic | p1 | pass=False | err=0.01 | valid=True/True (35.59s)
+[OK]    V-CAT2-05   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0004 | valid=True/True (56.26s)
+[OK]    V-CAT2-05   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.02 | valid=True/True (89.08s)
+[OK]    V-CAT2-05   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (91.4s)
+[OK]    V-CAT2-06   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.65s)
+[OK]    V-CAT2-06   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (25.01s)
+[OK]    V-CAT2-06   | gpt-6.2-sol            | direct  | p1 | pass=False | err=0.0553 | valid=True/True (18.83s)
+[OK]    V-CAT2-06   | gpt-5.4                | direct  | p1 | pass=False | err=0.05 | valid=True/True (8.84s)
+[ERR]   V-CAT2-06   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-06   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-06   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-06   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-06   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-06   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-07   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-07   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-07   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-07   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-06   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.0511 | valid=True/True (77.46s)
+[OK]    V-CAT2-06   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (49.93s)
+[OK]    V-CAT2-06   | gpt-5.4                | agentic | p1 | pass=False | err=0.11 | valid=True/True (37.96s)
+[OK]    V-CAT2-07   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (38.28s)
+[OK]    V-CAT2-06   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (76.96s)
+[OK]    V-CAT2-07   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.06 | valid=True/True (27.39s)
+[OK]    V-CAT2-06   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (101.53s)
+[OK]    V-CAT2-07   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0006 | valid=True/True (17.47s)
+[OK]    V-CAT2-07   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.06 | valid=True/True (38.82s)
+[OK]    V-CAT2-07   | gpt-5.4                | direct  | p1 | pass=False | err=0.05 | valid=True/True (8.07s)
+[ERR]   V-CAT2-07   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-07   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-07   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-07   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-07   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-07   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-08   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-08   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-08   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-08   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-07   | gpt-5.4                | agentic | p1 | pass=False | err=0.06 | valid=True/True (30.99s)
+[OK]    V-CAT2-07   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.06 | valid=True/True (85.47s)
+[OK]    V-CAT2-08   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.08 | valid=True/True (31.13s)
+[OK]    V-CAT2-07   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0006 | valid=True/True (66.02s)
+[OK]    V-CAT2-07   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (77.64s)
+[OK]    V-CAT2-07   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (104.32s)
+[OK]    V-CAT2-08   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.08 | valid=True/True (22.78s)
+[OK]    V-CAT2-08   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0006 | valid=True/True (19.04s)
+[OK]    V-CAT2-08   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0006 | valid=True/True (32.3s)
+[OK]    V-CAT2-08   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (6.61s)
+[ERR]   V-CAT2-08   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-08   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-08   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-08   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-08   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-08   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-09   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-09   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-09   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-09   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-08   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0006 | valid=True/True (56.53s)
+[OK]    V-CAT2-08   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0006 | valid=True/True (69.19s)
+[OK]    V-CAT2-08   | gpt-5.4                | agentic | p1 | pass=False | err=0.13 | valid=True/True (38.51s)
+[OK]    V-CAT2-08   | claude-opus-5-5        | agentic | p1 | pass=False | err=0.08 | valid=True/True (82.13s)
+[OK]    V-CAT2-08   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.08 | valid=True/True (96.33s)
+[OK]    V-CAT2-09   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (44.8s)
+[OK]    V-CAT2-09   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (18.9s)
+[OK]    V-CAT2-09   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0517 | valid=True/True (24.34s)
+[OK]    V-CAT2-09   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0017 | valid=True/True (20.39s)
+[OK]    V-CAT2-09   | gpt-5.4                | direct  | p1 | pass=False | err=0.16 | valid=True/True (8.67s)
+[ERR]   V-CAT2-09   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-09   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[OK]    V-CAT2-09   | gpt-5.4                | agentic | p1 | pass=False | err=0.01 | valid=True/True (33.22s)
+[OK]    V-CAT2-09   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0017 | valid=True/True (55.98s)
+[ERR]   V-CAT2-09   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT2-09   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (72.8s)
+[OK]    V-CAT2-09   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.052 | valid=True/True (89.28s)
+[OK]    V-CAT2-09   | claude-opus-5-5        | agentic | p1 | pass=False | err=0.05 | valid=True/True (104.75s)
+[OK]    V-CAT2-10   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (117.56s)
+[OK]    V-CAT2-10   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (156.36s)
+[OK]    V-CAT2-09   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.05 | valid=True/True (224.87s)
+[OK]    V-CAT2-09   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.05 | valid=True/True (204.9s)
+[OK]    V-CAT2-10   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.05 | valid=True/True (28.29s)
+[OK]    V-CAT2-10   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (19.77s)
+[OK]    V-CAT2-10   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (31.54s)
+[OK]    V-CAT2-10   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.05 | valid=True/True (93.64s)
+[OK]    V-CAT2-10   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0011 | valid=True/True (15.91s)
+[OK]    V-CAT2-10   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (104.93s)
+[OK]    V-CAT2-10   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (61.21s)
+[OK]    V-CAT2-10   | gpt-5.4                | direct  | p1 | pass=False | err=0.02 | valid=True/True (7.58s)
+[OK]    V-CAT2-10   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (284.86s)
+[OK]    V-CAT2-10   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0011 | valid=True/True (56.84s)
+[OK]    V-CAT2-10   | gpt-5.4                | agentic | p1 | pass=False | err=0.07 | valid=True/True (44.19s)
+[OK]    V-CAT2-10   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.05 | valid=True/True (61.29s)
+[OK]    V-CAT2-10   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.05 | valid=True/True (62.05s)
+[OK]    V-CAT2-09   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.011 | valid=True/True (430.06s)
+[OK]    V-CAT2-10   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (132.98s)
+[OK]    V-CAT2-11   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (118.94s)
+[OK]    V-CAT2-10   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (487.83s)
+[OK]    V-CAT2-11   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (149.11s)
+[OK]    V-CAT2-11   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.08 | valid=True/True (32.35s)
+[OK]    V-CAT2-10   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.051 | valid=True/True (323.49s)
+[OK]    V-CAT2-10   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.014 | valid=True/True (316.41s)
+[OK]    V-CAT2-11   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (29.3s)
+[OK]    V-CAT2-10   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.014 | valid=True/True (348.37s)
+[OK]    V-CAT2-11   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (38.18s)
+[OK]    V-CAT2-11   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0011 | valid=True/True (21.77s)
+[OK]    V-CAT2-11   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0011 | valid=True/True (106.91s)
+[OK]    V-CAT2-11   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (12.32s)
+[OK]    V-CAT2-11   | claude-opus-5-5        | agentic | p1 | pass=False | err=0.081 | valid=True/True (104.3s)
+[OK]    V-CAT2-11   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (243.59s)
+[OK]    V-CAT2-11   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (83.23s)
+[OK]    V-CAT2-11   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.08 | valid=True/True (30.28s)
+[OK]    V-CAT2-11   | gpt-5.4                | agentic | p1 | pass=False | err=0.07 | valid=True/True (39.58s)
+[OK]    V-CAT2-11   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0011 | valid=True/True (64.95s)
+[OK]    V-CAT2-11   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.08 | valid=True/True (58.81s)
+[OK]    V-CAT2-11   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (129.03s)
+[OK]    V-CAT2-12   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (91.41s)
+[OK]    V-CAT2-12   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (148.16s)
+[OK]    V-CAT2-11   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.08 | valid=True/True (269.12s)
+[OK]    V-CAT2-12   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.08 | valid=True/True (36.54s)
+[OK]    V-CAT2-11   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.08 | valid=True/True (321.93s)
+[OK]    V-CAT2-12   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.08 | valid=True/True (16.87s)
+[OK]    V-CAT2-11   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.0193 | valid=True/True (349.48s)
+[OK]    V-CAT2-12   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0809 | valid=True/True (31.87s)
+[OK]    V-CAT2-12   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (93.87s)
+[OK]    V-CAT2-12   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0009 | valid=True/True (17.08s)
+[OK]    V-CAT2-12   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0009 | valid=True/True (70.33s)
+[OK]    V-CAT2-12   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0006 | valid=True/True (127.29s)
+[OK]    V-CAT2-12   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (10.84s)
+[OK]    V-CAT2-12   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0009 | valid=True/True (51.53s)
+[OK]    V-CAT2-12   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.08 | valid=True/True (30.37s)
+[OK]    V-CAT2-12   | gpt-5.4                | agentic | p1 | pass=False | err=0.02 | valid=True/True (38.21s)
+[OK]    V-CAT2-11   | gemini-4-neon          | agentic | p1 | pass=False | err=0.08 | valid=True/True (735.13s)
+[OK]    V-CAT2-12   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.08 | valid=True/True (66.42s)
+[OK]    V-CAT2-12   | gemini-4-neon          | direct  | p1 | pass=False | err=0.08 | valid=True/True (501.8s)
+[OK]    V-CAT2-12   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (165.36s)
+[OK]    V-CAT2-13   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (86.25s)
+[OK]    V-CAT2-12   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.08 | valid=True/True (250.28s)
+[OK]    V-CAT2-13   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (116.81s)
+[OK]    V-CAT2-13   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (36.64s)
+[OK]    V-CAT2-12   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.08 | valid=True/True (361.86s)
+[OK]    V-CAT2-12   | gemini-4-neon          | agentic | p1 | pass=False | err=0.08 | valid=True/True (641.38s)
+[OK]    V-CAT2-13   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.1 | valid=True/True (20.65s)
+[OK]    V-CAT2-13   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.001 | valid=True/True (90.68s)
+[OK]    V-CAT2-12   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.043 | valid=True/True (397.18s)
+[OK]    V-CAT2-13   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (37.03s)
+[OK]    V-CAT2-13   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0006 | valid=True/True (24.43s)
+[OK]    V-CAT2-13   | gpt-5.4                | direct  | p1 | pass=False | err=0.045 | valid=True/True (7.98s)
+[OK]    V-CAT2-13   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (67.52s)
+[OK]    V-CAT2-13   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (83.72s)
+[OK]    V-CAT2-13   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0006 | valid=True/True (51.83s)
+[OK]    V-CAT2-13   | gpt-5.4                | agentic | p1 | pass=False | err=0.075 | valid=True/True (30.39s)
+[OK]    V-CAT2-13   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.1 | valid=True/True (28.63s)
+[OK]    V-CAT2-13   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (341.75s)
+[OK]    V-CAT2-13   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.1 | valid=True/True (69.83s)
+[OK]    V-CAT2-13   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.1 | valid=True/True (95.36s)
+[OK]    V-CAT2-14   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (80.32s)
+[OK]    V-CAT2-13   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (478.32s)
+[OK]    V-CAT2-14   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (156.79s)
+[OK]    V-CAT2-13   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.075 | valid=True/True (250.62s)
+[OK]    V-CAT2-14   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.06 | valid=True/True (28.65s)
+[OK]    V-CAT2-14   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.06 | valid=True/True (24.69s)
+[OK]    V-CAT2-13   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.1 | valid=True/True (324.35s)
+[OK]    V-CAT2-14   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.0614 | valid=True/True (91.31s)
+[OK]    V-CAT2-14   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0014 | valid=True/True (35.21s)
+[OK]    V-CAT2-14   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (19.37s)
+[OK]    V-CAT2-14   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (91.15s)
+[OK]    V-CAT2-14   | gpt-5.4                | direct  | p1 | pass=False | err=0.32 | valid=True/True (8.23s)
+[OK]    V-CAT2-14   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (70.75s)
+[OK]    V-CAT2-14   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (280.18s)
+[OK]    V-CAT2-14   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0014 | valid=True/True (53.88s)
+[OK]    V-CAT2-14   | gpt-5.4                | agentic | p1 | pass=False | err=0.24 | valid=True/True (39.27s)
+[OK]    V-CAT2-14   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.06 | valid=True/True (35.57s)
+[OK]    V-CAT2-14   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.06 | valid=True/True (56.88s)
+[OK]    V-CAT2-14   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.06 | valid=True/True (110.54s)
+[OK]    V-CAT2-13   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.095 | valid=True/True (584.05s)
+[OK]    V-CAT2-15   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (100.27s)
+[OK]    V-CAT2-14   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.018 | valid=True/True (208.95s)
+[OK]    V-CAT2-14   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (473.59s)
+[OK]    V-CAT2-15   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.1 | valid=True/True (38.38s)
+[OK]    V-CAT2-15   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (112.61s)
+[OK]    V-CAT2-15   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.1 | valid=True/True (22.35s)
+[OK]    V-CAT2-14   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.001 | valid=True/True (380.71s)
+[OK]    V-CAT2-15   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.1 | valid=True/True (100.22s)
+[OK]    V-CAT2-15   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (91.74s)
+[OK]    V-CAT2-15   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (44.37s)
+[OK]    V-CAT2-14   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.017 | valid=True/True (393.42s)
+[OK]    V-CAT2-15   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (6.34s)
+[OK]    V-CAT2-15   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.69s)
+[OK]    V-CAT2-15   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.1 | valid=True/True (26.27s)
+[OK]    V-CAT2-15   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (259.29s)
+[OK]    V-CAT2-15   | gpt-5.4                | agentic | p1 | pass=False | err=0.1 | valid=True/True (39.52s)
+[OK]    V-CAT2-15   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0019 | valid=True/True (58.6s)
+[OK]    V-CAT2-15   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0019 | valid=True/True (82.06s)
+[OK]    V-CAT2-15   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.1 | valid=True/True (69.12s)
+[OK]    V-CAT2-16   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (67.21s)
+[OK]    V-CAT2-15   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (153.91s)
+[OK]    V-CAT2-15   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (215.78s)
+[OK]    V-CAT2-16   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (115.47s)
+[OK]    V-CAT2-16   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.06 | valid=True/True (38.84s)
+[OK]    V-CAT2-15   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (555.36s)
+[OK]    V-CAT2-16   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.06 | valid=True/True (17.87s)
+[OK]    V-CAT2-16   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (191.74s)
+[OK]    V-CAT2-15   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.1 | valid=True/True (349.78s)
+[OK]    V-CAT2-16   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.001 | valid=True/True (33.26s)
+[OK]    V-CAT2-16   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.001 | valid=True/True (104.13s)
+[OK]    V-CAT2-16   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.001 | valid=True/True (13.93s)
+[OK]    V-CAT2-16   | gpt-5.4                | direct  | p1 | pass=False | err=0.06 | valid=True/True (12.29s)
+[OK]    V-CAT2-16   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (91.64s)
+[OK]    V-CAT2-16   | gemini-3.5-flash       | direct  | p1 | pass=False | err=0.06 | valid=True/True (33.32s)
+[OK]    V-CAT2-16   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (56.82s)
+[OK]    V-CAT2-16   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (81.03s)
+[OK]    V-CAT2-16   | gpt-5.4                | agentic | p1 | pass=False | err=0.06 | valid=True/True (46.27s)
+[OK]    V-CAT2-16   | gemini-3.5-flash       | agentic | p1 | pass=False | err=0.06 | valid=True/True (58.02s)
+[OK]    V-CAT2-15   | gemma-4-31b-it         | agentic | p1 | pass=False | err=0.0315 | valid=True/True (566.98s)
+[OK]    V-CAT2-16   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.06 | valid=True/True (141.89s)
+[OK]    V-CAT2-16   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (401.54s)
+[OK]    V-CAT2-16   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (210.59s)
+[OK]    V-CAT2-17   | gemini-4-hydrogen      | direct  | p1 | pass=True | err=0.0 | valid=True/True (86.87s)
+[OK]    V-CAT2-17   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (44.77s)
+[OK]    V-CAT2-17   | gemini-4-hydrogen      | agentic | p1 | pass=True | err=0.0 | valid=True/True (138.68s)
+[OK]    V-CAT2-17   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.06 | valid=True/True (22.29s)
+[OK]    V-CAT2-16   | gemma-4-31b-it         | direct  | p1 | pass=False | err=0.03 | valid=True/True (304.77s)
+[OK]    V-CAT2-17   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (36.73s)
+[OK]    V-CAT2-17   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.001 | valid=True/True (94.23s)
+[OK]    V-CAT2-17   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0008 | valid=True/True (16.56s)
+[OK]    V-CAT2-17   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (86.82s)
+[OK]    V-CAT2-17   | gpt-5.4                | direct  | p1 | pass=False | err=0.015 | valid=True/True (9.0s)
+[OK]    V-CAT2-17   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (68.6s)
+[ERR]   V-CAT2-17   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-17   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-17   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-17   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-17   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT2-17   | gpt-5.4                | agentic | p1 | pass=False | err=0.045 | valid=True/True (34.82s)
+[ERR]   V-CAT2-18   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-18   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-18   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-18   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-16   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT2-17   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0008 | valid=True/True (57.47s)
+[OK]    V-CAT2-18   | claude-opus-5-5        | direct  | p1 | pass=False | err=0.05 | valid=True/True (23.72s)
+[OK]    V-CAT2-18   | claude-sonnet-5-5      | direct  | p1 | pass=False | err=0.03 | valid=True/True (37.5s)
+[OK]    V-CAT2-17   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (303.21s)
+[OK]    V-CAT2-18   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (30.85s)
+[OK]    V-CAT2-18   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0006 | valid=True/True (22.95s)
+[OK]    V-CAT2-18   | claude-sonnet-5-5      | agentic | p1 | pass=False | err=0.05 | valid=True/True (98.86s)
+[ERR]   V-CAT2-18   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 400 for gpt-5.4: {
+  "error": {
+    "code": "invalid_prompt",
+    "message": "In
+[OK]    V-CAT2-18   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (73.72s)
+[ERR]   V-CAT2-18   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-18   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-18   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-18   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-18   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-18   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-19   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-19   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-19   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-19   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-18   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (98.95s)
+[OK]    V-CAT2-18   | gpt-5.4                | agentic | p1 | pass=False | err=0.075 | valid=True/True (30.11s)
+[OK]    V-CAT2-19   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.005 | valid=True/True (33.79s)
+[OK]    V-CAT2-19   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.31s)
+[OK]    V-CAT2-18   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0006 | valid=True/True (77.92s)
+[OK]    V-CAT2-19   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (33.16s)
+[OK]    V-CAT2-19   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0007 | valid=True/True (15.97s)
+[OK]    V-CAT2-19   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (84.75s)
+[OK]    V-CAT2-19   | gpt-5.4                | direct  | p1 | pass=False | err=0.115 | valid=True/True (11.45s)
+[OK]    V-CAT2-19   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (68.42s)
+[ERR]   V-CAT2-19   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-19   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-19   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-19   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-19   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-19   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-20   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-20   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT2-20   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT2-20   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-19   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (92.2s)
+[OK]    V-CAT2-19   | gpt-5.4                | agentic | p1 | pass=False | err=0.175 | valid=True/True (35.09s)
+[ERR]   V-CAT2-17   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK]    V-CAT2-19   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0007 | valid=True/True (55.19s)
+[OK]    V-CAT2-20   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (35.4s)
+[OK]    V-CAT2-20   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (26.87s)
+[OK]    V-CAT2-20   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (32.88s)
+[OK]    V-CAT2-20   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.001 | valid=True/True (20.95s)
+[ERR]   V-CAT2-17   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-20   | gpt-5.4                | direct  | p1 | pass=False | err=0.08 | valid=True/True (11.09s)
+[ERR]   V-CAT2-20   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-20   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT2-20   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-20   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT2-20   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT2-20   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT3-01   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT3-01   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT3-01   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-01   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT2-20   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (91.23s)
+[OK]    V-CAT3-01   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (28.21s)
+[OK]    V-CAT2-20   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (89.25s)
+[OK]    V-CAT2-20   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (76.6s)
+[OK]    V-CAT2-20   | gpt-5.4                | agentic | p1 | pass=False | err=0.12 | valid=True/True (38.67s)
+[OK]    V-CAT3-01   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.24s)
+[OK]    V-CAT2-20   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.001 | valid=True/True (62.35s)
+[OK]    V-CAT3-01   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.95s)
+[OK]    V-CAT3-01   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.88s)
+[OK]    V-CAT3-01   | gpt-5.4                | direct  | p1 | pass=False | err=0.11 | valid=True/True (8.69s)
+[ERR]   V-CAT3-01   | gemini-3.5-flash       | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT3-01   | gemini-3.5-flash       | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR]   V-CAT3-01   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-01   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-01   | gemma-4-31b-it         | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT3-01   | gemma-4-31b-it         | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR]   V-CAT3-02   | gemini-4-hydrogen      | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT3-02   | gemini-4-hydrogen      | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR]   V-CAT3-02   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-02   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK]    V-CAT3-01   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.28s)
+[OK]    V-CAT3-01   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.19s)
+[OK]    V-CAT3-02   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (26.5s)
+[OK]    V-CAT3-01   | gpt-5.4                | agentic | p1 | pass=False | err=0.16 | valid=True/True (37.69s)

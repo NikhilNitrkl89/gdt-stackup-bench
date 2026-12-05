@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 78.82,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.344,
+    "pred_max": 10.856,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 78.82
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.344,
+      "wc_max_gap": 10.856,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face location: profile 0.40 \u24ca 0.10 to A|B(M), taking the U value as the part of the zone outside material; the face may sit 0.10 into the gap or 0.30 into the wall",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequally disposed profile zone, 0.10 outside material (toward gap) and 0.30 inside material, applied to the basic 55.00 from datum B"
+        },
+        {
+          "link": "Datum B shift at MMB: bore \u00d812.05 max against simulator at virtual condition 11.95 \u2212 0.04 = 11.91",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum feature shift at MMB: (12.05 \u2212 11.91)/2 = \u00b10.07. MMB is the virtual condition because the bore carries a perpendicularity tolerance"
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 floating in bore \u00d812.00\u00b10.05",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance at worst case: (12.05 \u2212 11.82)/2 = \u00b10.115. Pin max 11.88 < bore min 11.95, so there is no interference"
+        },
+        {
+          "link": "15.00 \u00b10.10 (shoulder step face to pin centre line)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension taken at its limits"
+        },
+        {
+          "link": "Part 3 width 30.00 \u00b10.12 (right face to left face)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size limits apply at every cross-section (Rule #1), so they also govern the width at the top"
+        },
+        {
+          "link": "Part 3 tilt from pad parallelism 0.06 to C, carried to the top of the tower at H = 75.00 + 0.20",
+          "neg_mm": 0.151,
+          "pos_mm": 0.151,
+          "rule": "Tower sits on the pad. Tilt = 0.06/29.9 (pad width at its minimum), which gives about 0.151 at height 75.20. The 75.00 shown in the assembled view has no tolerance, so the toleranced 75.00 \u00b10.20 is used. The 0.50 shoulder height adds only about 0.001."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.08 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refines the left face within the 0.24 width tolerance. Right face (datum G) is perfect to F by Note 6, so no extra stack is added"
+        }
+      ],
+      "notes": "Loop: Gap G = 55.00 (wall inner face to bore axis, basic) \u2212 15.00 (pin axis to step face) \u2212 30.00 (Part 3 width) = 10.00 nominal, which matches the (10.00) reference. Worst-case contributions: wall profile \u22120.10/+0.30, datum B shift \u00b10.07, pin-in-bore float \u00b10.115, 15.00 \u00b10.10, width \u00b10.12, tower tilt \u00b10.151. Total is \u22120.656/+0.856, so Gap G ranges from 9.344 to 10.856 mm. The minimum is below the 9.40 mm requirement by about 0.056 mm, so the worst-case check fails. The drawing is still valid: the loop closes, all callouts are legal under Y14.5-2018, and nothing interferes at worst case. Vertical dimensions (base 22.0, plate 14.0, overall L 110.0) do not enter the horizontal loop. The request names drawing CAT5-01, but the supplied drawing is GDT-HARD-001; I analysed the supplied one."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.344,\n  \"wc_max_gap\": 10.856,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face location: profile 0.40 \u24ca 0.10 to A|B(M), taking the U value as the part of the zone outside material; the face may sit 0.10 into the gap or 0.30 into the wall\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Unequally disposed profile zone, 0.10 outside material (toward gap) and 0.30 inside material, applied to the basic 55.00 from datum B\"},\n    {\"link\": \"Datum B shift at MMB: bore \u00d812.05 max against simulator at virtual condition 11.95 \u2212 0.04 = 11.91\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"Datum feature shift at MMB: (12.05 \u2212 11.91)/2 = \u00b10.07. MMB is the virtual condition because the bore carries a perpendicularity tolerance\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 floating in bore \u00d812.00\u00b10.05\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance at worst case: (12.05 \u2212 11.82)/2 = \u00b10.115. Pin max 11.88 < bore min 11.95, so there is no interference\"},\n    {\"link\": \"15.00 \u00b10.10 (shoulder step face to pin centre line)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size dimension taken at its limits\"},\n    {\"link\": \"Part 3 width 30.00 \u00b10.12 (right face to left face)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size limits apply at every cross-section (Rule #1), so they also govern the width at the top\"},\n    {\"link\": \"Part 3 tilt from pad parallelism 0.06 to C, carried to the top of the tower at H = 75.00 + 0.20\", \"neg_mm\": 0.151, \"pos_mm\": 0.151, \"rule\": \"Tower sits on the pad. Tilt = 0.06/29.9 (pad width at its minimum), which gives about 0.151 at height 75.20. The 75.00 shown in the assembled view has no tolerance, so the toleranced 75.00 \u00b10.20 is used. The 0.50 shoulder height adds only about 0.001.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.08 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refines the left face within the 0.24 width tolerance. Right face (datum G) is perfect to F by Note 6, so no extra stack is added\"}\n  ],\n  \"notes\": \"Loop: Gap G = 55.00 (wall inner face to bore axis, basic) \u2212 15.00 (pin axis to step face) \u2212 30.00 (Part 3 width) = 10.00 nominal, which matches the (10.00) reference. Worst-case contributions: wall profile \u22120.10/+0.30, datum B shift \u00b10.07, pin-in-bore float \u00b10.115, 15.00 \u00b10.10, width \u00b10.12, tower tilt \u00b10.151. Total is \u22120.656/+0.856, so Gap G ranges from 9.344 to 10.856 mm. The minimum is below the 9.40 mm requirement by about 0.056 mm, so the worst-case check fails. The drawing is still valid: the loop closes, all callouts are legal under Y14.5-2018, and nothing interferes at worst case. Vertical dimensions (base 22.0, plate 14.0, overall L 110.0) do not enter the horizontal loop. The request names drawing CAT5-01, but the supplied drawing is GDT-HARD-001; I analysed the supplied one.\"\n}\n```"
+  }
+}

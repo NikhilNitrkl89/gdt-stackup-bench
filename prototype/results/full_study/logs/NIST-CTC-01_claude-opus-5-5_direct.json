@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 2851.06,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": 34.05,
+    "pred_max": 35.95,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 35.0,
+      "wc_min_gap": 34.05,
+      "wc_max_gap": 35.95,
+      "passes_wc": true,
+      "notes": "Internal feature (hole) with limits \u00d834.8 (MMC) to \u00d835.2 (LMC), toleranced with position \u00d80.75 RFS relative to A|B|C. Inner boundary = MMC - tol = 34.8 - 0.75 = 34.05 mm. Outer boundary = LMC + tol = 35.2 + 0.75 = 35.95 mm. Under ASME Y14.5-2018, an RFS tolerance produces worst-case boundaries (inner/outer boundaries), not true virtual or resultant conditions. Those terms strictly apply to MMC/LMC modifiers, but the values above are the requested boundaries. No bonus tolerance applies under RFS. The datum reference frame A|B|C is fully specified, so the drawing is valid and solvable."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 35.0,\n  \"wc_min_gap\": 34.05,\n  \"wc_max_gap\": 35.95,\n  \"passes_wc\": true,\n  \"notes\": \"Internal feature (hole) with limits \u00d834.8 (MMC) to \u00d835.2 (LMC), toleranced with position \u00d80.75 RFS relative to A|B|C. Inner boundary = MMC - tol = 34.8 - 0.75 = 34.05 mm. Outer boundary = LMC + tol = 35.2 + 0.75 = 35.95 mm. Under ASME Y14.5-2018, an RFS tolerance produces worst-case boundaries (inner/outer boundaries), not true virtual or resultant conditions. Those terms strictly apply to MMC/LMC modifiers, but the values above are the requested boundaries. No bonus tolerance applies under RFS. The datum reference frame A|B|C is fully specified, so the drawing is valid and solvable.\"\n}\n```"
+  }
+}

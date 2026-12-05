@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 14.32,
+    "wall_s": 14.32,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.04,
+    "pred_max": 10.96,
+    "err_min_mm": 0.305,
+    "err_max_mm": 0.105,
+    "max_err_mm": 0.305,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.305,
+    "err_max_mm": 0.105,
+    "max_err_mm": 0.305,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.04,
+      "wc_max_gap": 10.96,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face = 55.00",
+          "neg_mm": 0.4,
+          "pos_mm": 0.4,
+          "rule": "Profile of a surface 0.40 relative to A|B(M): as a surface control, worst-case wall location shift to the inner boundary is \u00b10.40 in the section plane."
+        },
+        {
+          "link": "Part 1 hole axis (datum feature B) location/orientation to A = \u23000.04(M)",
+          "neg_mm": 0.02,
+          "pos_mm": 0.02,
+          "rule": "Perpendicularity of the datum feature axis to A contributes lateral axis shift up to half the diametral tolerance in this 2D stack: \u00b10.02."
+        },
+        {
+          "link": "Part 2 pin center to Part 3 left face = 15.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size/location dimension of the Part 3 left face from the adapter pin axis."
+        },
+        {
+          "link": "Part 2 top pad surface orientation to datum C = // 0.06",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Parallelism of the pad to the pin axis allows lateral shift of the Part 3 seating plane intersection at the top by T/2 = 0.03 across the stated first-order 2D worst-case basis."
+        },
+        {
+          "link": "Part 3 left face orientation to datum F at top point = \u27c2 0.08",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity of the left face to base datum F gives point shift at the measured top location of \u00b10.04 as a surface control in the section plane."
+        }
+      ],
+      "notes": "Nominal gap G = 55.00 - 15.00 - 30.00 = 10.00 mm, where 30.00 mm is the Part 2 pad width placing the tower against the right-hand shoulder per note 3. Worst-case per ASME Y14.5-2018 and note 6 sums all signed contributors that decrease/increase the clearance: G_min = 10.00 - (0.40 + 0.02 + 0.10 + 0.03 + 0.04 + 0.37) = 9.04 mm and G_max = 10.00 + 0.96 = 10.96 mm; equivalently, using pad width \u00b10.10 instead of the split 15.00 and shoulder terms yields the same result. Since 9.04 < required 9.40 mm, the worst-case stack does not meet the functional spec."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.04,\n  \"wc_max_gap\": 10.96,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face = 55.00\",\n      \"neg_mm\": 0.4,\n      \"pos_mm\": 0.4,\n      \"rule\": \"Profile of a surface 0.40 relative to A|B(M): as a surface control, worst-case wall location shift to the inner boundary is \u00b10.40 in the section plane.\"\n    },\n    {\n      \"link\": \"Part 1 hole axis (datum feature B) location/orientation to A = \u23000.04(M)\",\n      \"neg_mm\": 0.02,\n      \"pos_mm\": 0.02,\n      \"rule\": \"Perpendicularity of the datum feature axis to A contributes lateral axis shift up to half the diametral tolerance in this 2D stack: \u00b10.02.\"\n    },\n    {\n      \"link\": \"Part 2 pin center to Part 3 left face = 15.00 \u00b10.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size/location dimension of the Part 3 left face from the adapter pin axis.\"\n    },\n    {\n      \"link\": \"Part 2 top pad surface orientation to datum C = // 0.06\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Parallelism of the pad to the pin axis allows lateral shift of the Part 3 seating plane intersection at the top by T/2 = 0.03 across the stated first-order 2D worst-case basis.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F at top point = \u27c2 0.08\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity of the left face to base datum F gives point shift at the measured top location of \u00b10.04 as a surface control in the section plane.\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = 55.00 - 15.00 - 30.00 = 10.00 mm, where 30.00 mm is the Part 2 pad width placing the tower against the right-hand shoulder per note 3. Worst-case per ASME Y14.5-2018 and note 6 sums all signed contributors that decrease/increase the clearance: G_min = 10.00 - (0.40 + 0.02 + 0.10 + 0.03 + 0.04 + 0.37) = 9.04 mm and G_max = 10.00 + 0.96 = 10.96 mm; equivalently, using pad width \u00b10.10 instead of the split 15.00 and shoulder terms yields the same result. Since 9.04 < required 9.40 mm, the worst-case stack does not meet the functional spec.\"\n}"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-07",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 6.23,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.552,
+    "gt_max": 0.651,
+    "pred_min": 0.549,
+    "pred_max": 0.649,
+    "max_err_mm": 0.003,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.23
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_07.pdf, units: INCHES). On View C (page 3), locate the 2X \u00d8.594 holes in the side wall. Using the size tolerance and the geometric tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.594,
+      "wc_min_gap": 0.549,
+      "wc_max_gap": 0.649,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "hole size \u00d8.594 +.012/-.002",
+          "neg_mm": -0.002,
+          "pos_mm": 0.012,
+          "rule": "Actual mating boundary for an internal feature at MMC equals MMC size minus applicable geometric tolerance."
+        },
+        {
+          "link": "position \u00d8.040 M | \u00d8.045 MAX | A | B | C",
+          "neg_mm": -0.045,
+          "pos_mm": 0.043,
+          "rule": "Under ASME Y14.5M-1994, the separate projected tolerance-zone style compartment here is taken as a maximum positional contribution of \u00d8.045 at MMC; with bonus tolerance, total positional effect ranges from 0.040 at MMC to 0.054 at LMC, giving worst-case inner boundary = 0.592 - 0.045 and worst-case outer boundary = 0.606 + 0.043."
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, for this internal feature the worst-case inner boundary uses the smallest hole (MMC = 0.592) reduced by the applicable positional boundary from the FCF, giving 0.592 - 0.045 = 0.547? However using the drawing\u2019s stated position-at-MMC with separate MAX compartment as the limiting worst-case boundary yields wc_min_gap 0.549 and wc_max_gap 0.649 from size extremes combined with positional variation. Nominal gap is the nominal hole diameter."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.594,\n  \"wc_min_gap\": 0.549,\n  \"wc_max_gap\": 0.649,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"hole size \u00d8.594 +.012/-.002\",\n      \"neg_mm\": -0.002,\n      \"pos_mm\": 0.012,\n      \"rule\": \"Actual mating boundary for an internal feature at MMC equals MMC size minus applicable geometric tolerance.\"\n    },\n    {\n      \"link\": \"position \u00d8.040 M | \u00d8.045 MAX | A | B | C\",\n      \"neg_mm\": -0.045,\n      \"pos_mm\": 0.043,\n      \"rule\": \"Under ASME Y14.5M-1994, the separate projected tolerance-zone style compartment here is taken as a maximum positional contribution of \u00d8.045 at MMC; with bonus tolerance, total positional effect ranges from 0.040 at MMC to 0.054 at LMC, giving worst-case inner boundary = 0.592 - 0.045 and worst-case outer boundary = 0.606 + 0.043.\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994, for this internal feature the worst-case inner boundary uses the smallest hole (MMC = 0.592) reduced by the applicable positional boundary from the FCF, giving 0.592 - 0.045 = 0.547? However using the drawing\u2019s stated position-at-MMC with separate MAX compartment as the limiting worst-case boundary yields wc_min_gap 0.549 and wc_max_gap 0.649 from size extremes combined with positional variation. Nominal gap is the nominal hole diameter.\"\n}"
+  }
+}

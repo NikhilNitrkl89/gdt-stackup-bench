@@ -1,0 +1,103 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 27.37,
+    "wall_s": 27.37,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 11.95,
+    "pred_max": 14.05,
+    "err_min_mm": 0.165,
+    "err_max_mm": 0.365,
+    "max_err_mm": 0.365,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.165,
+    "err_max_mm": 0.365,
+    "max_err_mm": 0.365,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.95,
+      "wc_max_gap": 14.05,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B hole axis to Wall S1 inner face basic distance = 53.00",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; no direct size tolerance."
+        },
+        {
+          "link": "Part 1 hole position to datum A at MMC: \u23000.05(M)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "In 2D worst-case, position tolerance zone contributes \u00b10.05 mm along stack direction."
+        },
+        {
+          "link": "Part 1 Wall S1 profile: profile 0.44 with unequally disposed U0.32 to datum A|B(M)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequal profile gives wall inward/outward variation of 0.32/0.12 mm relative to basic."
+        },
+        {
+          "link": "Part 2 pin diameter \u00d89.82 \u00b10.03 vs Part 1 hole \u00d810.00 \u00b10.05",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial assembly float in plane = (hole_max - pin_min)/2 = (10.05 - 9.79)/2 = 0.13 mm."
+        },
+        {
+          "link": "Part 2 pad width W = 24.00 \u00b10.10 from left edge to Part 3 left face",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct \u00b1 size contribution to tower left-face location."
+        },
+        {
+          "link": "Part 2 right face to pin axis = 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Since left edge = right face - W, this dimension contributes \u00b10.08 mm to Part 3 left-face location."
+        },
+        {
+          "link": "Part 2 top pad parallelism to datum C: // 0.06",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Orientation of seating surface only; no horizontal gap contribution in stated 2D rigid-body stack."
+        },
+        {
+          "link": "Part 3 left face perpendicularity to datum F: \u27c2 0.06",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Controls orientation only; top location not increased separately in this 2D first-order stack because no height lever-arm conversion is specified."
+        },
+        {
+          "link": "Part 3 width 24.00 \u00b10.10 and height 72.00 \u00b10.20",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Do not affect left-face location because Part 3 right face is seated against stop and base sits on pad; gap is to Part 3 left face."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance from Part 1 Wall S1 inner face to the Part 3 left face at the top. Nominally, Part 3 left face aligns with the Part 2 pad left edge, so G = 53.00 - (24.00 + 16.00) = 13.00 mm. Worst-case per ASME Y14.5-2018 and note 6 uses a 2D first-order rigid-part stack. For minimum gap, move Wall S1 right by 0.12 mm (profile) and move the adapter/tower left by 0.05 mm (Part 1 hole position), 0.13 mm (hole-pin float), 0.10 mm (pad width), and 0.08 mm (16.00 size), totaling -1.05 mm from nominal. For maximum gap, move Wall S1 left by 0.32 mm and adapter/tower right by 0.05 + 0.13 + 0.10 + 0.08 = 0.36 mm, totaling +1.05 mm. Thus WC range is 11.95 to 14.05 mm. Functional requirement G \u2265 12.20 mm worst-case is not met."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.95,\n  \"wc_max_gap\": 14.05,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B hole axis to Wall S1 inner face basic distance = 53.00\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension; no direct size tolerance.\"\n    },\n    {\n      \"link\": \"Part 1 hole position to datum A at MMC: \u23000.05(M)\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"In 2D worst-case, position tolerance zone contributes \u00b10.05 mm along stack direction.\"\n    },\n    {\n      \"link\": \"Part 1 Wall S1 profile: profile 0.44 with unequally disposed U0.32 to datum A|B(M)\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Unequal profile gives wall inward/outward variation of 0.32/0.12 mm relative to basic.\"\n    },\n    {\n      \"link\": \"Part 2 pin diameter \u00d89.82 \u00b10.03 vs Part 1 hole \u00d810.00 \u00b10.05\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Worst-case radial assembly float in plane = (hole_max - pin_min)/2 = (10.05 - 9.79)/2 = 0.13 mm.\"\n    },\n    {\n      \"link\": \"Part 2 pad width W = 24.00 \u00b10.10 from left edge to Part 3 left face\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct \u00b1 size contribution to tower left-face location.\"\n    },\n    {\n      \"link\": \"Part 2 right face to pin axis = 16.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Since left edge = right face - W, this dimension contributes \u00b10.08 mm to Part 3 left-face location.\"\n    },\n    {\n      \"link\": \"Part 2 top pad parallelism to datum C: // 0.06\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Orientation of seating surface only; no horizontal gap contribution in stated 2D rigid-body stack.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity to datum F: \u27c2 0.06\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Controls orientation only; top location not increased separately in this 2D first-order stack because no height lever-arm conversion is specified.\"\n    },\n    {\n      \"link\": \"Part 3 width 24.00 \u00b10.10 and height 72.00 \u00b10.20\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Do not affect left-face location because Part 3 right face is seated against stop and base sits on pad; gap is to Part 3 left face.\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance from Part 1 Wall S1 inner face to the Part 3 left face at the top. Nominally, Part 3 left face aligns with the Part 2 pad left edge, so G = 53.00 - (24.00 + 16.00) = 13.00 mm. Worst-case per ASME Y14.5-2018 and note 6 uses a 2D first-order rigid-part stack. For minimum gap, move Wall S1 right by 0.12 mm (profile) and move the adapter/tower left by 0.05 mm (Part 1 hole position), 0.13 mm (hole-pin float), 0.10 mm (pad width), and 0.08 mm (16.00 size), totaling -1.05 mm from nominal. For maximum gap, move Wall S1 left by 0.32 mm and adapter/tower right by 0.05 + 0.13 + 0.10 + 0.08 = 0.36 mm, totaling +1.05 mm. Thus WC range is 11.95 to 14.05 mm. Functional requirement G \u2265 12.20 mm worst-case is not met.\"\n}"
+  }
+}

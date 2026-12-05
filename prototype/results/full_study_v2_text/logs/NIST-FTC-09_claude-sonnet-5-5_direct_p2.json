@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 13.03,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.337,
+    "pred_max": 0.413,
+    "max_err_mm": 0.016,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.03
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.337,
+      "wc_max_gap": 0.413,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Slot width size tolerance (.375 \u00b1.008), inner side",
+          "neg_mm": 0.008,
+          "pos_mm": 0.0,
+          "rule": "Slot is an internal feature, so MMC is the smallest size: .375 - .008 = .367 in (value in inches despite the field name)"
+        },
+        {
+          "link": "Slot width size tolerance (.375 \u00b1.008), outer side",
+          "neg_mm": 0.0,
+          "pos_mm": 0.008,
+          "rule": "LMC is the largest size: .375 + .008 = .383 in (value in inches despite the field name)"
+        },
+        {
+          "link": "Position .030 at MMC to A|B|C, inner boundary",
+          "neg_mm": 0.03,
+          "pos_mm": 0.0,
+          "rule": "Virtual condition of an internal feature = MMC - positional tolerance = .367 - .030 = .337 in (value in inches)"
+        },
+        {
+          "link": "Position .030 at MMC to A|B|C, outer boundary",
+          "neg_mm": 0.0,
+          "pos_mm": 0.03,
+          "rule": "Resulting condition at LMC = LMC + positional tolerance (full .030 at MMC; the \u24c2 bonus tolerance is already used up at LMC) = .383 + .030 = .413 in (value in inches)"
+        }
+      ],
+      "notes": "The size limits are .375 \u00b1.008, so the slot width runs from .367 (MMC) to .383 (LMC). Per ASME Y14.5M-1994 (Rule #1 with position at MMC), the inner worst-case boundary is the virtual condition, .367 - .030 = .337 in. The outer worst-case boundary is the resulting condition, .383 + .030 + 0 = .413 in. That is the LMC size plus the stated .030 position tolerance, the maximum bonus allowed at LMC, so the total variation is .076 in. The 'BOUNDARY' note under the feature control frame is not defined in the 1994 edition. I read it as simply confirming the virtual and resulting-condition boundaries, and it does not change the computation. There is no functional requirement to check, so passes_wc is true. The contributor fields are named 'mm' in the schema, but all values are in inches."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.337,\n  \"wc_max_gap\": 0.413,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Slot width size tolerance (.375 \u00b1.008), inner side\", \"neg_mm\": 0.008, \"pos_mm\": 0.0, \"rule\": \"Slot is an internal feature, so MMC is the smallest size: .375 - .008 = .367 in (value in inches despite the field name)\"},\n    {\"link\": \"Slot width size tolerance (.375 \u00b1.008), outer side\", \"neg_mm\": 0.0, \"pos_mm\": 0.008, \"rule\": \"LMC is the largest size: .375 + .008 = .383 in (value in inches despite the field name)\"},\n    {\"link\": \"Position .030 at MMC to A|B|C, inner boundary\", \"neg_mm\": 0.030, \"pos_mm\": 0.0, \"rule\": \"Virtual condition of an internal feature = MMC - positional tolerance = .367 - .030 = .337 in (value in inches)\"},\n    {\"link\": \"Position .030 at MMC to A|B|C, outer boundary\", \"neg_mm\": 0.0, \"pos_mm\": 0.030, \"rule\": \"Resulting condition at LMC = LMC + positional tolerance (full .030 at MMC; the \u24c2 bonus tolerance is already used up at LMC) = .383 + .030 = .413 in (value in inches)\"}\n  ],\n  \"notes\": \"The size limits are .375 \u00b1.008, so the slot width runs from .367 (MMC) to .383 (LMC). Per ASME Y14.5M-1994 (Rule #1 with position at MMC), the inner worst-case boundary is the virtual condition, .367 - .030 = .337 in. The outer worst-case boundary is the resulting condition, .383 + .030 + 0 = .413 in. That is the LMC size plus the stated .030 position tolerance, the maximum bonus allowed at LMC, so the total variation is .076 in. The 'BOUNDARY' note under the feature control frame is not defined in the 1994 edition. I read it as simply confirming the virtual and resulting-condition boundaries, and it does not change the computation. There is no functional requirement to check, so passes_wc is true. The contributor fields are named 'mm' in the schema, but all values are in inches.\"\n}\n```"
+  }
+}

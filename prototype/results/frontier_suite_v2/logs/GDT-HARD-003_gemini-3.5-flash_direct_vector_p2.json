@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 32.37,
+    "wall_s": 32.37,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.31,
+    "pred_max": 13.49,
+    "err_min_mm": 0.195,
+    "err_max_mm": 0.195,
+    "max_err_mm": 0.195,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.195,
+    "err_max_mm": 0.195,
+    "max_err_mm": 0.195,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.31,
+      "wc_max_gap": 13.49,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.44 U 0.32)",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5 profile with \u24ca 0.32: 0.32 mm adds material towards gap (reduces gap), 0.12 mm removes material (increases gap)"
+        },
+        {
+          "link": "Part 1 Hole / Part 2 Pin Radial Float",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Max radial clearance float = (Hole_max 10.05 - Pin_min 9.79) / 2 = 0.13 mm"
+        },
+        {
+          "link": "Part 2 Pin-to-Shoulder Distance (16.00 \u00b10.08)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Equal bilateral tolerance on shoulder position relative to pin center"
+        },
+        {
+          "link": "Part 3 Width (24.00 \u00b10.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Equal bilateral tolerance on tower width"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (\u22a5 0.06)",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Orientation tolerance zone allows tip tilt of 0.06 mm towards or away from Wall S1"
+        }
+      ],
+      "notes": "Nominal gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case minimum gap G_min = 13.00 - 0.69 = 12.31 mm, which satisfies the functional requirement G \u2265 12.20 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.31,\n  \"wc_max_gap\": 13.49,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.44 U 0.32)\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5 profile with \u24ca 0.32: 0.32 mm adds material towards gap (reduces gap), 0.12 mm removes material (increases gap)\"\n    },\n    {\n      \"link\": \"Part 1 Hole / Part 2 Pin Radial Float\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Max radial clearance float = (Hole_max 10.05 - Pin_min 9.79) / 2 = 0.13 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pin-to-Shoulder Distance (16.00 \u00b10.08)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Equal bilateral tolerance on shoulder position relative to pin center\"\n    },\n    {\n      \"link\": \"Part 3 Width (24.00 \u00b10.10)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Equal bilateral tolerance on tower width\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (\u22a5 0.06)\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Orientation tolerance zone allows tip tilt of 0.06 mm towards or away from Wall S1\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case minimum gap G_min = 13.00 - 0.69 = 12.31 mm, which satisfies the functional requirement G \u2265 12.20 mm.\"\n}"
+  }
+}

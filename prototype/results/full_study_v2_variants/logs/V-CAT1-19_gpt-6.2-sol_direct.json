@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-19",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 5.34,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.42,
+    "gt_max": 6.58,
+    "pred_min": 5.42,
+    "pred_max": 6.58,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 5.34
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-19. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.42,
+      "wc_max_gap": 6.58,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "A (housing cavity)",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Added to gap; minimum cavity width minimizes gap."
+        },
+        {
+          "link": "B (spacer)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtracted from gap; maximum spacer width minimizes gap."
+        },
+        {
+          "link": "C (gear)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Subtracted from gap; maximum gear width minimizes gap."
+        },
+        {
+          "link": "D (part 4)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtracted from gap; maximum part 4 width minimizes gap."
+        }
+      ],
+      "notes": "With the parts flush against the left wall, G = A - B - C - D. Using the bilateral size limits and the stated perfect-form and orientation assumptions, the worst-case variation is \u00b10.58 mm. Overall housing length and reference height do not enter the loop. The minimum remains positive, so there is no interference, but it is 0.15 mm below the 5.57 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.00,\n  \"wc_min_gap\": 5.42,\n  \"wc_max_gap\": 6.58,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"A (housing cavity)\", \"neg_mm\": -0.25, \"pos_mm\": 0.25, \"rule\": \"Added to gap; minimum cavity width minimizes gap.\"},\n    {\"link\": \"B (spacer)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Subtracted from gap; maximum spacer width minimizes gap.\"},\n    {\"link\": \"C (gear)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Subtracted from gap; maximum gear width minimizes gap.\"},\n    {\"link\": \"D (part 4)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Subtracted from gap; maximum part 4 width minimizes gap.\"}\n  ],\n  \"notes\": \"With the parts flush against the left wall, G = A - B - C - D. Using the bilateral size limits and the stated perfect-form and orientation assumptions, the worst-case variation is \u00b10.58 mm. Overall housing length and reference height do not enter the loop. The minimum remains positive, so there is no interference, but it is 0.15 mm below the 5.57 mm requirement.\"\n}"
+  }
+}

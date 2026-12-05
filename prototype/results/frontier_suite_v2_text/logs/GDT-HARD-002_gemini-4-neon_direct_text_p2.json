@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 238.52,
+    "wall_s": 238.52,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face profile [0.50 U 0.15 | A | B(M)] from BASIC 55.00",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5-2018 unequally disposed profile: 0.15 mm adds material (moves Wall S1 right, reducing Gap G); remaining 0.50 - 0.15 = 0.35 mm removes material (moves Wall S1 left, increasing Gap G)."
+        },
+        {
+          "link": "Part 1 Datum B (bore \u00d814.00 \u00b10.06, perp \u00d80.06(M) | A) MMB datum shift",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "Secondary datum B at MMB: MMB = VC = MMC(13.94) - perp(0.06) = \u00d813.88. Max radial datum shift at bore LMC (\u00d814.06) = \u00b1(14.06 - 13.88)/2 = \u00b10.09 mm."
+        },
+        {
+          "link": "Part 1 bore (\u00d814.00 \u00b10.06) to Part 2 pin (\u00d813.80 \u00b10.04) radial assembly clearance",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Max radial float at bore LMC (\u00d814.06) and pin LMC (\u00d813.76) = \u00b1(14.06 - 13.76)/2 = \u00b10.15 mm; combines simultaneously with Datum B MMB shift (total \u00b10.24 mm) because inspection gage shift and assembly pin shift occur in opposite directions inside the LMC bore."
+        },
+        {
+          "link": "Part 2 shoulder step face to pin centerline (18.00 \u00b10.12)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct bilateral coordinate tolerance along the horizontal loop (max 18.12 reduces Gap G by 0.12; min 17.88 increases Gap G by 0.12)."
+        },
+        {
+          "link": "Part 2 pad parallelism [0.05 | C] angular tilt amplified over Part 3 height H = 80.00",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "First-order Abbe tilt: max pad slope = 0.05 / 25.00 = 0.002 rad across nominal pad width 25.00 mm; tip horizontal shift at H = 80.00 mm is \u00b180.00 * (0.05 / 25.00) = \u00b10.16 mm (shoulder height 0.50 max leaves pivot at base to first order)."
+        },
+        {
+          "link": "Part 3 width between right face (Datum G) and left face (25.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct size tolerance (MMC 25.15 reduces Gap G by 0.15; LMC 24.85 increases Gap G by 0.15)."
+        },
+        {
+          "link": "Part 3 left face perpendicularity [0.10 | F]",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) & Note 6: Datum G (right face) has no orientation control so it is perfectly perpendicular to Datum F; the 0.10 perpendicularity on the left face is a refinement strictly contained within the 25.00 \u00b10.15 size limits and MMC envelope and adds 0.00 mm to worst-case extremes."
+        }
+      ],
+      "notes": "Nominal Gap G = 55.00 - 18.00 - 25.00 = 12.00 mm (matches reference dim (12.00)). Worst-case min gap = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.16 + 0.15) = 11.18 mm, which meets the functional requirement G >= 11.10 mm (+0.08 mm margin). Worst-case max gap = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.16 + 0.15) = 13.02 mm. Key ASME Y14.5-2018 provisions: (1) unequally disposed profile 0.50 U 0.15 puts 0.15 mm adding material (reducing G) and 0.35 mm removing material (increasing G); (2) Datum B MMB is VC = \u00d813.88, giving \u00b10.09 mm datum shift plus \u00b10.15 mm bore-pin radial play at LMC; (3) Part 2 pad parallelism 0.05 over 25.00 mm tilts Part 3 by \u00b10.002 rad, amplifying to \u00b10.16 mm at H = 80.00 mm; (4) Part 3 left face perpendicularity 0.10 | F is bounded inside the 25.00 \u00b10.15 Rule #1 envelope (with Datum G perpendicular to F per Note 6) and does not stack beyond \u00b10.15 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 inner face profile [0.50 U 0.15 | A | B(M)] from BASIC 55.00\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile: 0.15 mm adds material (moves Wall S1 right, reducing Gap G); remaining 0.50 - 0.15 = 0.35 mm removes material (moves Wall S1 left, increasing Gap G).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (bore \u00d814.00 \u00b10.06, perp \u00d80.06(M) | A) MMB datum shift\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Secondary datum B at MMB: MMB = VC = MMC(13.94) - perp(0.06) = \u00d813.88. Max radial datum shift at bore LMC (\u00d814.06) = \u00b1(14.06 - 13.88)/2 = \u00b10.09 mm.\"\n    },\n    {\n      \"link\": \"Part 1 bore (\u00d814.00 \u00b10.06) to Part 2 pin (\u00d813.80 \u00b10.04) radial assembly clearance\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Max radial float at bore LMC (\u00d814.06) and pin LMC (\u00d813.76) = \u00b1(14.06 - 13.76)/2 = \u00b10.15 mm; combines simultaneously with Datum B MMB shift (total \u00b10.24 mm) because inspection gage shift and assembly pin shift occur in opposite directions inside the LMC bore.\"\n    },\n    {\n      \"link\": \"Part 2 shoulder step face to pin centerline (18.00 \u00b10.12)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct bilateral coordinate tolerance along the horizontal loop (max 18.12 reduces Gap G by 0.12; min 17.88 increases Gap G by 0.12).\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism [0.05 | C] angular tilt amplified over Part 3 height H = 80.00\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"First-order Abbe tilt: max pad slope = 0.05 / 25.00 = 0.002 rad across nominal pad width 25.00 mm; tip horizontal shift at H = 80.00 mm is \u00b180.00 * (0.05 / 25.00) = \u00b10.16 mm (shoulder height 0.50 max leaves pivot at base to first order).\"\n    },\n    {\n      \"link\": \"Part 3 width between right face (Datum G) and left face (25.00 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct size tolerance (MMC 25.15 reduces Gap G by 0.15; LMC 24.85 increases Gap G by 0.15).\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity [0.10 | F]\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) & Note 6: Datum G (right face) has no orientation control so it is perfectly perpendicular to Datum F; the 0.10 perpendicularity on the left face is a refinement strictly contained within the 25.00 \u00b10.15 size limits and MMC envelope and adds 0.00 mm to worst-case extremes.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 55.00 - 18.00 - 25.00 = 12.00 mm (matches reference dim (12.00)). Worst-case min gap = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.16 + 0.15) = 11.18 mm, which meets the functional requirement G >= 11.10 mm (+0.08 mm margin). Worst-case max gap = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.16 + 0.15) = 13.02 mm. Key ASME Y14.5-2018 provisions: (1) unequally disposed profile 0.50 U 0.15 puts 0.15 mm adding material (reducing G) and 0.35 mm removing material (increasing G); (2) Datum B MMB is VC = \u00d813.88, giving \u00b10.09 mm datum shift plus \u00b10.15 mm bore-pin radial play at LMC; (3) Part 2 pad parallelism 0.05 over 25.00 mm tilts Part 3 by \u00b10.002 rad, amplifying to \u00b10.16 mm at H = 80.00 mm; (4) Part 3 left face perpendicularity 0.10 | F is bounded inside the 25.00 \u00b10.15 Rule #1 envelope (with Datum G perpendicular to F per Note 6) and does not stack beyond \u00b10.15 mm.\"\n}"
+  }
+}

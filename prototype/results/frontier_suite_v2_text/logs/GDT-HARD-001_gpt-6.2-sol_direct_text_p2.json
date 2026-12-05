@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 49.27,
+    "wall_s": 49.27,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.344,
+    "pred_max": 10.856,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.344,
+      "wc_max_gap": 10.856,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The 0.40 U 0.10 zone permits 0.10 mm of added wall material into the gap and 0.30 mm of wall recession."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "The bore MMB is 11.95 - 0.04 = 11.91 mm. A straight 12.05 mm bore permits (12.05 - 11.91)/2 = 0.070 mm of lateral datum mobility."
+        },
+        {
+          "link": "Assembly pin-to-bore float",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "A 12.05 mm bore and an 11.82 mm pin permit 0.115 mm of radial float. The assembly pin and the datum simulator can occupy opposite extremes relative to the bore."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b10.10 mm dimension contributes directly; a larger offset moves the stop toward the wall."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 30.00 \u00b10.12 mm width applies between the opposed faces. With the right face ideal, the left-face perpendicularity constrains variation within the size limits; it does not add another 0.08 mm to the tip width."
+        },
+        {
+          "link": "Pad parallelism transferred through flat seating",
+          "neg_mm": -0.151,
+          "pos_mm": 0.151,
+          "rule": "The 0.06 mm parallelism zone over the approximately 30 mm seating span permits a first-order tip shift of about 0.151 mm over the tower height. The stop bears near the base, and its 0.50 mm maximum height does not require a nonzero minimum contact height."
+        }
+      ],
+      "notes": "Nominal face-to-face gap is 55.00 - 15.00 - 30.00 = 10.00 mm. The first-order limits are rounded to 0.001 mm. Bore perpendicularity sets the datum boundary and is not a separate lateral stack term. The minimum misses the 9.40 mm requirement by approximately 0.056 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.344,\n  \"wc_max_gap\": 10.856,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"The 0.40 U 0.10 zone permits 0.10 mm of added wall material into the gap and 0.30 mm of wall recession.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"The bore MMB is 11.95 - 0.04 = 11.91 mm. A straight 12.05 mm bore permits (12.05 - 11.91)/2 = 0.070 mm of lateral datum mobility.\"\n    },\n    {\n      \"link\": \"Assembly pin-to-bore float\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"A 12.05 mm bore and an 11.82 mm pin permit 0.115 mm of radial float. The assembly pin and the datum simulator can occupy opposite extremes relative to the bore.\"\n    },\n    {\n      \"link\": \"Pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 15.00 \u00b10.10 mm dimension contributes directly; a larger offset moves the stop toward the wall.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 30.00 \u00b10.12 mm width applies between the opposed faces. With the right face ideal, the left-face perpendicularity constrains variation within the size limits; it does not add another 0.08 mm to the tip width.\"\n    },\n    {\n      \"link\": \"Pad parallelism transferred through flat seating\",\n      \"neg_mm\": -0.151,\n      \"pos_mm\": 0.151,\n      \"rule\": \"The 0.06 mm parallelism zone over the approximately 30 mm seating span permits a first-order tip shift of about 0.151 mm over the tower height. The stop bears near the base, and its 0.50 mm maximum height does not require a nonzero minimum contact height.\"\n    }\n  ],\n  \"notes\": \"Nominal face-to-face gap is 55.00 - 15.00 - 30.00 = 10.00 mm. The first-order limits are rounded to 0.001 mm. Bore perpendicularity sets the datum boundary and is not a separate lateral stack term. The minimum misses the 9.40 mm requirement by approximately 0.056 mm.\"\n}"
+  }
+}

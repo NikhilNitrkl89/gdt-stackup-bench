@@ -1,0 +1,95 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 61.24,
+    "wall_s": 61.24,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.11,
+    "pred_max": 13.09,
+    "err_min_mm": 0.07,
+    "err_max_mm": 0.07,
+    "max_err_mm": 0.07,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.07,
+    "err_max_mm": 0.07,
+    "max_err_mm": 0.07,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.11,
+      "wc_max_gap": 13.09,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to hole axis (basic 55.00)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension, no tolerance of its own. Nominal gap = 55.00 - 18.00 - 25.00 = 12.00."
+        },
+        {
+          "link": "Wall S1 profile of a line 0.50 U 0.15 to A|B(M)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "The U modifier gives an unequal zone of 0.50 total. 0.15 lies outside the material, toward the gap, and 0.35 lies inside the material, away from the gap. So the gap can shrink by 0.15 or grow by 0.35."
+        },
+        {
+          "link": "Datum B shift at MMB (hole \u00d814.00\u00b10.06, MMC 13.94)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "The datum feature can shift by (14.06 - 13.94)/2 = \u00b10.06 relative to the MMB simulator."
+        },
+        {
+          "link": "Pin \u00d813.80\u00b10.04 floating in hole \u00d814.00\u00b10.06",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Radial clearance at the extreme sizes is (14.06 - 13.76)/2 = \u00b10.15."
+        },
+        {
+          "link": "Pin axis to Part 2 stop shoulder 18.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance. The 25.00\u00b10.10 pad width is not in the loop because the tower bears on the shoulder, not on the pad's left edge."
+        },
+        {
+          "link": "Part 3 width 25.00\u00b10.15 (right face on shoulder to left face)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance."
+        },
+        {
+          "link": "Pad parallelism 0.05 to C, tower tilt over H = 80",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "The tower sits on the pad and tilts with it. Tilt is 0.05/25 rad, giving 80 x 0.05/25 = 0.16 at the tower top (2D first-order)."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.10 to F",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The orientation zone lets the face lean by up to 0.10 at the top relative to F. It is included in full as the conservative, additive worst case."
+        }
+      ],
+      "notes": "Worst-case (arithmetic) stack in the plane of the view, per ASME Y14.5-2018 and the drawing notes. Nominal gap = 55.00 - 18.00 - 25.00 = 12.00 mm. Total negative contribution = 0.15 + 0.06 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10 = 0.89 mm, giving a minimum gap of 11.11 mm. Total positive contribution = 0.35 + 0.06 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10 = 1.09 mm, giving a maximum gap of 13.09 mm. The U modifier makes the Wall S1 profile zone unequal. Datum B is referenced at MMB, so it adds a shift allowance. Basic dimensions carry no tolerance. The minimum of 11.11 mm is above the required G >= 11.10 mm, so the stack passes the functional spec by 0.01 mm. The 80.00\u00b10.20 tower height is not a direct contributor; it only sets the lever arm, taken here at 80 nominal for the tilt term. The tower's perpendicularity term is added in full and could be partly absorbed by the width limits, so the true minimum is probably somewhat larger than 11.11 mm."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.11,\n  \"wc_max_gap\": 13.09,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to hole axis (basic 55.00)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension, no tolerance of its own. Nominal gap = 55.00 - 18.00 - 25.00 = 12.00.\"},\n    {\"link\": \"Wall S1 profile of a line 0.50 U 0.15 to A|B(M)\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"The U modifier gives an unequal zone of 0.50 total. 0.15 lies outside the material, toward the gap, and 0.35 lies inside the material, away from the gap. So the gap can shrink by 0.15 or grow by 0.35.\"},\n    {\"link\": \"Datum B shift at MMB (hole \u00d814.00\u00b10.06, MMC 13.94)\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"The datum feature can shift by (14.06 - 13.94)/2 = \u00b10.06 relative to the MMB simulator.\"},\n    {\"link\": \"Pin \u00d813.80\u00b10.04 floating in hole \u00d814.00\u00b10.06\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Radial clearance at the extreme sizes is (14.06 - 13.76)/2 = \u00b10.15.\"},\n    {\"link\": \"Pin axis to Part 2 stop shoulder 18.00\u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance. The 25.00\u00b10.10 pad width is not in the loop because the tower bears on the shoulder, not on the pad's left edge.\"},\n    {\"link\": \"Part 3 width 25.00\u00b10.15 (right face on shoulder to left face)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance.\"},\n    {\"link\": \"Pad parallelism 0.05 to C, tower tilt over H = 80\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"The tower sits on the pad and tilts with it. Tilt is 0.05/25 rad, giving 80 x 0.05/25 = 0.16 at the tower top (2D first-order).\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.10 to F\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The orientation zone lets the face lean by up to 0.10 at the top relative to F. It is included in full as the conservative, additive worst case.\"}\n  ],\n  \"notes\": \"Worst-case (arithmetic) stack in the plane of the view, per ASME Y14.5-2018 and the drawing notes. Nominal gap = 55.00 - 18.00 - 25.00 = 12.00 mm. Total negative contribution = 0.15 + 0.06 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10 = 0.89 mm, giving a minimum gap of 11.11 mm. Total positive contribution = 0.35 + 0.06 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10 = 1.09 mm, giving a maximum gap of 13.09 mm. The U modifier makes the Wall S1 profile zone unequal. Datum B is referenced at MMB, so it adds a shift allowance. Basic dimensions carry no tolerance. The minimum of 11.11 mm is above the required G >= 11.10 mm, so the stack passes the functional spec by 0.01 mm. The 80.00\u00b10.20 tower height is not a direct contributor; it only sets the lever arm, taken here at 80 nominal for the tilt term. The tower's perpendicularity term is added in full and could be partly absorbed by the width limits, so the true minimum is probably somewhat larger than 11.11 mm.\"\n}\n```"
+  }
+}

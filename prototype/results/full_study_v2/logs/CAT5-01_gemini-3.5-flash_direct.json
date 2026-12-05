@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 67.98,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.485,
+    "pred_max": 10.715,
+    "max_err_mm": 0.14,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 67.98
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.485,
+      "wc_max_gap": 10.715,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile tolerance (0.40 U 0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Profile unequal disposition U 0.10 allows +0.10 mm material addition (shifts wall right, reducing gap) and -0.30 mm material removal (shifts wall left, increasing gap)"
+        },
+        {
+          "link": "Part 1 Hole B to Part 2 Pin radial clearance shift",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Max clearance shift = (Hole_max 12.05 - Pin_min 11.82) / 2 = 0.115 mm"
+        },
+        {
+          "link": "Part 2 Pin centerline to stop shoulder distance (15.00 \u00b1 0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct 1D distance tolerance \u00b10.10 mm"
+        },
+        {
+          "link": "Part 3 width (30.00 \u00b1 0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct 1D size tolerance \u00b10.12 mm"
+        },
+        {
+          "link": "Part 3 left face perpendicularity to datum F (0.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity tolerance zone width of 0.08 mm on Part 3 left face"
+        }
+      ],
+      "notes": "Nominal gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case minimum gap G = 10.00 - 0.515 = 9.485 mm, which meets the requirement G >= 9.40 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.485,\n  \"wc_max_gap\": 10.715,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile tolerance (0.40 U 0.10)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"Profile unequal disposition U 0.10 allows +0.10 mm material addition (shifts wall right, reducing gap) and -0.30 mm material removal (shifts wall left, increasing gap)\"\n    },\n    {\n      \"link\": \"Part 1 Hole B to Part 2 Pin radial clearance shift\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Max clearance shift = (Hole_max 12.05 - Pin_min 11.82) / 2 = 0.115 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pin centerline to stop shoulder distance (15.00 \u00b1 0.10)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct 1D distance tolerance \u00b10.10 mm\"\n    },\n    {\n      \"link\": \"Part 3 width (30.00 \u00b1 0.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct 1D size tolerance \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity to datum F (0.08)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity tolerance zone width of 0.08 mm on Part 3 left face\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case minimum gap G = 10.00 - 0.515 = 9.485 mm, which meets the requirement G >= 9.40 mm.\"\n}"
+  }
+}

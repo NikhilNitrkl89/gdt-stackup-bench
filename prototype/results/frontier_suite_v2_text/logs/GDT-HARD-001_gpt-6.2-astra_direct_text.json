@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 52.05,
+    "wall_s": 52.05,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 profile at tip height",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "Of the 0.40 profile zone, the 0.10 outside the wall material is toward the tower and closes the gap."
+        },
+        {
+          "link": "Datum B mobility relative to the bore",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "The bore MMB is 11.95 - 0.04 = 11.91. A straight 12.05 bore permits radial datum mobility of (12.05 - 11.91)/2."
+        },
+        {
+          "link": "Adapter pin mobility in the bore",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "The 11.82 minimum pin in the 12.05 maximum bore permits (12.05 - 11.82)/2 lateral travel from center. The pin and datum simulator can occupy opposite extremes relative to the bore."
+        },
+        {
+          "link": "Pin centerline to shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b10.10 distance is subtracted in the gap chain."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 30.00 \u00b10.12 width limits apply at the tip, not just at the foot. With the right face perfect in orientation to F under note 6, adding another \u00b10.08 for left-face perpendicularity would double-count tip displacement outside the width limits."
+        },
+        {
+          "link": "Pad inclination projected to the tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Full pad parallelism variation as slope gives a first-order displacement of 75.00 \u00d7 0.06/30.00. The shoulder has no specified minimum bearing height to reduce the worst-case lever arm."
+        }
+      ],
+      "notes": "Nominal G = 55.00 - 15.00 - 30.00. The first-order projection uses nominal height and pad span; their dimensional variations multiply the small pad slope and are higher-order terms. The minimum gap misses the 9.40 mm requirement by 0.055 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile at tip height\", \"neg_mm\": -0.10, \"pos_mm\": 0.30, \"rule\": \"Of the 0.40 profile zone, the 0.10 outside the wall material is toward the tower and closes the gap.\"},\n    {\"link\": \"Datum B mobility relative to the bore\", \"neg_mm\": -0.070, \"pos_mm\": 0.070, \"rule\": \"The bore MMB is 11.95 - 0.04 = 11.91. A straight 12.05 bore permits radial datum mobility of (12.05 - 11.91)/2.\"},\n    {\"link\": \"Adapter pin mobility in the bore\", \"neg_mm\": -0.115, \"pos_mm\": 0.115, \"rule\": \"The 11.82 minimum pin in the 12.05 maximum bore permits (12.05 - 11.82)/2 lateral travel from center. The pin and datum simulator can occupy opposite extremes relative to the bore.\"},\n    {\"link\": \"Pin centerline to shoulder\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"The 15.00 \u00b10.10 distance is subtracted in the gap chain.\"},\n    {\"link\": \"Tower width at the tip\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"The 30.00 \u00b10.12 width limits apply at the tip, not just at the foot. With the right face perfect in orientation to F under note 6, adding another \u00b10.08 for left-face perpendicularity would double-count tip displacement outside the width limits.\"},\n    {\"link\": \"Pad inclination projected to the tip\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Full pad parallelism variation as slope gives a first-order displacement of 75.00 \u00d7 0.06/30.00. The shoulder has no specified minimum bearing height to reduce the worst-case lever arm.\"}\n  ],\n  \"notes\": \"Nominal G = 55.00 - 15.00 - 30.00. The first-order projection uses nominal height and pad span; their dimensional variations multiply the small pad slope and are higher-order terms. The minimum gap misses the 9.40 mm requirement by 0.055 mm.\"\n}"
+  }
+}

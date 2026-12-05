@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 5.12,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.07,
+    "gt_max": 8.93,
+    "pred_min": 8.07,
+    "pred_max": 8.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 5.12
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.07,
+      "wc_max_gap": 8.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A: housing cavity",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Add cavity width; its lower limit reduces G."
+        },
+        {
+          "link": "B: spacer",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtract spacer width; its upper limit reduces G."
+        },
+        {
+          "link": "C: gear",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtract gear width; its upper limit reduces G."
+        },
+        {
+          "link": "D: part 4",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtract part 4 width; its upper limit reduces G."
+        }
+      ],
+      "notes": "With the parts seated flush against the left cavity wall, G = A - B - C - D. Apply the drawing's size limits at opposing extremes for the worst-case stack. Overall housing width and reference dimensions do not enter the loop. The minimum exceeds the 8.05 mm requirement by 0.02 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.50,\n  \"wc_min_gap\": 8.07,\n  \"wc_max_gap\": 8.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A: housing cavity\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Add cavity width; its lower limit reduces G.\"},\n    {\"link\": \"B: spacer\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Subtract spacer width; its upper limit reduces G.\"},\n    {\"link\": \"C: gear\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Subtract gear width; its upper limit reduces G.\"},\n    {\"link\": \"D: part 4\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Subtract part 4 width; its upper limit reduces G.\"}\n  ],\n  \"notes\": \"With the parts seated flush against the left cavity wall, G = A - B - C - D. Apply the drawing's size limits at opposing extremes for the worst-case stack. Overall housing width and reference dimensions do not enter the loop. The minimum exceeds the 8.05 mm requirement by 0.02 mm.\"\n}"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 21.31,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": 14.65,
+    "pred_max": 15.35,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": "",
+    "wall_s": 21.31
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Two defects. (1) The pin and hole interfere at worst case: the pin is \u00d810.10 \u00b10.05 (10.05\u201310.15) and the hole is \u00d810.05 \u00b10.10 (9.95\u201310.15), so the worst-case clearance is 9.95 \u2212 10.15 = \u22120.20 mm, which contradicts the clearance-fit requirement in note 2. (2) The flatness callout 0.05 carries an MMC modifier on a planar surface (Datum A face). Datum A is not a feature of size, so the modifier is illegal under Y14.5-2018.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.65,
+      "wc_max_gap": 15.35,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole axis location from datum B (40.00 basic)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "A basic dimension has zero tolerance. The location variation comes from the position callout below."
+        },
+        {
+          "link": "Hole position \u00d80.20 at MMC to A|B (with bonus)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "The hole's MMC is 9.95 and its LMC is 10.15, so the maximum bonus is 0.20. Total zone is \u00d80.40, giving \u00b10.20 radial on the axis."
+        },
+        {
+          "link": "Pin-in-hole float (pin axis vs hole axis)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "This uses the best-case fit, hole at LMC 10.15 and pin at LMC 10.05, which gives (10.15 \u2212 10.05)/2 = \u00b10.05 radial. At the actual worst case (hole 9.95, pin 10.15) the parts interfere."
+        },
+        {
+          "link": "L2 = 25.00 \u00b10.10 (pin centerline to head edge)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The \u00b1 tolerance is applied directly. The nominal gap of 15 matches the drawing only if L2 is read as centerline to edge (40 \u2212 25 = 15)."
+        },
+        {
+          "link": "Flatness 0.05 on Datum A face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Flatness acts normal to the gap direction, so it adds nothing to the in-plane stack. The MMC modifier on it is illegal."
+        }
+      ],
+      "notes": "Loop: G = 40.00 (basic, from datum B to hole axis) \u2212 L2 (25.00 \u00b10.10) \u00b1 hole position (\u00b10.20 radial, with full bonus) \u00b1 pin-in-hole float (\u00b10.05). Nominal G = 15.00 (matches the 15.00 REF). Worst-case G = 15.00 \u00b1 (0.20 + 0.05 + 0.10) = 14.65 to 15.35 mm. The worst-case minimum of 14.65 is at least the 14.00 requirement, so passes_wc is true. The drawing is still flagged invalid because the pin (max 10.15) cannot enter the hole (min 9.95) at worst case, which breaks the clearance-fit requirement. It is also invalid because MMC is applied to a flatness control on a planar surface."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Two defects. (1) The pin and hole interfere at worst case: the pin is \u00d810.10 \u00b10.05 (10.05\u201310.15) and the hole is \u00d810.05 \u00b10.10 (9.95\u201310.15), so the worst-case clearance is 9.95 \u2212 10.15 = \u22120.20 mm, which contradicts the clearance-fit requirement in note 2. (2) The flatness callout 0.05 carries an MMC modifier on a planar surface (Datum A face). Datum A is not a feature of size, so the modifier is illegal under Y14.5-2018.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.65,\n  \"wc_max_gap\": 15.35,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole axis location from datum B (40.00 basic)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"A basic dimension has zero tolerance. The location variation comes from the position callout below.\"},\n    {\"link\": \"Hole position \u00d80.20 at MMC to A|B (with bonus)\", \"neg_mm\": -0.20, \"pos_mm\": 0.20, \"rule\": \"The hole's MMC is 9.95 and its LMC is 10.15, so the maximum bonus is 0.20. Total zone is \u00d80.40, giving \u00b10.20 radial on the axis.\"},\n    {\"link\": \"Pin-in-hole float (pin axis vs hole axis)\", \"neg_mm\": -0.05, \"pos_mm\": 0.05, \"rule\": \"This uses the best-case fit, hole at LMC 10.15 and pin at LMC 10.05, which gives (10.15 \u2212 10.05)/2 = \u00b10.05 radial. At the actual worst case (hole 9.95, pin 10.15) the parts interfere.\"},\n    {\"link\": \"L2 = 25.00 \u00b10.10 (pin centerline to head edge)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"The \u00b1 tolerance is applied directly. The nominal gap of 15 matches the drawing only if L2 is read as centerline to edge (40 \u2212 25 = 15).\"},\n    {\"link\": \"Flatness 0.05 on Datum A face\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Flatness acts normal to the gap direction, so it adds nothing to the in-plane stack. The MMC modifier on it is illegal.\"}\n  ],\n  \"notes\": \"Loop: G = 40.00 (basic, from datum B to hole axis) \u2212 L2 (25.00 \u00b10.10) \u00b1 hole position (\u00b10.20 radial, with full bonus) \u00b1 pin-in-hole float (\u00b10.05). Nominal G = 15.00 (matches the 15.00 REF). Worst-case G = 15.00 \u00b1 (0.20 + 0.05 + 0.10) = 14.65 to 15.35 mm. The worst-case minimum of 14.65 is at least the 14.00 requirement, so passes_wc is true. The drawing is still flagged invalid because the pin (max 10.15) cannot enter the hole (min 9.95) at worst case, which breaks the clearance-fit requirement. It is also invalid because MMC is applied to a flatness control on a planar surface.\"\n}\n```"
+  }
+}

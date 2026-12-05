@@ -1,0 +1,26 @@
+{
+  "problem_id": "V-CAT1-11",
+  "category": "Cat 1: 1D Linear Coordinate",
+  "is_valid_drawing": true,
+  "worst_case": {
+    "nominal_gap": 7.0,
+    "min_gap": 6.63,
+    "max_gap": 7.37,
+    "min_required_gap": 6.65,
+    "passes_wc": false
+  },
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "template": "cat1",
+  "params": {
+    "A": 63.5,
+    "tA": 0.1,
+    "B": 22.5,
+    "tB": 0.1,
+    "C": 25.5,
+    "tC": 0.12,
+    "D": 8.5,
+    "tD": 0.05,
+    "req": 6.65
+  },
+  "seed": 20261204
+}

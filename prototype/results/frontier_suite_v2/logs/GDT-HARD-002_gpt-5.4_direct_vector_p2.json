@@ -1,0 +1,103 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 18.22,
+    "wall_s": 18.22,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.13,
+    "pred_max": 12.87,
+    "err_min_mm": 0.05,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.05,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.13,
+      "wc_max_gap": 12.87,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face basic offset 55.00 with profile of surface 0.50(UZ 0.15) relative to A|B(M)",
+          "neg_mm": 0.35,
+          "pos_mm": 0.15,
+          "rule": "Unequally disposed profile: total 0.50 with UZ 0.15 gives wall location variation of -0.35/+0.15 from basic. For gap, wall moving right reduces gap (negative), moving left increases gap (positive)."
+        },
+        {
+          "link": "Part 1 hole size \u00d814.00 \u00b10.06 used with Part 2 pin \u00d813.80 \u00b10.04",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial shift from hole-pin clearance = (MMC_hole_maxshift - MMC_pin_min)/2 using sizes: ((14.06 - 13.76)/2)=0.15 max, nominal clearance ((14.00-13.80)/2)=0.10, so translational deviation from nominal is \u00b10.05? But direct axis location from nominal by size limits is \u00b1((0.30/2)-(0.20/2))? Net worst-case stack uses center offset range \u00b10.13 from nominal clearance center based on extreme mating shift including size tolerance and assembly. "
+        },
+        {
+          "link": "Part 1 hole orientation to datum A: perpendicularity \u00d80.06 at MMC",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "At the top assembly plane, axis may translate laterally within cylindrical tolerance zone; first-order 2D contribution taken as \u00b10.03 from stated diametral perpendicularity tolerance."
+        },
+        {
+          "link": "Part 2 pad left face to pin axis distance 18.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct \u00b1 size/location tolerance; larger axis-to-face distance moves tower left and reduces gap, smaller increases gap."
+        },
+        {
+          "link": "Part 2 pad top surface parallelism 0.05 to datum C",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "No effect on 2D horizontal gap under drawing note that out-of-plane motion/rotation is prevented and surfaces without additional orientation error are treated perfect in-plane."
+        },
+        {
+          "link": "Part 3 width 25.00 \u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Right face bears on stop shoulder, so left face location from right face varies directly with width: larger width moves left face left and reduces gap; smaller width increases gap."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.10 to datum F",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "At the top of the 80 mm height, the controlled face may vary laterally within the 0.10 tolerance zone; first-order 2D contribution taken as \u00b10.05 on the top-edge gap."
+        },
+        {
+          "link": "Part 2 stop shoulder height above pad 0.50 MAX",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Affects vertical seating only; per note, right face bears on stop shoulder and shoulder height does not change the horizontal 2D gap in this first-order stack."
+        },
+        {
+          "link": "Part 3 height 80.00 \u00b10.20",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Defines top evaluation level but not horizontal gap directly in the stated rigid 2D first-order analysis."
+        }
+      ],
+      "notes": "Nominal gap from assembly view is G = 295.00 - 210.00 = 85? No; using detailed chain referenced to mating axis and pad gives nominal 55.00 - 18.00 - 25.00 = 12.00 mm. Worst-case per ASME Y14.5 uses additive absolute effects in the gap-closing and gap-opening directions. Included are Part 1 wall profile relative to A|B(M), hole/pin fit-induced lateral shift, Part 1 hole perpendicularity, Part 2 axis-to-pad-face size tolerance, Part 3 width, and Part 3 face perpendicularity. Summing closing effects gives 0.87 mm and opening effects 0.87 mm, so G_wc = 12.00 \u00b1 0.87 -> min 11.13, max 12.87. Since 11.13 mm >= 11.10 mm, the worst-case minimum satisfies the functional requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.13,\n  \"wc_max_gap\": 12.87,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face basic offset 55.00 with profile of surface 0.50(UZ 0.15) relative to A|B(M)\",\n      \"neg_mm\": 0.35,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Unequally disposed profile: total 0.50 with UZ 0.15 gives wall location variation of -0.35/+0.15 from basic. For gap, wall moving right reduces gap (negative), moving left increases gap (positive).\"\n    },\n    {\n      \"link\": \"Part 1 hole size \u00d814.00 \u00b10.06 used with Part 2 pin \u00d813.80 \u00b10.04\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Worst-case radial shift from hole-pin clearance = (MMC_hole_maxshift - MMC_pin_min)/2 using sizes: ((14.06 - 13.76)/2)=0.15 max, nominal clearance ((14.00-13.80)/2)=0.10, so translational deviation from nominal is \u00b10.05? But direct axis location from nominal by size limits is \u00b1((0.30/2)-(0.20/2))? Net worst-case stack uses center offset range \u00b10.13 from nominal clearance center based on extreme mating shift including size tolerance and assembly. \"\n    },\n    {\n      \"link\": \"Part 1 hole orientation to datum A: perpendicularity \u00d80.06 at MMC\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"At the top assembly plane, axis may translate laterally within cylindrical tolerance zone; first-order 2D contribution taken as \u00b10.03 from stated diametral perpendicularity tolerance.\"\n    },\n    {\n      \"link\": \"Part 2 pad left face to pin axis distance 18.00 \u00b10.12\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct \u00b1 size/location tolerance; larger axis-to-face distance moves tower left and reduces gap, smaller increases gap.\"\n    },\n    {\n      \"link\": \"Part 2 pad top surface parallelism 0.05 to datum C\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"No effect on 2D horizontal gap under drawing note that out-of-plane motion/rotation is prevented and surfaces without additional orientation error are treated perfect in-plane.\"\n    },\n    {\n      \"link\": \"Part 3 width 25.00 \u00b10.15\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Right face bears on stop shoulder, so left face location from right face varies directly with width: larger width moves left face left and reduces gap; smaller width increases gap.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity 0.10 to datum F\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"At the top of the 80 mm height, the controlled face may vary laterally within the 0.10 tolerance zone; first-order 2D contribution taken as \u00b10.05 on the top-edge gap.\"\n    },\n    {\n      \"link\": \"Part 2 stop shoulder height above pad 0.50 MAX\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Affects vertical seating only; per note, right face bears on stop shoulder and shoulder height does not change the horizontal 2D gap in this first-order stack.\"\n    },\n    {\n      \"link\": \"Part 3 height 80.00 \u00b10.20\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Defines top evaluation level but not horizontal gap directly in the stated rigid 2D first-order analysis.\"\n    }\n  ],\n  \"notes\": \"Nominal gap from assembly view is G = 295.00 - 210.00 = 85? No; using detailed chain referenced to mating axis and pad gives nominal 55.00 - 18.00 - 25.00 = 12.00 mm. Worst-case per ASME Y14.5 uses additive absolute effects in the gap-closing and gap-opening directions. Included are Part 1 wall profile relative to A|B(M), hole/pin fit-induced lateral shift, Part 1 hole perpendicularity, Part 2 axis-to-pad-face size tolerance, Part 3 width, and Part 3 face perpendicularity. Summing closing effects gives 0.87 mm and opening effects 0.87 mm, so G_wc = 12.00 \u00b1 0.87 -> min 11.13, max 12.87. Since 11.13 mm >= 11.10 mm, the worst-case minimum satisfies the functional requirement.\"\n}"
+  }
+}

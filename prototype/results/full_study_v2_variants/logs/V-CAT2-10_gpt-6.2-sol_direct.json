@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-10",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 15.91,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.11,
+    "gt_max": 10.89,
+    "pred_min": 10.11017,
+    "pred_max": 10.89109,
+    "max_err_mm": 0.0011,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 15.91
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-10. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 10.11017,
+      "wc_max_gap": 10.89109,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "L1 adds directly to the gap because the wall and stop are vertical."
+        },
+        {
+          "link": "L2: Part 2 width at the top",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Subtract the local top width. Its size limits already bound this width, so the left-face perpendicularity tolerance is not an additional tip offset."
+        },
+        {
+          "link": "Pad parallelism: tilt of the seated block",
+          "neg_mm": -0.11983,
+          "pos_mm": 0.12109,
+          "rule": "Use the 0.04 mm pad zone across the seated width and H_max = 72.20 mm. At the minimum gap, the 24.15 mm top width and 0.05 mm perpendicularity zone allow a minimum seated width of 24.10 mm. At the maximum gap, the seated width can be 23.85 mm. The stop has no specified minimum height, so no reduction in the worst-case lever arm can be credited."
+        }
+      ],
+      "notes": "The first-order stack uses the local size limits and the left-face perpendicularity zone together. The minimum gap is positive, so there is no interference at the gap, but it falls about 0.020 mm short of the 10.13 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 10.11017,\n  \"wc_max_gap\": 10.89109,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"L1 adds directly to the gap because the wall and stop are vertical.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the top\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Subtract the local top width. Its size limits already bound this width, so the left-face perpendicularity tolerance is not an additional tip offset.\"\n    },\n    {\n      \"link\": \"Pad parallelism: tilt of the seated block\",\n      \"neg_mm\": -0.11983,\n      \"pos_mm\": 0.12109,\n      \"rule\": \"Use the 0.04 mm pad zone across the seated width and H_max = 72.20 mm. At the minimum gap, the 24.15 mm top width and 0.05 mm perpendicularity zone allow a minimum seated width of 24.10 mm. At the maximum gap, the seated width can be 23.85 mm. The stop has no specified minimum height, so no reduction in the worst-case lever arm can be credited.\"\n    }\n  ],\n  \"notes\": \"The first-order stack uses the local size limits and the left-face perpendicularity zone together. The minimum gap is positive, so there is no interference at the gap, but it falls about 0.020 mm short of the 10.13 mm requirement.\"\n}"
+  }
+}

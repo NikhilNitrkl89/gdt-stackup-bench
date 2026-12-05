@@ -1,0 +1,25 @@
+Launching 20 benchmark runs...
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p1 | WC=[9.345, 10.855] | err=0.0 | pass=True (105.4s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p1 | WC=[9.345, 10.855] | err=0.0 | pass=True (176.08s)
+[OK] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p1 | WC=[9.345, 10.855] | err=0.0 | pass=True (234.37s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p1 | WC=[11.18, 13.02] | err=0.0 | pass=True (94.07s)
+[OK] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p1 | WC=[11.18, 13.02] | err=0.0 | pass=True (239.83s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p1 | WC=[11.18, 13.02] | err=0.0 | pass=True (150.96s)
+[OK] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p1 | WC=[9.345, 10.855] | err=0.0 | pass=True (527.17s)
+[OK] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (228.75s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (90.73s)
+[OK] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p1 | WC=[11.18, 13.02] | err=0.0 | pass=True (472.21s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (171.15s)
+[OK] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (202.51s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (91.61s)
+[OK] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (456.6s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (152.97s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p1 | WC=[9.655, 11.145] | err=0.0 | pass=True (81.49s)
+[OK] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p1 | WC=[9.655, 11.145] | err=0.0 | pass=True (251.83s)
+[OK] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (523.14s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p1 | WC=[9.655, 11.145] | err=0.0 | pass=True (163.86s)
+[OK] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p1 | WC=[9.655, 11.145] | err=0.0 | pass=True (496.74s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2_cost/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2_cost/frontier_summary.md
+API errors (rerun to retry): 0

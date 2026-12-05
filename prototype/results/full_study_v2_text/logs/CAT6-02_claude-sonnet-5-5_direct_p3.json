@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 18.61,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": 14.65,
+    "pred_max": 15.35,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 18.61
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "(1) The flatness frame carries an MMC modifier (0.05 \u24c2) on a planar bottom face. Flatness on a surface is not a feature of size, so MMC is not permitted under ASME Y14.5-2018. (2) The pin and hole interfere at worst case: the pin at MMC is \u00d810.15 and the hole at MMC is \u00d89.95. Even the 0.20 position tolerance cannot recover this, so the required clearance fit is not guaranteed. (3) Minor: L2 is given as loose text with no dimension line, so its end points are assumed (left edge of Part 2 to pin axis).",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.65,
+      "wc_max_gap": 15.35,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Left face of Part 1 (datum B) to hole axis, BASIC 40.00",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "A basic dimension has zero tolerance. Its variation comes only from the hole position tolerance."
+        },
+        {
+          "link": "Hole position \u00d80.20 \u24c2 to A|B, in-plane radial shift",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "\u00d80.20 gives \u00b10.10. The MMC bonus is up to 0.20 (hole from \u00d89.95 to \u00d810.15), so the total is \u00d80.40, or \u00b10.20 about the basic location."
+        },
+        {
+          "link": "Pin-to-hole float (hole \u00d810.15 max, pin \u00d810.05 min)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Radial clearance (Dh - Dp)/2 at the largest hole and smallest pin gives a maximum shift of \u00b10.05 mm."
+        },
+        {
+          "link": "L2 = 25.00 \u00b10.10 (pin axis to left edge of Part 2)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct tolerance on the dimension. It enters the loop with a negative sign, but the worst-case effect is symmetric."
+        }
+      ],
+      "notes": "Loop: G = 40 (basic) + hole position error + pin float - L2 = 40 - 25 = 15.00, which agrees with the 15.00 REF. Worst case is the sum of the tolerances: 0.20 + 0.05 + 0.10 = \u00b10.35, giving 14.65 to 15.35. The minimum of 14.65 meets the WC MIN GAP \u2265 14.00 requirement with 0.65 margin. The drawing is still invalid because flatness is not allowed to take an MMC modifier on a planar surface, and because the pin at MMC (\u00d810.15) exceeds the hole at MMC (\u00d89.95), so the clearance fit fails at worst case. The in-plane gap stack is not affected by the flatness frame, since the analysis basis treats surfaces as perfect in form and orientation. The gap values above are computed on the intended geometry, assuming the parts can still be assembled."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"(1) The flatness frame carries an MMC modifier (0.05 \u24c2) on a planar bottom face. Flatness on a surface is not a feature of size, so MMC is not permitted under ASME Y14.5-2018. (2) The pin and hole interfere at worst case: the pin at MMC is \u00d810.15 and the hole at MMC is \u00d89.95. Even the 0.20 position tolerance cannot recover this, so the required clearance fit is not guaranteed. (3) Minor: L2 is given as loose text with no dimension line, so its end points are assumed (left edge of Part 2 to pin axis).\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.65,\n  \"wc_max_gap\": 15.35,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Left face of Part 1 (datum B) to hole axis, BASIC 40.00\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"A basic dimension has zero tolerance. Its variation comes only from the hole position tolerance.\"},\n    {\"link\": \"Hole position \u00d80.20 \u24c2 to A|B, in-plane radial shift\", \"neg_mm\": -0.20, \"pos_mm\": 0.20, \"rule\": \"\u00d80.20 gives \u00b10.10. The MMC bonus is up to 0.20 (hole from \u00d89.95 to \u00d810.15), so the total is \u00d80.40, or \u00b10.20 about the basic location.\"},\n    {\"link\": \"Pin-to-hole float (hole \u00d810.15 max, pin \u00d810.05 min)\", \"neg_mm\": -0.05, \"pos_mm\": 0.05, \"rule\": \"Radial clearance (Dh - Dp)/2 at the largest hole and smallest pin gives a maximum shift of \u00b10.05 mm.\"},\n    {\"link\": \"L2 = 25.00 \u00b10.10 (pin axis to left edge of Part 2)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Direct tolerance on the dimension. It enters the loop with a negative sign, but the worst-case effect is symmetric.\"}\n  ],\n  \"notes\": \"Loop: G = 40 (basic) + hole position error + pin float - L2 = 40 - 25 = 15.00, which agrees with the 15.00 REF. Worst case is the sum of the tolerances: 0.20 + 0.05 + 0.10 = \u00b10.35, giving 14.65 to 15.35. The minimum of 14.65 meets the WC MIN GAP \u2265 14.00 requirement with 0.65 margin. The drawing is still invalid because flatness is not allowed to take an MMC modifier on a planar surface, and because the pin at MMC (\u00d810.15) exceeds the hole at MMC (\u00d89.95), so the clearance fit fails at worst case. The in-plane gap stack is not affected by the flatness frame, since the analysis basis treats surfaces as perfect in form and orientation. The gap values above are computed on the intended geometry, assuming the parts can still be assembled.\"\n}\n```"
+  }
+}

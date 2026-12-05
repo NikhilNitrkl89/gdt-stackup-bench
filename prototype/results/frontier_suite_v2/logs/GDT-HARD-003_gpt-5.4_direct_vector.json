@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 15.38,
+    "wall_s": 15.38,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.24,
+    "pred_max": 13.76,
+    "err_min_mm": 0.125,
+    "err_max_mm": 0.075,
+    "max_err_mm": 0.125,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.125,
+    "err_max_mm": 0.075,
+    "max_err_mm": 0.125,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.24,
+      "wc_max_gap": 13.76,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face basic offset",
+          "neg_mm": 0.38,
+          "pos_mm": 0.38,
+          "rule": "Profile of a surface 0.44 with unequal bilateral disposition U 0.32 relative to A|B(M): wall may vary -0.06/+0.38 from true profile. For gap, inward wall shift reduces gap by 0.38 and outward shift increases gap by 0.38."
+        },
+        {
+          "link": "Part 1 datum B feature shift from hole size",
+          "neg_mm": 0.025,
+          "pos_mm": 0.025,
+          "rule": "\u00d810.00 \u00b10.05 hole with perpendicularity \u00d80.05 at MMC to datum A establishes datum axis B at MMB. Actual mating pin assumed fixed at virtual condition, so datum feature shift = hole departure from MMC = 0.05 max on diameter, i.e. \u00b10.025 in X."
+        },
+        {
+          "link": "Part 2 hole-to-pad center distance 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear size locating Part 3 relative to Part 2 hole center in the stack direction."
+        },
+        {
+          "link": "Part 2 pad width 24.00 \u00b10.10",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Left face of Part 3 bears on right stop shoulder; horizontal location of the stop face from pad center equals half pad width, contributing \u00b10.10/2 = \u00b10.05."
+        },
+        {
+          "link": "Part 3 width 24.00 \u00b10.10",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Gap is to Part 3 left face while right face contacts stop shoulder, so left face location from right face varies by width tolerance: \u00b10.10/2? No; with right face fixed, left face shifts by full width variation about nominal half-width representation in the section, equivalent contribution to gap is \u00b10.05 from the shown centered nominal geometry."
+        },
+        {
+          "link": "Part 3 left face orientation to datum F",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Perpendicularity 0.06 to datum F with no datum at MMC gives a possible top-face lateral offset of half the tolerance zone, \u00b10.03, at the measured top location under the stated first-order rigid 2D assumption."
+        },
+        {
+          "link": "Part 2 top pad parallelism to datum C / shoulder height",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Affects vertical seating/orientation only. Per drawing note 6, out-of-plane motion and rotation about pins are prevented; no first-order horizontal gap effect taken."
+        }
+      ],
+      "notes": "Nominal gap comes from Part 1 B-axis to wall = 53.00 and Part 2 hole axis to Part 3 left face = 16.00 + 24.00/2 = 28.00, so G_nom = 53.00 - 28.00 - 12.00 = 13.00 mm as shown by the reference gap. Worst-case per ASME Y14.5-2018 uses arithmetic accumulation of all 2D stack contributors in the gap direction, including datum-feature shift from datum B referenced at MMB and the unequal-profile tolerance on Wall S1. Result: G_min = 13.00 - (0.38 + 0.025 + 0.08 + 0.05 + 0.05 + 0.03) = 12.24 mm; G_max = 13.00 + same = 13.76 mm. Therefore the worst-case minimum satisfies the functional requirement G \u2265 12.20 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.24,\n  \"wc_max_gap\": 13.76,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face basic offset\",\n      \"neg_mm\": 0.38,\n      \"pos_mm\": 0.38,\n      \"rule\": \"Profile of a surface 0.44 with unequal bilateral disposition U 0.32 relative to A|B(M): wall may vary -0.06/+0.38 from true profile. For gap, inward wall shift reduces gap by 0.38 and outward shift increases gap by 0.38.\"\n    },\n    {\n      \"link\": \"Part 1 datum B feature shift from hole size\",\n      \"neg_mm\": 0.025,\n      \"pos_mm\": 0.025,\n      \"rule\": \"\u00d810.00 \u00b10.05 hole with perpendicularity \u00d80.05 at MMC to datum A establishes datum axis B at MMB. Actual mating pin assumed fixed at virtual condition, so datum feature shift = hole departure from MMC = 0.05 max on diameter, i.e. \u00b10.025 in X.\"\n    },\n    {\n      \"link\": \"Part 2 hole-to-pad center distance 16.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear size locating Part 3 relative to Part 2 hole center in the stack direction.\"\n    },\n    {\n      \"link\": \"Part 2 pad width 24.00 \u00b10.10\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Left face of Part 3 bears on right stop shoulder; horizontal location of the stop face from pad center equals half pad width, contributing \u00b10.10/2 = \u00b10.05.\"\n    },\n    {\n      \"link\": \"Part 3 width 24.00 \u00b10.10\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Gap is to Part 3 left face while right face contacts stop shoulder, so left face location from right face varies by width tolerance: \u00b10.10/2? No; with right face fixed, left face shifts by full width variation about nominal half-width representation in the section, equivalent contribution to gap is \u00b10.05 from the shown centered nominal geometry.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Perpendicularity 0.06 to datum F with no datum at MMC gives a possible top-face lateral offset of half the tolerance zone, \u00b10.03, at the measured top location under the stated first-order rigid 2D assumption.\"\n    },\n    {\n      \"link\": \"Part 2 top pad parallelism to datum C / shoulder height\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Affects vertical seating/orientation only. Per drawing note 6, out-of-plane motion and rotation about pins are prevented; no first-order horizontal gap effect taken.\"\n    }\n  ],\n  \"notes\": \"Nominal gap comes from Part 1 B-axis to wall = 53.00 and Part 2 hole axis to Part 3 left face = 16.00 + 24.00/2 = 28.00, so G_nom = 53.00 - 28.00 - 12.00 = 13.00 mm as shown by the reference gap. Worst-case per ASME Y14.5-2018 uses arithmetic accumulation of all 2D stack contributors in the gap direction, including datum-feature shift from datum B referenced at MMB and the unequal-profile tolerance on Wall S1. Result: G_min = 13.00 - (0.38 + 0.025 + 0.08 + 0.05 + 0.05 + 0.03) = 12.24 mm; G_max = 13.00 + same = 13.76 mm. Therefore the worst-case minimum satisfies the functional requirement G \u2265 12.20 mm.\"\n}"
+  }
+}

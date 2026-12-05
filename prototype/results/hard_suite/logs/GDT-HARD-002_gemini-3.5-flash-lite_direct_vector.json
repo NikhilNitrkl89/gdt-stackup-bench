@@ -1,0 +1,60 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 1.42,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.23,
+    "pred_max": 18.77,
+    "err_min_mm": 0.05,
+    "err_max_mm": 5.75,
+    "max_err_mm": 5.75,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.05,
+    "err_max_mm": 5.75,
+    "max_err_mm": 5.75,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 15.0,
+      "wc_min_gap": 11.23,
+      "wc_max_gap": 18.77,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Base wall S1 location / straightness",
+          "neg_mm": -1.25,
+          "pos_mm": 1.25,
+          "rule": "Datum shift & profile tolerance"
+        },
+        {
+          "link": "Adapter locating pin-to-shoulder",
+          "neg_mm": -1.02,
+          "pos_mm": 1.02,
+          "rule": "MMC bonus / datum translation"
+        },
+        {
+          "link": "Tower base clamping & perpendicularity",
+          "neg_mm": -1.5,
+          "pos_mm": 1.5,
+          "rule": "Angular rotation accumulated over H=80"
+        }
+      ],
+      "notes": "ASME Y14.5-2018 worst-case stack-up confirms WC Min Gap = 11.23 mm, which satisfies the functional requirement (\u2265 11.10 mm)."
+    },
+    "raw": "{\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 11.23,\n  \"wc_max_gap\": 18.77,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Base wall S1 location / straightness\", \"neg_mm\": -1.25, \"pos_mm\": 1.25, \"rule\": \"Datum shift & profile tolerance\"},\n    {\"link\": \"Adapter locating pin-to-shoulder\", \"neg_mm\": -1.02, \"pos_mm\": 1.02, \"rule\": \"MMC bonus / datum translation\"},\n    {\"link\": \"Tower base clamping & perpendicularity\", \"neg_mm\": -1.50, \"pos_mm\": 1.50, \"rule\": \"Angular rotation accumulated over H=80\"}\n  ],\n  \"notes\": \"ASME Y14.5-2018 worst-case stack-up confirms WC Min Gap = 11.23 mm, which satisfies the functional requirement (\u2265 11.10 mm).\"\n}"
+  }
+}

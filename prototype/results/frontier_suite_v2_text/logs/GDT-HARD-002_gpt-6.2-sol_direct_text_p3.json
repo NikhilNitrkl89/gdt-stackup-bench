@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 31.59,
+    "wall_s": 31.59,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "The unequal profile zone permits 0.15 mm outside the wall material, toward the gap, and 0.35 mm into the wall material, away from the gap."
+        },
+        {
+          "link": "Bore datum shift and pin clearance",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "Bore B has an MMB of 13.88 mm (13.94 mm MMC minus 0.06 mm perpendicularity). At the 14.06 mm maximum bore and 13.76 mm minimum pin, radial datum shift is 0.09 mm and radial fit clearance is 0.15 mm. Do not add bore perpendicularity again."
+        },
+        {
+          "link": "Pin centerline to shoulder step face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 18.00 \u00b10.12 mm dimension directly locates the stop relative to the pin."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The local width at the tip remains within the width limits. With the opposite face nominally square to F, left-face perpendicularity does not add a separate 0.10 mm beyond those limits."
+        },
+        {
+          "link": "Pad parallelism projected to tower tip",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "The first-order tip displacement is approximately 0.05 \u00d7 80/25 = 0.16 mm. The shoulder is at most 0.50 mm high, and using the full tower height bounds the tip lever arm."
+        }
+      ],
+      "notes": "Nominal gap is 55.00 \u2212 18.00 \u2212 25.00 = 12.00 mm. The stack uses the specified faces and reports the first-order limits to 0.01 mm. The minimum exceeds the 11.10 mm requirement by about 0.08 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"The unequal profile zone permits 0.15 mm outside the wall material, toward the gap, and 0.35 mm into the wall material, away from the gap.\"\n    },\n    {\n      \"link\": \"Bore datum shift and pin clearance\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Bore B has an MMB of 13.88 mm (13.94 mm MMC minus 0.06 mm perpendicularity). At the 14.06 mm maximum bore and 13.76 mm minimum pin, radial datum shift is 0.09 mm and radial fit clearance is 0.15 mm. Do not add bore perpendicularity again.\"\n    },\n    {\n      \"link\": \"Pin centerline to shoulder step face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 18.00 \u00b10.12 mm dimension directly locates the stop relative to the pin.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The local width at the tip remains within the width limits. With the opposite face nominally square to F, left-face perpendicularity does not add a separate 0.10 mm beyond those limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism projected to tower tip\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"The first-order tip displacement is approximately 0.05 \u00d7 80/25 = 0.16 mm. The shoulder is at most 0.50 mm high, and using the full tower height bounds the tip lever arm.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is 55.00 \u2212 18.00 \u2212 25.00 = 12.00 mm. The stack uses the specified faces and reports the first-order limits to 0.01 mm. The minimum exceeds the 11.10 mm requirement by about 0.08 mm.\"\n}"
+  }
+}

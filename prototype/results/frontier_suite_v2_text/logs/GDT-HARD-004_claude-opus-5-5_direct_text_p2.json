@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 49.28,
+    "wall_s": 49.28,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face: profile 0.36 U 0.08 |A|B(M), located 66.00 basic from datum B",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile zone (Y14.5-2018 para. 11.3.1.2). 0.08 lies outside the material, toward the gap, which reduces G. 0.28 lies inside the material, which opens G. The 66.00 basic dimension carries no tolerance of its own."
+        },
+        {
+          "link": "Datum B (\u00d816.00\u00b10.08 bore) referenced at MMB: datum shift",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "MMB is the bore's virtual condition: 15.92 - 0.04 = 15.88. The largest mating envelope is the LMC, 16.08. The bore axis can shift relative to the simulator by \u00b1(16.08-15.88)/2 = \u00b10.10."
+        },
+        {
+          "link": "Part 2 pin \u00d815.80\u00b10.04 floating in Part 1 bore",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case radial clearance = (bore LMC 16.08 - pin LMC 15.76)/2 = \u00b10.16. The pin is treated as perfect in form and orientation per Note 6."
+        },
+        {
+          "link": "Part 2 pin centre line to shoulder step face 21.00\u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Directly toleranced linear dimension. PAD W 32.00\u00b10.10 is not in the loop because Part 3 locates on the shoulder, not on the pad's left end."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.08 to C: tilt of Part 3 projected to its tip",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Orientation tolerance converted to an angle over the 32 mm seating width and projected to the 96 mm tower height: 0.08 x 96/32 = \u00b10.24 (first order). The Part 1 top face and the shoulder face are perfect per Note 6."
+        },
+        {
+          "link": "Part 3 width 32.00\u00b10.14 at the tip (right face on shoulder to left face)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Size tolerance with Rule #1 (envelope). The local size at the tip is limited to 31.86-32.14. The right face (datum G) has no control, so it is perfect per Note 6. The left-face perpendicularity of 0.08 to F is less than the 0.28 size tolerance, so it is a refinement inside the envelope and is not additive."
+        }
+      ],
+      "notes": "Loop, from Wall S1 inner face toward the gap: G = 66.00 (basic, wall to datum B) - 21.00 (pin to shoulder) - 32.00 (tower width) = 13.00, which matches the reference dimension (13.00). Worst-case sum of the negative contributions is 0.08+0.10+0.16+0.15+0.24+0.14 = 0.87, giving G min = 12.13. Sum of the positive contributions is 0.28+0.10+0.16+0.15+0.24+0.14 = 1.07, giving G max = 14.07. 12.13 >= 12.10, so the stack passes, with only 0.03 mm margin. Items excluded from the loop: Part 1 overall length and base thickness, Part 2 thickness, Part 3 height tolerance (second-order effect on the tilt lever only), the shoulder height (0.50 max, it only sets the contact point), and edge breaks; none lies in the horizontal loop. If the Part 3 left-face perpendicularity were incorrectly added to the \u00b10.14 size tolerance instead of being treated as a refinement under Rule #1, G min would be 12.05 and the stack would fail. Interpretation used: Y14.5-2018 MMB datum shift, Rule #1, unequally disposed profile, and the 2D rigid-body worst-case basis of Note 6."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face: profile 0.36 U 0.08 |A|B(M), located 66.00 basic from datum B\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Unequally disposed profile zone (Y14.5-2018 para. 11.3.1.2). 0.08 lies outside the material, toward the gap, which reduces G. 0.28 lies inside the material, which opens G. The 66.00 basic dimension carries no tolerance of its own.\"},\n    {\"link\": \"Datum B (\u00d816.00\u00b10.08 bore) referenced at MMB: datum shift\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"MMB is the bore's virtual condition: 15.92 - 0.04 = 15.88. The largest mating envelope is the LMC, 16.08. The bore axis can shift relative to the simulator by \u00b1(16.08-15.88)/2 = \u00b10.10.\"},\n    {\"link\": \"Part 2 pin \u00d815.80\u00b10.04 floating in Part 1 bore\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Worst-case radial clearance = (bore LMC 16.08 - pin LMC 15.76)/2 = \u00b10.16. The pin is treated as perfect in form and orientation per Note 6.\"},\n    {\"link\": \"Part 2 pin centre line to shoulder step face 21.00\u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Directly toleranced linear dimension. PAD W 32.00\u00b10.10 is not in the loop because Part 3 locates on the shoulder, not on the pad's left end.\"},\n    {\"link\": \"Part 2 pad parallelism 0.08 to C: tilt of Part 3 projected to its tip\", \"neg_mm\": 0.24, \"pos_mm\": 0.24, \"rule\": \"Orientation tolerance converted to an angle over the 32 mm seating width and projected to the 96 mm tower height: 0.08 x 96/32 = \u00b10.24 (first order). The Part 1 top face and the shoulder face are perfect per Note 6.\"},\n    {\"link\": \"Part 3 width 32.00\u00b10.14 at the tip (right face on shoulder to left face)\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Size tolerance with Rule #1 (envelope). The local size at the tip is limited to 31.86-32.14. The right face (datum G) has no control, so it is perfect per Note 6. The left-face perpendicularity of 0.08 to F is less than the 0.28 size tolerance, so it is a refinement inside the envelope and is not additive.\"}\n  ],\n  \"notes\": \"Loop, from Wall S1 inner face toward the gap: G = 66.00 (basic, wall to datum B) - 21.00 (pin to shoulder) - 32.00 (tower width) = 13.00, which matches the reference dimension (13.00). Worst-case sum of the negative contributions is 0.08+0.10+0.16+0.15+0.24+0.14 = 0.87, giving G min = 12.13. Sum of the positive contributions is 0.28+0.10+0.16+0.15+0.24+0.14 = 1.07, giving G max = 14.07. 12.13 >= 12.10, so the stack passes, with only 0.03 mm margin. Items excluded from the loop: Part 1 overall length and base thickness, Part 2 thickness, Part 3 height tolerance (second-order effect on the tilt lever only), the shoulder height (0.50 max, it only sets the contact point), and edge breaks; none lies in the horizontal loop. If the Part 3 left-face perpendicularity were incorrectly added to the \u00b10.14 size tolerance instead of being treated as a refinement under Rule #1, G min would be 12.05 and the stack would fail. Interpretation used: Y14.5-2018 MMB datum shift, Rule #1, unequally disposed profile, and the 2D rigid-body worst-case basis of Note 6.\"\n}\n```"
+  }
+}

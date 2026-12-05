@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 13.69,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.69
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ctc_02.pdf, units: mm). On View 1 (page 1), locate the 2X \u00d852 internal bores. Using the size tolerance and the geometric tolerance applied to these bores on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the bore (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal bore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "2X \u00d852 \u00b10.15 bore size (MMC 51.85, LMC 52.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Limits of size: MMC of an internal feature is the smallest size (51.85) and LMC is the largest (52.15)."
+        },
+        {
+          "link": "Position \u00d81 at LMC to A|B|C, applied to the bore",
+          "neg_mm": -1.3,
+          "pos_mm": 1.0,
+          "rule": "At LMC the stated \u00d81 applies when the bore is at 52.15. As the bore departs from LMC toward MMC it gains a bonus of up to 0.3, so the tolerance is 1.3 at 51.85. The inner boundary is MMC - (1 + 0.3) = 50.55. The outer boundary is LMC + 1 = 53.15."
+        }
+      ],
+      "notes": "ASME Y14.5M-1994 (the cited edition) defines the LMC modifier \u24c1, so the callout is legal. Datums A, B and C have no modifiers and default to RFS. The position tolerance is \u00d81 at LMC, so bonus tolerance equals the departure from LMC size. The worst-case inner boundary is 51.85 - 1.3 = 50.55 mm, where the bore is at MMC and the bonus is largest. The worst-case outer boundary is 52.15 + 1.0 = 53.15 mm, which is the fixed resultant condition at LMC (51.85 + 1.3 gives the same value). The nominal is 52.0 mm. There is no functional requirement to check, so passes_wc is set to true."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"2X \u00d852 \u00b10.15 bore size (MMC 51.85, LMC 52.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Limits of size: MMC of an internal feature is the smallest size (51.85) and LMC is the largest (52.15).\"\n    },\n    {\n      \"link\": \"Position \u00d81 at LMC to A|B|C, applied to the bore\",\n      \"neg_mm\": -1.3,\n      \"pos_mm\": 1.0,\n      \"rule\": \"At LMC the stated \u00d81 applies when the bore is at 52.15. As the bore departs from LMC toward MMC it gains a bonus of up to 0.3, so the tolerance is 1.3 at 51.85. The inner boundary is MMC - (1 + 0.3) = 50.55. The outer boundary is LMC + 1 = 53.15.\"\n    }\n  ],\n  \"notes\": \"ASME Y14.5M-1994 (the cited edition) defines the LMC modifier \u24c1, so the callout is legal. Datums A, B and C have no modifiers and default to RFS. The position tolerance is \u00d81 at LMC, so bonus tolerance equals the departure from LMC size. The worst-case inner boundary is 51.85 - 1.3 = 50.55 mm, where the bore is at MMC and the bonus is largest. The worst-case outer boundary is 52.15 + 1.0 = 53.15 mm, which is the fixed resultant condition at LMC (51.85 + 1.3 gives the same value). The nominal is 52.0 mm. There is no functional requirement to check, so passes_wc is set to true.\"\n}\n```"
+  }
+}

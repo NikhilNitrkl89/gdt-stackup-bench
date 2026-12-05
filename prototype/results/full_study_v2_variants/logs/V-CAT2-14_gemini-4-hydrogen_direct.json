@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-14",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 80.32,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.58,
+    "gt_max": 12.42,
+    "pred_min": 11.58,
+    "pred_max": 12.42,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 80.32
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-14. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.58,
+      "wc_max_gap": 12.42,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 step length L1 (37.00 \u00b10.10 mm)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear size tolerance (ASME Y14.5-2018); Part 1 left wall is perfectly perpendicular to Datum A per Note 4."
+        },
+        {
+          "link": "Part 2 width L2 (25.00 \u00b10.08 mm)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) bounds width between LMC (24.92 mm) and MMC (25.08 mm); right face is perfect in orientation relative to Datum F."
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.08 A) projected over H/L2",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "Orientation tolerance zone (0.08 mm) across Part 2 seating width (L2 = 25.00 mm nominal) creates max tilt 0.08/25.00 = 0.0032 rad, shifting the top tip by \u00b175.00 * 0.0032 = \u00b10.24 mm (first-order)."
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.06 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1: because the right face is perfectly perpendicular to Datum F and L2 is governed by Rule #1 without an Independency (I) modifier, the left face cannot exceed the MMC boundary (25.08 mm) or fall below local LMC (24.92 mm)."
+        },
+        {
+          "link": "Part 2 height H (75.00 \u00b10.20 mm) and stop height (0.50 mm max)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "First-order stack: \u03b4H * \u03b8 is second-order and neglected; stop contact at base gives 0 contribution to min gap, and max gap occurs as stop height approaches 0."
+        }
+      ],
+      "notes": "Nominal Gap G = 37.00 - 25.00 = 12.00 mm. Under ASME Y14.5-2018 Rule #1, L2 = 25.00 \u00b10.08 mm restricts the left face within [24.92, 25.08] mm relative to the perfectly perpendicular right face, absorbing \u22a5 0.06 F. Pad parallelism (// 0.08 A) allows Part 2 to tilt across its 25.00 mm base, projecting \u00b10.08 * (75.00 / 25.00) = \u00b10.24 mm horizontally at the top tip. Total worst-case tolerance is \u00b1(0.10 + 0.08 + 0.24) = \u00b10.42 mm, yielding WC min = 11.58 mm (passes \u2265 11.43 mm spec) and WC max = 12.42 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.58,\n  \"wc_max_gap\": 12.42,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 step length L1 (37.00 \u00b10.10 mm)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct linear size tolerance (ASME Y14.5-2018); Part 1 left wall is perfectly perpendicular to Datum A per Note 4.\"\n    },\n    {\n      \"link\": \"Part 2 width L2 (25.00 \u00b10.08 mm)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) bounds width between LMC (24.92 mm) and MMC (25.08 mm); right face is perfect in orientation relative to Datum F.\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.08 A) projected over H/L2\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Orientation tolerance zone (0.08 mm) across Part 2 seating width (L2 = 25.00 mm nominal) creates max tilt 0.08/25.00 = 0.0032 rad, shifting the top tip by \u00b175.00 * 0.0032 = \u00b10.24 mm (first-order).\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.06 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1: because the right face is perfectly perpendicular to Datum F and L2 is governed by Rule #1 without an Independency (I) modifier, the left face cannot exceed the MMC boundary (25.08 mm) or fall below local LMC (24.92 mm).\"\n    },\n    {\n      \"link\": \"Part 2 height H (75.00 \u00b10.20 mm) and stop height (0.50 mm max)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"First-order stack: \u03b4H * \u03b8 is second-order and neglected; stop contact at base gives 0 contribution to min gap, and max gap occurs as stop height approaches 0.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 37.00 - 25.00 = 12.00 mm. Under ASME Y14.5-2018 Rule #1, L2 = 25.00 \u00b10.08 mm restricts the left face within [24.92, 25.08] mm relative to the perfectly perpendicular right face, absorbing \u22a5 0.06 F. Pad parallelism (// 0.08 A) allows Part 2 to tilt across its 25.00 mm base, projecting \u00b10.08 * (75.00 / 25.00) = \u00b10.24 mm horizontally at the top tip. Total worst-case tolerance is \u00b1(0.10 + 0.08 + 0.24) = \u00b10.42 mm, yielding WC min = 11.58 mm (passes \u2265 11.43 mm spec) and WC max = 12.42 mm.\"\n}"
+  }
+}

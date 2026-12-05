@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 10.58,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "notes": "G = hole true position (55.00 basic from B) - L2 (36.00 \u00b10.12) \u00b1 pin center shift; nominal 55.00 - 36.00 = 19.00. Hole \u00d812.30 \u00b10.12 has MMC 12.18 and LMC 12.42. Position \u00d80.24 at MMC gains a bonus of up to 0.24 at LMC, giving \u00d80.48 total, or \u00b10.24 radial. Pin \u00d811.80 \u00b10.05 has MMC 11.85 and LMC 11.75. Maximum radial float = (12.42 - 11.75)/2 = 0.335. Total pin-center shift = 0.24 + 0.335 = 0.575, which matches the boundary method: 6.21 + 0.24 - 5.875 = 0.575. WC min = 55.00 - 0.575 - 36.12 = 18.305. WC max = 55.00 + 0.575 - 35.88 = 19.695. There is no interference: hole virtual condition 12.18 - 0.24 = 11.94 is larger than pin MMC 11.85. The pin is assumed to have no added positional error relative to the Part 2 edge beyond the L2 tolerance. WC min 18.305 >= 18.20, so it passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.00,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"notes\": \"G = hole true position (55.00 basic from B) - L2 (36.00 \u00b10.12) \u00b1 pin center shift; nominal 55.00 - 36.00 = 19.00. Hole \u00d812.30 \u00b10.12 has MMC 12.18 and LMC 12.42. Position \u00d80.24 at MMC gains a bonus of up to 0.24 at LMC, giving \u00d80.48 total, or \u00b10.24 radial. Pin \u00d811.80 \u00b10.05 has MMC 11.85 and LMC 11.75. Maximum radial float = (12.42 - 11.75)/2 = 0.335. Total pin-center shift = 0.24 + 0.335 = 0.575, which matches the boundary method: 6.21 + 0.24 - 5.875 = 0.575. WC min = 55.00 - 0.575 - 36.12 = 18.305. WC max = 55.00 + 0.575 - 35.88 = 19.695. There is no interference: hole virtual condition 12.18 - 0.24 = 11.94 is larger than pin MMC 11.85. The pin is assumed to have no added positional error relative to the Part 2 edge beyond the L2 tolerance. WC min 18.305 >= 18.20, so it passes.\"\n}"
+  }
+}

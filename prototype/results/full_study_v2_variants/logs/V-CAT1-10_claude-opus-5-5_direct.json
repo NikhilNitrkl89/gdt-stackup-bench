@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-10",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 7.84,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.1,
+    "gt_max": 8.9,
+    "pred_min": 8.1,
+    "pred_max": 8.9,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.84
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-10. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.1,
+      "wc_max_gap": 8.9,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A: Housing cavity 70.00 \u00b10.15 (+)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Positive loop vector: cavity left wall to right wall; bilateral \u00b10.15 added arithmetically"
+        },
+        {
+          "link": "B: Spacer 16.50 \u00b10.10 (-)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Negative loop vector: flush against the left wall per Note 2; \u00b10.10 added arithmetically"
+        },
+        {
+          "link": "C: Gear 28.50 \u00b10.12 (-)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Negative loop vector: flush stack; \u00b10.12 added arithmetically"
+        },
+        {
+          "link": "D: Part 4 16.50 \u00b10.03 (-)",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Negative loop vector: flush stack; \u00b10.03 added arithmetically"
+        }
+      ],
+      "notes": "Loop: G = A - B - C - D = 70.00 - 16.50 - 28.50 - 16.50 = 8.50 nominal, which matches the 8.50 REF in Note 4. Worst-case total tolerance is the arithmetic sum 0.15 + 0.10 + 0.12 + 0.03 = \u00b10.40. That gives G min = 8.10 (A at LMC-small, parts at max) and G max = 8.90. The overall length of 90.00 \u00b10.50 and the housing height of 42.0 \u00b10.3 (REF) are not in the axial loop. Reference dimensions carry no tolerance under Y14.5 and are excluded. Parts are rigid and perfect in form per Rule #1 and the analysis basis, so no added form or orientation contributors apply. The minimum gap of 8.10 is at least the 8.05 required by Note 3, so the design passes with 0.05 mm margin. There is no interference, so the drawing is valid."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.50,\n  \"wc_min_gap\": 8.10,\n  \"wc_max_gap\": 8.90,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A: Housing cavity 70.00 \u00b10.15 (+)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Positive loop vector: cavity left wall to right wall; bilateral \u00b10.15 added arithmetically\"},\n    {\"link\": \"B: Spacer 16.50 \u00b10.10 (-)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Negative loop vector: flush against the left wall per Note 2; \u00b10.10 added arithmetically\"},\n    {\"link\": \"C: Gear 28.50 \u00b10.12 (-)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Negative loop vector: flush stack; \u00b10.12 added arithmetically\"},\n    {\"link\": \"D: Part 4 16.50 \u00b10.03 (-)\", \"neg_mm\": 0.03, \"pos_mm\": 0.03, \"rule\": \"Negative loop vector: flush stack; \u00b10.03 added arithmetically\"}\n  ],\n  \"notes\": \"Loop: G = A - B - C - D = 70.00 - 16.50 - 28.50 - 16.50 = 8.50 nominal, which matches the 8.50 REF in Note 4. Worst-case total tolerance is the arithmetic sum 0.15 + 0.10 + 0.12 + 0.03 = \u00b10.40. That gives G min = 8.10 (A at LMC-small, parts at max) and G max = 8.90. The overall length of 90.00 \u00b10.50 and the housing height of 42.0 \u00b10.3 (REF) are not in the axial loop. Reference dimensions carry no tolerance under Y14.5 and are excluded. Parts are rigid and perfect in form per Rule #1 and the analysis basis, so no added form or orientation contributors apply. The minimum gap of 8.10 is at least the 8.05 required by Note 3, so the design passes with 0.05 mm margin. There is no interference, so the drawing is valid.\"\n}\n```"
+  }
+}

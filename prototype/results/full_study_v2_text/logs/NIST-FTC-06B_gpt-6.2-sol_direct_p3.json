@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 7.92,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.92
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Thru-hole diameter: \u00d80.562 \u00b10.008 in",
+          "neg_mm": -0.2032,
+          "pos_mm": 0.2032,
+          "rule": "The internal feature has an MMC diameter of 0.554 in and an LMC diameter of 0.570 in."
+        },
+        {
+          "link": "Thru-hole position: \u00d80.015 in relative to C, A, and B",
+          "neg_mm": -0.381,
+          "pos_mm": 0.381,
+          "rule": "The position tolerance applies RFS, so the full diametral tolerance is used at both size limits without bonus tolerance."
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994, the absence of a material-condition modifier makes the thru-hole position tolerance RFS. The inner boundary is MMC minus 0.015 in; the outer boundary is LMC plus 0.015 in. The counterbore's separate position tolerance does not apply."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Thru-hole diameter: \u00d80.562 \u00b10.008 in\",\n      \"neg_mm\": -0.2032,\n      \"pos_mm\": 0.2032,\n      \"rule\": \"The internal feature has an MMC diameter of 0.554 in and an LMC diameter of 0.570 in.\"\n    },\n    {\n      \"link\": \"Thru-hole position: \u00d80.015 in relative to C, A, and B\",\n      \"neg_mm\": -0.381,\n      \"pos_mm\": 0.381,\n      \"rule\": \"The position tolerance applies RFS, so the full diametral tolerance is used at both size limits without bonus tolerance.\"\n    }\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994, the absence of a material-condition modifier makes the thru-hole position tolerance RFS. The inner boundary is MMC minus 0.015 in; the outer boundary is LMC plus 0.015 in. The counterbore's separate position tolerance does not apply.\"\n}"
+  }
+}

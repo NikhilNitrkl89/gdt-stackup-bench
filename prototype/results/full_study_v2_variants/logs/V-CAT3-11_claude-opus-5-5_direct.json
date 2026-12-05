@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-11",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 16.72,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 15.8,
+    "gt_max": 16.44,
+    "pred_min": 15.8,
+    "pred_max": 16.44,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.72
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-11. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 16.0,
+      "wc_min_gap": 15.8,
+      "wc_max_gap": 16.44,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall face to bore axis, basic 49.50 (theoretical locator of the profile zone and the bore position)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; it carries no tolerance of its own. Variation comes from the geometric tolerances."
+        },
+        {
+          "link": "Wall face profile of a surface 0.36 (U) 0.06 relative to A|B",
+          "neg_mm": 0.06,
+          "pos_mm": 0.3,
+          "rule": "Unequally disposed profile. 0.06 of the zone is on the material-addition side, into the gap (G -0.06). The remaining 0.30 is on the material-removal side (G +0.30)."
+        },
+        {
+          "link": "Bore axis position \u00d80.12 relative to A|B (RFS)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "A cylindrical position zone \u00d80.12 allows the axis to shift \u00b10.06 along the stack direction. There is no bonus tolerance because the callout is RFS."
+        },
+        {
+          "link": "Bore size \u00d810.00 \u00b10.05",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The pin is a zero-clearance press fit, so the pin axis is coincident with the bore axis. Size variation is symmetric about the axis and does not contribute."
+        },
+        {
+          "link": "Pin face to pin axis, L2 = 33.50 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced dimension. A larger L2 moves the pin face toward the wall and reduces G."
+        }
+      ],
+      "notes": "Loop: G = 49.50 (basic, wall to bore axis) - 33.50 (L2) = 16.00 nominal, which matches the 16.00 REF value. Per ASME Y14.5-2018, the (U) modifier on the 0.36 profile places 0.06 of the zone outward from the true profile, into the gap, and 0.30 inward. The bore position \u00d80.12 RFS gives \u00b10.06 axis shift. Because the press fit is zero clearance, the pin axis equals the bore axis, so the pin inherits the bore location. Both the profile and the position are referenced to the same datums A|B, and the 49.50 and 13.00 basics share datum B, so the frames are consistent and the loop closes. Worst-case minimum = 16.00 - 0.06 - 0.06 - 0.08 = 15.80. Worst-case maximum = 16.00 + 0.30 + 0.06 + 0.08 = 16.44. 15.80 \u2265 15.75, so the gap meets the spec."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 16.00,\n  \"wc_min_gap\": 15.80,\n  \"wc_max_gap\": 16.44,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall face to bore axis, basic 49.50 (theoretical locator of the profile zone and the bore position)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; it carries no tolerance of its own. Variation comes from the geometric tolerances.\"},\n    {\"link\": \"Wall face profile of a surface 0.36 (U) 0.06 relative to A|B\", \"neg_mm\": 0.06, \"pos_mm\": 0.30, \"rule\": \"Unequally disposed profile. 0.06 of the zone is on the material-addition side, into the gap (G -0.06). The remaining 0.30 is on the material-removal side (G +0.30).\"},\n    {\"link\": \"Bore axis position \u00d80.12 relative to A|B (RFS)\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"A cylindrical position zone \u00d80.12 allows the axis to shift \u00b10.06 along the stack direction. There is no bonus tolerance because the callout is RFS.\"},\n    {\"link\": \"Bore size \u00d810.00 \u00b10.05\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The pin is a zero-clearance press fit, so the pin axis is coincident with the bore axis. Size variation is symmetric about the axis and does not contribute.\"},\n    {\"link\": \"Pin face to pin axis, L2 = 33.50 \u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced dimension. A larger L2 moves the pin face toward the wall and reduces G.\"}\n  ],\n  \"notes\": \"Loop: G = 49.50 (basic, wall to bore axis) - 33.50 (L2) = 16.00 nominal, which matches the 16.00 REF value. Per ASME Y14.5-2018, the (U) modifier on the 0.36 profile places 0.06 of the zone outward from the true profile, into the gap, and 0.30 inward. The bore position \u00d80.12 RFS gives \u00b10.06 axis shift. Because the press fit is zero clearance, the pin axis equals the bore axis, so the pin inherits the bore location. Both the profile and the position are referenced to the same datums A|B, and the 49.50 and 13.00 basics share datum B, so the frames are consistent and the loop closes. Worst-case minimum = 16.00 - 0.06 - 0.06 - 0.08 = 15.80. Worst-case maximum = 16.00 + 0.30 + 0.06 + 0.08 = 16.44. 15.80 \u2265 15.75, so the gap meets the spec.\"\n}"
+  }
+}

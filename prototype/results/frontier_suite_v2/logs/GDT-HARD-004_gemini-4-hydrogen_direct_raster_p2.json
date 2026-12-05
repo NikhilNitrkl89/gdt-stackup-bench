@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 85.39,
+    "wall_s": 85.39,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile [0.36 (U) 0.08 | A | B(M)]",
+          "neg_mm": -0.08,
+          "pos_mm": 0.28,
+          "rule": "ASME Y14.5-2018 unequally disposed profile (circle-U): +0.08 mm adds material (reduces gap), -0.28 mm removes material (increases gap)"
+        },
+        {
+          "link": "Part 1 Datum B(M) datum shift (MMB = 15.88, LMC = 16.08)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "MMB = MMC (15.92) - perp (0.04) = 15.88 mm; max radial datum shift at LMC (16.08) with zero tilt = +/-(16.08 - 15.88)/2"
+        },
+        {
+          "link": "Part 1 hole (16.00 +/-0.08) to Part 2 pin (15.80 +/-0.04) radial clearance",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case radial clearance at LMC hole (16.08) and LMC pin (15.76) = +/-(16.08 - 15.76)/2, additive with B(M) datum shift"
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder (21.00 +/-0.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Linear +/- size tolerance on Part 2 locating shoulder"
+        },
+        {
+          "link": "Part 2 pad parallelism [// 0.08 | C] amplified over H = 96.00 / W = 32.00",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "First-order angular tilt amplification: +/-(96.00 / 32.00) * 0.08 mm"
+        },
+        {
+          "link": "Part 3 sensor tower width (32.00 +/-0.14)",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "Linear +/- size tolerance from Datum G (stop shoulder contact) to left vertical face"
+        },
+        {
+          "link": "Part 3 left face perpendicularity [perp 0.08 | F]",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Rule #1 / size limits (32.00 +/-0.14) cap the top-left face; Datum G has perfect orientation to F per Note 6, so perp 0.08 | F is a refinement within size limits"
+        }
+      ],
+      "notes": "Nominal gap is 66.00 - 21.00 - 32.00 = 13.00 mm (matching reference Note 5). Worst-case minimum gap is 12.13 mm (13.00 - 0.87) and maximum is 14.07 mm (13.00 + 1.07). At LMC (16.08 mm) with zero hole perpendicularity error, Datum B(M) shift (+/-0.10 mm) and pin-to-hole clearance (+/-0.16 mm) combine to +/-0.26 mm. Part 3 perpendicularity [0.08 | F] does not extend beyond the 32.00 +/-0.14 size limits because Datum G is fixed perpendicular to Datum F per Note 6. The worst-case minimum gap of 12.13 mm meets the 12.10 mm specification."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile [0.36 (U) 0.08 | A | B(M)]\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile (circle-U): +0.08 mm adds material (reduces gap), -0.28 mm removes material (increases gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B(M) datum shift (MMB = 15.88, LMC = 16.08)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"MMB = MMC (15.92) - perp (0.04) = 15.88 mm; max radial datum shift at LMC (16.08) with zero tilt = +/-(16.08 - 15.88)/2\"\n    },\n    {\n      \"link\": \"Part 1 hole (16.00 +/-0.08) to Part 2 pin (15.80 +/-0.04) radial clearance\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Worst-case radial clearance at LMC hole (16.08) and LMC pin (15.76) = +/-(16.08 - 15.76)/2, additive with B(M) datum shift\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder (21.00 +/-0.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Linear +/- size tolerance on Part 2 locating shoulder\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism [// 0.08 | C] amplified over H = 96.00 / W = 32.00\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"First-order angular tilt amplification: +/-(96.00 / 32.00) * 0.08 mm\"\n    },\n    {\n      \"link\": \"Part 3 sensor tower width (32.00 +/-0.14)\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Linear +/- size tolerance from Datum G (stop shoulder contact) to left vertical face\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity [perp 0.08 | F]\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Rule #1 / size limits (32.00 +/-0.14) cap the top-left face; Datum G has perfect orientation to F per Note 6, so perp 0.08 | F is a refinement within size limits\"\n    }\n  ],\n  \"notes\": \"Nominal gap is 66.00 - 21.00 - 32.00 = 13.00 mm (matching reference Note 5). Worst-case minimum gap is 12.13 mm (13.00 - 0.87) and maximum is 14.07 mm (13.00 + 1.07). At LMC (16.08 mm) with zero hole perpendicularity error, Datum B(M) shift (+/-0.10 mm) and pin-to-hole clearance (+/-0.16 mm) combine to +/-0.26 mm. Part 3 perpendicularity [0.08 | F] does not extend beyond the 32.00 +/-0.14 size limits because Datum G is fixed perpendicular to Datum F per Note 6. The worst-case minimum gap of 12.13 mm meets the 12.10 mm specification.\"\n}"
+  }
+}

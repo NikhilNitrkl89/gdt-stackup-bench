@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 7.79,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Underspecified stack-up: the axial width of Part 2 (Spacer) is not dimensioned or toleranced anywhere on the drawing. The loop G = CAVITY - SPACER - GEAR cannot be closed without it. The Housing Overall Length (70.00 \u00b10.40, Note 3) is an external dimension outside the stack-up loop and cannot substitute for the missing spacer dimension.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "ASME Y14.5-2018 para 1.4(a) requires each necessary dimension of an end product to be shown and toleranced, so nothing is left to scaling or assumption. The vector loop is G = Cavity (50.00 \u00b10.15) - Spacer (unspecified) - Gear (22.00 \u00b10.10). With one loop contributor undefined, the nominal gap, the worst-case limits (WC min = Cav_min - Sp_max - Gear_max; WC max = Cav_max - Sp_min - Gear_min) and the check against Note 2 (G >= 2.00) are indeterminate. Scaling the spacer from the view is prohibited. Known contributors give G = 28.00 \u00b10.25 - Spacer. For the WC min gap to be >= 2.00, the spacer upper limit must be <= 25.75. Corrective action: add a toleranced spacer width (basic or limit dimension) and re-evaluate."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Underspecified stack-up: the axial width of Part 2 (Spacer) is not dimensioned or toleranced anywhere on the drawing. The loop G = CAVITY - SPACER - GEAR cannot be closed without it. The Housing Overall Length (70.00 \u00b10.40, Note 3) is an external dimension outside the stack-up loop and cannot substitute for the missing spacer dimension.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"ASME Y14.5-2018 para 1.4(a) requires each necessary dimension of an end product to be shown and toleranced, so nothing is left to scaling or assumption. The vector loop is G = Cavity (50.00 \u00b10.15) - Spacer (unspecified) - Gear (22.00 \u00b10.10). With one loop contributor undefined, the nominal gap, the worst-case limits (WC min = Cav_min - Sp_max - Gear_max; WC max = Cav_max - Sp_min - Gear_min) and the check against Note 2 (G >= 2.00) are indeterminate. Scaling the spacer from the view is prohibited. Known contributors give G = 28.00 \u00b10.25 - Spacer. For the WC min gap to be >= 2.00, the spacer upper limit must be <= 25.75. Corrective action: add a toleranced spacer width (basic or limit dimension) and re-evaluate.\"\n}\n```"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-07",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 8.88,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.552,
+    "gt_max": 0.651,
+    "pred_min": 0.552,
+    "pred_max": 0.651,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.88
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_07.pdf, units: INCHES). On View C (page 3), locate the 2X \u00d8.594 holes in the side wall. Using the size tolerance and the geometric tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.594,
+      "wc_min_gap": 0.552,
+      "wc_max_gap": 0.651,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "MMC Size Limit",
+          "neg_mm": 0.002,
+          "pos_mm": 0.0,
+          "rule": "MMC = 0.594 - 0.002 = 0.592 in"
+        },
+        {
+          "link": "LMC Size Limit",
+          "neg_mm": 0.0,
+          "pos_mm": 0.012,
+          "rule": "LMC = 0.594 + 0.012 = 0.606 in"
+        },
+        {
+          "link": "Position Tolerance at MMC",
+          "neg_mm": 0.04,
+          "pos_mm": 0.0,
+          "rule": "Inner Boundary = MMC - Geo Tol at MMC = 0.592 - 0.040 = 0.552 in"
+        },
+        {
+          "link": "Max Position Tolerance (MAX Limit)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.045,
+          "rule": "Outer Boundary = LMC + Max Geo Tol = 0.606 + 0.045 = 0.651 in"
+        }
+      ],
+      "notes": "Inner boundary (worst-case minimum boundary) is MMC size (0.592 in) minus the positional tolerance at MMC (0.040 in), yielding 0.552 in. Outer boundary (worst-case maximum boundary) is LMC size (0.606 in) plus the maximum specified positional tolerance (0.045 in MAX modifier), yielding 0.651 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.594,\n  \"wc_min_gap\": 0.552,\n  \"wc_max_gap\": 0.651,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"MMC Size Limit\",\n      \"neg_mm\": 0.002,\n      \"pos_mm\": 0.0,\n      \"rule\": \"MMC = 0.594 - 0.002 = 0.592 in\"\n    },\n    {\n      \"link\": \"LMC Size Limit\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.012,\n      \"rule\": \"LMC = 0.594 + 0.012 = 0.606 in\"\n    },\n    {\n      \"link\": \"Position Tolerance at MMC\",\n      \"neg_mm\": 0.040,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Inner Boundary = MMC - Geo Tol at MMC = 0.592 - 0.040 = 0.552 in\"\n    },\n    {\n      \"link\": \"Max Position Tolerance (MAX Limit)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.045,\n      \"rule\": \"Outer Boundary = LMC + Max Geo Tol = 0.606 + 0.045 = 0.651 in\"\n    }\n  ],\n  \"notes\": \"Inner boundary (worst-case minimum boundary) is MMC size (0.592 in) minus the positional tolerance at MMC (0.040 in), yielding 0.552 in. Outer boundary (worst-case maximum boundary) is LMC size (0.606 in) plus the maximum specified positional tolerance (0.045 in MAX modifier), yielding 0.651 in.\"\n}"
+  }
+}

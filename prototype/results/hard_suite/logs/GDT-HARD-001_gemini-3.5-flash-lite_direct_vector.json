@@ -1,0 +1,60 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 1.59,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.45,
+    "pred_max": 10.55,
+    "err_min_mm": 0.105,
+    "err_max_mm": 0.305,
+    "max_err_mm": 0.305,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.105,
+    "err_max_mm": 0.305,
+    "max_err_mm": 0.305,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.45,
+      "wc_max_gap": 10.55,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Base locating bore to wall S1 (nominal 45.00 mm)",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "MMC bonus tolerance + shift for \u00d812.00 hole with \u00d80.04 M positional control relative to A and B"
+        },
+        {
+          "link": "Adapter plate pin to stop face (nominal 15.00 mm)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Tolerance stack from \u00d811.85 pin relative to base locating hole and shoulder distance"
+        },
+        {
+          "link": "Sensor tower width / positioning (nominal 20.00 mm)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Width tolerance \u00b10.12 mm combined with perpendicularity form control 0.08 mm to Datum F"
+        }
+      ],
+      "notes": "Worst-case minimum gap G is 9.45 mm at height H = 75.00 mm, which exceeds the required minimum functional specification of 9.40 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.45,\n  \"wc_max_gap\": 10.55,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Base locating bore to wall S1 (nominal 45.00 mm)\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"MMC bonus tolerance + shift for \u00d812.00 hole with \u00d80.04 M positional control relative to A and B\"\n    },\n    {\n      \"link\": \"Adapter plate pin to stop face (nominal 15.00 mm)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Tolerance stack from \u00d811.85 pin relative to base locating hole and shoulder distance\"\n    },\n    {\n      \"link\": \"Sensor tower width / positioning (nominal 20.00 mm)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Width tolerance \u00b10.12 mm combined with perpendicularity form control 0.08 mm to Datum F\"\n    }\n  ],\n  \"notes\": \"Worst-case minimum gap G is 9.45 mm at height H = 75.00 mm, which exceeds the required minimum functional specification of 9.40 mm.\"\n}"
+  }
+}

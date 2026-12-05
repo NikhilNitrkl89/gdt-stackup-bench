@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 59.15,
+    "wall_s": 59.15,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.08,
+    "pred_max": 13.12,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.08,
+      "wc_max_gap": 13.12,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile tolerance",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "Profile 0.50 U 0.15 allows 0.15 mm outward (adding material) and 0.35 mm inward"
+        },
+        {
+          "link": "Part 1 Datum B MMB shift",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "(Bore LMC 14.06 - MMB 13.88) / 2 = 0.09 mm radial shift"
+        },
+        {
+          "link": "Part 1 Bore to Part 2 Pin radial clearance",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "(Max Bore 14.06 - Min Pin 13.76) / 2 = 0.15 mm radial shift"
+        },
+        {
+          "link": "Part 2 Pin centerline to shoulder step face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Dimension 18.00 +-0.12 mm"
+        },
+        {
+          "link": "Part 3 width",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Dimension 25.00 +-0.15 mm"
+        },
+        {
+          "link": "Part 2 pad parallelism tilt amplified by tower height",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "(0.05 / 25.00) * 80.00 = 0.16 mm horizontal displacement at tower tip"
+        },
+        {
+          "link": "Part 3 left face perpendicularity to datum F",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Perpendicularity 0.10 mm zone"
+        }
+      ],
+      "notes": "Worst-case minimum gap G = 11.08 mm, which fails the requirement G >= 11.10 mm. The stack-up incorporates unequal bilateral profile (U modifier), datum shift from bore MMB, pin-bore clearance, dimensional tolerances, pad parallelism tilt amplified over tower height H=80mm, and tower face perpendicularity per ASME Y14.5-2018."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.08,\n  \"wc_max_gap\": 13.12,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile tolerance\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"Profile 0.50 U 0.15 allows 0.15 mm outward (adding material) and 0.35 mm inward\"\n    },\n    {\n      \"link\": \"Part 1 Datum B MMB shift\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"(Bore LMC 14.06 - MMB 13.88) / 2 = 0.09 mm radial shift\"\n    },\n    {\n      \"link\": \"Part 1 Bore to Part 2 Pin radial clearance\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"(Max Bore 14.06 - Min Pin 13.76) / 2 = 0.15 mm radial shift\"\n    },\n    {\n      \"link\": \"Part 2 Pin centerline to shoulder step face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Dimension 18.00 +-0.12 mm\"\n    },\n    {\n      \"link\": \"Part 3 width\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Dimension 25.00 +-0.15 mm\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism tilt amplified by tower height\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"(0.05 / 25.00) * 80.00 = 0.16 mm horizontal displacement at tower tip\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity to datum F\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Perpendicularity 0.10 mm zone\"\n    }\n  ],\n  \"notes\": \"Worst-case minimum gap G = 11.08 mm, which fails the requirement G >= 11.10 mm. The stack-up incorporates unequal bilateral profile (U modifier), datum shift from bore MMB, pin-bore clearance, dimensional tolerances, pad parallelism tilt amplified over tower height H=80mm, and tower face perpendicularity per ASME Y14.5-2018.\"\n}"
+  }
+}

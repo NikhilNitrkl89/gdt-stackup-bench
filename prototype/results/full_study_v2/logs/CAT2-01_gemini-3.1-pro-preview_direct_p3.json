@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 108.87,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.55,
+    "pred_max": 15.45,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 108.87
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.55,
+      "wc_max_gap": 15.45,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance of L1"
+        },
+        {
+          "link": "L2",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance of L2"
+        },
+        {
+          "link": "0.06",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Pad parallelism causes Part 2 to tilt. Horizontal shift at top = H * (0.06 / L2_nom) = 75 * (0.06 / 30) = 0.15"
+        },
+        {
+          "link": "0.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity of left face allows it to tilt relative to its base. Horizontal shift = 0.08"
+        }
+      ],
+      "notes": "The worst-case minimum gap occurs when L1 is at its minimum (44.90), L2 is at its maximum (30.12), the pad tilts Part 2 towards the left wall (0.15 shift), and the left face of Part 2 tilts towards the left wall (0.08 shift). The calculated minimum gap is 14.55 mm, which fails the requirement of >= 14.65 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.55,\n  \"wc_max_gap\": 15.45,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Size tolerance of L1\"\n    },\n    {\n      \"link\": \"L2\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size tolerance of L2\"\n    },\n    {\n      \"link\": \"0.06\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Pad parallelism causes Part 2 to tilt. Horizontal shift at top = H * (0.06 / L2_nom) = 75 * (0.06 / 30) = 0.15\"\n    },\n    {\n      \"link\": \"0.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity of left face allows it to tilt relative to its base. Horizontal shift = 0.08\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap occurs when L1 is at its minimum (44.90), L2 is at its maximum (30.12), the pad tilts Part 2 towards the left wall (0.15 shift), and the left face of Part 2 tilts towards the left wall (0.08 shift). The calculated minimum gap is 14.55 mm, which fails the requirement of >= 14.65 mm.\"\n}"
+  }
+}

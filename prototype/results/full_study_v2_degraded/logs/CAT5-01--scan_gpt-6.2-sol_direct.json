@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-01--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 40.82,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.344,
+    "pred_max": 10.856,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 40.82
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.344,
+      "wc_max_gap": 10.856,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The 0.40 U 0.10 profile permits 0.10 mm toward added material, which closes the gap, and 0.30 mm toward removed material, which opens it."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum B's maximum material boundary is 11.95 - 0.04 = 11.91 mm. The largest bore permits radial datum mobility of (12.05 - 11.91)/2."
+        },
+        {
+          "link": "Adapter pin-to-bore clearance",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "The largest bore and smallest pin permit radial travel of (12.05 - 11.82)/2. The pin and datum simulator can be displaced in opposite directions within the bore."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b10.10 mm dimension locates the shoulder from the pin axis."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 30.00 \u00b10.12 mm width bounds the tip relative to the right face. The left-face perpendicularity tolerance does not independently extend the width limits."
+        },
+        {
+          "link": "Adapter pad tilt projected to the tower tip",
+          "neg_mm": -0.151,
+          "pos_mm": 0.151,
+          "rule": "The first-order tip displacement is bounded by 75.20 \u00d7 0.06/29.90 using the maximum tower height and minimum pad width. The shoulder height has no specified positive minimum that would reduce this bound."
+        }
+      ],
+      "notes": "The nominal loop is 55.00 - 15.00 - 30.00 = 10.00 mm. The stack uses the theoretical tip shown in section. The 11.88 mm maximum pin clears the 11.91 mm bore virtual condition, so the fit is valid. The worst-case minimum misses the 9.40 mm requirement by about 0.056 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.344,\n  \"wc_max_gap\": 10.856,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"The 0.40 U 0.10 profile permits 0.10 mm toward added material, which closes the gap, and 0.30 mm toward removed material, which opens it.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"Datum B's maximum material boundary is 11.95 - 0.04 = 11.91 mm. The largest bore permits radial datum mobility of (12.05 - 11.91)/2.\"\n    },\n    {\n      \"link\": \"Adapter pin-to-bore clearance\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"The largest bore and smallest pin permit radial travel of (12.05 - 11.82)/2. The pin and datum simulator can be displaced in opposite directions within the bore.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 15.00 \u00b10.10 mm dimension locates the shoulder from the pin axis.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 30.00 \u00b10.12 mm width bounds the tip relative to the right face. The left-face perpendicularity tolerance does not independently extend the width limits.\"\n    },\n    {\n      \"link\": \"Adapter pad tilt projected to the tower tip\",\n      \"neg_mm\": -0.151,\n      \"pos_mm\": 0.151,\n      \"rule\": \"The first-order tip displacement is bounded by 75.20 \u00d7 0.06/29.90 using the maximum tower height and minimum pad width. The shoulder height has no specified positive minimum that would reduce this bound.\"\n    }\n  ],\n  \"notes\": \"The nominal loop is 55.00 - 15.00 - 30.00 = 10.00 mm. The stack uses the theoretical tip shown in section. The 11.88 mm maximum pin clears the 11.91 mm bore virtual condition, so the fit is valid. The worst-case minimum misses the 9.40 mm requirement by about 0.056 mm.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 945.43,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.63,
+    "pred_max": 15.37,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.63,
+      "wc_max_gap": 15.37,
+      "passes_wc": false,
+      "notes": "Per ASME Y14.5-2018: Nominal gap G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Linear size tolerances contribute \u00b10.10 mm (L1) and \u00b10.12 mm (L2). Part 1 pad parallelism (0.05 mm to Datum A over pad width W = 25.00 mm) induces a maximum tilt of \u00b10.05/25.00 = \u00b10.002 rad, which amplifies by the lever arm H/W = 75.00/25.00 = 3 to \u00b10.15 mm at H = 75.00 mm. Under Rule #1 (Envelope Principle) for feature of size L2 = 30.00 \u00b1 0.12 (MMC = 30.12 mm, LMC = 29.88 mm), with the right face butting flush to the stop, the left face perpendicularity (0.08 mm to Datum F) is a refinement within the 0.24 mm size tolerance envelope and cannot exceed the 30.12 mm MMC boundary or violate the 29.88 mm LMC local size, contributing 0.00 mm additional worst-case variation. Thus WC Min = 15.00 - (0.10 + 0.12 + 0.15) = 14.63 mm (fails spec >= 14.65 mm by 0.02 mm) and WC Max = 15.00 + (0.10 + 0.12 + 0.15) = 15.37 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.63,\n  \"wc_max_gap\": 15.37,\n  \"passes_wc\": false,\n  \"notes\": \"Per ASME Y14.5-2018: Nominal gap G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Linear size tolerances contribute \u00b10.10 mm (L1) and \u00b10.12 mm (L2). Part 1 pad parallelism (0.05 mm to Datum A over pad width W = 25.00 mm) induces a maximum tilt of \u00b10.05/25.00 = \u00b10.002 rad, which amplifies by the lever arm H/W = 75.00/25.00 = 3 to \u00b10.15 mm at H = 75.00 mm. Under Rule #1 (Envelope Principle) for feature of size L2 = 30.00 \u00b1 0.12 (MMC = 30.12 mm, LMC = 29.88 mm), with the right face butting flush to the stop, the left face perpendicularity (0.08 mm to Datum F) is a refinement within the 0.24 mm size tolerance envelope and cannot exceed the 30.12 mm MMC boundary or violate the 29.88 mm LMC local size, contributing 0.00 mm additional worst-case variation. Thus WC Min = 15.00 - (0.10 + 0.12 + 0.15) = 14.63 mm (fails spec >= 14.65 mm by 0.02 mm) and WC Max = 15.00 + (0.10 + 0.12 + 0.15) = 15.37 mm.\"\n}"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 43.3,
+    "wall_s": 43.3,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.825,
+    "pred_max": 10.975,
+    "err_min_mm": 0.17,
+    "err_max_mm": 0.17,
+    "max_err_mm": 0.17,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.17,
+    "err_max_mm": 0.17,
+    "max_err_mm": 0.17,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.825,
+      "wc_max_gap": 10.975,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to Datum B hole axis: 44.50 (basic) with profile 0.30 \u24ca 0.25 to A|B(M), unequal disposition (0.25 outside material toward the gap, 0.05 inside material)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "The boxed 44.50 is a basic dimension and contributes zero tolerance. The U modifier makes the profile zone unequal. The wall face can move 0.25 toward the gap, which reduces G, or 0.05 into the material, which increases G."
+        },
+        {
+          "link": "Datum shift of B at MMB: hole \u00d812.44 to \u00d812.56",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "B is referenced at MMB, so the datum simulator is fixed at \u00d812.44. A hole at \u00d812.56 can float by 0.12 diameter, which is \u00b10.06 radially."
+        },
+        {
+          "link": "Part 2 stem \u00d812.30\u00b10.03 floating in hole \u00d812.50\u00b10.06",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Worst-case radial clearance is (12.56 \u2212 12.27)/2 = 0.145 each way. This is a floating fit, so a clearance fit stack uses the full play."
+        },
+        {
+          "link": "Stem centerline to Part 2 stop shoulder: 14.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension, taken at its full tolerance in worst case."
+        },
+        {
+          "link": "Part 3 tower width 20.00\u00b10.12 (right face on shoulder, left face at the tip)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "A wider tower pushes its left face toward the wall and reduces G. Pad W 20.00\u00b10.10 is not in the loop because the tower right face bears on the shoulder."
+        },
+        {
+          "link": "Perpendicularity 0.08 (tower left face to F) and parallelism 0.04 (pad to C)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 orientation zone lies inside the 20\u00b10.12 size limits, so it adds nothing beyond the size contribution. Per note 6, rotation is prevented. The hole perpendicularity 0.06 is also not added: rotation is prevented and the hole size and float are already counted."
+        }
+      ],
+      "notes": "Per ASME Y14.5-2018, with a 2D worst-case loop: Wall S1 \u2192 B hole axis (44.50 basic) \u2192 stem axis \u2192 stop shoulder (14.00) \u2192 tower right face on shoulder \u2192 tower left face (20.00). Nominal G = 44.50 \u2212 14.00 \u2212 20.00 = 10.50 mm, which matches the reference dimension (10.50). Worst-case reductions total 0.25 + 0.06 + 0.145 + 0.10 + 0.12 = 0.675, so G min = 9.825 mm. Worst-case increases total 0.05 + 0.06 + 0.145 + 0.10 + 0.12 = 0.475, so G max = 10.975 mm. The requirement is G \u2265 9.80 mm (WC), and 9.825 \u2265 9.80, so it passes with only 0.025 mm of margin."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.825,\n  \"wc_max_gap\": 10.975,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to Datum B hole axis: 44.50 (basic) with profile 0.30 \u24ca 0.25 to A|B(M), unequal disposition (0.25 outside material toward the gap, 0.05 inside material)\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"The boxed 44.50 is a basic dimension and contributes zero tolerance. The U modifier makes the profile zone unequal. The wall face can move 0.25 toward the gap, which reduces G, or 0.05 into the material, which increases G.\"},\n    {\"link\": \"Datum shift of B at MMB: hole \u00d812.44 to \u00d812.56\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"B is referenced at MMB, so the datum simulator is fixed at \u00d812.44. A hole at \u00d812.56 can float by 0.12 diameter, which is \u00b10.06 radially.\"},\n    {\"link\": \"Part 2 stem \u00d812.30\u00b10.03 floating in hole \u00d812.50\u00b10.06\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Worst-case radial clearance is (12.56 \u2212 12.27)/2 = 0.145 each way. This is a floating fit, so a clearance fit stack uses the full play.\"},\n    {\"link\": \"Stem centerline to Part 2 stop shoulder: 14.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size dimension, taken at its full tolerance in worst case.\"},\n    {\"link\": \"Part 3 tower width 20.00\u00b10.12 (right face on shoulder, left face at the tip)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"A wider tower pushes its left face toward the wall and reduces G. Pad W 20.00\u00b10.10 is not in the loop because the tower right face bears on the shoulder.\"},\n    {\"link\": \"Perpendicularity 0.08 (tower left face to F) and parallelism 0.04 (pad to C)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The 0.08 orientation zone lies inside the 20\u00b10.12 size limits, so it adds nothing beyond the size contribution. Per note 6, rotation is prevented. The hole perpendicularity 0.06 is also not added: rotation is prevented and the hole size and float are already counted.\"}\n  ],\n  \"notes\": \"Per ASME Y14.5-2018, with a 2D worst-case loop: Wall S1 \u2192 B hole axis (44.50 basic) \u2192 stem axis \u2192 stop shoulder (14.00) \u2192 tower right face on shoulder \u2192 tower left face (20.00). Nominal G = 44.50 \u2212 14.00 \u2212 20.00 = 10.50 mm, which matches the reference dimension (10.50). Worst-case reductions total 0.25 + 0.06 + 0.145 + 0.10 + 0.12 = 0.675, so G min = 9.825 mm. Worst-case increases total 0.05 + 0.06 + 0.145 + 0.10 + 0.12 = 0.475, so G max = 10.975 mm. The requirement is G \u2265 9.80 mm (WC), and 9.825 \u2265 9.80, so it passes with only 0.025 mm of margin.\"\n}\n```"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT2-01--poor",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 27.96,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.6298,
+    "pred_max": 15.371,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 27.96
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.6298,
+      "wc_max_gap": 15.371,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The gap increases directly with L1."
+        },
+        {
+          "link": "L2: Part 2 width at the top",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The top width reduces the gap and remains within the 29.88 to 30.12 mm size limits. The 0.08 mm perpendicularity tolerance is not an additional width allowance."
+        },
+        {
+          "link": "Pad parallelism, seating width, and stop contact",
+          "neg_mm": -0.1502,
+          "pos_mm": 0.151,
+          "rule": "The first-order shift is the lever arm times 0.06 divided by the seating width. Both extremes use H = 75.20 mm. For minimum gap, the 30.12 mm top width and 0.08 mm perpendicularity zone require a seating width of at least 30.04 mm, and contact occurs at the bottom of the right face. For maximum gap, the seating width can be 29.88 mm, and the stop has no specified positive minimum height."
+        }
+      ],
+      "notes": "The ASME Y14.5 Rule 1 size envelope and the perpendicularity zone apply simultaneously. The worst-case minimum is 0.0202 mm below the 14.65 mm requirement, but the gap remains positive."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.6298,\n  \"wc_max_gap\": 15.371,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The gap increases directly with L1.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the top\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The top width reduces the gap and remains within the 29.88 to 30.12 mm size limits. The 0.08 mm perpendicularity tolerance is not an additional width allowance.\"\n    },\n    {\n      \"link\": \"Pad parallelism, seating width, and stop contact\",\n      \"neg_mm\": -0.1502,\n      \"pos_mm\": 0.151,\n      \"rule\": \"The first-order shift is the lever arm times 0.06 divided by the seating width. Both extremes use H = 75.20 mm. For minimum gap, the 30.12 mm top width and 0.08 mm perpendicularity zone require a seating width of at least 30.04 mm, and contact occurs at the bottom of the right face. For maximum gap, the seating width can be 29.88 mm, and the stop has no specified positive minimum height.\"\n    }\n  ],\n  \"notes\": \"The ASME Y14.5 Rule 1 size envelope and the perpendicularity zone apply simultaneously. The worst-case minimum is 0.0202 mm below the 14.65 mm requirement, but the gap remains positive.\"\n}"
+  }
+}

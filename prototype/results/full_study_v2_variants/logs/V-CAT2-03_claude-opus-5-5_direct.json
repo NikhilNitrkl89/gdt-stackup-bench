@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-03",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 19.8,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.75,
+    "gt_max": 11.25,
+    "pred_min": 10.67,
+    "pred_max": 11.33,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 19.8
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-03. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 11.0,
+      "wc_min_gap": 10.67,
+      "wc_max_gap": 11.33,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 pad length, Part 1 wall to stop (31.00 \u00b10.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Bilateral size dimension, adds directly to the gap"
+        },
+        {
+          "link": "L2 Part 2 width (20.00 \u00b10.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Bilateral size dimension, subtracts from the gap"
+        },
+        {
+          "link": "Part 2 left face perpendicularity 0.08 to datum F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation zone 0.08 wide over the full face height; the top edge can lean up to 0.08 either way relative to the base"
+        },
+        {
+          "link": "Pad parallelism 0.03 to datum A, causing Part 2 tilt",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Pad tilt across the 20 mm bearing width rotates the rigid block: 0.03 x 60.20/20 = 0.0903, amplified to the top"
+        }
+      ],
+      "notes": "Loop: the left wall is perfect and perpendicular to A. Gap at the base = L1 - L2 = 31 - 20 = 11.00 nominal. The right face of Part 2 bears on the low stop (0.50 max), so the block is located at its base. At the top (H = 60, using the max of 60.20 for amplification), two effects add. First, the left-face perpendicularity zone (0.08 relative to F) allows a lean of up to 0.08. Second, the pad parallelism (0.03 relative to A) tilts datum F, and the rigid block's whole profile rotates with it. Over the 20 mm seating width this tilt reaches 0.0903 at the top. The stop-height and second-order cosine effects are negligible in a first-order analysis. Worst case = 11.00 \u00b1(0.08 + 0.08 + 0.08 + 0.09) = 11.00 \u00b10.33, giving 10.67 min and 11.33 max. The minimum of 10.67 meets the spec G >= 10.65, though with only 0.02 margin."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 11.0,\n  \"wc_min_gap\": 10.67,\n  \"wc_max_gap\": 11.33,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1 pad length, Part 1 wall to stop (31.00 \u00b10.08)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Bilateral size dimension, adds directly to the gap\"},\n    {\"link\": \"L2 Part 2 width (20.00 \u00b10.08)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Bilateral size dimension, subtracts from the gap\"},\n    {\"link\": \"Part 2 left face perpendicularity 0.08 to datum F\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Orientation zone 0.08 wide over the full face height; the top edge can lean up to 0.08 either way relative to the base\"},\n    {\"link\": \"Pad parallelism 0.03 to datum A, causing Part 2 tilt\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"Pad tilt across the 20 mm bearing width rotates the rigid block: 0.03 x 60.20/20 = 0.0903, amplified to the top\"}\n  ],\n  \"notes\": \"Loop: the left wall is perfect and perpendicular to A. Gap at the base = L1 - L2 = 31 - 20 = 11.00 nominal. The right face of Part 2 bears on the low stop (0.50 max), so the block is located at its base. At the top (H = 60, using the max of 60.20 for amplification), two effects add. First, the left-face perpendicularity zone (0.08 relative to F) allows a lean of up to 0.08. Second, the pad parallelism (0.03 relative to A) tilts datum F, and the rigid block's whole profile rotates with it. Over the 20 mm seating width this tilt reaches 0.0903 at the top. The stop-height and second-order cosine effects are negligible in a first-order analysis. Worst case = 11.00 \u00b1(0.08 + 0.08 + 0.08 + 0.09) = 11.00 \u00b10.33, giving 10.67 min and 11.33 max. The minimum of 10.67 meets the spec G >= 10.65, though with only 0.02 margin.\"\n}"
+  }
+}

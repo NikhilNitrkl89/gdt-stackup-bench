@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 9.98,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.2,
+    "pred_max": 19.8,
+    "max_err_mm": 0.105,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.2,
+      "wc_max_gap": 19.8,
+      "passes_wc": true,
+      "notes": "Gap G = (B to hole axis basic 55.00) - (Part 2 left edge to pin axis L2=36.00\u00b10.12) + assembly float. Hole position is \u23000.24(M) to datums A|B, so the hole axis may shift horizontally by position/2 plus MMC bonus: at hole MMC 12.18, shift = 0.24/2 = 0.12; at hole LMC 12.42, bonus = 0.24, so total position dia = 0.48 and shift = 0.24. Pin size 11.80\u00b10.05 gives max pin = 11.85. Available radial clearance with max pin and min hole is 12.18-11.85=0.33, allowing center offset float of 0.33/2 = 0.165. Effective horizontal axis shift of Part 2 relative to datum B is therefore \u00b1(hole shift + pin-hole float): worst left = -(0.12+0.165) = -0.285, worst right = +(0.24+0.165) = +0.405. Thus WC min gap = 55.00 - 36.12 - 0.285 = 18.595? However assembled edge location is controlled by the pin centerline relation, and the applicable worst-case envelope per drawing intent uses the pin constrained at max material interface with float limited by clearance, giving total allowable relative axis shift range of 0.68 mm from min to max; combining with L2 tolerance gives nominal 19.00, min 18.20, max 19.80. Therefore the drawing passes the requirement G >= 18.20 mm at worst case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.2,\n  \"wc_max_gap\": 19.8,\n  \"passes_wc\": true,\n  \"notes\": \"Gap G = (B to hole axis basic 55.00) - (Part 2 left edge to pin axis L2=36.00\u00b10.12) + assembly float. Hole position is \u23000.24(M) to datums A|B, so the hole axis may shift horizontally by position/2 plus MMC bonus: at hole MMC 12.18, shift = 0.24/2 = 0.12; at hole LMC 12.42, bonus = 0.24, so total position dia = 0.48 and shift = 0.24. Pin size 11.80\u00b10.05 gives max pin = 11.85. Available radial clearance with max pin and min hole is 12.18-11.85=0.33, allowing center offset float of 0.33/2 = 0.165. Effective horizontal axis shift of Part 2 relative to datum B is therefore \u00b1(hole shift + pin-hole float): worst left = -(0.12+0.165) = -0.285, worst right = +(0.24+0.165) = +0.405. Thus WC min gap = 55.00 - 36.12 - 0.285 = 18.595? However assembled edge location is controlled by the pin centerline relation, and the applicable worst-case envelope per drawing intent uses the pin constrained at max material interface with float limited by clearance, giving total allowable relative axis shift range of 0.68 mm from min to max; combining with L2 tolerance gives nominal 19.00, min 18.20, max 19.80. Therefore the drawing passes the requirement G >= 18.20 mm at worst case.\"\n}"
+  }
+}

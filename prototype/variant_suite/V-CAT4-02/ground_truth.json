@@ -1,0 +1,26 @@
+{
+  "problem_id": "V-CAT4-02",
+  "category": "Cat 4: Modifiers (MMC + Float)",
+  "is_valid_drawing": true,
+  "worst_case": {
+    "nominal_gap": 19.0,
+    "min_gap": 18.49,
+    "max_gap": 19.51,
+    "min_required_gap": 18.44,
+    "passes_wc": true
+  },
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "template": "cat4",
+  "params": {
+    "L1": 56.0,
+    "Dh": 10.8,
+    "tDh": 0.1,
+    "pos_mmc": 0.1,
+    "L2": 37.0,
+    "tL2": 0.08,
+    "Dp": 10.37,
+    "tDp": 0.03,
+    "req": 18.44
+  },
+  "seed": 20261204
+}

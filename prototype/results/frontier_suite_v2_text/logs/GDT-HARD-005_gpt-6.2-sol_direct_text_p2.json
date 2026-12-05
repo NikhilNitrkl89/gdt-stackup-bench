@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 44.33,
+    "wall_s": 44.33,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.654,
+    "pred_max": 11.146,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.654,
+      "wc_max_gap": 11.146,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.25,
+          "pos_mm": 0.05,
+          "rule": "The 0.30 unequally disposed zone allows 0.25 toward added material, which closes the gap, and 0.05 toward removed material."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "The bore MMB is 12.44 minus 0.06, or 12.38 mm. The maximum radial mobility is (12.56 - 12.38)/2."
+        },
+        {
+          "link": "Pin-to-bore assembly clearance",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "The maximum radial clearance is (12.56 - 12.27)/2. The assembly pin can shift opposite the datum simulator relative to the same bore."
+        },
+        {
+          "link": "Pin centerline to shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 14.00 \u00b10.10 dimension moves the shoulder, and hence the seated tower, horizontally."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The local width limits are 19.88 to 20.12 mm. The left-face perpendicularity tolerance does not permit the face to exceed those limits, so it is not added separately."
+        },
+        {
+          "link": "Pad tilt transferred to the tower tip",
+          "neg_mm": -0.141106,
+          "pos_mm": 0.141106,
+          "rule": "The first-order bound is 70.20 \u00d7 0.04/19.90. The shoulder has no specified minimum height, so contact does not guarantee a reduction in the worst-case lever arm."
+        }
+      ],
+      "notes": "Nominal gap is 44.50 - 14.00 - 20.00. The bore perpendicularity tolerance enters through the datum B MMB; it is not added again as a translation. The worst-case minimum is about 0.146 mm below the 9.80 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.654,\n  \"wc_max_gap\": 11.146,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.250,\n      \"pos_mm\": 0.050,\n      \"rule\": \"The 0.30 unequally disposed zone allows 0.25 toward added material, which closes the gap, and 0.05 toward removed material.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.090,\n      \"pos_mm\": 0.090,\n      \"rule\": \"The bore MMB is 12.44 minus 0.06, or 12.38 mm. The maximum radial mobility is (12.56 - 12.38)/2.\"\n    },\n    {\n      \"link\": \"Pin-to-bore assembly clearance\",\n      \"neg_mm\": -0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"The maximum radial clearance is (12.56 - 12.27)/2. The assembly pin can shift opposite the datum simulator relative to the same bore.\"\n    },\n    {\n      \"link\": \"Pin centerline to shoulder\",\n      \"neg_mm\": -0.100,\n      \"pos_mm\": 0.100,\n      \"rule\": \"The 14.00 \u00b10.10 dimension moves the shoulder, and hence the seated tower, horizontally.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.120,\n      \"pos_mm\": 0.120,\n      \"rule\": \"The local width limits are 19.88 to 20.12 mm. The left-face perpendicularity tolerance does not permit the face to exceed those limits, so it is not added separately.\"\n    },\n    {\n      \"link\": \"Pad tilt transferred to the tower tip\",\n      \"neg_mm\": -0.141106,\n      \"pos_mm\": 0.141106,\n      \"rule\": \"The first-order bound is 70.20 \u00d7 0.04/19.90. The shoulder has no specified minimum height, so contact does not guarantee a reduction in the worst-case lever arm.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is 44.50 - 14.00 - 20.00. The bore perpendicularity tolerance enters through the datum B MMB; it is not added again as a translation. The worst-case minimum is about 0.146 mm below the 9.80 mm requirement.\"\n}"
+  }
+}

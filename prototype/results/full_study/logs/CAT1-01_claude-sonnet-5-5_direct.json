@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 5.33,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.6,
+    "gt_max": 6.4,
+    "pred_min": 5.6,
+    "pred_max": 6.4,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.6,
+      "wc_max_gap": 6.4,
+      "passes_wc": false,
+      "notes": "Loop equation: G = A - (B + C + D). Nominal G = 60.00 - (14.00 + 28.00 + 12.00) = 6.00 mm, which matches the 6.00 REF in note 4. Worst-case (arithmetic) tolerance stack: the total tolerance is the sum of all tolerances = 0.15 + 0.08 + 0.12 + 0.05 = \u00b10.40 mm. WC min G = (60.00 - 0.15) - (14.08 + 28.12 + 12.05) = 59.85 - 54.25 = 5.60 mm. WC max G = (60.00 + 0.15) - (13.92 + 27.88 + 11.95) = 60.15 - 53.75 = 6.40 mm. The overall dimension (80 \u00b10.50) and housing height (42.0 \u00b10.3 REF) are not in the loop. Because 5.60 < 5.65, the WC requirement G >= 5.65 mm fails by 0.05 mm."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.00,\n  \"wc_min_gap\": 5.60,\n  \"wc_max_gap\": 6.40,\n  \"passes_wc\": false,\n  \"notes\": \"Loop equation: G = A - (B + C + D). Nominal G = 60.00 - (14.00 + 28.00 + 12.00) = 6.00 mm, which matches the 6.00 REF in note 4. Worst-case (arithmetic) tolerance stack: the total tolerance is the sum of all tolerances = 0.15 + 0.08 + 0.12 + 0.05 = \u00b10.40 mm. WC min G = (60.00 - 0.15) - (14.08 + 28.12 + 12.05) = 59.85 - 54.25 = 5.60 mm. WC max G = (60.00 + 0.15) - (13.92 + 27.88 + 11.95) = 60.15 - 53.75 = 6.40 mm. The overall dimension (80 \u00b10.50) and housing height (42.0 \u00b10.3 REF) are not in the loop. Because 5.60 < 5.65, the WC requirement G >= 5.65 mm fails by 0.05 mm.\"\n}\n```"
+  }
+}

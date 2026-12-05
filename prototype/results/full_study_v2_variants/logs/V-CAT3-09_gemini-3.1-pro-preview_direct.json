@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-09",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 49.62,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.35,
+    "gt_max": 17.01,
+    "pred_min": 15.99,
+    "pred_max": 16.65,
+    "max_err_mm": 0.36,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 49.62
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-09. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 16.5,
+      "wc_min_gap": 15.99,
+      "wc_max_gap": 16.65,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 left face profile",
+          "neg_mm": -0.38,
+          "pos_mm": 0.02,
+          "rule": "Profile 0.40 (U) 0.02 relative to A, B. True profile is 48.50 from Datum B. (U) 0.02 adds material (moves left, +Gap) and 0.38 removes material (moves right, -Gap)."
+        },
+        {
+          "link": "Part 1 bore position",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Position Dia 0.10 RFS relative to A, B. Axis can shift +/- 0.05 horizontally."
+        },
+        {
+          "link": "Part 2 L2",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Linear dimension 19.00 +/- 0.08."
+        }
+      ],
+      "notes": "Gap G = (Part 1 left face distance from Datum B) - (Part 1 bore distance from Datum B) - (Part 2 L2). Nominal = (35.50 + 13.00) - 13.00 - 19.00 = 16.50. Profile tolerance 0.40 (U) 0.02 allows the surface to vary +0.02 (adding material, increasing gap) and -0.38 (removing material, decreasing gap). Position tolerance Dia 0.10 allows +/- 0.05 shift. L2 has +/- 0.08 tolerance."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 16.5,\n  \"wc_min_gap\": 15.99,\n  \"wc_max_gap\": 16.65,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 left face profile\",\n      \"neg_mm\": -0.38,\n      \"pos_mm\": 0.02,\n      \"rule\": \"Profile 0.40 (U) 0.02 relative to A, B. True profile is 48.50 from Datum B. (U) 0.02 adds material (moves left, +Gap) and 0.38 removes material (moves right, -Gap).\"\n    },\n    {\n      \"link\": \"Part 1 bore position\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Position Dia 0.10 RFS relative to A, B. Axis can shift +/- 0.05 horizontally.\"\n    },\n    {\n      \"link\": \"Part 2 L2\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Linear dimension 19.00 +/- 0.08.\"\n    }\n  ],\n  \"notes\": \"Gap G = (Part 1 left face distance from Datum B) - (Part 1 bore distance from Datum B) - (Part 2 L2). Nominal = (35.50 + 13.00) - 13.00 - 19.00 = 16.50. Profile tolerance 0.40 (U) 0.02 allows the surface to vary +0.02 (adding material, increasing gap) and -0.38 (removing material, decreasing gap). Position tolerance Dia 0.10 allows +/- 0.05 shift. L2 has +/- 0.08 tolerance.\"\n}"
+  }
+}

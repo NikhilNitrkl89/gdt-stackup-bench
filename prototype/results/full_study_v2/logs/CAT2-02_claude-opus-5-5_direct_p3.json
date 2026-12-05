@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 27.12,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 27.12
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: Part 1 left-wall inner face to stop face",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Linear size/location \u00b10.12; wall perfectly perpendicular to A (Note 4)"
+        },
+        {
+          "link": "L2: Part 2 width (local size at top of block)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Size \u00b10.15; under Rule #1 every two-point local size, including the top, stays within 37.85-38.15"
+        },
+        {
+          "link": "Part 2 tilt from pad parallelism 0.06 to A, projected to top (114 x 0.06 / 38)",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Parallelism zone over the 38 mm seat gives slope 0.06/38. The block rotates with the pad, and the right face (no orientation control, so perfect to F) tilts with it, pivoting at a stop of 0.50 max height. First-order shift at the top is 0.18."
+        },
+        {
+          "link": "Part 2 left-face perpendicularity 0.10 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Orientation tolerance is a refinement within size. It cannot make the local size at the top exceed the L2 limits, so it adds nothing to the stack."
+        }
+      ],
+      "notes": "Loop: G = L1 - L2 (both measured at the top) +/- tilt of the right face at the top. Nominal G = 55.00 - 38.00 = 17.00. Pad parallelism (0.06 over 38) tilts Part 2; datum F seats on the pad, and the uncontrolled right face is perfectly perpendicular to F (general note). Pivoting at the low stop (0.50 max, small relative to H), the top of the right face moves +/-114 x 0.06/38 = +/-0.18. The left-face perpendicularity of 0.10 to F only refines the face's form/orientation within the size envelope (Rule #1, Y14.5-2018), so the top width remains 38.00 +/-0.15. Worst-case total = 0.12 + 0.15 + 0.18 = +/-0.45, giving G between 16.55 and 17.45. 16.55 >= 16.50, so the worst-case requirement is met (margin 0.05). No interference is possible."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: Part 1 left-wall inner face to stop face\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Linear size/location \u00b10.12; wall perfectly perpendicular to A (Note 4)\"},\n    {\"link\": \"L2: Part 2 width (local size at top of block)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Size \u00b10.15; under Rule #1 every two-point local size, including the top, stays within 37.85-38.15\"},\n    {\"link\": \"Part 2 tilt from pad parallelism 0.06 to A, projected to top (114 x 0.06 / 38)\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Parallelism zone over the 38 mm seat gives slope 0.06/38. The block rotates with the pad, and the right face (no orientation control, so perfect to F) tilts with it, pivoting at a stop of 0.50 max height. First-order shift at the top is 0.18.\"},\n    {\"link\": \"Part 2 left-face perpendicularity 0.10 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Orientation tolerance is a refinement within size. It cannot make the local size at the top exceed the L2 limits, so it adds nothing to the stack.\"}\n  ],\n  \"notes\": \"Loop: G = L1 - L2 (both measured at the top) +/- tilt of the right face at the top. Nominal G = 55.00 - 38.00 = 17.00. Pad parallelism (0.06 over 38) tilts Part 2; datum F seats on the pad, and the uncontrolled right face is perfectly perpendicular to F (general note). Pivoting at the low stop (0.50 max, small relative to H), the top of the right face moves +/-114 x 0.06/38 = +/-0.18. The left-face perpendicularity of 0.10 to F only refines the face's form/orientation within the size envelope (Rule #1, Y14.5-2018), so the top width remains 38.00 +/-0.15. Worst-case total = 0.12 + 0.15 + 0.18 = +/-0.45, giving G between 16.55 and 17.45. 16.55 >= 16.50, so the worst-case requirement is met (margin 0.05). No interference is possible.\"\n}\n```"
+  }
+}

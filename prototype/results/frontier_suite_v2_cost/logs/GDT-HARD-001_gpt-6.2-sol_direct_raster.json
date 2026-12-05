@@ -1,0 +1,100 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 29.99,
+    "wall_s": 29.99,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.344,
+    "pred_max": 10.856,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5173,
+      "output_tokens": 2160,
+      "reasoning_tokens": 1601,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "input_tokens": 5173,
+          "output_tokens": 2160,
+          "reasoning_tokens": 1601,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.344,
+      "wc_max_gap": 10.856,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The 0.40 U 0.10 zone permits 0.10 mm toward the gap (added wall material) and 0.30 mm away from it."
+        },
+        {
+          "link": "Part 1 datum B mobility and Part 2 pin clearance",
+          "neg_mm": -0.185,
+          "pos_mm": 0.185,
+          "rule": "B's MMB is 11.95 - 0.04 = 11.91 mm. At the 12.05 mm maximum hole size, datum mobility is 0.070 mm radially and clearance to the 11.82 mm minimum pin is 0.115 mm radially. Hole perpendicularity is not added again."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b1 0.10 mm dimension locates the shoulder that sets the tower's horizontal position."
+        },
+        {
+          "link": "Part 3 width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The tip width is bounded by 29.88 and 30.12 mm. The 0.08 mm left-face perpendicularity tolerance does not independently extend those size limits."
+        },
+        {
+          "link": "Part 2 pad parallelism and tower lean",
+          "neg_mm": -0.151,
+          "pos_mm": 0.151,
+          "rule": "The 0.06 mm parallelism zone over a seated span of about 29.9 mm permits approximately 0.151 mm of first-order tip displacement at the 75.20 mm maximum tower height. The full height bounds the lever arm from the near-base shoulder contact."
+        }
+      ],
+      "notes": "Nominal G = 55.00 - 15.00 - 30.00 = 10.00 mm. The pad width affects the seating span, not the shoulder location. The first-order worst-case minimum is 0.056 mm below the 9.40 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.344,\n  \"wc_max_gap\": 10.856,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 profile\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"The 0.40 U 0.10 zone permits 0.10 mm toward the gap (added wall material) and 0.30 mm away from it.\"\n    },\n    {\n      \"link\": \"Part 1 datum B mobility and Part 2 pin clearance\",\n      \"neg_mm\": -0.185,\n      \"pos_mm\": 0.185,\n      \"rule\": \"B's MMB is 11.95 - 0.04 = 11.91 mm. At the 12.05 mm maximum hole size, datum mobility is 0.070 mm radially and clearance to the 11.82 mm minimum pin is 0.115 mm radially. Hole perpendicularity is not added again.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 15.00 \u00b1 0.10 mm dimension locates the shoulder that sets the tower's horizontal position.\"\n    },\n    {\n      \"link\": \"Part 3 width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The tip width is bounded by 29.88 and 30.12 mm. The 0.08 mm left-face perpendicularity tolerance does not independently extend those size limits.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism and tower lean\",\n      \"neg_mm\": -0.151,\n      \"pos_mm\": 0.151,\n      \"rule\": \"The 0.06 mm parallelism zone over a seated span of about 29.9 mm permits approximately 0.151 mm of first-order tip displacement at the 75.20 mm maximum tower height. The full height bounds the lever arm from the near-base shoulder contact.\"\n    }\n  ],\n  \"notes\": \"Nominal G = 55.00 - 15.00 - 30.00 = 10.00 mm. The pad width affects the seating span, not the shoulder location. The first-order worst-case minimum is 0.056 mm below the 9.40 mm requirement.\"\n}"
+  }
+}

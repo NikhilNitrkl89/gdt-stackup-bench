@@ -1,0 +1,62 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 20.58,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.6,
+    "pred_max": 15.4,
+    "max_err_mm": 0.03,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 20.58
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.6,
+      "wc_max_gap": 15.4,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 pad length, wall to stop, 45.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, worst case. G = L1 \u2212 L2, so the L1 tolerance adds directly to the gap."
+        },
+        {
+          "link": "L2 Part 2 width, 30.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance. The right face bears on the stop, so the left face position varies with L2."
+        },
+        {
+          "link": "Perpendicularity 0.08 to datum F on Part 2 left face",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The 0.08 zone is two parallel planes perpendicular to F. At the top of the face the surface can lie up to 0.08 either side of the nominal position, so \u00b10.08 is applied (conservative)."
+        },
+        {
+          "link": "Parallelism 0.06 to datum A on pad under Part 2 (Part 2 tilts with the pad)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Part 2 sits flat on the pad, so it inherits the pad tilt. The tilt is at most 0.06/45 rad, which over the 75 mm height gives about 0.10 mm of horizontal shift at the top (first-order, rigid parts). The left wall is perfectly perpendicular to A."
+        }
+      ],
+      "notes": "Loop: Gap G = L1 \u2212 L2, measured at the top of Part 2 from the perfect left wall (perpendicular to A) to Part 2's left face. Nominal G = 45 \u2212 30 = 15.00, which matches the 15.00 REF. The worst-case sum is 0.10 + 0.12 + 0.08 + 0.10 = 0.40, so G ranges from 14.60 to 15.40 mm. The requirement is G \u2265 14.65, and the worst-case minimum of 14.60 is below it, so the design fails the requirement by about 0.05 mm. The drawing is still valid because every dimension needed to close the loop is given, both GD&T callouts are legal, and the parts never interfere (minimum gap is well above 0). The 0.50 max stop height is not used because the stop contact is at the pad level and the effect on the lever arm is negligible and conservative to ignore. The H \u00b10.20 tolerance is also not used. Using H max = 75.2 for the tilt lever arm would change the tilt term by only about 0.0003 mm. The right face of Part 2 has no orientation control, so it is treated as perfect."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.6,\n  \"wc_max_gap\": 15.4,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 pad length, wall to stop, 45.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, worst case. G = L1 \u2212 L2, so the L1 tolerance adds directly to the gap.\"},\n    {\"link\": \"L2 Part 2 width, 30.00 \u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance. The right face bears on the stop, so the left face position varies with L2.\"},\n    {\"link\": \"Perpendicularity 0.08 to datum F on Part 2 left face\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The 0.08 zone is two parallel planes perpendicular to F. At the top of the face the surface can lie up to 0.08 either side of the nominal position, so \u00b10.08 is applied (conservative).\"},\n    {\"link\": \"Parallelism 0.06 to datum A on pad under Part 2 (Part 2 tilts with the pad)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Part 2 sits flat on the pad, so it inherits the pad tilt. The tilt is at most 0.06/45 rad, which over the 75 mm height gives about 0.10 mm of horizontal shift at the top (first-order, rigid parts). The left wall is perfectly perpendicular to A.\"}\n  ],\n  \"notes\": \"Loop: Gap G = L1 \u2212 L2, measured at the top of Part 2 from the perfect left wall (perpendicular to A) to Part 2's left face. Nominal G = 45 \u2212 30 = 15.00, which matches the 15.00 REF. The worst-case sum is 0.10 + 0.12 + 0.08 + 0.10 = 0.40, so G ranges from 14.60 to 15.40 mm. The requirement is G \u2265 14.65, and the worst-case minimum of 14.60 is below it, so the design fails the requirement by about 0.05 mm. The drawing is still valid because every dimension needed to close the loop is given, both GD&T callouts are legal, and the parts never interfere (minimum gap is well above 0). The 0.50 max stop height is not used because the stop contact is at the pad level and the effect on the lever arm is negligible and conservative to ignore. The H \u00b10.20 tolerance is also not used. Using H max = 75.2 for the tilt lever arm would change the tilt term by only about 0.0003 mm. The right face of Part 2 has no orientation control, so it is treated as perfect.\"\n}\n```"
+  }
+}

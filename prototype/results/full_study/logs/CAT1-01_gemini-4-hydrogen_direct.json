@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 10.69,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.6,
+    "gt_max": 6.4,
+    "pred_min": 5.6,
+    "pred_max": 6.4,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.6,
+      "wc_max_gap": 6.4,
+      "passes_wc": false,
+      "notes": "Nominal Gap G = 60.00 - (14.00 + 28.00 + 12.00) = 6.00 mm. Total worst-case tolerance = \u00b1(0.15 + 0.08 + 0.12 + 0.05) = \u00b10.40 mm. WC Min Gap = 59.85 - 54.25 = 5.60 mm (< 5.65 mm spec, FAILS); WC Max Gap = 60.15 - 53.75 = 6.40 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.0,\n  \"wc_min_gap\": 5.6,\n  \"wc_max_gap\": 6.4,\n  \"passes_wc\": false,\n  \"notes\": \"Nominal Gap G = 60.00 - (14.00 + 28.00 + 12.00) = 6.00 mm. Total worst-case tolerance = \u00b1(0.15 + 0.08 + 0.12 + 0.05) = \u00b10.40 mm. WC Min Gap = 59.85 - 54.25 = 5.60 mm (< 5.65 mm spec, FAILS); WC Max Gap = 60.15 - 53.75 = 6.40 mm.\"\n}"
+  }
+}

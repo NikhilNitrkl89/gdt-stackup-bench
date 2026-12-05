@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 90.28,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 90.28
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face profile (0.40 U 0.10 | A | B@MMB)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "ASME Y14.5-2018 unequally disposed profile: +0.10 mm adds material into the gap (reduces G), and 0.40 - 0.10 = 0.30 mm removes material (increases G); also controls Wall S1 orientation to A."
+        },
+        {
+          "link": "Part 1 Datum B MMB shift (bore LMC 12.05 vs MMB 11.91)",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "MMB of Datum B = MMC (11.95) - perp(0.04) = 11.91 mm; at bore LMC (12.05) with zero perp error, radial datum shift = +/-(12.05 - 11.91)/2 = +/-0.07 mm."
+        },
+        {
+          "link": "Part 1 bore to Part 2 pin radial clearance (bore LMC 12.05 vs pin LMC 11.82)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case radial clearance between Part 1 bore (LMC 12.05) and Part 2 pin (LMC 11.82) = +/-(12.05 - 11.82)/2 = +/-0.115 mm."
+        },
+        {
+          "link": "Part 2 pin centerline to shoulder step face (15.00 +/-0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear +/- size tolerance directly translates the shoulder stop face horizontally by +/-0.10 mm."
+        },
+        {
+          "link": "Part 2 pad parallelism to Datum C (0.06 | C) projected over H = 75.00",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "First-order tilt of Part 3 sitting flat on the 30.00 mm pad: delta_G = H * (0.06 / 30.00) = 75.00 * 0.002 = +/-0.15 mm (clockwise pivot approaches h_shoulder -> 0+ under 0.50 MAX)."
+        },
+        {
+          "link": "Part 3 width (30.00 +/-0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Linear +/- width tolerance between right bearing face (Datum G) and left face shifts the left face by +/-0.12 mm."
+        },
+        {
+          "link": "Part 3 left face perpendicularity (0.08 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) on 30.00 +/-0.12 with Datum G perpendicular to F (Note 6) restricts the left face within [29.88, 30.12] from G, so 0.08 perpendicularity adds 0 mm."
+        }
+      ],
+      "notes": "Nominal Gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. The drawing is valid (all loop dimensions present, all FCFs legal per ASME Y14.5-2018, and pin MMC 11.88 < bore MMB 11.91 with no interference). Worst-case minimum Gap G is 9.345 mm, which fails the functional requirement G >= 9.40 mm by 0.055 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 inner face profile (0.40 U 0.10 | A | B@MMB)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile: +0.10 mm adds material into the gap (reduces G), and 0.40 - 0.10 = 0.30 mm removes material (increases G); also controls Wall S1 orientation to A.\"\n    },\n    {\n      \"link\": \"Part 1 Datum B MMB shift (bore LMC 12.05 vs MMB 11.91)\",\n      \"neg_mm\": 0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"MMB of Datum B = MMC (11.95) - perp(0.04) = 11.91 mm; at bore LMC (12.05) with zero perp error, radial datum shift = +/-(12.05 - 11.91)/2 = +/-0.07 mm.\"\n    },\n    {\n      \"link\": \"Part 1 bore to Part 2 pin radial clearance (bore LMC 12.05 vs pin LMC 11.82)\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Worst-case radial clearance between Part 1 bore (LMC 12.05) and Part 2 pin (LMC 11.82) = +/-(12.05 - 11.82)/2 = +/-0.115 mm.\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to shoulder step face (15.00 +/-0.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Linear +/- size tolerance directly translates the shoulder stop face horizontally by +/-0.10 mm.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism to Datum C (0.06 | C) projected over H = 75.00\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"First-order tilt of Part 3 sitting flat on the 30.00 mm pad: delta_G = H * (0.06 / 30.00) = 75.00 * 0.002 = +/-0.15 mm (clockwise pivot approaches h_shoulder -> 0+ under 0.50 MAX).\"\n    },\n    {\n      \"link\": \"Part 3 width (30.00 +/-0.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Linear +/- width tolerance between right bearing face (Datum G) and left face shifts the left face by +/-0.12 mm.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity (0.08 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) on 30.00 +/-0.12 with Datum G perpendicular to F (Note 6) restricts the left face within [29.88, 30.12] from G, so 0.08 perpendicularity adds 0 mm.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. The drawing is valid (all loop dimensions present, all FCFs legal per ASME Y14.5-2018, and pin MMC 11.88 < bore MMB 11.91 with no interference). Worst-case minimum Gap G is 9.345 mm, which fails the functional requirement G >= 9.40 mm by 0.055 mm.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 29.06,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The stop height and its orientation relative to datum A are unspecified, so flush contact does not locate the block's right face at H = 90.00 mm.",
+      "nominal_gap": 17.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "L1 \u2212 L2 gives the nominal gap. Rule #1 limits the size-feature envelopes but does not make the stop perpendicular to A. The 0.10 perpendicularity control applies to the block's left face, not its seating face against the stop. Extrapolating L1 to the tip as though the stop were vertical is therefore not justified."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The stop height and its orientation relative to datum A are unspecified, so flush contact does not locate the block's right face at H = 90.00 mm.\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"L1 \u2212 L2 gives the nominal gap. Rule #1 limits the size-feature envelopes but does not make the stop perpendicular to A. The 0.10 perpendicularity control applies to the block's left face, not its seating face against the stop. Extrapolating L1 to the tip as though the stop were vertical is therefore not justified.\"\n}"
+  }
+}

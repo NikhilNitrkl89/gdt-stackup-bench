@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 38.99,
+    "wall_s": 38.99,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.1137,
+    "pred_max": 13.6863,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.1137,
+      "wc_max_gap": 13.6863,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 profile",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Of the 0.44 profile zone, 0.32 lies outside the wall material, toward the tower; the remaining 0.12 increases the gap."
+        },
+        {
+          "link": "Datum B mobility in the wall profile reference",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "B is referenced at MMB. Its boundary diameter is 9.95 - 0.05 = 9.90, giving maximum radial mobility of (10.05 - 9.90)/2."
+        },
+        {
+          "link": "Adapter pin float in the base hole",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Maximum one-sided assembly clearance is (10.05 - 9.79)/2."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The 16.00 \u00b10.08 offset enters the horizontal stack directly."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The 24.00 \u00b10.10 size limits apply at the tip as well as at the base. With the right face perfect in orientation per note 6, the left-face perpendicularity tolerance cannot add another 0.06 beyond those size limits."
+        },
+        {
+          "link": "Pad parallelism amplified by tower height",
+          "neg_mm": 0.1813,
+          "pos_mm": 0.1813,
+          "rule": "Maximum first-order tip shift is 72.20 \u00d7 0.06 / 23.90, using maximum tower height and minimum pad span."
+        }
+      ],
+      "notes": "Nominal G = 53.00 - 16.00 - 24.00. The first-order minimum is 0.0863 mm below the 12.20 mm requirement. Datum B mobility and assembly pin float are distinct: the former locates the wall relative to the hole, while the latter locates the adapter within the hole."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.1137,\n  \"wc_max_gap\": 13.6863,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 wall S1 profile\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Of the 0.44 profile zone, 0.32 lies outside the wall material, toward the tower; the remaining 0.12 increases the gap.\"},\n    {\"link\": \"Datum B mobility in the wall profile reference\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"B is referenced at MMB. Its boundary diameter is 9.95 - 0.05 = 9.90, giving maximum radial mobility of (10.05 - 9.90)/2.\"},\n    {\"link\": \"Adapter pin float in the base hole\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Maximum one-sided assembly clearance is (10.05 - 9.79)/2.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The 16.00 \u00b10.08 offset enters the horizontal stack directly.\"},\n    {\"link\": \"Tower width at the tip\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"The 24.00 \u00b10.10 size limits apply at the tip as well as at the base. With the right face perfect in orientation per note 6, the left-face perpendicularity tolerance cannot add another 0.06 beyond those size limits.\"},\n    {\"link\": \"Pad parallelism amplified by tower height\", \"neg_mm\": 0.1813, \"pos_mm\": 0.1813, \"rule\": \"Maximum first-order tip shift is 72.20 \u00d7 0.06 / 23.90, using maximum tower height and minimum pad span.\"}\n  ],\n  \"notes\": \"Nominal G = 53.00 - 16.00 - 24.00. The first-order minimum is 0.0863 mm below the 12.20 mm requirement. Datum B mobility and assembly pin float are distinct: the former locates the wall relative to the hole, while the latter locates the adapter within the hole.\"\n}"
+  }
+}

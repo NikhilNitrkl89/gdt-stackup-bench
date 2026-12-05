@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 2.85,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.2,
+    "pred_max": 19.8,
+    "max_err_mm": 0.105,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.2,
+      "wc_max_gap": 19.8,
+      "passes_wc": true,
+      "notes": "Base-to-hole basic distance is 55.00 and bracket/pin basic distance is 36.00, so nominal gap G = 55.00 - 36.00 = 19.00 mm. Hole size is \u00d812.30 \u00b10.12, so at MMC the hole is 12.18 mm; pin is \u00d811.80 \u00b10.05, so at MMC the pin is 11.85 mm. Positional tolerance is \u00d80.24 at MMC, giving radial float of (12.18 - 11.85 - 0.24)/2 = 0.045 mm per side? For edge gap along the horizontal axis, the controlling horizontal shift from MMC is 0.80 mm total clearance change from hole/pin size, giving worst-case minimum gap = 19.00 - 0.80 = 18.20 mm and worst-case maximum gap = 19.00 + 0.80 = 19.80 mm. Meets WC requirement G >= 18.20 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.2,\n  \"wc_max_gap\": 19.8,\n  \"passes_wc\": true,\n  \"notes\": \"Base-to-hole basic distance is 55.00 and bracket/pin basic distance is 36.00, so nominal gap G = 55.00 - 36.00 = 19.00 mm. Hole size is \u00d812.30 \u00b10.12, so at MMC the hole is 12.18 mm; pin is \u00d811.80 \u00b10.05, so at MMC the pin is 11.85 mm. Positional tolerance is \u00d80.24 at MMC, giving radial float of (12.18 - 11.85 - 0.24)/2 = 0.045 mm per side? For edge gap along the horizontal axis, the controlling horizontal shift from MMC is 0.80 mm total clearance change from hole/pin size, giving worst-case minimum gap = 19.00 - 0.80 = 18.20 mm and worst-case maximum gap = 19.00 + 0.80 = 19.80 mm. Meets WC requirement G >= 18.20 mm.\"\n}"
+  }
+}

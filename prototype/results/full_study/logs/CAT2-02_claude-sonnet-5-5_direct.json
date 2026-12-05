@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 13.5,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.45,
+    "pred_max": 17.55,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.45,
+      "wc_max_gap": 17.55,
+      "passes_wc": false,
+      "notes": "Nominal G = L1 \u2212 L2 = 55.00 \u2212 38.00 = 17.00. Size stack (Rule #1): min = (55.00\u22120.12) \u2212 (38.00+0.15) = 16.73 and max = (55.00+0.12) \u2212 (38.00\u22120.15) = 17.27. The perpendicularity of the block's left face to F (0.10) is a full-width zone, so the tip can lean \u00b10.10. The parallelism of F to A (0.06 over W = 30.00) tilts the block by 0.06/30 = 0.002 rad. At H = 90.00 that is a lever arm of 0.002 \u00d7 90 = 0.18. The total orientation allowance is 0.10 + 0.18 = 0.28. Worst-case min = 16.73 \u2212 0.28 = 16.45 and max = 17.27 + 0.28 = 17.55. Because 16.45 < 16.50, the spec fails at worst case. This assumes the right-face butt location is captured within the L1 stack and the tilt is not otherwise constrained."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.45,\n  \"wc_max_gap\": 17.55,\n  \"passes_wc\": false,\n  \"notes\": \"Nominal G = L1 \u2212 L2 = 55.00 \u2212 38.00 = 17.00. Size stack (Rule #1): min = (55.00\u22120.12) \u2212 (38.00+0.15) = 16.73 and max = (55.00+0.12) \u2212 (38.00\u22120.15) = 17.27. The perpendicularity of the block's left face to F (0.10) is a full-width zone, so the tip can lean \u00b10.10. The parallelism of F to A (0.06 over W = 30.00) tilts the block by 0.06/30 = 0.002 rad. At H = 90.00 that is a lever arm of 0.002 \u00d7 90 = 0.18. The total orientation allowance is 0.10 + 0.18 = 0.28. Worst-case min = 16.73 \u2212 0.28 = 16.45 and max = 17.27 + 0.28 = 17.55. Because 16.45 < 16.50, the spec fails at worst case. This assumes the right-face butt location is captured within the L1 stack and the tilt is not otherwise constrained.\"\n}\n```"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-18",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 34.4,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.655,
+    "gt_max": 11.345,
+    "pred_min": 10.605,
+    "pred_max": 11.395,
+    "max_err_mm": 0.05,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 34.4,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 4543,
+      "output_tokens": 3366,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 4543,
+          "output_tokens": 3366,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-18. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 11.0,
+      "wc_min_gap": 10.605,
+      "wc_max_gap": 11.395,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 46.00 \u00b10.12 (Part 1 left wall inner face to stop / Part 2 right-face location)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Linear size/location tolerance, direct 1:1 contributor (+ direction)"
+        },
+        {
+          "link": "L2 = 35.00 \u00b10.10 (Part 2 width, right face bearing on stop)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear size tolerance, 1:1 contributor (- direction)"
+        },
+        {
+          "link": "Part 2 left face perpendicularity 0.05 to datum F",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Orientation zone (two parallel planes 0.05 apart, perpendicular to F); the top of the left face may lean \u00b10.05 relative to its base"
+        },
+        {
+          "link": "Part 1 pad parallelism 0.05 to datum A (pad under Part 2), magnified to top of Part 2",
+          "neg_mm": 0.125,
+          "pos_mm": 0.125,
+          "rule": "Parallelism zone allows a 0.05 rise across the 35 mm seating footprint, so Part 2 rotates rigidly; the top shift is 0.05 x 87.50 / 35.00 = 0.125 (first-order)"
+        }
+      ],
+      "notes": "Loop: G(top) = L1 - L2 at nominal, giving 46.00 - 35.00 = 11.00, which agrees with the 11.00 REF. Part 2 datum F seats on the pad across its full 35 mm width (note 2), so the pad's 0.05 parallelism to A can tilt the block. Because the stop contacts the right face no higher than 0.50 above the pad, the block pivots about its base. The 0.05 tilt across the 35 mm base is therefore amplified to 0.125 at the 87.50 height. The left wall is perfectly perpendicular to A (note 4), and uncontrolled surfaces are taken as perfect. Arithmetic worst case: 0.12 + 0.10 + 0.05 + 0.125 = 0.395, giving WC min 10.605 and WC max 11.395. Second-order effects are neglected: the 0.50 max stop contact height (about 0.0007) and H/L2 tolerance effects on the magnification ratio. The drawing is complete and legal and the parts cannot interfere, but WC min 10.605 < 10.71 required, so it fails. The pad tilt magnification is the dominant cause; ignoring it would give 10.73 and a false pass. Note that if Rule #1 local size of L2 were taken to absorb the perpendicularity, WC min would be 10.655, which still fails."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 11.0,\n  \"wc_min_gap\": 10.605,\n  \"wc_max_gap\": 11.395,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 = 46.00 \u00b10.12 (Part 1 left wall inner face to stop / Part 2 right-face location)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Linear size/location tolerance, direct 1:1 contributor (+ direction)\"},\n    {\"link\": \"L2 = 35.00 \u00b10.10 (Part 2 width, right face bearing on stop)\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"Linear size tolerance, 1:1 contributor (- direction)\"},\n    {\"link\": \"Part 2 left face perpendicularity 0.05 to datum F\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"Orientation zone (two parallel planes 0.05 apart, perpendicular to F); the top of the left face may lean \u00b10.05 relative to its base\"},\n    {\"link\": \"Part 1 pad parallelism 0.05 to datum A (pad under Part 2), magnified to top of Part 2\", \"neg_mm\": 0.125, \"pos_mm\": 0.125, \"rule\": \"Parallelism zone allows a 0.05 rise across the 35 mm seating footprint, so Part 2 rotates rigidly; the top shift is 0.05 x 87.50 / 35.00 = 0.125 (first-order)\"}\n  ],\n  \"notes\": \"Loop: G(top) = L1 - L2 at nominal, giving 46.00 - 35.00 = 11.00, which agrees with the 11.00 REF. Part 2 datum F seats on the pad across its full 35 mm width (note 2), so the pad's 0.05 parallelism to A can tilt the block. Because the stop contacts the right face no higher than 0.50 above the pad, the block pivots about its base. The 0.05 tilt across the 35 mm base is therefore amplified to 0.125 at the 87.50 height. The left wall is perfectly perpendicular to A (note 4), and uncontrolled surfaces are taken as perfect. Arithmetic worst case: 0.12 + 0.10 + 0.05 + 0.125 = 0.395, giving WC min 10.605 and WC max 11.395. Second-order effects are neglected: the 0.50 max stop contact height (about 0.0007) and H/L2 tolerance effects on the magnification ratio. The drawing is complete and legal and the parts cannot interfere, but WC min 10.605 < 10.71 required, so it fails. The pad tilt magnification is the dominant cause; ignoring it would give 10.73 and a false pass. Note that if Rule #1 local size of L2 were taken to absorb the perpendicularity, WC min would be 10.655, which still fails.\"\n}\n```"
+  }
+}

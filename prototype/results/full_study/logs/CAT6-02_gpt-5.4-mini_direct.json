@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.27,
+    "is_valid_gt": false,
+    "is_valid_pred": true,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.95,
+      "wc_min_gap": 14.8,
+      "wc_max_gap": 15.0,
+      "passes_wc": true,
+      "notes": "Interpretation: gap G = hole center-to-left edge distance (40.00) minus half the hole diameter (10.05/2) minus the pin radius/offset effect from the integral pin envelope, with the pin required to clear the hole. Since the hole is \u00d810.05 \u00b10.10 and the pin is \u00d810.10 \u00b10.05 with a stated clearance-fit requirement, worst-case minimum gap occurs at minimum left-edge-to-center distance from the 40.00 dimension and maximum hole size; worst-case maximum gap occurs at maximum left-edge-to-center distance and minimum hole size. Using the shown dimensions yields Gnom = 40.00 - 10.05/2 - 10.10/2 = 14.95 mm, WC min = 39.95 - 10.15/2 - 10.15/2 = 14.80 mm, WC max = 40.05 - 9.95/2 - 10.05/2 = 15.00 mm. These satisfy the stated minimum gap G \u2265 14.00 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.95,\n  \"wc_min_gap\": 14.8,\n  \"wc_max_gap\": 15.0,\n  \"passes_wc\": true,\n  \"notes\": \"Interpretation: gap G = hole center-to-left edge distance (40.00) minus half the hole diameter (10.05/2) minus the pin radius/offset effect from the integral pin envelope, with the pin required to clear the hole. Since the hole is \u00d810.05 \u00b10.10 and the pin is \u00d810.10 \u00b10.05 with a stated clearance-fit requirement, worst-case minimum gap occurs at minimum left-edge-to-center distance from the 40.00 dimension and maximum hole size; worst-case maximum gap occurs at maximum left-edge-to-center distance and minimum hole size. Using the shown dimensions yields Gnom = 40.00 - 10.05/2 - 10.10/2 = 14.95 mm, WC min = 39.95 - 10.15/2 - 10.15/2 = 14.80 mm, WC max = 40.05 - 9.95/2 - 10.05/2 = 15.00 mm. These satisfy the stated minimum gap G \u2265 14.00 mm.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 4.9,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 51.85,
+    "pred_max": 53.15,
+    "max_err_mm": 1.3,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 51.85,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "View 1 shows 2X internal bores sized \u00d852 \u00b10.15 with position tolerance \u2316 \u00d81 at LMC relative to A|B|C. For an internal feature, MMC is the smallest size: 51.85 mm, and the resultant condition at MMC (worst-case minimum inner boundary) equals MMC because zero positional bonus exists at MMC. LMC is the largest size: 52.15 mm. With a positional tolerance applied at LMC, the LMC virtual condition (worst-case maximum outer boundary) for an internal feature is LMC + geometric tolerance = 52.15 + 1.00 = 53.15 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 51.85,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"View 1 shows 2X internal bores sized \u00d852 \u00b10.15 with position tolerance \u2316 \u00d81 at LMC relative to A|B|C. For an internal feature, MMC is the smallest size: 51.85 mm, and the resultant condition at MMC (worst-case minimum inner boundary) equals MMC because zero positional bonus exists at MMC. LMC is the largest size: 52.15 mm. With a positional tolerance applied at LMC, the LMC virtual condition (worst-case maximum outer boundary) for an internal feature is LMC + geometric tolerance = 52.15 + 1.00 = 53.15 mm.\"\n}"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 36.64,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.225,
+    "gt_max": 19.775,
+    "pred_min": 19.225,
+    "pred_max": 19.775,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 36.64
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 19.225,
+      "wc_max_gap": 19.775,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 43.50 \u00b10.10 (Part 1 left wall to stop, where Part 2's right face bears)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance; the wall is perfect and perpendicular to A. Adds to the gap as +L1."
+        },
+        {
+          "link": "L2 = 24.00 \u00b10.10 (Part 2 width)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance. Subtracts from the gap as -L2, so L2 max gives the minimum gap. Rule #1 limits form."
+        },
+        {
+          "link": "Perpendicularity 0.10 to F on Part 2 left face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.10 zone is smaller than the 0.20 L2 size range, so it only refines orientation inside the size limits. The top width stays within 23.90 to 24.10, which L2 already covers, so it adds nothing."
+        },
+        {
+          "link": "Parallelism 0.03 to A on the pad under Part 2 (Part 2 tilts on the pad)",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "Part 2 sits flat on the pad across its width, so it tilts by up to 0.03/24. The left face top then shifts by about 0.03 \u00d7 60/24 = 0.075 at the top of Part 2. I treated the worst case as tilt toward or away from the wall. Stop height \u22640.50 only sets the pivot, and the lever arm is about 60 either way."
+        }
+      ],
+      "notes": "Gap G = L1 \u2212 L2 at the top of Part 2. Nominal = 43.50 \u2212 24.00 = 19.50 (matches the 19.50 REF). Worst-case size stack: min = 43.40 \u2212 24.10 = 19.30 and max = 43.60 \u2212 23.90 = 19.70. The pad parallelism tilt (0.03 over the 24 mm width, applied over the 60 mm height) adds \u00b10.075 at the top. The result is min \u2248 19.225 and max \u2248 19.775. The Part 2 perpendicularity callout is legal and adds nothing because it is looser than the size limits already enforce. The worst-case minimum of about 19.23 mm is below the required 19.38 mm, so the spec is not met. The drawing is still valid because the loop closes and there is no interference."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.5,\n  \"wc_min_gap\": 19.225,\n  \"wc_max_gap\": 19.775,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1 = 43.50 \u00b10.10 (Part 1 left wall to stop, where Part 2's right face bears)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Plus/minus size tolerance; the wall is perfect and perpendicular to A. Adds to the gap as +L1.\"\n    },\n    {\n      \"link\": \"L2 = 24.00 \u00b10.10 (Part 2 width)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Plus/minus size tolerance. Subtracts from the gap as -L2, so L2 max gives the minimum gap. Rule #1 limits form.\"\n    },\n    {\n      \"link\": \"Perpendicularity 0.10 to F on Part 2 left face\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 0.10 zone is smaller than the 0.20 L2 size range, so it only refines orientation inside the size limits. The top width stays within 23.90 to 24.10, which L2 already covers, so it adds nothing.\"\n    },\n    {\n      \"link\": \"Parallelism 0.03 to A on the pad under Part 2 (Part 2 tilts on the pad)\",\n      \"neg_mm\": -0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Part 2 sits flat on the pad across its width, so it tilts by up to 0.03/24. The left face top then shifts by about 0.03 \u00d7 60/24 = 0.075 at the top of Part 2. I treated the worst case as tilt toward or away from the wall. Stop height \u22640.50 only sets the pivot, and the lever arm is about 60 either way.\"\n    }\n  ],\n  \"notes\": \"Gap G = L1 \u2212 L2 at the top of Part 2. Nominal = 43.50 \u2212 24.00 = 19.50 (matches the 19.50 REF). Worst-case size stack: min = 43.40 \u2212 24.10 = 19.30 and max = 43.60 \u2212 23.90 = 19.70. The pad parallelism tilt (0.03 over the 24 mm width, applied over the 60 mm height) adds \u00b10.075 at the top. The result is min \u2248 19.225 and max \u2248 19.775. The Part 2 perpendicularity callout is legal and adds nothing because it is looser than the size limits already enforce. The worst-case minimum of about 19.23 mm is below the required 19.38 mm, so the spec is not met. The drawing is still valid because the loop closes and there is no interference.\"\n}\n```"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-18",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 20.73,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 3.75,
+    "gt_max": 4.25,
+    "pred_min": 3.75,
+    "pred_max": 4.25,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 20.73
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-18. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 4.0,
+      "wc_min_gap": 3.75,
+      "wc_max_gap": 4.25,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "CAVITY A",
+          "neg_mm": 77.9,
+          "pos_mm": 78.1,
+          "rule": "Positive contributor"
+        },
+        {
+          "link": "B",
+          "neg_mm": -21.54,
+          "pos_mm": -21.46,
+          "rule": "Negative contributor"
+        },
+        {
+          "link": "C",
+          "neg_mm": -35.58,
+          "pos_mm": -35.42,
+          "rule": "Negative contributor"
+        },
+        {
+          "link": "D",
+          "neg_mm": -17.03,
+          "pos_mm": -16.97,
+          "rule": "Negative contributor"
+        }
+      ],
+      "notes": "Gap G is calculated as CAVITY A - (B + C + D). The worst-case minimum gap occurs when the cavity is at its smallest (77.90) and the internal parts are at their largest (21.54 + 35.58 + 17.03 = 74.15). This results in a WC MIN GAP of 3.75 mm, which fails to meet the specified requirement of \u2265 3.77 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 4.0,\n  \"wc_min_gap\": 3.75,\n  \"wc_max_gap\": 4.25,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"CAVITY A\",\n      \"neg_mm\": 77.90,\n      \"pos_mm\": 78.10,\n      \"rule\": \"Positive contributor\"\n    },\n    {\n      \"link\": \"B\",\n      \"neg_mm\": -21.54,\n      \"pos_mm\": -21.46,\n      \"rule\": \"Negative contributor\"\n    },\n    {\n      \"link\": \"C\",\n      \"neg_mm\": -35.58,\n      \"pos_mm\": -35.42,\n      \"rule\": \"Negative contributor\"\n    },\n    {\n      \"link\": \"D\",\n      \"neg_mm\": -17.03,\n      \"pos_mm\": -16.97,\n      \"rule\": \"Negative contributor\"\n    }\n  ],\n  \"notes\": \"Gap G is calculated as CAVITY A - (B + C + D). The worst-case minimum gap occurs when the cavity is at its smallest (77.90) and the internal parts are at their largest (21.54 + 35.58 + 17.03 = 74.15). This results in a WC MIN GAP of 3.75 mm, which fails to meet the specified requirement of \u2265 3.77 mm.\"\n}"
+  }
+}

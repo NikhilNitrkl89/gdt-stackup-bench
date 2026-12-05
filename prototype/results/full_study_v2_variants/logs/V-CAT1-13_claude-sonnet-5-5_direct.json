@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.05,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.04,
+    "gt_max": 7.96,
+    "pred_min": 7.04,
+    "pred_max": 7.96,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.05
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 7.5,
+      "wc_min_gap": 7.04,
+      "wc_max_gap": 7.96,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "A cavity width 66.50 \u00b10.25 (positive link, adds to gap)",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Worst case: a larger A increases G and a smaller A decreases it. Contribution = \u00b10.25."
+        },
+        {
+          "link": "B spacer 16.50 \u00b10.08 (negative link, subtracts from gap)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Worst case: a larger B decreases G and a smaller B increases it. Contribution = \u00b10.08."
+        },
+        {
+          "link": "C gear 28.00 \u00b10.08 (negative link, subtracts from gap)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Worst case: a larger C decreases G and a smaller C increases it. Contribution = \u00b10.08."
+        },
+        {
+          "link": "D part 4 14.50 \u00b10.05 (negative link, subtracts from gap)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Worst case: a larger D decreases G and a smaller D increases it. Contribution = \u00b10.05."
+        }
+      ],
+      "notes": "The loop runs from the left housing wall through Parts 2, 3 and 4 to the gap, then to the right housing wall. Parts 2, 3 and 4 are flush against the left wall (zero gap, per Note 2), so G = A - B - C - D. Nominal G = 66.50 - 16.50 - 28.00 - 14.50 = 7.50, which matches the REF value in Note 4. Worst-case tolerance is the sum of all tolerances: 0.25 + 0.08 + 0.08 + 0.05 = 0.46. WC min G = (66.50 - 0.25) - (16.58 + 28.08 + 14.55) = 66.25 - 59.21 = 7.04. WC max G = (66.50 + 0.25) - (16.42 + 27.92 + 14.45) = 66.75 - 58.79 = 7.96. The requirement is G \u2265 7.09, and 7.04 < 7.09, so the worst-case minimum fails by 0.05 mm. The drawing itself is valid: the loop is fully closed, there is no interference (minimum G is positive), and no GD&T is used. The overall dimension (86.50 \u00b10.50), the housing height (REF) and the wall thicknesses are not in the loop and do not affect G. Surfaces with no form or orientation control are treated as perfect, per the drawing's analysis basis."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 7.5,\n  \"wc_min_gap\": 7.04,\n  \"wc_max_gap\": 7.96,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"A cavity width 66.50 \u00b10.25 (positive link, adds to gap)\", \"neg_mm\": -0.25, \"pos_mm\": 0.25, \"rule\": \"Worst case: a larger A increases G and a smaller A decreases it. Contribution = \u00b10.25.\"},\n    {\"link\": \"B spacer 16.50 \u00b10.08 (negative link, subtracts from gap)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Worst case: a larger B decreases G and a smaller B increases it. Contribution = \u00b10.08.\"},\n    {\"link\": \"C gear 28.00 \u00b10.08 (negative link, subtracts from gap)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Worst case: a larger C decreases G and a smaller C increases it. Contribution = \u00b10.08.\"},\n    {\"link\": \"D part 4 14.50 \u00b10.05 (negative link, subtracts from gap)\", \"neg_mm\": -0.05, \"pos_mm\": 0.05, \"rule\": \"Worst case: a larger D decreases G and a smaller D increases it. Contribution = \u00b10.05.\"}\n  ],\n  \"notes\": \"The loop runs from the left housing wall through Parts 2, 3 and 4 to the gap, then to the right housing wall. Parts 2, 3 and 4 are flush against the left wall (zero gap, per Note 2), so G = A - B - C - D. Nominal G = 66.50 - 16.50 - 28.00 - 14.50 = 7.50, which matches the REF value in Note 4. Worst-case tolerance is the sum of all tolerances: 0.25 + 0.08 + 0.08 + 0.05 = 0.46. WC min G = (66.50 - 0.25) - (16.58 + 28.08 + 14.55) = 66.25 - 59.21 = 7.04. WC max G = (66.50 + 0.25) - (16.42 + 27.92 + 14.45) = 66.75 - 58.79 = 7.96. The requirement is G \u2265 7.09, and 7.04 < 7.09, so the worst-case minimum fails by 0.05 mm. The drawing itself is valid: the loop is fully closed, there is no interference (minimum G is positive), and no GD&T is used. The overall dimension (86.50 \u00b10.50), the housing height (REF) and the wall thicknesses are not in the loop and do not affect G. Surfaces with no form or orientation control are treated as perfect, per the drawing's analysis basis.\"\n}\n```"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-07",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 11.63,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.552,
+    "gt_max": 0.651,
+    "pred_min": 0.552,
+    "pred_max": 0.651,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 11.63
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_07.pdf, units: INCHES). On View C (page 3), locate the 2X \u00d8.594 holes in the side wall. Using the size tolerance and the geometric tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.594,
+      "wc_min_gap": 0.552,
+      "wc_max_gap": 0.651,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "2X \u00d8.594 +.012/-.002 hole size (limits .592 to .606)",
+          "neg_mm": 0.0508,
+          "pos_mm": 0.3048,
+          "rule": "Size limits from the tolerance: MMC = .592 in, LMC = .606 in. Deviations from nominal are -.002 in and +.012 in, shown here in mm."
+        },
+        {
+          "link": "Position \u00d8.040 at MMC to A|B|C, capped by \u00d8.045 MAX",
+          "neg_mm": 1.016,
+          "pos_mm": 1.143,
+          "rule": "Inner boundary: the full \u00d8.040 applies at MMC, so VC = .592 - .040 = .552 in. Outer boundary: bonus tolerance is capped at \u00d8.045, so RC = .606 + .045 = .651 in. Values are in mm (.040 in and .045 in)."
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994 (cited in note 3), the position tolerance \u00d8.040 is modified at MMC. The hole therefore gets bonus tolerance equal to its departure from MMC (.592). At LMC (.606) the bonus would be .014, giving .054, but the '\u00d8.045 MAX' cap limits the total to .045. Worst-case inner boundary is the virtual condition, .592 - .040 = .552 in. Worst-case outer boundary is the resultant condition, .606 + .045 = .651 in. Nominal diameter is .594 in. No functional requirement is given, so passes_wc is set to true. The contributor values are in mm because the schema fields are named neg_mm and pos_mm. The nominal, wc_min_gap and wc_max_gap fields are in inches. The drawing is valid: the callout is legal and complete, and the datums A, B and C are defined."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.594,\n  \"wc_min_gap\": 0.552,\n  \"wc_max_gap\": 0.651,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"2X \u00d8.594 +.012/-.002 hole size (limits .592 to .606)\", \"neg_mm\": 0.0508, \"pos_mm\": 0.3048, \"rule\": \"Size limits from the tolerance: MMC = .592 in, LMC = .606 in. Deviations from nominal are -.002 in and +.012 in, shown here in mm.\"},\n    {\"link\": \"Position \u00d8.040 at MMC to A|B|C, capped by \u00d8.045 MAX\", \"neg_mm\": 1.016, \"pos_mm\": 1.143, \"rule\": \"Inner boundary: the full \u00d8.040 applies at MMC, so VC = .592 - .040 = .552 in. Outer boundary: bonus tolerance is capped at \u00d8.045, so RC = .606 + .045 = .651 in. Values are in mm (.040 in and .045 in).\"}\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994 (cited in note 3), the position tolerance \u00d8.040 is modified at MMC. The hole therefore gets bonus tolerance equal to its departure from MMC (.592). At LMC (.606) the bonus would be .014, giving .054, but the '\u00d8.045 MAX' cap limits the total to .045. Worst-case inner boundary is the virtual condition, .592 - .040 = .552 in. Worst-case outer boundary is the resultant condition, .606 + .045 = .651 in. Nominal diameter is .594 in. No functional requirement is given, so passes_wc is set to true. The contributor values are in mm because the schema fields are named neg_mm and pos_mm. The nominal, wc_min_gap and wc_max_gap fields are in inches. The drawing is valid: the callout is legal and complete, and the datums A, B and C are defined.\"\n}\n```"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.47,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.47
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Thru-hole size \u00d8.562 \u00b1.008 (limits \u00d8.554 to \u00d8.570)",
+          "neg_mm": -0.008,
+          "pos_mm": 0.008,
+          "rule": "Size tolerance applied to the diameter: MMC = .554, LMC = .570. Values are in inches despite the 'mm' field names."
+        },
+        {
+          "link": "Position \u00d8.015 to C|A|B on the thru hole, RFS (no modifier)",
+          "neg_mm": -0.015,
+          "pos_mm": 0.015,
+          "rule": "Y14.5M-1994 Rule #2 makes RFS the default. The full \u00d8.015 zone applies at every produced size. The inner boundary is MMC \u2212 tol = .554 \u2212 .015 = .539. The outer boundary is LMC + tol = .570 + .015 = .585. Values are in inches."
+        }
+      ],
+      "notes": "The 2X \u00d8.562 \u00b1.008 thru hole is the feature with the position callout \u00d8.015 | C | A | B. It has no MMC or LMC modifier, so under ASME Y14.5M-1994 (cited in note 3) it is RFS. Inner boundary (virtual-condition-equivalent) = .554 \u2212 .015 = .539 in. Outer boundary = .570 + .015 = .585 in. The \u00d8.812 counterbore has its own separate position callout (\u00d8.025 at MMC to C|A|B), which does not apply to the thru hole. All dimensions are in inches."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Thru-hole size \u00d8.562 \u00b1.008 (limits \u00d8.554 to \u00d8.570)\",\n      \"neg_mm\": -0.008,\n      \"pos_mm\": 0.008,\n      \"rule\": \"Size tolerance applied to the diameter: MMC = .554, LMC = .570. Values are in inches despite the 'mm' field names.\"\n    },\n    {\n      \"link\": \"Position \u00d8.015 to C|A|B on the thru hole, RFS (no modifier)\",\n      \"neg_mm\": -0.015,\n      \"pos_mm\": 0.015,\n      \"rule\": \"Y14.5M-1994 Rule #2 makes RFS the default. The full \u00d8.015 zone applies at every produced size. The inner boundary is MMC \u2212 tol = .554 \u2212 .015 = .539. The outer boundary is LMC + tol = .570 + .015 = .585. Values are in inches.\"\n    }\n  ],\n  \"notes\": \"The 2X \u00d8.562 \u00b1.008 thru hole is the feature with the position callout \u00d8.015 | C | A | B. It has no MMC or LMC modifier, so under ASME Y14.5M-1994 (cited in note 3) it is RFS. Inner boundary (virtual-condition-equivalent) = .554 \u2212 .015 = .539 in. Outer boundary = .570 + .015 = .585 in. The \u00d8.812 counterbore has its own separate position callout (\u00d8.025 at MMC to C|A|B), which does not apply to the thru hole. All dimensions are in inches.\"\n}\n```"
+  }
+}

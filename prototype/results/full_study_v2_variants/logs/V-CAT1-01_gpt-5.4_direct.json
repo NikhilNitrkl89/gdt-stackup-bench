@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 5.89,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 6.22,
+    "gt_max": 6.78,
+    "pred_min": 6.22,
+    "pred_max": 6.78,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 5.89
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.5,
+      "wc_min_gap": 6.22,
+      "wc_max_gap": 6.78,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Gap G = Cavity A - B - C - D",
+          "neg_mm": -0.28,
+          "pos_mm": 0.28,
+          "rule": "Worst-case linear stack using directly toleranced sizes in the axial direction."
+        },
+        {
+          "link": "Cavity A = 71.50 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "A smaller cavity reduces gap; a larger cavity increases gap."
+        },
+        {
+          "link": "B = 21.50 \u00b10.05",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Because B is subtracted, B at high limit reduces gap and B at low limit increases gap."
+        },
+        {
+          "link": "C = 35.50 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Because C is subtracted, C at high limit reduces gap and C at low limit increases gap."
+        },
+        {
+          "link": "D = 8.00 \u00b10.03",
+          "neg_mm": -0.03,
+          "pos_mm": 0.03,
+          "rule": "Because D is subtracted, D at high limit reduces gap and D at low limit increases gap."
+        }
+      ],
+      "notes": "Per note 2, parts 2, 3, and 4 stack flush against the left housing wall, so the axial loop closes as G = A - B - C - D. Nominal: 71.50 - 21.50 - 35.50 - 8.00 = 6.50 mm. Worst-case minimum uses A low and B/C/D high: 71.40 - 21.55 - 35.60 - 8.03 = 6.22 mm. Worst-case maximum uses A high and B/C/D low: 71.60 - 21.45 - 35.40 - 7.97 = 6.78 mm. This meets the drawing requirement G >= 6.20 mm at worst case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.5,\n  \"wc_min_gap\": 6.22,\n  \"wc_max_gap\": 6.78,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Gap G = Cavity A - B - C - D\",\n      \"neg_mm\": -0.28,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Worst-case linear stack using directly toleranced sizes in the axial direction.\"\n    },\n    {\n      \"link\": \"Cavity A = 71.50 \u00b10.10\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"A smaller cavity reduces gap; a larger cavity increases gap.\"\n    },\n    {\n      \"link\": \"B = 21.50 \u00b10.05\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Because B is subtracted, B at high limit reduces gap and B at low limit increases gap.\"\n    },\n    {\n      \"link\": \"C = 35.50 \u00b10.10\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Because C is subtracted, C at high limit reduces gap and C at low limit increases gap.\"\n    },\n    {\n      \"link\": \"D = 8.00 \u00b10.03\",\n      \"neg_mm\": -0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Because D is subtracted, D at high limit reduces gap and D at low limit increases gap.\"\n    }\n  ],\n  \"notes\": \"Per note 2, parts 2, 3, and 4 stack flush against the left housing wall, so the axial loop closes as G = A - B - C - D. Nominal: 71.50 - 21.50 - 35.50 - 8.00 = 6.50 mm. Worst-case minimum uses A low and B/C/D high: 71.40 - 21.55 - 35.60 - 8.03 = 6.22 mm. Worst-case maximum uses A high and B/C/D low: 71.60 - 21.45 - 35.40 - 7.97 = 6.78 mm. This meets the drawing requirement G >= 6.20 mm at worst case.\"\n}"
+  }
+}

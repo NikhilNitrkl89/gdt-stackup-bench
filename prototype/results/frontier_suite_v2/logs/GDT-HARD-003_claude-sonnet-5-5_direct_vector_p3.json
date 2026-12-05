@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 58.13,
+    "wall_s": 58.13,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.18,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to Datum B hole axis: basic 53.00, profile 0.44 \u24ca 0.32 to A|B(M). The 0.32 lies outside the material, toward the hole and Part 3, and the remaining 0.12 lies into the wall",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile zone. The value after \u24ca is the outside-material portion (0.32); the rest (0.44 \u2212 0.32 = 0.12) is inside the material. Basic dimension has no tolerance of its own."
+        },
+        {
+          "link": "Datum B shift: \u00d810.00\u00b10.05 hole at MMB, with perpendicularity \u00d80.05 \u24c2 to A",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "MMB is the virtual condition 9.95 \u2212 0.05 = 9.90. Maximum shift is (10.05 \u2212 9.90)/2 = \u00b10.075 radial."
+        },
+        {
+          "link": "Hole-to-pin radial float: Part 1 hole \u00d810.00\u00b10.05 on Part 2 pin \u00d89.82\u00b10.03",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case clearance is (10.05 \u2212 9.79)/2 = \u00b10.13 in the plane of the view. Rotation is prevented by note 6."
+        },
+        {
+          "link": "Part 2: pin centerline to stop shoulder, 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus tolerance on a linear dimension. The shoulder face has perfect orientation per note 6. The 0.50 shoulder height does not affect the horizontal gap."
+        },
+        {
+          "link": "Part 3 width, right face on shoulder to left tip face, 24.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size limits (Rule #1) govern the width at any height. The \u22a50.06 to F on the left face is a refinement within the size limits and adds nothing. The right face bears on the shoulder with perfect orientation."
+        }
+      ],
+      "notes": "Loop: G = 53.00 (wall S1 to hole axis) \u2212 16.00 (pin axis to shoulder) \u2212 24.00 (Part 3 width) = 13.00. Wall S1 is located by profile with the unequal-disposition modifier \u24ca; the 0.32 outside-material portion closes the gap and the 0.12 inside-material portion opens it. Datum B at MMB uses the virtual condition (9.90), giving \u00b10.075 shift. Hole-to-pin float adds \u00b10.13. Part 2's 16.00 \u00b10.08 and Part 3's 24.00 \u00b10.10 are summed arithmetically for worst case. Not in the stack: the 72.00 height, the pad width, the base thickness, the overall length, the \u22a50.06 on Part 3 and the \u22250.06 on Part 2. WC min = 13.00 \u2212 0.705 = 12.295 mm and WC max = 13.00 + 0.505 = 13.505 mm. The minimum is at least 12.20 mm, so the requirement is met with only 0.095 mm margin."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to Datum B hole axis: basic 53.00, profile 0.44 \u24ca 0.32 to A|B(M). The 0.32 lies outside the material, toward the hole and Part 3, and the remaining 0.12 lies into the wall\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequally disposed profile zone. The value after \u24ca is the outside-material portion (0.32); the rest (0.44 \u2212 0.32 = 0.12) is inside the material. Basic dimension has no tolerance of its own.\"},\n    {\"link\": \"Datum B shift: \u00d810.00\u00b10.05 hole at MMB, with perpendicularity \u00d80.05 \u24c2 to A\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"MMB is the virtual condition 9.95 \u2212 0.05 = 9.90. Maximum shift is (10.05 \u2212 9.90)/2 = \u00b10.075 radial.\"},\n    {\"link\": \"Hole-to-pin radial float: Part 1 hole \u00d810.00\u00b10.05 on Part 2 pin \u00d89.82\u00b10.03\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Worst-case clearance is (10.05 \u2212 9.79)/2 = \u00b10.13 in the plane of the view. Rotation is prevented by note 6.\"},\n    {\"link\": \"Part 2: pin centerline to stop shoulder, 16.00 \u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus tolerance on a linear dimension. The shoulder face has perfect orientation per note 6. The 0.50 shoulder height does not affect the horizontal gap.\"},\n    {\"link\": \"Part 3 width, right face on shoulder to left tip face, 24.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size limits (Rule #1) govern the width at any height. The \u22a50.06 to F on the left face is a refinement within the size limits and adds nothing. The right face bears on the shoulder with perfect orientation.\"}\n  ],\n  \"notes\": \"Loop: G = 53.00 (wall S1 to hole axis) \u2212 16.00 (pin axis to shoulder) \u2212 24.00 (Part 3 width) = 13.00. Wall S1 is located by profile with the unequal-disposition modifier \u24ca; the 0.32 outside-material portion closes the gap and the 0.12 inside-material portion opens it. Datum B at MMB uses the virtual condition (9.90), giving \u00b10.075 shift. Hole-to-pin float adds \u00b10.13. Part 2's 16.00 \u00b10.08 and Part 3's 24.00 \u00b10.10 are summed arithmetically for worst case. Not in the stack: the 72.00 height, the pad width, the base thickness, the overall length, the \u22a50.06 on Part 3 and the \u22250.06 on Part 2. WC min = 13.00 \u2212 0.705 = 12.295 mm and WC max = 13.00 + 0.505 = 13.505 mm. The minimum is at least 12.20 mm, so the requirement is met with only 0.095 mm margin.\"\n}\n```"
+  }
+}

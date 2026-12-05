@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 21.29,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.337,
+    "pred_max": 0.429,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 21.29
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.337,
+      "wc_max_gap": 0.429,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Slot width size tolerance (.375 \u00b1.008 in)",
+          "neg_mm": -0.008,
+          "pos_mm": 0.008,
+          "rule": "ASME Y14.5M-1994 Limits of Size (MMC = 0.367 in, LMC = 0.383 in)"
+        },
+        {
+          "link": "Slot positional tolerance at MMC ([position | .030 M | A | B | C] BOUNDARY)",
+          "neg_mm": -0.03,
+          "pos_mm": 0.03,
+          "rule": "ASME Y14.5M-1994 Sec. 5.9.1.3 Boundary Principle for elongated slots"
+        },
+        {
+          "link": "MMC bonus tolerance at LMC (LMC - MMC = 0.383 - 0.367 in)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.016,
+          "rule": "ASME Y14.5M-1994 MMC modifier bonus tolerance for Resultant Condition"
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994, the BOUNDARY modifier beneath the positional feature control frame (.030 at MMC) establishes a worst-case inner boundary (Virtual Condition) equal to MMC width minus the positional tolerance: 0.367 - 0.030 = 0.337 in. At LMC (0.383 in), a bonus tolerance of 0.383 - 0.367 = 0.016 in is gained for a total positional tolerance of 0.046 in, yielding a worst-case outer boundary (Resultant Condition) of 0.383 + 0.046 = 0.429 in. (Contributor values are in inches matching the drawing units.)"
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.337,\n  \"wc_max_gap\": 0.429,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Slot width size tolerance (.375 \u00b1.008 in)\",\n      \"neg_mm\": -0.008,\n      \"pos_mm\": 0.008,\n      \"rule\": \"ASME Y14.5M-1994 Limits of Size (MMC = 0.367 in, LMC = 0.383 in)\"\n    },\n    {\n      \"link\": \"Slot positional tolerance at MMC ([position | .030 M | A | B | C] BOUNDARY)\",\n      \"neg_mm\": -0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"ASME Y14.5M-1994 Sec. 5.9.1.3 Boundary Principle for elongated slots\"\n    },\n    {\n      \"link\": \"MMC bonus tolerance at LMC (LMC - MMC = 0.383 - 0.367 in)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.016,\n      \"rule\": \"ASME Y14.5M-1994 MMC modifier bonus tolerance for Resultant Condition\"\n    }\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994, the BOUNDARY modifier beneath the positional feature control frame (.030 at MMC) establishes a worst-case inner boundary (Virtual Condition) equal to MMC width minus the positional tolerance: 0.367 - 0.030 = 0.337 in. At LMC (0.383 in), a bonus tolerance of 0.383 - 0.367 = 0.016 in is gained for a total positional tolerance of 0.046 in, yielding a worst-case outer boundary (Resultant Condition) of 0.383 + 0.046 = 0.429 in. (Contributor values are in inches matching the drawing units.)\"\n}"
+  }
+}

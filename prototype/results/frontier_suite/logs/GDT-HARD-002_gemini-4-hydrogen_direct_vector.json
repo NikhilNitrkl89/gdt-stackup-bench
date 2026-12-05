@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 88.27,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.50 U 0.15 | A | B@M)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5-2018 unequally disposed profile (U 0.15): +0.15 mm outward (adds material, reduces gap) and 0.50 - 0.15 = 0.35 mm inward (removes material, increases gap)."
+        },
+        {
+          "link": "Part 1 Datum B (B@M) MMB Datum Shift",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "ASME Y14.5-2018 MMB = MMC (13.94) - perp (0.06) = 13.88 mm; max radial datum shift at Bore LMC (14.06 mm) = +/-(14.06 - 13.88)/2 = +/-0.09 mm."
+        },
+        {
+          "link": "Part 1 Bore to Part 2 Dowel Pin Radial Clearance",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Worst-case radial float at Bore LMC (14.06 mm) and Pin LMC (13.76 mm) = +/-(14.06 - 13.76)/2 = +/-0.15 mm."
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder (18.00 +/-0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral linear tolerance on Part 2 stop shoulder location: +/-0.12 mm."
+        },
+        {
+          "link": "Part 2 Top Pad Parallelism (// 0.05 | C) projected at H = 80.00 mm",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Angular tilt over pad width W = 25.00 mm amplified to tip height H = 80.00 mm: +/-(80.00 / 25.00) * 0.05 = +/-0.16 mm."
+        },
+        {
+          "link": "Part 3 Width (22.00 +/-0.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): feature of size bounded between MMC (22.15 mm) and LMC (21.85 mm), +/-0.15 mm."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (Perp 0.10 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 applies (no independency symbol): perpendicularity 0.10 to Datum F is contained within the 22.00 +/-0.15 size envelope and adds 0.00 mm."
+        }
+      ],
+      "notes": "Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Under ASME Y14.5-2018, Wall S1 profile (0.50 U 0.15) allows 0.15 mm material addition (-0.15 mm gap) and 0.35 mm material removal (+0.35 mm gap). Datum B@M has MMB = 13.88 mm, giving +/-0.09 mm datum shift at Bore LMC (14.06 mm), while Part 2 pin (13.76 mm LMC) adds +/-0.15 mm radial assembly float inside the 14.06 mm bore. Part 2 pad parallelism (// 0.05 C over W = 25.00 mm) projects +/-0.16 mm at H = 80.00 mm. Part 3 left face perpendicularity (0.10 | F) is governed by Rule #1 within 22.00 +/-0.15 and contributes 0.00 mm. Distractors (Base L, Base T, 12.00 REF) do not enter the chain. Worst-case Min Gap G = 11.18 mm, which meets the >= 11.10 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.50 U 0.15 | A | B@M)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile (U 0.15): +0.15 mm outward (adds material, reduces gap) and 0.50 - 0.15 = 0.35 mm inward (removes material, increases gap).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (B@M) MMB Datum Shift\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"ASME Y14.5-2018 MMB = MMC (13.94) - perp (0.06) = 13.88 mm; max radial datum shift at Bore LMC (14.06 mm) = +/-(14.06 - 13.88)/2 = +/-0.09 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Bore to Part 2 Dowel Pin Radial Clearance\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Worst-case radial float at Bore LMC (14.06 mm) and Pin LMC (13.76 mm) = +/-(14.06 - 13.76)/2 = +/-0.15 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder (18.00 +/-0.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Bilateral linear tolerance on Part 2 stop shoulder location: +/-0.12 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Top Pad Parallelism (// 0.05 | C) projected at H = 80.00 mm\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Angular tilt over pad width W = 25.00 mm amplified to tip height H = 80.00 mm: +/-(80.00 / 25.00) * 0.05 = +/-0.16 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Width (22.00 +/-0.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): feature of size bounded between MMC (22.15 mm) and LMC (21.85 mm), +/-0.15 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (Perp 0.10 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 applies (no independency symbol): perpendicularity 0.10 to Datum F is contained within the 22.00 +/-0.15 size envelope and adds 0.00 mm.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 52.00 - 18.00 - 22.00 = 12.00 mm. Under ASME Y14.5-2018, Wall S1 profile (0.50 U 0.15) allows 0.15 mm material addition (-0.15 mm gap) and 0.35 mm material removal (+0.35 mm gap). Datum B@M has MMB = 13.88 mm, giving +/-0.09 mm datum shift at Bore LMC (14.06 mm), while Part 2 pin (13.76 mm LMC) adds +/-0.15 mm radial assembly float inside the 14.06 mm bore. Part 2 pad parallelism (// 0.05 C over W = 25.00 mm) projects +/-0.16 mm at H = 80.00 mm. Part 3 left face perpendicularity (0.10 | F) is governed by Rule #1 within 22.00 +/-0.15 and contributes 0.00 mm. Distractors (Base L, Base T, 12.00 REF) do not enter the chain. Worst-case Min Gap G = 11.18 mm, which meets the >= 11.10 mm requirement.\"\n}"
+  }
+}

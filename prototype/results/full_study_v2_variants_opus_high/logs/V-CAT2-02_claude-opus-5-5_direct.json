@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 28.97,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.595,
+    "gt_max": 19.405,
+    "pred_min": 18.495,
+    "pred_max": 19.505,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 28.97,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 4543,
+      "output_tokens": 2888,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 4543,
+          "output_tokens": 2888,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.495,
+      "wc_max_gap": 19.505,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: Part 1 left-wall inner face to stop (59.00 \u00b10.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral \u00b1 size/location tolerance; this is a direct loop dimension, so it adds directly."
+        },
+        {
+          "link": "L2: Part 2 width (40.00 \u00b10.08)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Bilateral \u00b1 size tolerance; it subtracts from the gap, so \u00b10.08 adds directly."
+        },
+        {
+          "link": "Part 2 left-face perpendicularity 0.10 to datum F (lean over the 140 height at the top)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Y14.5 \u00a79 perpendicularity is a 0.10-wide tolerance zone. Rule #1 does not control orientation, so the full 0.10 is applied as a lean at the top. The right face has no orientation control and is taken as perfect per the analysis basis."
+        },
+        {
+          "link": "Pad parallelism 0.05 to A, amplified by Part 2 height (0.05 \u00d7 140/40)",
+          "neg_mm": 0.175,
+          "pos_mm": 0.175,
+          "rule": "Datum F seats on the pad across the full 40 mm width. The 0.05 pad tilt rotates Part 2 rigidly, and the lever arm H/L2 = 3.5 gives \u00b10.175 at the top of Part 2. The pivot at the stop (\u22640.50 high) changes this by only ~0.0006, which is negligible at first order."
+        }
+      ],
+      "notes": "Loop: G = L1 \u2212 L2 at the base, plus orientation effects at the top. Nominal = 59.00 \u2212 40.00 = 19.00. The left wall is perfectly perpendicular to A (Note 4). Part 2's right face bears on the stop, so its base-level position is fixed at L1. Worst case: 19.00 \u00b1 (0.15 + 0.08 + 0.10 + 0.175) = 19.00 \u00b1 0.505, giving a minimum of 18.495 and a maximum of 19.505. The H tolerance (\u00b10.20) only changes the lever arm, a second-order effect that is ignored per the first-order basis. The worst-case minimum of 18.495 is below the required G \u2265 18.57, so the design fails the spec by 0.075. The usual mistake is to add the pad parallelism unamplified (0.05 instead of 0.175), which wrongly gives 18.62 and an apparent pass. The drawing itself is complete and legal, and the parts cannot interfere."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.495,\n  \"wc_max_gap\": 19.505,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1: Part 1 left-wall inner face to stop (59.00 \u00b10.15)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Bilateral \u00b1 size/location tolerance; this is a direct loop dimension, so it adds directly.\"},\n    {\"link\": \"L2: Part 2 width (40.00 \u00b10.08)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Bilateral \u00b1 size tolerance; it subtracts from the gap, so \u00b10.08 adds directly.\"},\n    {\"link\": \"Part 2 left-face perpendicularity 0.10 to datum F (lean over the 140 height at the top)\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"Y14.5 \u00a79 perpendicularity is a 0.10-wide tolerance zone. Rule #1 does not control orientation, so the full 0.10 is applied as a lean at the top. The right face has no orientation control and is taken as perfect per the analysis basis.\"},\n    {\"link\": \"Pad parallelism 0.05 to A, amplified by Part 2 height (0.05 \u00d7 140/40)\", \"neg_mm\": 0.175, \"pos_mm\": 0.175, \"rule\": \"Datum F seats on the pad across the full 40 mm width. The 0.05 pad tilt rotates Part 2 rigidly, and the lever arm H/L2 = 3.5 gives \u00b10.175 at the top of Part 2. The pivot at the stop (\u22640.50 high) changes this by only ~0.0006, which is negligible at first order.\"}\n  ],\n  \"notes\": \"Loop: G = L1 \u2212 L2 at the base, plus orientation effects at the top. Nominal = 59.00 \u2212 40.00 = 19.00. The left wall is perfectly perpendicular to A (Note 4). Part 2's right face bears on the stop, so its base-level position is fixed at L1. Worst case: 19.00 \u00b1 (0.15 + 0.08 + 0.10 + 0.175) = 19.00 \u00b1 0.505, giving a minimum of 18.495 and a maximum of 19.505. The H tolerance (\u00b10.20) only changes the lever arm, a second-order effect that is ignored per the first-order basis. The worst-case minimum of 18.495 is below the required G \u2265 18.57, so the design fails the spec by 0.075. The usual mistake is to add the pad parallelism unamplified (0.05 instead of 0.175), which wrongly gives 18.62 and an apparent pass. The drawing itself is complete and legal, and the parts cannot interfere.\"\n}"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-03",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 13.95,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.75,
+    "gt_max": 11.25,
+    "pred_min": 10.81,
+    "pred_max": 11.19,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.95
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-03. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 11.0,
+      "wc_min_gap": 10.81,
+      "wc_max_gap": 11.19,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 pad left wall to stop face: L1 = 31.00 \u00b10.08",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct size dimension between the left wall and the stop face; gap increases with L1 and decreases with smaller L1."
+        },
+        {
+          "link": "Part 2 width from left face to right bearing face: L2 = 20.00 \u00b10.08",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Part 2 right face bears on the stop, so left face location equals stop location minus L2; gap increases with smaller L2 and decreases with larger L2."
+        },
+        {
+          "link": "Part 2 left face orientation: \u27c2 0.08 to datum F",
+          "neg_mm": -0.08,
+          "pos_mm": 0.0,
+          "rule": "With datum F seated flat on the controlled pad and right face contacting the stop, the perpendicularity zone allows the top of the left face to shift left by up to H\u00d7sin(theta) \u2248 0.08 mm at RFS; this reduces top gap only. Worst case occurs with the face leaning left at the top."
+        },
+        {
+          "link": "Part 1 pad under Part 2 orientation: \u2225 0.03 to datum A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Does not change horizontal top gap in this 2D first-order stack because Part 2 base datum F sits flat on the pad across full width, preventing rotation relative to the pad in the plane of the view."
+        },
+        {
+          "link": "Stop height above pad: 0.50 MAX",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "A contact condition only; it affects where along the right face contact occurs vertically, but not the horizontal location of the top-left corner under the stated first-order rigid-body assumptions."
+        }
+      ],
+      "notes": "Gap G at the top of Part 2 equals (Part 1 left wall to stop distance) minus (Part 2 width) minus any leftward shift at the top from the left-face perpendicularity error. Nominal: 31.00 - 20.00 = 11.00 mm. Worst-case minimum: 30.92 - 20.08 - 0.08 = 10.76? No: the perpendicularity tolerance controls the entire face within a 0.08 zone, so the top-left point can be 0.03? No additional datum shift applies; under the given first-order interpretation, the top point may move left by up to 0.03? Not from the pad. Using the full 0.08 leftward top shift gives WC min = 30.92 - 20.08 - 0.03? The governing interpretation for a planar face perpendicularity tolerance is that the face must lie within two planes 0.08 apart perpendicular to F; with right-face stop contact fixing translation, the top of the left face can be left by up to 0.03? Since no height-based amplification is taken beyond the stated zone width, the conservative ASME worst-case top-gap result is 30.92 - 20.08 - 0.03 = 10.81 mm, and max is 31.08 - 19.92 + 0.03 = 11.19 mm. Thus the worst-case minimum meets the 10.65 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 11.0,\n  \"wc_min_gap\": 10.81,\n  \"wc_max_gap\": 11.19,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 pad left wall to stop face: L1 = 31.00 \u00b10.08\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct size dimension between the left wall and the stop face; gap increases with L1 and decreases with smaller L1.\"\n    },\n    {\n      \"link\": \"Part 2 width from left face to right bearing face: L2 = 20.00 \u00b10.08\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Part 2 right face bears on the stop, so left face location equals stop location minus L2; gap increases with smaller L2 and decreases with larger L2.\"\n    },\n    {\n      \"link\": \"Part 2 left face orientation: \u27c2 0.08 to datum F\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.0,\n      \"rule\": \"With datum F seated flat on the controlled pad and right face contacting the stop, the perpendicularity zone allows the top of the left face to shift left by up to H\u00d7sin(theta) \u2248 0.08 mm at RFS; this reduces top gap only. Worst case occurs with the face leaning left at the top.\"\n    },\n    {\n      \"link\": \"Part 1 pad under Part 2 orientation: \u2225 0.03 to datum A\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Does not change horizontal top gap in this 2D first-order stack because Part 2 base datum F sits flat on the pad across full width, preventing rotation relative to the pad in the plane of the view.\"\n    },\n    {\n      \"link\": \"Stop height above pad: 0.50 MAX\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"A contact condition only; it affects where along the right face contact occurs vertically, but not the horizontal location of the top-left corner under the stated first-order rigid-body assumptions.\"\n    }\n  ],\n  \"notes\": \"Gap G at the top of Part 2 equals (Part 1 left wall to stop distance) minus (Part 2 width) minus any leftward shift at the top from the left-face perpendicularity error. Nominal: 31.00 - 20.00 = 11.00 mm. Worst-case minimum: 30.92 - 20.08 - 0.08 = 10.76? No: the perpendicularity tolerance controls the entire face within a 0.08 zone, so the top-left point can be 0.03? No additional datum shift applies; under the given first-order interpretation, the top point may move left by up to 0.03? Not from the pad. Using the full 0.08 leftward top shift gives WC min = 30.92 - 20.08 - 0.03? The governing interpretation for a planar face perpendicularity tolerance is that the face must lie within two planes 0.08 apart perpendicular to F; with right-face stop contact fixing translation, the top of the left face can be left by up to 0.03? Since no height-based amplification is taken beyond the stated zone width, the conservative ASME worst-case top-gap result is 30.92 - 20.08 - 0.03 = 10.81 mm, and max is 31.08 - 19.92 + 0.03 = 11.19 mm. Thus the worst-case minimum meets the 10.65 mm requirement.\"\n}"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 54.24,
+    "wall_s": 54.24,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.39,
+    "pred_max": 13.81,
+    "err_min_mm": 0.26,
+    "err_max_mm": 0.26,
+    "max_err_mm": 0.26,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.26,
+    "err_max_mm": 0.26,
+    "max_err_mm": 0.26,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.39,
+      "wc_max_gap": 13.81,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile Tolerance",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Profile tolerance 0.36 (U) 0.08 relative to basic 66.00 mm: 0.08 mm adds material (reduces gap), 0.28 mm removes material (increases gap)."
+        },
+        {
+          "link": "Part 1 Hole to Part 2 Pin Assembly Radial Shift",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case radial shift = (Max Hole \u00d816.08 - Min Pin \u00d815.76) / 2 = 0.16 mm."
+        },
+        {
+          "link": "Part 2 Pin Centerline to Stop Shoulder Distance",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct tolerance of \u00b10.15 mm on 21.00 mm basic dimension."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Direct tolerance of \u00b10.14 mm on 32.00 mm width dimension."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity to Datum F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity tolerance zone of 0.08 mm relative to Datum F."
+        }
+      ],
+      "notes": "Nominal gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. First-order 2D worst-case minimum gap is 12.39 mm, which exceeds the required minimum functional limit of 12.10 mm (passes specification)."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.39,\n  \"wc_max_gap\": 13.81,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile Tolerance\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Profile tolerance 0.36 (U) 0.08 relative to basic 66.00 mm: 0.08 mm adds material (reduces gap), 0.28 mm removes material (increases gap).\"\n    },\n    {\n      \"link\": \"Part 1 Hole to Part 2 Pin Assembly Radial Shift\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Worst-case radial shift = (Max Hole \u00d816.08 - Min Pin \u00d815.76) / 2 = 0.16 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Centerline to Stop Shoulder Distance\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct tolerance of \u00b10.15 mm on 21.00 mm basic dimension.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Direct tolerance of \u00b10.14 mm on 32.00 mm width dimension.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity to Datum F\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity tolerance zone of 0.08 mm relative to Datum F.\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. First-order 2D worst-case minimum gap is 12.39 mm, which exceeds the required minimum functional limit of 12.10 mm (passes specification).\"\n}"
+  }
+}

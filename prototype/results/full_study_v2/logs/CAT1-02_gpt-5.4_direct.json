@@ -1,0 +1,44 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 5.59,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": "",
+    "wall_s": 5.59
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A - B - C - D = G",
+          "neg_mm": 0.53,
+          "pos_mm": 0.53,
+          "rule": "Worst-case stack on size dimensions: G_min = A_min - B_max - C_max - D_max; G_max = A_max - B_min - C_min - D_min."
+        }
+      ],
+      "notes": "Parts 2, 3, and 4 stack flush against the left housing wall, so the axial gap closes with cavity length A and part lengths B, C, and D only. Using independent \u00b1 tolerances per ASME Y14.5-2018, nominal G = 85.00 - 22.50 - 36.00 - 18.50 = 8.00 mm. Worst case: G_min = 84.80 - 22.60 - 36.15 - 18.58 = 7.47 mm; G_max = 85.20 - 22.40 - 35.85 - 18.42 = 8.53 mm. The stated requirement is WC min gap G >= 7.40 mm, so it passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"A - B - C - D = G\",\n      \"neg_mm\": 0.53,\n      \"pos_mm\": 0.53,\n      \"rule\": \"Worst-case stack on size dimensions: G_min = A_min - B_max - C_max - D_max; G_max = A_max - B_min - C_min - D_min.\"\n    }\n  ],\n  \"notes\": \"Parts 2, 3, and 4 stack flush against the left housing wall, so the axial gap closes with cavity length A and part lengths B, C, and D only. Using independent \u00b1 tolerances per ASME Y14.5-2018, nominal G = 85.00 - 22.50 - 36.00 - 18.50 = 8.00 mm. Worst case: G_min = 84.80 - 22.60 - 36.15 - 18.58 = 7.47 mm; G_max = 85.20 - 22.40 - 35.85 - 18.42 = 8.53 mm. The stated requirement is WC min gap G >= 7.40 mm, so it passes.\"\n}"
+  }
+}

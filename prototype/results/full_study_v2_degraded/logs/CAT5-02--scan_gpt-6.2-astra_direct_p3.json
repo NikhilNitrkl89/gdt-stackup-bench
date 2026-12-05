@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-02--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 38.98,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.054,
+    "pred_max": 13.746,
+    "max_err_mm": 0.061,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 38.98
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.054,
+      "wc_max_gap": 13.746,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 profile",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Of the 0.44 mm profile zone, 0.32 mm is outside the wall material and reduces the gap; the remaining 0.12 mm increases it."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "The hole MMB is 9.95 - 0.05 = 9.90 mm. A perfect 10.05 mm hole permits (10.05 - 9.90)/2 radial datum shift."
+        },
+        {
+          "link": "Adapter pin clearance in base hole",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Maximum lateral assembly float is half the diametral clearance: (10.05 - 9.79)/2."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The 16.00 \u00b10.08 mm shoulder offset enters the horizontal loop directly."
+        },
+        {
+          "link": "Tower width",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "With the right face against the stop, increasing the 24.00 mm width reduces the gap."
+        },
+        {
+          "link": "Pad parallelism to C",
+          "neg_mm": 0.181255,
+          "pos_mm": 0.181255,
+          "rule": "The maximum first-order tip displacement is 72.20 \u00d7 0.06 / 23.90, using maximum tower height and minimum pad width."
+        },
+        {
+          "link": "Tower left-face perpendicularity to F",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "The face can lean in either direction, with up to 0.06 mm lateral change from base to tip."
+        }
+      ],
+      "notes": "The nominal loop is 53.00 - 16.00 - 24.00 = 13.00 mm. The minimum hole virtual condition of 9.90 mm clears the maximum 9.85 mm pin, so the fit is valid. The first-order worst-case minimum gap falls approximately 0.146 mm below the 12.20 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.054,\n  \"wc_max_gap\": 13.746,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Of the 0.44 mm profile zone, 0.32 mm is outside the wall material and reduces the gap; the remaining 0.12 mm increases it.\"},\n    {\"link\": \"Datum B mobility at MMB\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"The hole MMB is 9.95 - 0.05 = 9.90 mm. A perfect 10.05 mm hole permits (10.05 - 9.90)/2 radial datum shift.\"},\n    {\"link\": \"Adapter pin clearance in base hole\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Maximum lateral assembly float is half the diametral clearance: (10.05 - 9.79)/2.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The 16.00 \u00b10.08 mm shoulder offset enters the horizontal loop directly.\"},\n    {\"link\": \"Tower width\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"With the right face against the stop, increasing the 24.00 mm width reduces the gap.\"},\n    {\"link\": \"Pad parallelism to C\", \"neg_mm\": 0.181255, \"pos_mm\": 0.181255, \"rule\": \"The maximum first-order tip displacement is 72.20 \u00d7 0.06 / 23.90, using maximum tower height and minimum pad width.\"},\n    {\"link\": \"Tower left-face perpendicularity to F\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"The face can lean in either direction, with up to 0.06 mm lateral change from base to tip.\"}\n  ],\n  \"notes\": \"The nominal loop is 53.00 - 16.00 - 24.00 = 13.00 mm. The minimum hole virtual condition of 9.90 mm clears the maximum 9.85 mm pin, so the fit is valid. The first-order worst-case minimum gap falls approximately 0.146 mm below the 12.20 mm requirement.\"\n}"
+  }
+}

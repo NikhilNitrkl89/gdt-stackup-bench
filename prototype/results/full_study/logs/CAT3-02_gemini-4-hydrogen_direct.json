@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 18.47,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "notes": "Per ASME Y14.5-2018: Nominal Gap G = 50.00 - 32.00 = 18.00 mm. Left wall unequal profile 0.36 (U) 0.28 allows +0.28 mm outward (into gap, decreasing G) and -0.08 mm inward (increasing G). Bore position \u00d80.16 at RFS contributes \u00b10.08 mm regardless of bore size (\u00b10.05), and the zero-clearance press-fit pin has zero float. Pin length L2 contributes \u00b10.10 mm. WC Min Gap = 18.00 - 0.28 - 0.08 - 0.10 = 17.54 mm (>= 17.50 mm, passes). WC Max Gap = 18.00 + 0.08 + 0.08 + 0.10 = 18.26 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"notes\": \"Per ASME Y14.5-2018: Nominal Gap G = 50.00 - 32.00 = 18.00 mm. Left wall unequal profile 0.36 (U) 0.28 allows +0.28 mm outward (into gap, decreasing G) and -0.08 mm inward (increasing G). Bore position \u00d80.16 at RFS contributes \u00b10.08 mm regardless of bore size (\u00b10.05), and the zero-clearance press-fit pin has zero float. Pin length L2 contributes \u00b10.10 mm. WC Min Gap = 18.00 - 0.28 - 0.08 - 0.10 = 17.54 mm (>= 17.50 mm, passes). WC Max Gap = 18.00 + 0.08 + 0.08 + 0.10 = 18.26 mm.\"\n}"
+  }
+}

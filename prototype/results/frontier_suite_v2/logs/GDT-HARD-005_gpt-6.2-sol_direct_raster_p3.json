@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 35.91,
+    "wall_s": 35.91,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.6539,
+    "pred_max": 11.1462,
+    "err_min_mm": 0.0011,
+    "err_max_mm": 0.0012,
+    "max_err_mm": 0.0012,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.0011,
+    "err_max_mm": 0.0012,
+    "max_err_mm": 0.0012,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.6539,
+      "wc_max_gap": 11.1462,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 unequally disposed profile",
+          "neg_mm": -0.25,
+          "pos_mm": 0.05,
+          "rule": "Of the 0.30 mm profile zone, 0.25 mm adds wall material into the gap and 0.05 mm removes material."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "The bore MMB is 12.44 - 0.06 = 12.38 mm because its perpendicularity control applies relative to primary datum A. The maximum radial datum mobility is (12.56 - 12.38)/2."
+        },
+        {
+          "link": "Adapter pin clearance in bore B",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "The maximum radial float is (12.56 - 12.27)/2. The physical pin and datum simulator can occupy opposite sides of the same bore, so their offsets can add."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 14.00 \u00b10.10 mm dimension locates the stop shoulder that contacts the tower right face."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The local width at the tip remains within 19.88 to 20.12 mm. The left-face perpendicularity tolerance does not add an independent 0.08 mm beyond those size limits."
+        },
+        {
+          "link": "Adapter pad tilt transferred to tower",
+          "neg_mm": -0.1411,
+          "pos_mm": 0.1412,
+          "rule": "For flush seating, the 0.04 mm parallelism zone bounds the first-order slope over the supported span. Using the 70.20 mm maximum lever arm gives 70.20 \u00d7 0.04/19.90 for gap closure and 70.20 \u00d7 0.04/19.88 for gap opening."
+        }
+      ],
+      "notes": "The nominal stack is 44.50 - 14.00 - 20.00 = 10.50 mm. The 2D first-order stack interprets 'sits flat' as flush seating over the overlapping pad and tower footprint; surface parallelism alone would not establish a seating angle for arbitrary partial contact. The minimum falls 0.1461 mm below the 9.80 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.6539,\n  \"wc_max_gap\": 11.1462,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 unequally disposed profile\",\n      \"neg_mm\": -0.2500,\n      \"pos_mm\": 0.0500,\n      \"rule\": \"Of the 0.30 mm profile zone, 0.25 mm adds wall material into the gap and 0.05 mm removes material.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.0900,\n      \"pos_mm\": 0.0900,\n      \"rule\": \"The bore MMB is 12.44 - 0.06 = 12.38 mm because its perpendicularity control applies relative to primary datum A. The maximum radial datum mobility is (12.56 - 12.38)/2.\"\n    },\n    {\n      \"link\": \"Adapter pin clearance in bore B\",\n      \"neg_mm\": -0.1450,\n      \"pos_mm\": 0.1450,\n      \"rule\": \"The maximum radial float is (12.56 - 12.27)/2. The physical pin and datum simulator can occupy opposite sides of the same bore, so their offsets can add.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.1000,\n      \"pos_mm\": 0.1000,\n      \"rule\": \"The 14.00 \u00b10.10 mm dimension locates the stop shoulder that contacts the tower right face.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.1200,\n      \"pos_mm\": 0.1200,\n      \"rule\": \"The local width at the tip remains within 19.88 to 20.12 mm. The left-face perpendicularity tolerance does not add an independent 0.08 mm beyond those size limits.\"\n    },\n    {\n      \"link\": \"Adapter pad tilt transferred to tower\",\n      \"neg_mm\": -0.1411,\n      \"pos_mm\": 0.1412,\n      \"rule\": \"For flush seating, the 0.04 mm parallelism zone bounds the first-order slope over the supported span. Using the 70.20 mm maximum lever arm gives 70.20 \u00d7 0.04/19.90 for gap closure and 70.20 \u00d7 0.04/19.88 for gap opening.\"\n    }\n  ],\n  \"notes\": \"The nominal stack is 44.50 - 14.00 - 20.00 = 10.50 mm. The 2D first-order stack interprets 'sits flat' as flush seating over the overlapping pad and tower footprint; surface parallelism alone would not establish a seating angle for arbitrary partial contact. The minimum falls 0.1461 mm below the 9.80 mm requirement.\"\n}"
+  }
+}

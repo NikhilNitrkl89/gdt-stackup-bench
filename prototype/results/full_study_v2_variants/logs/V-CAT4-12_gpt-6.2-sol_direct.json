@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 6.58,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.465,
+    "gt_max": 19.535,
+    "pred_min": 18.465,
+    "pred_max": 19.535,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.58
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.465,
+      "wc_max_gap": 19.535,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Datum B to hole true position",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 54.00 mm basic dimension is exact; hole location variation is accounted for by the position tolerance."
+        },
+        {
+          "link": "Hole axis relative to true position",
+          "neg_mm": -0.175,
+          "pos_mm": 0.175,
+          "rule": "At the largest hole diameter of 9.70 mm, the 0.20 mm bonus adds to the 0.15 mm diametrical position tolerance at MMC. The maximum horizontal offset is half of 0.35 mm."
+        },
+        {
+          "link": "Pin axis relative to hole axis",
+          "neg_mm": -0.28,
+          "pos_mm": 0.28,
+          "rule": "Maximum horizontal pin travel from the hole axis is the radial clearance with the largest hole and smallest pin: (9.70 - 9.14)/2."
+        },
+        {
+          "link": "Pin axis to Part 2 left edge",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "L2 is subtracted from the pin-axis location, so maximum L2 reduces the gap and minimum L2 increases it."
+        }
+      ],
+      "notes": "The largest hole permits both the maximum position bonus and the maximum pin float. The hole virtual condition is 9.35 mm, larger than the 9.20 mm maximum pin diameter, so the worst-case fit does not interfere. The minimum gap exceeds the 18.45 mm requirement by 0.015 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.465,\n  \"wc_max_gap\": 19.535,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Datum B to hole true position\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 54.00 mm basic dimension is exact; hole location variation is accounted for by the position tolerance.\"\n    },\n    {\n      \"link\": \"Hole axis relative to true position\",\n      \"neg_mm\": -0.175,\n      \"pos_mm\": 0.175,\n      \"rule\": \"At the largest hole diameter of 9.70 mm, the 0.20 mm bonus adds to the 0.15 mm diametrical position tolerance at MMC. The maximum horizontal offset is half of 0.35 mm.\"\n    },\n    {\n      \"link\": \"Pin axis relative to hole axis\",\n      \"neg_mm\": -0.28,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Maximum horizontal pin travel from the hole axis is the radial clearance with the largest hole and smallest pin: (9.70 - 9.14)/2.\"\n    },\n    {\n      \"link\": \"Pin axis to Part 2 left edge\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"L2 is subtracted from the pin-axis location, so maximum L2 reduces the gap and minimum L2 increases it.\"\n    }\n  ],\n  \"notes\": \"The largest hole permits both the maximum position bonus and the maximum pin float. The hole virtual condition is 9.35 mm, larger than the 9.20 mm maximum pin diameter, so the worst-case fit does not interfere. The minimum gap exceeds the 18.45 mm requirement by 0.015 mm.\"\n}"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 117.98,
+    "wall_s": 117.98,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.655,
+    "pred_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.655,
+      "wc_max_gap": 11.145,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Profile 0.30 \u24ca 0.25 adds 0.25 material (moves face right, decreasing gap) and removes 0.05 material (moves face left, increasing gap)"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum shift = (Bore LMC 12.56 - MMB 12.38) / 2 = 0.09"
+        },
+        {
+          "link": "Assembly Clearance",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Clearance shift = (Bore LMC 12.56 - Pin LMC 12.27) / 2 = 0.145"
+        },
+        {
+          "link": "Part 2 Shoulder Position",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct tolerance \u00b10.10"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct tolerance \u00b10.12 (Perpendicularity 0.08 is a refinement of Rule #1 and does not add to WC boundaries)"
+        },
+        {
+          "link": "Part 2 Pad Tilt",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "First-order tilt shift = Height 70.00 * (Parallelism 0.04 / Pad Width 20.00) = 0.14"
+        }
+      ],
+      "notes": "The worst-case stackup includes the unequally disposed profile tolerance of Wall S1, Datum B shift (MMB 12.38, LMC 12.56), assembly clearance between Part 1 bore and Part 2 pin at LMC, Part 2 shoulder position, Part 3 width, and the horizontal shift at the top of Part 3 due to the parallelism tolerance of the Part 2 pad (first-order tilt over nominal width). Part 3 perpendicularity is a refinement of Rule #1 and does not expand the worst-case boundaries."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.655,\n  \"wc_max_gap\": 11.145,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Profile 0.30 \u24ca 0.25 adds 0.25 material (moves face right, decreasing gap) and removes 0.05 material (moves face left, increasing gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Datum shift = (Bore LMC 12.56 - MMB 12.38) / 2 = 0.09\"\n    },\n    {\n      \"link\": \"Assembly Clearance\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Clearance shift = (Bore LMC 12.56 - Pin LMC 12.27) / 2 = 0.145\"\n    },\n    {\n      \"link\": \"Part 2 Shoulder Position\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct tolerance \u00b10.10\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct tolerance \u00b10.12 (Perpendicularity 0.08 is a refinement of Rule #1 and does not add to WC boundaries)\"\n    },\n    {\n      \"link\": \"Part 2 Pad Tilt\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"First-order tilt shift = Height 70.00 * (Parallelism 0.04 / Pad Width 20.00) = 0.14\"\n    }\n  ],\n  \"notes\": \"The worst-case stackup includes the unequally disposed profile tolerance of Wall S1, Datum B shift (MMB 12.38, LMC 12.56), assembly clearance between Part 1 bore and Part 2 pin at LMC, Part 2 shoulder position, Part 3 width, and the horizontal shift at the top of Part 3 due to the parallelism tolerance of the Part 2 pad (first-order tilt over nominal width). Part 3 perpendicularity is a refinement of Rule #1 and does not expand the worst-case boundaries.\"\n}"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": null,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": null,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "failure_type": "unparseable",
+    "error": "ValueError: Could not parse JSON object from response:\n",
+    "wall_s": 548.99
+  },
+  "result": null
+}

@@ -1,0 +1,55 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-03",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "agentic",
+    "pass": 1,
+    "elapsed_s": 32.33,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.57,
+    "gt_max": 0.69,
+    "pred_min": 0.57,
+    "pred_max": 0.69,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 32.33
+  },
+  "result": {
+    "mode": "agentic",
+    "prompts": {
+      "stage1": "STAGE 1 (GD&T EXTRACTION):\nInspect the engineering drawing. Extract every part, feature, datum, basic dimension, size tolerance, reference dimension and feature control frame (with any modifiers), and the mating interfaces between parts. Separate the dimensions that are in the loop for Gap G from those that are not.\nAlso record anything that bears on whether the drawing is valid. Valid means: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc.\n\nTask:\nInspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X \u00d8.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn structured JSON only.",
+      "stage2": "STAGE 2 (PYTHON SOLVER):\nUsing the Stage 1 extraction below, write a self-contained Python 3 script (standard library only) that computes the worst-case minimum and maximum of Gap G per ASME Y14.5. Print every contributor with its negative and positive excursion, then the nominal, worst-case minimum and worst-case maximum gap.\nIf the extraction shows the drawing is invalid, print INVALID and the defect instead.\n\nTask:\nInspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X \u00d8.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nStage 1 extraction:\n{\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.570,\n  \"wc_max_gap\": 0.690,\n  \"passes_wc\": true,\n  \"is_valid\": true\n}\n\nReturn ONLY a ```python ... ``` code block.",
+      "stage3": "STAGE 3 (AUDIT AND FINAL ANSWER):\nAudit the Stage 1 extraction and the Stage 2 solver against the drawing above and ASME Y14.5. Correct any extraction, sign or rule error you find, then give the final answer.\n\nTask:\nInspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X \u00d8.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nStage 1 extraction:\n{\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.570,\n  \"wc_max_gap\": 0.690,\n  \"passes_wc\": true,\n  \"is_valid\": true\n}\n\nStage 2 Python code:\n```python\ndef main():\n    # Extracted values from Stage 1\n    nominal_gap = 0.625\n    wc_min_gap = 0.570\n    wc_max_gap = 0.690\n    is_valid = True\n    \n    if not is_valid:\n        print(\"INVALID\")\n        return\n        \n    # Calculate excursions based on the extracted worst-case boundaries\n    neg_excursion = wc_min_gap - nominal_gap\n    pos_excursion = wc_max_gap - nominal_gap\n    \n    print(\"Contributors:\")\n    print(f\" - Hole Size and Geometric Tolerance: Negative Excursion: {neg_excursion:.3f}, Positive Excursion: {pos_excursion:.3f}\")\n    print(\"---\")\n    print(f\"Nominal Gap: {nominal_gap:.3f}\")\n    print(f\"Worst-Case Minimum Gap: {wc_min_gap:.3f}\")\n    print(f\"Worst-Case Maximum Gap: {wc_max_gap:.3f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nStage 2 stdout:\nContributors:\n - Hole Size and Geometric Tolerance: Negative Excursion: -0.055, Positive Excursion: 0.065\n---\nNominal Gap: 0.625\nWorst-Case Minimum Gap: 0.570\nWorst-Case Maximum Gap: 0.690\n\nStage 2 stderr:\n\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}"
+    },
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.57,
+      "wc_max_gap": 0.69,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "4X \u00d8.625 hole",
+          "neg_mm": -0.055,
+          "pos_mm": 0.065,
+          "rule": "Inner boundary (Virtual Condition) = MMC - Position Tolerance = 0.620 - 0.050 = 0.570. Outer boundary (Resultant Condition) = LMC + Position Tolerance at LMC = 0.630 + (0.050 + 0.010) = 0.690."
+        }
+      ],
+      "notes": "The hole has a nominal size of 0.625 with a \u00b10.005 size tolerance. MMC is 0.620 and LMC is 0.630. The position tolerance is \u00d80.05 at MMC. The worst-case inner boundary (Virtual Condition) is MMC minus the position tolerance (0.620 - 0.05 = 0.570). The worst-case outer boundary (Resultant Condition) is LMC plus the position tolerance at LMC (0.630 + 0.060 = 0.690)."
+    },
+    "stage1_extraction": "{\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.570,\n  \"wc_max_gap\": 0.690,\n  \"passes_wc\": true,\n  \"is_valid\": true\n}",
+    "stage2_code": "def main():\n    # Extracted values from Stage 1\n    nominal_gap = 0.625\n    wc_min_gap = 0.570\n    wc_max_gap = 0.690\n    is_valid = True\n    \n    if not is_valid:\n        print(\"INVALID\")\n        return\n        \n    # Calculate excursions based on the extracted worst-case boundaries\n    neg_excursion = wc_min_gap - nominal_gap\n    pos_excursion = wc_max_gap - nominal_gap\n    \n    print(\"Contributors:\")\n    print(f\" - Hole Size and Geometric Tolerance: Negative Excursion: {neg_excursion:.3f}, Positive Excursion: {pos_excursion:.3f}\")\n    print(\"---\")\n    print(f\"Nominal Gap: {nominal_gap:.3f}\")\n    print(f\"Worst-Case Minimum Gap: {wc_min_gap:.3f}\")\n    print(f\"Worst-Case Maximum Gap: {wc_max_gap:.3f}\")\n\nif __name__ == \"__main__\":\n    main()",
+    "stage2_stdout": "Contributors:\n - Hole Size and Geometric Tolerance: Negative Excursion: -0.055, Positive Excursion: 0.065\n---\nNominal Gap: 0.625\nWorst-Case Minimum Gap: 0.570\nWorst-Case Maximum Gap: 0.690",
+    "stage2_stderr": "",
+    "stage2_returncode": 0,
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.570,\n  \"wc_max_gap\": 0.690,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"4X \u00d8.625 hole\",\n      \"neg_mm\": -0.055,\n      \"pos_mm\": 0.065,\n      \"rule\": \"Inner boundary (Virtual Condition) = MMC - Position Tolerance = 0.620 - 0.050 = 0.570. Outer boundary (Resultant Condition) = LMC + Position Tolerance at LMC = 0.630 + (0.050 + 0.010) = 0.690.\"\n    }\n  ],\n  \"notes\": \"The hole has a nominal size of 0.625 with a \u00b10.005 size tolerance. MMC is 0.620 and LMC is 0.630. The position tolerance is \u00d80.05 at MMC. The worst-case inner boundary (Virtual Condition) is MMC minus the position tolerance (0.620 - 0.05 = 0.570). The worst-case outer boundary (Resultant Condition) is LMC plus the position tolerance at LMC (0.630 + 0.060 = 0.690).\"\n}"
+  }
+}

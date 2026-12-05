@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 46.17,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 46.17,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5189,
+      "output_tokens": 4689,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 5189,
+          "output_tokens": 4689,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face, profile 0.44 U 0.32 |A|B(M)| about basic 53.00 from datum B",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2): 0.32 toward added material, which moves the wall into the gap; 0.12 the other way."
+        },
+        {
+          "link": "Datum feature B (\u00d810.00\u00b10.05 hole) referenced at MMB",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "MMB = virtual condition 9.95 \u2212 0.05 = 9.90. Datum shift up to LMC = (10.05 \u2212 9.90)/2 = \u00b10.075."
+        },
+        {
+          "link": "Part 2 pin \u00d89.82\u00b10.03 floating in Part 1 hole",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Radial clearance at worst case: (hole LMC 10.05 \u2212 pin LMC 9.79)/2 = \u00b10.13."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder, 16.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct \u00b1 size/location tolerance."
+        },
+        {
+          "link": "Part 3 width 24.00\u00b10.10, right face G bears on shoulder",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance. The left-face perpendicularity 0.06 to F is contained within size limits measured at the top, so it adds 0."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.06 to C, amplified to tower top (H = 72)",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Orientation zone tilts the seating plane F by 0.06/24. Lateral shift at top = 72 \u00d7 0.06/24 = \u00b10.18 (first-order rigid-body)."
+        }
+      ],
+      "notes": "Assumes the source drawing GDT-HARD-003 is the drawing referred to as CAT5-02. Loop: wall S1 \u2192 datum B axis (basic 53.00) \u2192 pin axis (float plus datum shift) \u2192 shoulder (16.00) \u2192 Part 3 left face (24.00). Nominal G = 53.00 \u2212 16.00 \u2212 24.00 = 13.00, which matches reference (13.00). Worst-case min = 13.00 \u2212 0.885 = 12.115 and max = 13.00 + 0.685 = 13.685. The gap is always positive, so there is no interference and the drawing is valid. Per note 6, uncontrolled surfaces (pin orientation, shoulder, datum A/C/F faces) are taken as perfect. The minimum 12.115 is below the required G \u2265 12.20 (WC), so the requirement fails. The dominant contributors are the 0.32 profile allowance and the parallelism tilt amplified over the 72 mm height. The datum-shift and pin-float terms are first-order 2D figures; using the hole's 9.90 virtual condition for the pin float instead would change the result."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 wall S1 inner face, profile 0.44 U 0.32 |A|B(M)| about basic 53.00 from datum B\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequally disposed profile (Y14.5-2018 \u00a711.3.1.2): 0.32 toward added material, which moves the wall into the gap; 0.12 the other way.\"},\n    {\"link\": \"Datum feature B (\u00d810.00\u00b10.05 hole) referenced at MMB\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"MMB = virtual condition 9.95 \u2212 0.05 = 9.90. Datum shift up to LMC = (10.05 \u2212 9.90)/2 = \u00b10.075.\"},\n    {\"link\": \"Part 2 pin \u00d89.82\u00b10.03 floating in Part 1 hole\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Radial clearance at worst case: (hole LMC 10.05 \u2212 pin LMC 9.79)/2 = \u00b10.13.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder, 16.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Direct \u00b1 size/location tolerance.\"},\n    {\"link\": \"Part 3 width 24.00\u00b10.10, right face G bears on shoulder\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size tolerance. The left-face perpendicularity 0.06 to F is contained within size limits measured at the top, so it adds 0.\"},\n    {\"link\": \"Part 2 pad parallelism 0.06 to C, amplified to tower top (H = 72)\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Orientation zone tilts the seating plane F by 0.06/24. Lateral shift at top = 72 \u00d7 0.06/24 = \u00b10.18 (first-order rigid-body).\"}\n  ],\n  \"notes\": \"Assumes the source drawing GDT-HARD-003 is the drawing referred to as CAT5-02. Loop: wall S1 \u2192 datum B axis (basic 53.00) \u2192 pin axis (float plus datum shift) \u2192 shoulder (16.00) \u2192 Part 3 left face (24.00). Nominal G = 53.00 \u2212 16.00 \u2212 24.00 = 13.00, which matches reference (13.00). Worst-case min = 13.00 \u2212 0.885 = 12.115 and max = 13.00 + 0.685 = 13.685. The gap is always positive, so there is no interference and the drawing is valid. Per note 6, uncontrolled surfaces (pin orientation, shoulder, datum A/C/F faces) are taken as perfect. The minimum 12.115 is below the required G \u2265 12.20 (WC), so the requirement fails. The dominant contributors are the 0.32 profile allowance and the parallelism tilt amplified over the 72 mm height. The datum-shift and pin-float terms are first-order 2D figures; using the hole's 9.90 virtual condition for the pin float instead would change the result.\"\n}\n```"
+  }
+}

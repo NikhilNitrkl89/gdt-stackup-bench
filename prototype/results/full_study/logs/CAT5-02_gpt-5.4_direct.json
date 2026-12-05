@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 8.09,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Underspecified for exact ASME Y14.5-2018 worst-case gap stack-up: Part 3 location to datum F is controlled only by perpendicularity to F and basic width 19.00, with no datum feature or profile/position establishing the tower\u2019s horizontal location relative to the adapter stop face/pin axis. The assembly gap G at H=72 also lacks a complete cross-part datum relationship from Part 3\u2019s left tip face to Part 2 locating features and then to Part 1 wall S1.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Part 1 provides wall location (48.00) from datum axis B and wall profile to A|B(M). Part 2 provides pad width 24.00, stop-face-to-pin-axis 16.00\u00b10.08, and stop face/axis orientation to datum C. Part 3 gives height 72.00, width 19.00\u00b10.10, datum F on bottom face, datum G on side face, and side-face perpendicularity 0.06 to F. However, no size/location dimension or geometric control locates the tower\u2019s left tip face relative to the adapter mounting interface (datum F/stop shoulder), so the horizontal position of that face in assembly is not determinable per ASME Y14.5-2018. Therefore an exact worst-case stack-up for Gap G cannot be computed from the provided drawing alone."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Underspecified for exact ASME Y14.5-2018 worst-case gap stack-up: Part 3 location to datum F is controlled only by perpendicularity to F and basic width 19.00, with no datum feature or profile/position establishing the tower\u2019s horizontal location relative to the adapter stop face/pin axis. The assembly gap G at H=72 also lacks a complete cross-part datum relationship from Part 3\u2019s left tip face to Part 2 locating features and then to Part 1 wall S1.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Part 1 provides wall location (48.00) from datum axis B and wall profile to A|B(M). Part 2 provides pad width 24.00, stop-face-to-pin-axis 16.00\u00b10.08, and stop face/axis orientation to datum C. Part 3 gives height 72.00, width 19.00\u00b10.10, datum F on bottom face, datum G on side face, and side-face perpendicularity 0.06 to F. However, no size/location dimension or geometric control locates the tower\u2019s left tip face relative to the adapter mounting interface (datum F/stop shoulder), so the horizontal position of that face in assembly is not determinable per ASME Y14.5-2018. Therefore an exact worst-case stack-up for Gap G cannot be computed from the provided drawing alone.\"\n}"
+  }
+}

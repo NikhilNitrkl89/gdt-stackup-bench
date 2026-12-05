@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 76.07,
+    "wall_s": 76.07,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to datum B axis: basic 55.00, profile 0.40 \u24ca 0.10 to A|B(M). The 0.10 is taken as the outside-material (toward-gap) part of the zone, leaving 0.30 inside material.",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "Basic dimension plus profile zone with unequal disposition: 0.10 outward, 0.30 inward. Direction of the 0.10 is my reading of the U modifier."
+        },
+        {
+          "link": "Datum shift of B at MMB, Part 1 hole \u00d812.00 \u00b10.05. The MMB boundary is the virtual condition 11.95 \u2212 0.04 = 11.91.",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum shift = (LMC 12.05 \u2212 VC 11.91)/2 = 0.07. The \u00d80.04 perpendicularity is already inside the VC, so it is not added again."
+        },
+        {
+          "link": "Part 2 pin \u00d811.85 \u00b10.03 floating in the Part 1 hole at LMC",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance = (12.05 \u2212 11.82)/2 = 0.115, with the pin at its smallest and the hole at its largest."
+        },
+        {
+          "link": "Pin axis to stop shoulder, 15.00 \u00b10.10 (Part 2)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, taken in full."
+        },
+        {
+          "link": "Part 3 width 30.00 \u00b10.12, between the right face on the shoulder and the left face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance. The right face is perfect per note 6, so the left face moves only within the size limits. The \u22a50.08 on the left face lies inside the size limits and adds nothing. The 0.50 shoulder height does not enter the stack because the base sits flat on the pad and the right face bears on the shoulder."
+        },
+        {
+          "link": "Tip lean from Part 2 pad parallelism 0.06 to C (Part 3 rides the pad), over height 75",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Tilt = 0.06/30 = 0.002 rad (nominal pad length). Tip shift = 75 \u00d7 0.002 = 0.15, a first-order effect at the tip height. Using the extremes (H 75.2, pad 29.9) gives 0.151, which does not change the pass/fail result."
+        }
+      ],
+      "notes": "Gap G = 55.00 (basic, wall S1 to hole axis) \u2212 15.00 (pin axis to shoulder) \u2212 30.00 (Part 3 width) = 10.00 nominal. Worst-case terms: profile \u22120.10/+0.30, datum shift \u00b10.07, pin-hole clearance \u00b10.115, shoulder \u00b10.10, width \u00b10.12, tilt \u00b10.15. The symmetric terms total \u00b10.555, so WC min = 10.00 \u2212 0.10 \u2212 0.555 = 9.345 mm and WC max = 10.00 + 0.30 + 0.555 = 10.855 mm. The requirement is G \u2265 9.40 mm. 9.345 is below that, so the worst case fails by 0.055 mm. It also fails if the U direction is reversed, which would give a minimum of 9.145."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to datum B axis: basic 55.00, profile 0.40 \u24ca 0.10 to A|B(M). The 0.10 is taken as the outside-material (toward-gap) part of the zone, leaving 0.30 inside material.\", \"neg_mm\": -0.10, \"pos_mm\": 0.30, \"rule\": \"Basic dimension plus profile zone with unequal disposition: 0.10 outward, 0.30 inward. Direction of the 0.10 is my reading of the U modifier.\"},\n    {\"link\": \"Datum shift of B at MMB, Part 1 hole \u00d812.00 \u00b10.05. The MMB boundary is the virtual condition 11.95 \u2212 0.04 = 11.91.\", \"neg_mm\": -0.07, \"pos_mm\": 0.07, \"rule\": \"Datum shift = (LMC 12.05 \u2212 VC 11.91)/2 = 0.07. The \u00d80.04 perpendicularity is already inside the VC, so it is not added again.\"},\n    {\"link\": \"Part 2 pin \u00d811.85 \u00b10.03 floating in the Part 1 hole at LMC\", \"neg_mm\": -0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance = (12.05 \u2212 11.82)/2 = 0.115, with the pin at its smallest and the hole at its largest.\"},\n    {\"link\": \"Pin axis to stop shoulder, 15.00 \u00b10.10 (Part 2)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, taken in full.\"},\n    {\"link\": \"Part 3 width 30.00 \u00b10.12, between the right face on the shoulder and the left face\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Size tolerance. The right face is perfect per note 6, so the left face moves only within the size limits. The \u22a50.08 on the left face lies inside the size limits and adds nothing. The 0.50 shoulder height does not enter the stack because the base sits flat on the pad and the right face bears on the shoulder.\"},\n    {\"link\": \"Tip lean from Part 2 pad parallelism 0.06 to C (Part 3 rides the pad), over height 75\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Tilt = 0.06/30 = 0.002 rad (nominal pad length). Tip shift = 75 \u00d7 0.002 = 0.15, a first-order effect at the tip height. Using the extremes (H 75.2, pad 29.9) gives 0.151, which does not change the pass/fail result.\"}\n  ],\n  \"notes\": \"Gap G = 55.00 (basic, wall S1 to hole axis) \u2212 15.00 (pin axis to shoulder) \u2212 30.00 (Part 3 width) = 10.00 nominal. Worst-case terms: profile \u22120.10/+0.30, datum shift \u00b10.07, pin-hole clearance \u00b10.115, shoulder \u00b10.10, width \u00b10.12, tilt \u00b10.15. The symmetric terms total \u00b10.555, so WC min = 10.00 \u2212 0.10 \u2212 0.555 = 9.345 mm and WC max = 10.00 + 0.30 + 0.555 = 10.855 mm. The requirement is G \u2265 9.40 mm. 9.345 is below that, so the worst case fails by 0.055 mm. It also fails if the U direction is reversed, which would give a minimum of 9.145.\"\n}\n```"
+  }
+}

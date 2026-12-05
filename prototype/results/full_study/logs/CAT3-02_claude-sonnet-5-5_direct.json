@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 12.68,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "notes": "Nominal G = 50.00 (basic, bore axis from wall) - 32.00 (L2) = 18.00. Bore position \u00d80.16 gives \u00b10.08 in the horizontal direction. The pin has zero float, so its axis sits at the actual bore axis. RFS has no bonus tolerance, and the bore size does not change the result. The wall profile 0.36 U 0.28 is an unequally disposed zone: 0.28 lies outside the material, toward the pin, and 0.08 lies inside the material. The wall face can therefore vary from -0.08 to +0.28 relative to its true profile. L2 varies \u00b10.10. WC min G = 50 - 0.08 - (32 + 0.10) - 0.28 = 17.54 mm. WC max G = 50 + 0.08 - (32 - 0.10) + 0.08 = 18.26 mm. Since 17.54 \u2265 17.50, the spec passes."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"notes\": \"Nominal G = 50.00 (basic, bore axis from wall) - 32.00 (L2) = 18.00. Bore position \u00d80.16 gives \u00b10.08 in the horizontal direction. The pin has zero float, so its axis sits at the actual bore axis. RFS has no bonus tolerance, and the bore size does not change the result. The wall profile 0.36 U 0.28 is an unequally disposed zone: 0.28 lies outside the material, toward the pin, and 0.08 lies inside the material. The wall face can therefore vary from -0.08 to +0.28 relative to its true profile. L2 varies \u00b10.10. WC min G = 50 - 0.08 - (32 + 0.10) - 0.28 = 17.54 mm. WC max G = 50 + 0.08 - (32 - 0.10) + 0.08 = 18.26 mm. Since 17.54 \u2265 17.50, the spec passes.\"\n}\n```"
+  }
+}

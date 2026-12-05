@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 48.99,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.495,
+    "pred_max": 10.705,
+    "err_min_mm": 0.15,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.15,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.495,
+      "wc_max_gap": 10.705,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "45.00 Wall S1 to Datum B (hole axis) - basic dimension, boxed",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension: no tolerance of its own. Wall location is governed by the profile tolerance."
+        },
+        {
+          "link": "Wall S1 profile 0.40 U 0.10 | A | B(M), unequally disposed",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "The U modifier puts 0.10 outside the material (toward the gap) and 0.30 inside the material. The wall can move 0.10 toward the tower (gap smaller) or 0.30 away (gap larger)."
+        },
+        {
+          "link": "Datum B shift: \u00d812.00\u00b10.05 hole referenced at MMB",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "The hole carries perpendicularity \u00d80.04 at MMC, so MMB is its virtual condition: 11.95 - 0.04 = 11.91. Shift = (12.05 - 11.91)/2 = \u00b10.07."
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 in hole \u00d812.00\u00b10.05 (radial float)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case float = (hole LMC 12.05 - pin LMC 11.82)/2 = \u00b10.115."
+        },
+        {
+          "link": "15.00\u00b10.10 from stop shoulder to pin axis",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, worst case. Pin axis and stop face are perpendicular to C, so there is no extra horizontal contribution."
+        },
+        {
+          "link": "20.00\u00b10.12 tower width (Part 3)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Tower is clamped flush to the stop shoulder, so the left face sits one width to the left of it. Perpendicularity 0.08 to F is a refinement within the size limits and adds nothing."
+        },
+        {
+          "link": "PAD W = 30.00, H = 75.00, thickness 14.0, overall L 110.0, base thickness 22.0, parallelism 0.06 | C",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the horizontal gap loop; the height and vertical-datum features are excluded."
+        }
+      ],
+      "notes": "Loop: G = 45.00 (wall to hole axis, basic) - 15.00 (pin axis to stop shoulder) - 20.00 (tower width) = 10.00 mm nominal. Worst case, all contributors at their extremes. Min = 10.00 - 0.10 - 0.07 - 0.115 - 0.10 - 0.12 = 9.495 mm. Max = 10.00 + 0.30 + 0.07 + 0.115 + 0.10 + 0.12 = 10.705 mm. Two interpretations drive the result: the profile U modifier is read as 0.10 outside the material (toward the gap) and 0.30 inside, and the datum B shift uses the virtual condition 11.91 rather than the MMC size 11.95. The min gap of 9.495 mm is at least the required 9.40 mm, so it passes by a margin of 0.095 mm."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.495,\n  \"wc_max_gap\": 10.705,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"45.00 Wall S1 to Datum B (hole axis) - basic dimension, boxed\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension: no tolerance of its own. Wall location is governed by the profile tolerance.\"},\n    {\"link\": \"Wall S1 profile 0.40 U 0.10 | A | B(M), unequally disposed\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"The U modifier puts 0.10 outside the material (toward the gap) and 0.30 inside the material. The wall can move 0.10 toward the tower (gap smaller) or 0.30 away (gap larger).\"},\n    {\"link\": \"Datum B shift: \u00d812.00\u00b10.05 hole referenced at MMB\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"The hole carries perpendicularity \u00d80.04 at MMC, so MMB is its virtual condition: 11.95 - 0.04 = 11.91. Shift = (12.05 - 11.91)/2 = \u00b10.07.\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 in hole \u00d812.00\u00b10.05 (radial float)\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Worst-case float = (hole LMC 12.05 - pin LMC 11.82)/2 = \u00b10.115.\"},\n    {\"link\": \"15.00\u00b10.10 from stop shoulder to pin axis\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, worst case. Pin axis and stop face are perpendicular to C, so there is no extra horizontal contribution.\"},\n    {\"link\": \"20.00\u00b10.12 tower width (Part 3)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Tower is clamped flush to the stop shoulder, so the left face sits one width to the left of it. Perpendicularity 0.08 to F is a refinement within the size limits and adds nothing.\"},\n    {\"link\": \"PAD W = 30.00, H = 75.00, thickness 14.0, overall L 110.0, base thickness 22.0, parallelism 0.06 | C\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the horizontal gap loop; the height and vertical-datum features are excluded.\"}\n  ],\n  \"notes\": \"Loop: G = 45.00 (wall to hole axis, basic) - 15.00 (pin axis to stop shoulder) - 20.00 (tower width) = 10.00 mm nominal. Worst case, all contributors at their extremes. Min = 10.00 - 0.10 - 0.07 - 0.115 - 0.10 - 0.12 = 9.495 mm. Max = 10.00 + 0.30 + 0.07 + 0.115 + 0.10 + 0.12 = 10.705 mm. Two interpretations drive the result: the profile U modifier is read as 0.10 outside the material (toward the gap) and 0.30 inside, and the datum B shift uses the virtual condition 11.91 rather than the MMC size 11.95. The min gap of 9.495 mm is at least the required 9.40 mm, so it passes by a margin of 0.095 mm.\"\n}\n```"
+  }
+}

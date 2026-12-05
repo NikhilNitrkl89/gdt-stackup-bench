@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 39.54,
+    "wall_s": 39.54,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.795,
+    "pred_max": 11.005,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.795,
+      "wc_max_gap": 11.005,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face location relative to hole axis B (44.50 basic, profile 0.30 with U 0.25 unequal disposition)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "The basic dimension is exact. The unequally disposed profile zone puts 0.25 outside material (toward the gap, which reduces G) and 0.05 inside material (which increases G). The zone is not symmetric, so the contribution is not \u00b10.15."
+        },
+        {
+          "link": "Datum feature B (\u00d812.50\u00b10.06 hole) datum shift, referenced at MMB",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The hole carries perpendicularity \u00d80.06 at MMC to A, so the MMB of datum B is its virtual condition, 12.44 \u2212 0.06 = 12.38. The largest hole is 12.56, giving a shift of (12.56 \u2212 12.38)/2 = \u00b10.09."
+        },
+        {
+          "link": "Pin \u00d812.30\u00b10.03 floating in hole \u00d812.50\u00b10.06",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Radial clearance is (12.56 \u2212 12.27)/2 = \u00b10.145. The pin can sit anywhere in the hole in the plane of the view."
+        },
+        {
+          "link": "Pin axis to Part 2 stop shoulder, 14.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "This is a plus/minus size-type dimension, so it is taken at its full tolerance. A larger value moves the shoulder and the Tower left, which increases G."
+        },
+        {
+          "link": "Part 3 tower width, 20.00\u00b10.12 (right face on shoulder, left face forms the gap)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "The right face bears on the shoulder, so the full width tolerance transfers to the left face. A wider Tower moves the left face away from the wall, which increases G."
+        }
+      ],
+      "notes": "Loop: G = 44.50 (wall S1 to hole axis, basic) \u2212 14.00 (pin axis to shoulder) \u2212 20.00 (tower width) = 10.50 nominal. Worst-case total is \u22120.705 / +0.505, so G ranges from 9.795 to 11.005 mm. The minimum is below the required G \u2265 9.80, so the stack fails by 0.005 mm. Items excluded from the loop: PAD W = 20.00\u00b10.10 (it does not lie in the loop because the tower's right face bears on the shoulder), the Part 2 parallelism 0.04 to C, the 70.00 height, the 0.50 shoulder height, and the datum feature symbols. Tower perpendicularity 0.08 to F is a refinement within the 20.00\u00b10.12 size limits (Rule #1), so it adds nothing. Reference dimension (10.50) is consistent with the computed nominal."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.795,\n  \"wc_max_gap\": 11.005,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face location relative to hole axis B (44.50 basic, profile 0.30 with U 0.25 unequal disposition)\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"The basic dimension is exact. The unequally disposed profile zone puts 0.25 outside material (toward the gap, which reduces G) and 0.05 inside material (which increases G). The zone is not symmetric, so the contribution is not \u00b10.15.\"},\n    {\"link\": \"Datum feature B (\u00d812.50\u00b10.06 hole) datum shift, referenced at MMB\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"The hole carries perpendicularity \u00d80.06 at MMC to A, so the MMB of datum B is its virtual condition, 12.44 \u2212 0.06 = 12.38. The largest hole is 12.56, giving a shift of (12.56 \u2212 12.38)/2 = \u00b10.09.\"},\n    {\"link\": \"Pin \u00d812.30\u00b10.03 floating in hole \u00d812.50\u00b10.06\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Radial clearance is (12.56 \u2212 12.27)/2 = \u00b10.145. The pin can sit anywhere in the hole in the plane of the view.\"},\n    {\"link\": \"Pin axis to Part 2 stop shoulder, 14.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"This is a plus/minus size-type dimension, so it is taken at its full tolerance. A larger value moves the shoulder and the Tower left, which increases G.\"},\n    {\"link\": \"Part 3 tower width, 20.00\u00b10.12 (right face on shoulder, left face forms the gap)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"The right face bears on the shoulder, so the full width tolerance transfers to the left face. A wider Tower moves the left face away from the wall, which increases G.\"}\n  ],\n  \"notes\": \"Loop: G = 44.50 (wall S1 to hole axis, basic) \u2212 14.00 (pin axis to shoulder) \u2212 20.00 (tower width) = 10.50 nominal. Worst-case total is \u22120.705 / +0.505, so G ranges from 9.795 to 11.005 mm. The minimum is below the required G \u2265 9.80, so the stack fails by 0.005 mm. Items excluded from the loop: PAD W = 20.00\u00b10.10 (it does not lie in the loop because the tower's right face bears on the shoulder), the Part 2 parallelism 0.04 to C, the 70.00 height, the 0.50 shoulder height, and the datum feature symbols. Tower perpendicularity 0.08 to F is a refinement within the 20.00\u00b10.12 size limits (Rule #1), so it adds nothing. Reference dimension (10.50) is consistent with the computed nominal.\"\n}\n```"
+  }
+}

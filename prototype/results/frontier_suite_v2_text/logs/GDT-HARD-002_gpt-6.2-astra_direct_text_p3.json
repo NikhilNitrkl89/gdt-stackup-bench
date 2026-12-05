@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 63.68,
+    "wall_s": 63.68,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 profile",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Of the 0.50 profile zone, U 0.15 places 0.15 outside the wall material, toward the tower; the remaining 0.35 permits wall recession."
+        },
+        {
+          "link": "Datum B displacement at MMB",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The bore MMB is 13.94 - 0.06 = 13.88. At the largest mating envelope, radial datum displacement is (14.06 - 13.88)/2."
+        },
+        {
+          "link": "Pin float in bore",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Maximum one-sided assembly float is (14.06 - 13.76)/2."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Increasing the 18.00 span moves the stop toward the wall; decreasing it moves the stop away."
+        },
+        {
+          "link": "Tower width at tip",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "The 25.00 \u00b10.15 width limits apply to the opposed faces at the tip, not just at the foot."
+        },
+        {
+          "link": "Pad inclination",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "The first-order horizontal tip displacement is 80.00 \u00d7 0.05/25.00 for either direction of pad tilt."
+        },
+        {
+          "link": "Tower left-face perpendicularity",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "With the right face square to F under note 6, left-face lean can change the width from foot to tip but cannot put the tip outside the width limits. Adding 0.10 separately would double-count that motion."
+        }
+      ],
+      "notes": "Nominal G = 55.00 - 18.00 - 25.00 = 12.00 mm. The first-order losses total 0.82 mm and the gains total 1.02 mm. The minimum clears the 11.10 mm requirement by 0.08 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Of the 0.50 profile zone, U 0.15 places 0.15 outside the wall material, toward the tower; the remaining 0.35 permits wall recession.\"},\n    {\"link\": \"Datum B displacement at MMB\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"The bore MMB is 13.94 - 0.06 = 13.88. At the largest mating envelope, radial datum displacement is (14.06 - 13.88)/2.\"},\n    {\"link\": \"Pin float in bore\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Maximum one-sided assembly float is (14.06 - 13.76)/2.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Increasing the 18.00 span moves the stop toward the wall; decreasing it moves the stop away.\"},\n    {\"link\": \"Tower width at tip\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"The 25.00 \u00b10.15 width limits apply to the opposed faces at the tip, not just at the foot.\"},\n    {\"link\": \"Pad inclination\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"The first-order horizontal tip displacement is 80.00 \u00d7 0.05/25.00 for either direction of pad tilt.\"},\n    {\"link\": \"Tower left-face perpendicularity\", \"neg_mm\": 0.00, \"pos_mm\": 0.00, \"rule\": \"With the right face square to F under note 6, left-face lean can change the width from foot to tip but cannot put the tip outside the width limits. Adding 0.10 separately would double-count that motion.\"}\n  ],\n  \"notes\": \"Nominal G = 55.00 - 18.00 - 25.00 = 12.00 mm. The first-order losses total 0.82 mm and the gains total 1.02 mm. The minimum clears the 11.10 mm requirement by 0.08 mm.\"\n}"
+  }
+}

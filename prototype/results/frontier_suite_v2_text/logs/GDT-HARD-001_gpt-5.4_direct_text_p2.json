@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 14.77,
+    "wall_s": 14.77,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 8.79,
+    "pred_max": 11.21,
+    "err_min_mm": 0.555,
+    "err_max_mm": 0.355,
+    "max_err_mm": 0.555,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.555,
+    "err_max_mm": 0.355,
+    "max_err_mm": 0.555,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 8.79,
+      "wc_max_gap": 11.21,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1: wall S1 inner face to bore axis = BASIC 55.00 modified by profile of surface 0.40(U0.10) to A|B(M)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.15,
+          "rule": "Unequally disposed profile gives the wall inner face a tolerance zone of 0.40 shifted by U0.10, i.e. -0.25/+0.15 relative to true profile. For gap, wall moving right reduces gap (negative contribution), wall moving left increases gap (positive contribution). Datum B at MMB allows datum shift, but with actual mating pin in actual bore no extra worst-case translation beyond the surface profile limits is added in this closed stack."
+        },
+        {
+          "link": "Part 1 / Part 2 interface: bore \u00d812.00\u00b10.05 with pin \u00d811.85\u00b10.03",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case radial clearance in the bore-pin joint = (12.05 - 11.82)/2 = 0.115 mm. In 2D horizontal stack this permits \u00b10.115 mm lateral shift of Part 2 relative to Part 1."
+        },
+        {
+          "link": "Part 2: shoulder step face to pin axis = 15.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Gap equation uses (pin axis to step face); because drawing gives step face to pin axis, a larger stated dimension moves the tower left and reduces gap, while a smaller value increases gap. Symmetric size tolerance contributes \u00b10.10 mm."
+        },
+        {
+          "link": "Part 3: width left face to right face = 30.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Right face bears on adapter shoulder, so larger tower width moves left face left and reduces gap; smaller width increases gap. Symmetric size tolerance contributes \u00b10.12 mm."
+        },
+        {
+          "link": "Part 3: left face perpendicularity 0.08 to datum F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.0,
+          "rule": "With bottom face F seated flat and right face contacting the stop, the uncontrolled top location of the left face relative to a perfect vertical can shift at the top by up to 0.08 mm toward the wall, reducing the tip gap. Opposite tilt increases material away from the gap boundary under contact assumption, so no positive contribution is taken for the left-face boundary at the top in worst-case closed contact."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.06 to datum C, Part 3 height 75.00 \u00b10.20, shoulder height above pad 0.50 MAX",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Per note 6, surfaces with no additional form/orientation controls are treated perfect. The pad is parallel to C and Part 3 base F sits flat on the pad, so no in-plane horizontal shift at the top is introduced from height or pad orientation in this first-order 2D analysis. Shoulder height only assures contact condition and does not enter horizontal gap size directly."
+        }
+      ],
+      "notes": "Gap chain in the view plane: G = (Wall S1 to bore axis) - (lateral bore-pin shift) - (pin axis to shoulder face) - (tower width to left face at top). Nominal G = 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case minimum uses wall rightmost (-0.25), joint shift toward wall (-0.115), step dimension high (-0.10), tower width high (-0.12), and left-face perpendicularity reducing top gap (-0.08): 10.00 - 0.25 - 0.115 - 0.10 - 0.12 - 0.08 = 8.79 mm. Worst-case maximum uses opposite limits: 10.00 + 0.15 + 0.115 + 0.10 + 0.12 + 0.00 = 11.21 mm. Therefore the worst-case minimum does not satisfy the drawing requirement G >= 9.40 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 8.79,\n  \"wc_max_gap\": 11.21,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: wall S1 inner face to bore axis = BASIC 55.00 modified by profile of surface 0.40(U0.10) to A|B(M)\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Unequally disposed profile gives the wall inner face a tolerance zone of 0.40 shifted by U0.10, i.e. -0.25/+0.15 relative to true profile. For gap, wall moving right reduces gap (negative contribution), wall moving left increases gap (positive contribution). Datum B at MMB allows datum shift, but with actual mating pin in actual bore no extra worst-case translation beyond the surface profile limits is added in this closed stack.\"\n    },\n    {\n      \"link\": \"Part 1 / Part 2 interface: bore \u00d812.00\u00b10.05 with pin \u00d811.85\u00b10.03\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Worst-case radial clearance in the bore-pin joint = (12.05 - 11.82)/2 = 0.115 mm. In 2D horizontal stack this permits \u00b10.115 mm lateral shift of Part 2 relative to Part 1.\"\n    },\n    {\n      \"link\": \"Part 2: shoulder step face to pin axis = 15.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Gap equation uses (pin axis to step face); because drawing gives step face to pin axis, a larger stated dimension moves the tower left and reduces gap, while a smaller value increases gap. Symmetric size tolerance contributes \u00b10.10 mm.\"\n    },\n    {\n      \"link\": \"Part 3: width left face to right face = 30.00 \u00b10.12\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Right face bears on adapter shoulder, so larger tower width moves left face left and reduces gap; smaller width increases gap. Symmetric size tolerance contributes \u00b10.12 mm.\"\n    },\n    {\n      \"link\": \"Part 3: left face perpendicularity 0.08 to datum F\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.0,\n      \"rule\": \"With bottom face F seated flat and right face contacting the stop, the uncontrolled top location of the left face relative to a perfect vertical can shift at the top by up to 0.08 mm toward the wall, reducing the tip gap. Opposite tilt increases material away from the gap boundary under contact assumption, so no positive contribution is taken for the left-face boundary at the top in worst-case closed contact.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism 0.06 to datum C, Part 3 height 75.00 \u00b10.20, shoulder height above pad 0.50 MAX\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Per note 6, surfaces with no additional form/orientation controls are treated perfect. The pad is parallel to C and Part 3 base F sits flat on the pad, so no in-plane horizontal shift at the top is introduced from height or pad orientation in this first-order 2D analysis. Shoulder height only assures contact condition and does not enter horizontal gap size directly.\"\n    }\n  ],\n  \"notes\": \"Gap chain in the view plane: G = (Wall S1 to bore axis) - (lateral bore-pin shift) - (pin axis to shoulder face) - (tower width to left face at top). Nominal G = 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case minimum uses wall rightmost (-0.25), joint shift toward wall (-0.115), step dimension high (-0.10), tower width high (-0.12), and left-face perpendicularity reducing top gap (-0.08): 10.00 - 0.25 - 0.115 - 0.10 - 0.12 - 0.08 = 8.79 mm. Worst-case maximum uses opposite limits: 10.00 + 0.15 + 0.115 + 0.10 + 0.12 + 0.00 = 11.21 mm. Therefore the worst-case minimum does not satisfy the drawing requirement G >= 9.40 mm.\"\n}"
+  }
+}

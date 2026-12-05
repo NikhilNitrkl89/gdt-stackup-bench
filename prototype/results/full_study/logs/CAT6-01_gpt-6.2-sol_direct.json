@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 4.22,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Part 2 (spacer) has no specified axial width or tolerance, leaving the gap stack-up incomplete.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "G equals the cavity length minus the spacer and gear widths. The spacer width cannot be inferred by scaling the drawing, and the housing overall length does not constrain it. The 2.00 mm worst-case minimum gap is a requirement, not a missing stack-up dimension."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Part 2 (spacer) has no specified axial width or tolerance, leaving the gap stack-up incomplete.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"G equals the cavity length minus the spacer and gear widths. The spacer width cannot be inferred by scaling the drawing, and the housing overall length does not constrain it. The 2.00 mm worst-case minimum gap is a requirement, not a missing stack-up dimension.\"\n}"
+  }
+}

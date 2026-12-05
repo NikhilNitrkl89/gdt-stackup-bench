@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-10",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 9.41,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 2.9,
+    "gt_max": 3.7,
+    "pred_min": 2.9,
+    "pred_max": 3.7,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.41
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 5-page official NIST MBE PMI drawing (nist_ftc_10.pdf, units: mm). On View C (page 3), locate the 3X \u00d83.5 holes in the top of the oval boss. Using the size tolerance and the positional tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 3.5,
+      "wc_min_gap": 2.9,
+      "wc_max_gap": 3.7,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size \u00d83.5 \u00b10.2 (MMC 3.3, LMC 3.7)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Size limits per Y14.5M-1994 Rule #1 envelope"
+        },
+        {
+          "link": "Position \u00d80 at LMC rel. H|K|L, bonus up to 0.4 at MMC",
+          "neg_mm": -0.4,
+          "pos_mm": 0.0,
+          "rule": "Zero positional tolerance at LMC: outer boundary = LMC + 0 = 3.7; inner (resultant) boundary = MMC - (0 + 0.4 bonus) = 2.9"
+        }
+      ],
+      "notes": "ASME Y14.5M-1994 permits zero positional tolerance at LMC. At LMC (\u00d83.7) the position tolerance is \u00d80, so the worst-case outer boundary (virtual condition) is 3.7. As the hole departs from LMC toward MMC (\u00d83.3), bonus tolerance reaches 0.4. The inner (resultant) boundary is therefore 3.3 - 0.4 = 2.9. Cylindricity 0.1 is a form refinement within the size and position limits and does not change these boundaries. The datum references H, K, L are legal."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 3.5,\n  \"wc_min_gap\": 2.9,\n  \"wc_max_gap\": 3.7,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole size \u00d83.5 \u00b10.2 (MMC 3.3, LMC 3.7)\", \"neg_mm\": -0.2, \"pos_mm\": 0.2, \"rule\": \"Size limits per Y14.5M-1994 Rule #1 envelope\"},\n    {\"link\": \"Position \u00d80 at LMC rel. H|K|L, bonus up to 0.4 at MMC\", \"neg_mm\": -0.4, \"pos_mm\": 0.0, \"rule\": \"Zero positional tolerance at LMC: outer boundary = LMC + 0 = 3.7; inner (resultant) boundary = MMC - (0 + 0.4 bonus) = 2.9\"}\n  ],\n  \"notes\": \"ASME Y14.5M-1994 permits zero positional tolerance at LMC. At LMC (\u00d83.7) the position tolerance is \u00d80, so the worst-case outer boundary (virtual condition) is 3.7. As the hole departs from LMC toward MMC (\u00d83.3), bonus tolerance reaches 0.4. The inner (resultant) boundary is therefore 3.3 - 0.4 = 2.9. Cylindricity 0.1 is a form refinement within the size and position limits and does not change these boundaries. The datum references H, K, L are legal.\"\n}"
+  }
+}

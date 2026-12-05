@@ -1,0 +1,74 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 68.81,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.495,
+    "pred_max": 10.705,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 68.81
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.495,
+      "wc_max_gap": 10.705,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to datum B axis: basic 55.00, line profile 0.40 with \u24ca0.10 (0.10 outward toward the gap, 0.30 inward into the wall)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequally disposed profile zone about the basic 55.00. Outward means the gap closes, inward means it opens."
+        },
+        {
+          "link": "Datum B (\u00d812.00\u00b10.05 hole) shift at MMB",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "The hole has perpendicularity \u00d80.04 at MMC, so the datum simulator is the virtual condition 11.95 \u2212 0.04 = 11.91. The hole axis can float (12.05 \u2212 11.91)/2 = \u00b10.07."
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 in hole: radial clearance float",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case float (12.05 \u2212 11.82)/2 = \u00b10.115. No interference, since the largest pin (11.88) is below the smallest hole (11.95) and the 11.91 virtual condition."
+        },
+        {
+          "link": "Pin axis to stop shoulder on Part 2: 15.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance applied directly. The 0.06 parallelism to C acts in the vertical direction and is not in the horizontal loop."
+        },
+        {
+          "link": "Part 3 width 30.00\u00b10.12 (right face on the shoulder, left face at the top)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance with Rule #1 envelope. The right face is perfect per Note 6."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.08 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Orientation refinement that sits inside the 30.00\u00b10.12 size limits, so it adds nothing beyond the width contribution."
+        }
+      ],
+      "notes": "Loop: Wall S1 inner face \u2192 datum B axis (55.00 basic) \u2192 pin axis \u2192 shoulder (15.00) \u2192 Part 3 width (30.00) \u2192 Part 3 left face at the top. Nominal G = 55 \u2212 15 \u2212 30 = 10.00. Worst-case minimum combines wall 54.90, B shift and pin float \u22120.185, shoulder 15.10 and width 30.12, giving G min = 54.715 \u2212 45.22 = 9.495. Worst-case maximum uses wall 55.30, +0.185 shift and float, shoulder 14.90 and width 29.88, giving G max = 55.485 \u2212 44.78 = 10.705. The requirement is G \u2265 9.40 mm, and 9.495 \u2265 9.40, so it passes. Basic dimensions (boxed) carry no tolerance of their own. The pad width 30.00\u00b10.10, shoulder height, thickness and H = 75 are not in the horizontal loop. Datum feature G is defined but not referenced, which is harmless. No missing dimension, no illegal callout and no worst-case interference was found."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.495,\n  \"wc_max_gap\": 10.705,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to datum B axis: basic 55.00, line profile 0.40 with \u24ca0.10 (0.10 outward toward the gap, 0.30 inward into the wall)\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Unequally disposed profile zone about the basic 55.00. Outward means the gap closes, inward means it opens.\"},\n    {\"link\": \"Datum B (\u00d812.00\u00b10.05 hole) shift at MMB\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"The hole has perpendicularity \u00d80.04 at MMC, so the datum simulator is the virtual condition 11.95 \u2212 0.04 = 11.91. The hole axis can float (12.05 \u2212 11.91)/2 = \u00b10.07.\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 in hole: radial clearance float\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Worst-case float (12.05 \u2212 11.82)/2 = \u00b10.115. No interference, since the largest pin (11.88) is below the smallest hole (11.95) and the 11.91 virtual condition.\"},\n    {\"link\": \"Pin axis to stop shoulder on Part 2: 15.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance applied directly. The 0.06 parallelism to C acts in the vertical direction and is not in the horizontal loop.\"},\n    {\"link\": \"Part 3 width 30.00\u00b10.12 (right face on the shoulder, left face at the top)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance with Rule #1 envelope. The right face is perfect per Note 6.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.08 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Orientation refinement that sits inside the 30.00\u00b10.12 size limits, so it adds nothing beyond the width contribution.\"}\n  ],\n  \"notes\": \"Loop: Wall S1 inner face \u2192 datum B axis (55.00 basic) \u2192 pin axis \u2192 shoulder (15.00) \u2192 Part 3 width (30.00) \u2192 Part 3 left face at the top. Nominal G = 55 \u2212 15 \u2212 30 = 10.00. Worst-case minimum combines wall 54.90, B shift and pin float \u22120.185, shoulder 15.10 and width 30.12, giving G min = 54.715 \u2212 45.22 = 9.495. Worst-case maximum uses wall 55.30, +0.185 shift and float, shoulder 14.90 and width 29.88, giving G max = 55.485 \u2212 44.78 = 10.705. The requirement is G \u2265 9.40 mm, and 9.495 \u2265 9.40, so it passes. Basic dimensions (boxed) carry no tolerance of their own. The pad width 30.00\u00b10.10, shoulder height, thickness and H = 75 are not in the horizontal loop. Datum feature G is defined but not referenced, which is harmless. No missing dimension, no illegal callout and no worst-case interference was found.\"\n}\n```"
+  }
+}

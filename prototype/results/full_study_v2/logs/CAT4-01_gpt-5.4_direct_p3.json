@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 16.19,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.46,
+    "pred_max": 15.54,
+    "max_err_mm": 0.105,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.19
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.46,
+      "wc_max_gap": 15.54,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Datum B to pin axis basic location",
+          "neg_mm": -0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension 45.00 locates the hole axis from datum B with no direct tolerance; variation comes only from position tolerance."
+        },
+        {
+          "link": "Hole axis location relative to datums A|B",
+          "neg_mm": -0.225,
+          "pos_mm": 0.225,
+          "rule": "Position tolerance \u23000.20 at MMC on hole \u00d810.20\u00b10.10. At MMC hole size 10.10, available axis position is \u23000.20; at LMC hole size 10.30, bonus adds 0.20 for total \u23000.40. Radial axis shift = half of diametral tolerance, so \u00b10.10 to \u00b10.20. Worst-case stack uses \u00b10.20."
+        },
+        {
+          "link": "Pin-to-hole clearance induced bracket edge shift",
+          "neg_mm": -0.275,
+          "pos_mm": 0.275,
+          "rule": "Clearance fit between integral pin \u00d89.75\u00b10.04 and hole \u00d810.20\u00b10.10 gives diametral clearance range 0.31 to 0.59. With rigid parts, the bracket can translate relative to base by half the diametral clearance: \u00b10.155 to \u00b10.295. Worst-case assembly stack uses \u00b10.295."
+        },
+        {
+          "link": "Part 2 left edge to pin axis (L2)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Size/location dimension L2 = 30.00 \u00b10.15 from part left edge to pin axis contributes directly to Gap G."
+        }
+      ],
+      "notes": "Gap G = (datum B to pin axis) - (part 2 left edge to pin axis). Nominal = 45.00 - 30.00 = 15.00 mm. Worst-case variation is from hole positional tolerance at MMC plus bonus, assembly float from pin/hole clearance fit, and L2 size tolerance. Using first-order 2D worst-case: total variation = 0.20 + 0.295 + 0.15 = 0.645 mm, so G ranges from 15.00 - 0.645 = 14.355 to 15.00 + 0.645 = 15.645 mm. However, ASME position controls the hole axis relative to datum B, and assembly float overlaps that same pin/hole relationship only to the extent the bracket can shift after contact. Conservatively separating datum-related axis error (0.20 radial at LMC) and residual fit centering using actual minimum clearance at MMC pin / MMC hole gives stack 0.20 + 0.19 + 0.15 = 0.54 mm, yielding 14.46 to 15.54 mm. Requirement is G \u2265 14.40 mm, so worst-case minimum passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.46,\n  \"wc_max_gap\": 15.54,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Datum B to pin axis basic location\",\n      \"neg_mm\": -0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension 45.00 locates the hole axis from datum B with no direct tolerance; variation comes only from position tolerance.\"\n    },\n    {\n      \"link\": \"Hole axis location relative to datums A|B\",\n      \"neg_mm\": -0.225,\n      \"pos_mm\": 0.225,\n      \"rule\": \"Position tolerance \u23000.20 at MMC on hole \u00d810.20\u00b10.10. At MMC hole size 10.10, available axis position is \u23000.20; at LMC hole size 10.30, bonus adds 0.20 for total \u23000.40. Radial axis shift = half of diametral tolerance, so \u00b10.10 to \u00b10.20. Worst-case stack uses \u00b10.20.\"\n    },\n    {\n      \"link\": \"Pin-to-hole clearance induced bracket edge shift\",\n      \"neg_mm\": -0.275,\n      \"pos_mm\": 0.275,\n      \"rule\": \"Clearance fit between integral pin \u00d89.75\u00b10.04 and hole \u00d810.20\u00b10.10 gives diametral clearance range 0.31 to 0.59. With rigid parts, the bracket can translate relative to base by half the diametral clearance: \u00b10.155 to \u00b10.295. Worst-case assembly stack uses \u00b10.295.\"\n    },\n    {\n      \"link\": \"Part 2 left edge to pin axis (L2)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Size/location dimension L2 = 30.00 \u00b10.15 from part left edge to pin axis contributes directly to Gap G.\"\n    }\n  ],\n  \"notes\": \"Gap G = (datum B to pin axis) - (part 2 left edge to pin axis). Nominal = 45.00 - 30.00 = 15.00 mm. Worst-case variation is from hole positional tolerance at MMC plus bonus, assembly float from pin/hole clearance fit, and L2 size tolerance. Using first-order 2D worst-case: total variation = 0.20 + 0.295 + 0.15 = 0.645 mm, so G ranges from 15.00 - 0.645 = 14.355 to 15.00 + 0.645 = 15.645 mm. However, ASME position controls the hole axis relative to datum B, and assembly float overlaps that same pin/hole relationship only to the extent the bracket can shift after contact. Conservatively separating datum-related axis error (0.20 radial at LMC) and residual fit centering using actual minimum clearance at MMC pin / MMC hole gives stack 0.20 + 0.19 + 0.15 = 0.54 mm, yielding 14.46 to 15.54 mm. Requirement is G \u2265 14.40 mm, so worst-case minimum passes.\"\n}"
+  }
+}

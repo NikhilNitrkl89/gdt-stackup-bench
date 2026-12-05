@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 16.26,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "notes": "Hole VC = 10.10 - 0.20 = 9.90 mm > Pin MMC = 9.79 mm, so assembly clears. Maximum pin-axis shift occurs at hole LMC (10.30 mm, giving 0.20 mm MMC bonus -> \u00d80.40 total position, \u00b10.20 mm radial) and pin LMC (9.71 mm, giving radial float (10.30 - 9.71)/2 = \u00b10.295 mm), for \u00b10.495 mm total shift. With L2 = 30.00 \u00b1 0.15 mm, WC Min Gap = 45.00 - 0.495 - 30.15 = 14.355 mm (fails >= 14.40 mm spec) and WC Max Gap = 45.00 + 0.495 - 29.85 = 15.645 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"notes\": \"Hole VC = 10.10 - 0.20 = 9.90 mm > Pin MMC = 9.79 mm, so assembly clears. Maximum pin-axis shift occurs at hole LMC (10.30 mm, giving 0.20 mm MMC bonus -> \u00d80.40 total position, \u00b10.20 mm radial) and pin LMC (9.71 mm, giving radial float (10.30 - 9.71)/2 = \u00b10.295 mm), for \u00b10.495 mm total shift. With L2 = 30.00 \u00b1 0.15 mm, WC Min Gap = 45.00 - 0.495 - 30.15 = 14.355 mm (fails >= 14.40 mm spec) and WC Max Gap = 45.00 + 0.495 - 29.85 = 15.645 mm.\"\n}"
+  }
+}

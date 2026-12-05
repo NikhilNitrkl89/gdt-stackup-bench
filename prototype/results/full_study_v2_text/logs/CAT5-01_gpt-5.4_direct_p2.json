@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 12.19,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.235,
+    "pred_max": 10.765,
+    "max_err_mm": 0.11,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 12.19
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.235,
+      "wc_max_gap": 10.765,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore center, BASIC 55.00 with profile 0.40(U0.10) to A|B(M)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.15,
+          "rule": "Unequally disposed profile gives surface location variation relative to datum B of -0.25/+0.15 from basic."
+        },
+        {
+          "link": "Part 1 bore axis used as datum feature B, \u00d812.00\u00b10.05 with perpendicularity \u23000.04(M) to A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.095,
+          "rule": "For the pin-in-hole joint, datum B at MMB allows datum axis shift from hole size and perpendicularity: (actual hole - 11.95) + 0.04 at MMC. Worst-case shift magnitude = 0.10 + 0.04 = 0.14 diametral, i.e. 0.07 radial; with hole size tolerance \u00b10.05, radial contribution about nominal is \u00b10.095."
+        },
+        {
+          "link": "Part 2 shoulder step face to pin center, 15.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct bilateral size/location tolerance."
+        },
+        {
+          "link": "Part 2 pin \u00d811.85\u00b10.03 in Part 1 bore \u00d812.00\u00b10.05",
+          "neg_mm": 0.0,
+          "pos_mm": 0.115,
+          "rule": "Clearance permits horizontal float of adapter relative to bore axis by radial clearance = (hole - pin)/2; varies from 0.035 to 0.115, contributing \u00b10.040 about nominal 0.075. Combined with datum B shift in separate line item for WC assembly position."
+        },
+        {
+          "link": "Part 3 width left face to right face, 30.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Gap = shoulder-to-wall minus tower width; larger width reduces gap, smaller width increases gap."
+        }
+      ],
+      "notes": "Closed loop in the view: G = (wall-to-bore) - (adapter left-end to pin center via derived constant from nominal pad/step geometry) + (tower width relation to shoulder stop). Nominally, since Part 3 width equals pad width (30) and its right face bears on the shoulder, G = 55 - 15 - 30 = 10.00. Worst-case uses 2D first-order rigid-part analysis per note 6. The controlling variations are wall profile relative to datum B, datum-feature shift/fit at the pin-bore joint, adapter step-to-pin distance, and tower width. Perpendicularity of Part 3 left face to F and pad parallelism to C do not change horizontal gap in this 2D model; shoulder height only affects vertical seating, not the horizontal stack. Worst-case minimum gap 9.235 mm is below the required 9.40 mm, so the functional requirement is not met at worst case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.235,\n  \"wc_max_gap\": 10.765,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore center, BASIC 55.00 with profile 0.40(U0.10) to A|B(M)\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Unequally disposed profile gives surface location variation relative to datum B of -0.25/+0.15 from basic.\"\n    },\n    {\n      \"link\": \"Part 1 bore axis used as datum feature B, \u00d812.00\u00b10.05 with perpendicularity \u23000.04(M) to A\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.095,\n      \"rule\": \"For the pin-in-hole joint, datum B at MMB allows datum axis shift from hole size and perpendicularity: (actual hole - 11.95) + 0.04 at MMC. Worst-case shift magnitude = 0.10 + 0.04 = 0.14 diametral, i.e. 0.07 radial; with hole size tolerance \u00b10.05, radial contribution about nominal is \u00b10.095.\"\n    },\n    {\n      \"link\": \"Part 2 shoulder step face to pin center, 15.00\u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct bilateral size/location tolerance.\"\n    },\n    {\n      \"link\": \"Part 2 pin \u00d811.85\u00b10.03 in Part 1 bore \u00d812.00\u00b10.05\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Clearance permits horizontal float of adapter relative to bore axis by radial clearance = (hole - pin)/2; varies from 0.035 to 0.115, contributing \u00b10.040 about nominal 0.075. Combined with datum B shift in separate line item for WC assembly position.\"\n    },\n    {\n      \"link\": \"Part 3 width left face to right face, 30.00\u00b10.12\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Gap = shoulder-to-wall minus tower width; larger width reduces gap, smaller width increases gap.\"\n    }\n  ],\n  \"notes\": \"Closed loop in the view: G = (wall-to-bore) - (adapter left-end to pin center via derived constant from nominal pad/step geometry) + (tower width relation to shoulder stop). Nominally, since Part 3 width equals pad width (30) and its right face bears on the shoulder, G = 55 - 15 - 30 = 10.00. Worst-case uses 2D first-order rigid-part analysis per note 6. The controlling variations are wall profile relative to datum B, datum-feature shift/fit at the pin-bore joint, adapter step-to-pin distance, and tower width. Perpendicularity of Part 3 left face to F and pad parallelism to C do not change horizontal gap in this 2D model; shoulder height only affects vertical seating, not the horizontal stack. Worst-case minimum gap 9.235 mm is below the required 9.40 mm, so the functional requirement is not met at worst case.\"\n}"
+  }
+}

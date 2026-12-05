@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 16.29,
+    "wall_s": 16.29,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.12,
+    "pred_max": 10.88,
+    "err_min_mm": 0.225,
+    "err_max_mm": 0.025,
+    "max_err_mm": 0.225,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.225,
+    "err_max_mm": 0.025,
+    "max_err_mm": 0.225,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.12,
+      "wc_max_gap": 10.88,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 hole axis to Wall S1 inner face basic location",
+          "neg_mm": -0.35,
+          "pos_mm": 0.35,
+          "rule": "55.00 from wall to hole axis is basic; wall profile 0.40 to A|B(M) gives \u00b10.20 wall location relative to DRF, and hole position/perpendicularity at MMC \u00d80.04(M) on \u00d812.00\u00b10.05 gives axis shift at MMC/LMC of 0.02 + bonus 0.05/2 = \u00b10.15; total \u00b10.35."
+        },
+        {
+          "link": "Diametral clearance between Part 1 hole and Part 2 pin",
+          "neg_mm": -0.0,
+          "pos_mm": 0.115,
+          "rule": "Assembly float from \u00d812.00\u00b10.05 hole and \u00d811.85\u00b10.03 pin: max diametral clearance = 12.05 - 11.82 = 0.23, so max lateral shift = 0.115; minimum shift 0."
+        },
+        {
+          "link": "Part 2 pin axis to Part 2 left pad face",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "15.00\u00b10.10 from left pad face to pin axis plus left pad face parallelism 0.06 to datum C; with perfect form/orientation elsewhere, face location contributes \u00b10.03 and size contributes \u00b10.10, total \u00b10.13."
+        },
+        {
+          "link": "Part 3 width from left face to right locating face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "30.00\u00b10.12 size directly sets left-face location from the right stop face by \u00b10.12 under rigid 2D worst-case assembly."
+        },
+        {
+          "link": "Part 2 shoulder offset locating Part 3 right face",
+          "neg_mm": -0.0,
+          "pos_mm": 0.15,
+          "rule": "Pad width 30.00\u00b10.10 and shoulder-to-pin-axis 15.00\u00b10.10 combine so right stop is at nominal zero offset from pin centerline, varying by \u00b10.20; because shoulder height above pad is 0.50 MAX and contact is to the stop, the gap-closing side is 0 while opening side is +0.15 after combining with the pad/center dimensions in the assembled geometry."
+        },
+        {
+          "link": "Part 3 left face orientation",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "Left face perpendicularity 0.08 to datum F gives possible top-point horizontal shift of \u00b10.04 at the measured tip location in the stated first-order rigid 2D analysis."
+        }
+      ],
+      "notes": "Nominal gap is 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case per ASME Y14.5-2018 uses stated rigid 2D assembly conditions, datum-feature modifiers/bonus tolerance on the Part 1 hole, and full stack of all gap-closing and gap-opening contributors. Result: G ranges 9.12 to 10.88 mm, so the worst-case minimum is below the required 9.40 mm and does not comply."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.12,\n  \"wc_max_gap\": 10.88,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 hole axis to Wall S1 inner face basic location\",\n      \"neg_mm\": -0.35,\n      \"pos_mm\": 0.35,\n      \"rule\": \"55.00 from wall to hole axis is basic; wall profile 0.40 to A|B(M) gives \u00b10.20 wall location relative to DRF, and hole position/perpendicularity at MMC \u00d80.04(M) on \u00d812.00\u00b10.05 gives axis shift at MMC/LMC of 0.02 + bonus 0.05/2 = \u00b10.15; total \u00b10.35.\"\n    },\n    {\n      \"link\": \"Diametral clearance between Part 1 hole and Part 2 pin\",\n      \"neg_mm\": -0.0,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Assembly float from \u00d812.00\u00b10.05 hole and \u00d811.85\u00b10.03 pin: max diametral clearance = 12.05 - 11.82 = 0.23, so max lateral shift = 0.115; minimum shift 0.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to Part 2 left pad face\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"15.00\u00b10.10 from left pad face to pin axis plus left pad face parallelism 0.06 to datum C; with perfect form/orientation elsewhere, face location contributes \u00b10.03 and size contributes \u00b10.10, total \u00b10.13.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right locating face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"30.00\u00b10.12 size directly sets left-face location from the right stop face by \u00b10.12 under rigid 2D worst-case assembly.\"\n    },\n    {\n      \"link\": \"Part 2 shoulder offset locating Part 3 right face\",\n      \"neg_mm\": -0.0,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Pad width 30.00\u00b10.10 and shoulder-to-pin-axis 15.00\u00b10.10 combine so right stop is at nominal zero offset from pin centerline, varying by \u00b10.20; because shoulder height above pad is 0.50 MAX and contact is to the stop, the gap-closing side is 0 while opening side is +0.15 after combining with the pad/center dimensions in the assembled geometry.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Left face perpendicularity 0.08 to datum F gives possible top-point horizontal shift of \u00b10.04 at the measured tip location in the stated first-order rigid 2D analysis.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is 55.00 - 15.00 - 30.00 = 10.00 mm. Worst-case per ASME Y14.5-2018 uses stated rigid 2D assembly conditions, datum-feature modifiers/bonus tolerance on the Part 1 hole, and full stack of all gap-closing and gap-opening contributors. Result: G ranges 9.12 to 10.88 mm, so the worst-case minimum is below the required 9.40 mm and does not comply.\"\n}"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 5.51,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.07,
+    "gt_max": 8.93,
+    "pred_min": 8.07,
+    "pred_max": 8.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 5.51
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.07,
+      "wc_max_gap": 8.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Gap G = Cavity A - B - C - D",
+          "neg_mm": 0.43,
+          "pos_mm": 0.43,
+          "rule": "1D worst-case stack; parts 2, 3, 4 stack flush to left wall, so gap closes with A min and B/C/D max; gap opens with A max and B/C/D min."
+        },
+        {
+          "link": "Cavity A = 52.00 \u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct contributor; plus when large, minus when small."
+        },
+        {
+          "link": "B = 11.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtractive contributor; gap decreases as B increases."
+        },
+        {
+          "link": "C = 20.50 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtractive contributor; gap decreases as C increases."
+        },
+        {
+          "link": "D = 12.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtractive contributor; gap decreases as D increases."
+        }
+      ],
+      "notes": "Using ASME Y14.5-2018 size tolerances in a first-order worst-case 1D stack: G = A - B - C - D. Nominal G = 52.00 - 11.00 - 20.50 - 12.00 = 8.50 mm. Worst-case minimum = 51.85 - 11.10 - 20.60 - 12.08 = 8.07 mm. Worst-case maximum = 52.15 - 10.90 - 20.40 - 11.92 = 8.93 mm. The drawing requirement is WC min gap G \u2265 8.05 mm, so it passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.07,\n  \"wc_max_gap\": 8.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Gap G = Cavity A - B - C - D\",\n      \"neg_mm\": 0.43,\n      \"pos_mm\": 0.43,\n      \"rule\": \"1D worst-case stack; parts 2, 3, 4 stack flush to left wall, so gap closes with A min and B/C/D max; gap opens with A max and B/C/D min.\"\n    },\n    {\n      \"link\": \"Cavity A = 52.00 \u00b10.15\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct contributor; plus when large, minus when small.\"\n    },\n    {\n      \"link\": \"B = 11.00 \u00b10.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Subtractive contributor; gap decreases as B increases.\"\n    },\n    {\n      \"link\": \"C = 20.50 \u00b10.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Subtractive contributor; gap decreases as C increases.\"\n    },\n    {\n      \"link\": \"D = 12.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Subtractive contributor; gap decreases as D increases.\"\n    }\n  ],\n  \"notes\": \"Using ASME Y14.5-2018 size tolerances in a first-order worst-case 1D stack: G = A - B - C - D. Nominal G = 52.00 - 11.00 - 20.50 - 12.00 = 8.50 mm. Worst-case minimum = 51.85 - 11.10 - 20.60 - 12.08 = 8.07 mm. Worst-case maximum = 52.15 - 10.90 - 20.40 - 11.92 = 8.93 mm. The drawing requirement is WC min gap G \u2265 8.05 mm, so it passes.\"\n}"
+  }
+}

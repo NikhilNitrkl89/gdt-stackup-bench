@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 8.76,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.76
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The width of Part 2 (Spacer) has no dimension or tolerance, so the loop Cavity \u2212 Spacer \u2212 Gear = G cannot be closed. The 70.00 \u00b10.40 housing overall length is not in the gap loop. Scaling the picture is not allowed.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [
+        {
+          "link": "Housing cavity width 50.00 \u00b10.15 (positive: increases gap)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Size tolerance, worst case: \u00b10.15 added directly. No GD&T is shown, so there is no geometric tolerance or bonus. Form is perfect (Rule #1 envelope)."
+        },
+        {
+          "link": "Part 2 Spacer width (negative: reduces gap)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "MISSING DIMENSION. Nominal and tolerance are not given, so the contribution cannot be determined. Zeros are placeholders only."
+        },
+        {
+          "link": "Part 3 Gear width 22.00 \u00b10.10 (negative: reduces gap)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance, worst case: \u00b10.10 added directly. Opposite sign in the loop, but the tolerance still adds to the total."
+        }
+      ],
+      "notes": "The loop is G = Cavity \u2212 Spacer \u2212 Gear. Worst case would be G_min = (Cavity_min) \u2212 (Spacer_max) \u2212 (Gear_max), and G_max = (Cavity_max) \u2212 (Spacer_min) \u2212 (Gear_min). Known tolerance contributions are \u00b10.15 (cavity) and \u00b10.10 (gear), plus the unknown spacer tolerance. The nominal gap would be 50 \u2212 Spacer_nom \u2212 22 = 28 \u2212 Spacer_nom. The drawing does not give the spacer width, so I could not compute the gap or check it against the WC min G \u2265 2.00 mm requirement. If the spacer width and tolerance were added, the loop could be closed and the check completed."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The width of Part 2 (Spacer) has no dimension or tolerance, so the loop Cavity \u2212 Spacer \u2212 Gear = G cannot be closed. The 70.00 \u00b10.40 housing overall length is not in the gap loop. Scaling the picture is not allowed.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [\n    {\"link\": \"Housing cavity width 50.00 \u00b10.15 (positive: increases gap)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Size tolerance, worst case: \u00b10.15 added directly. No GD&T is shown, so there is no geometric tolerance or bonus. Form is perfect (Rule #1 envelope).\"},\n    {\"link\": \"Part 2 Spacer width (negative: reduces gap)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"MISSING DIMENSION. Nominal and tolerance are not given, so the contribution cannot be determined. Zeros are placeholders only.\"},\n    {\"link\": \"Part 3 Gear width 22.00 \u00b10.10 (negative: reduces gap)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Size tolerance, worst case: \u00b10.10 added directly. Opposite sign in the loop, but the tolerance still adds to the total.\"}\n  ],\n  \"notes\": \"The loop is G = Cavity \u2212 Spacer \u2212 Gear. Worst case would be G_min = (Cavity_min) \u2212 (Spacer_max) \u2212 (Gear_max), and G_max = (Cavity_max) \u2212 (Spacer_min) \u2212 (Gear_min). Known tolerance contributions are \u00b10.15 (cavity) and \u00b10.10 (gear), plus the unknown spacer tolerance. The nominal gap would be 50 \u2212 Spacer_nom \u2212 22 = 28 \u2212 Spacer_nom. The drawing does not give the spacer width, so I could not compute the gap or check it against the WC min G \u2265 2.00 mm requirement. If the spacer width and tolerance were added, the loop could be closed and the check completed.\"\n}\n```"
+  }
+}

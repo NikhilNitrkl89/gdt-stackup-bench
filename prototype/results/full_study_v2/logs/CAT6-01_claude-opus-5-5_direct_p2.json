@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 7.49,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.49
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The axial width of Part 2 (Spacer) is not dimensioned anywhere on CAT6-01, so the stack loop cavity - spacer - gear - G cannot be closed. The housing overall length (70.00 \u00b10.40) is an external size and is not part of the gap loop.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [
+        {
+          "link": "Housing cavity length (Part 1), +direction",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral \u00b10.15 size tolerance (Rule #1 envelope); adds to G"
+        },
+        {
+          "link": "Spacer axial width (Part 2), -direction",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "UNDEFINED: no dimension or tolerance is given; loop cannot be closed"
+        },
+        {
+          "link": "Gear width (Part 3), -direction",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral \u00b10.10 size tolerance; subtracts from G"
+        }
+      ],
+      "notes": "The loop is G = Cavity - Spacer - Gear = 50.00 - S - 22.00 = 28.00 - S. Without the spacer dimension, no nominal or worst-case value can be computed. The known contributors give G_min = 27.75 - S_max and G_max = 28.25 - S_min (known tolerance total \u00b10.25 plus the spacer tolerance). To meet the WC min G \u2265 2.00 mm, S_max must be \u2264 25.75 mm. The housing overall length of 70.00 \u00b10.40 is not a chain link. Under ASME Y14.5-2018 (1.4(a), each necessary dimension shall be shown, and 1.4(c), dimensions must be complete with no assumption of size), the drawing is incomplete and the analysis is indeterminate."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The axial width of Part 2 (Spacer) is not dimensioned anywhere on CAT6-01, so the stack loop cavity - spacer - gear - G cannot be closed. The housing overall length (70.00 \u00b10.40) is an external size and is not part of the gap loop.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [\n    {\"link\": \"Housing cavity length (Part 1), +direction\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Bilateral \u00b10.15 size tolerance (Rule #1 envelope); adds to G\"},\n    {\"link\": \"Spacer axial width (Part 2), -direction\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"UNDEFINED: no dimension or tolerance is given; loop cannot be closed\"},\n    {\"link\": \"Gear width (Part 3), -direction\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"Bilateral \u00b10.10 size tolerance; subtracts from G\"}\n  ],\n  \"notes\": \"The loop is G = Cavity - Spacer - Gear = 50.00 - S - 22.00 = 28.00 - S. Without the spacer dimension, no nominal or worst-case value can be computed. The known contributors give G_min = 27.75 - S_max and G_max = 28.25 - S_min (known tolerance total \u00b10.25 plus the spacer tolerance). To meet the WC min G \u2265 2.00 mm, S_max must be \u2264 25.75 mm. The housing overall length of 70.00 \u00b10.40 is not a chain link. Under ASME Y14.5-2018 (1.4(a), each necessary dimension shall be shown, and 1.4(c), dimensions must be complete with no assumption of size), the drawing is incomplete and the analysis is indeterminate.\"\n}\n```"
+  }
+}

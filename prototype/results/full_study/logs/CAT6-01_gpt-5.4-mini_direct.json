@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 2.17,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Underspecified stack-up: the axial gap G is not fully constrained because the drawing does not define the exact datum relationships/locations of the cavity, spacer, gear, and housing faces needed to derive G from the given sizes. The housing 'overall length' and 'cavity' dimensions are not tied to the specific gap-driving faces in a solvable way, so a unique worst-case gap cannot be computed.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "ASME Y14.5-2018 requires complete and unambiguous dimensioning of the functional stack-up. Here the gap G is shown between the gear OD/face and housing wall, but the controlling axial location of the left-side components is not fully dimensioned relative to the housing cavity in a way that permits a deterministic worst-case analysis. Without explicit datum scheme or all intermediate part axial lengths/locations, the result is not uniquely solvable."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Underspecified stack-up: the axial gap G is not fully constrained because the drawing does not define the exact datum relationships/locations of the cavity, spacer, gear, and housing faces needed to derive G from the given sizes. The housing 'overall length' and 'cavity' dimensions are not tied to the specific gap-driving faces in a solvable way, so a unique worst-case gap cannot be computed.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"ASME Y14.5-2018 requires complete and unambiguous dimensioning of the functional stack-up. Here the gap G is shown between the gear OD/face and housing wall, but the controlling axial location of the left-side components is not fully dimensioned relative to the housing cavity in a way that permits a deterministic worst-case analysis. Without explicit datum scheme or all intermediate part axial lengths/locations, the result is not uniquely solvable.\"\n}"
+  }
+}

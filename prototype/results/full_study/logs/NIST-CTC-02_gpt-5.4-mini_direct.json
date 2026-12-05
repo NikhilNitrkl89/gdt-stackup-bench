@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.72,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 51.85,
+    "pred_max": 53.15,
+    "max_err_mm": 1.3,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 51.85,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "For an internal feature, MMC is the smallest size and LMC is the largest size. With \u00d852 \u00b10.15, MMC = 51.85 mm and LMC = 52.15 mm. The feature control frame shows a position tolerance of \u00d81 at LMC (\u24c1), so the virtual condition / worst-case maximum outer boundary is LMC + 1.00 = 53.15 mm. The worst-case minimum inner boundary is the minimum actual bore size at MMC, 51.85 mm. Since the bore is specified as 2X but the requested boundary computation is per one feature, the result is solvable and passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 51.85,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"For an internal feature, MMC is the smallest size and LMC is the largest size. With \u00d852 \u00b10.15, MMC = 51.85 mm and LMC = 52.15 mm. The feature control frame shows a position tolerance of \u00d81 at LMC (\u24c1), so the virtual condition / worst-case maximum outer boundary is LMC + 1.00 = 53.15 mm. The worst-case minimum inner boundary is the minimum actual bore size at MMC, 51.85 mm. Since the bore is specified as 2X but the requested boundary computation is per one feature, the result is solvable and passes.\"\n}"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 22.27,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.45,
+    "pred_max": 17.55,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 22.27
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.45,
+      "wc_max_gap": 17.55,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 55.00 \u00b10.12 (wall inner face to stop face)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance, taken in full (worst case). Adds to the gap."
+        },
+        {
+          "link": "L2 = 38.00 \u00b10.15 (Part 2 width)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance, taken in full. A wider Part 2 reduces the gap, so its sign is reversed in the loop."
+        },
+        {
+          "link": "Perpendicularity 0.10 to F on Part 2 left face",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 0.10 zone width lets the left face lean by up to 0.10 between the bottom and the top of Part 2. The gap is measured at the top, so the full 0.10 counts."
+        },
+        {
+          "link": "Parallelism 0.06 to A on Part 1 pad, amplified over height",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Part 2 sits flat on the pad across its 38 mm width (Note 2), so datum F can tilt by 0.06/38 relative to A. Over H = 114 this gives 0.06 \u00d7 114/38 = 0.18 at the top. The wall is perfectly \u22a5 A (Note 4), so the tilt goes straight into the gap, in either direction."
+        },
+        {
+          "link": "Stop height 0.50 max; wall squareness; H tolerance",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The stop face and wall have perfect orientation (no control stated). The stop height only moves the contact point by about 0.5 \u00d7 the tilt, which is negligible. The H tolerance does not enter the horizontal loop at first order."
+        }
+      ],
+      "notes": "Loop: G = L1 \u2212 L2 \u00b1 orientation effects at the top of Part 2. Nominal G = 55.00 \u2212 38.00 = 17.00, which matches the 17.00 REF. Worst-case variation = 0.12 + 0.15 + 0.10 + 0.18 = \u00b10.55, so G ranges from 16.45 to 17.55. The requirement is G \u2265 16.50, and the worst-case minimum of 16.45 is 0.05 short, so the drawing fails the requirement. The drawing is still valid: the loop is fully dimensioned, the GD&T callouts are legal, and the parts do not interfere (G stays positive). The parallelism tilt amplification of 0.18 assumes the tilt is taken over the 38 mm contact width, since no pad length is given."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.45,\n  \"wc_max_gap\": 17.55,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 = 55.00 \u00b10.12 (wall inner face to stop face)\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance, taken in full (worst case). Adds to the gap.\"},\n    {\"link\": \"L2 = 38.00 \u00b10.15 (Part 2 width)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance, taken in full. A wider Part 2 reduces the gap, so its sign is reversed in the loop.\"},\n    {\"link\": \"Perpendicularity 0.10 to F on Part 2 left face\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"The 0.10 zone width lets the left face lean by up to 0.10 between the bottom and the top of Part 2. The gap is measured at the top, so the full 0.10 counts.\"},\n    {\"link\": \"Parallelism 0.06 to A on Part 1 pad, amplified over height\", \"neg_mm\": -0.18, \"pos_mm\": 0.18, \"rule\": \"Part 2 sits flat on the pad across its 38 mm width (Note 2), so datum F can tilt by 0.06/38 relative to A. Over H = 114 this gives 0.06 \u00d7 114/38 = 0.18 at the top. The wall is perfectly \u22a5 A (Note 4), so the tilt goes straight into the gap, in either direction.\"},\n    {\"link\": \"Stop height 0.50 max; wall squareness; H tolerance\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The stop face and wall have perfect orientation (no control stated). The stop height only moves the contact point by about 0.5 \u00d7 the tilt, which is negligible. The H tolerance does not enter the horizontal loop at first order.\"}\n  ],\n  \"notes\": \"Loop: G = L1 \u2212 L2 \u00b1 orientation effects at the top of Part 2. Nominal G = 55.00 \u2212 38.00 = 17.00, which matches the 17.00 REF. Worst-case variation = 0.12 + 0.15 + 0.10 + 0.18 = \u00b10.55, so G ranges from 16.45 to 17.55. The requirement is G \u2265 16.50, and the worst-case minimum of 16.45 is 0.05 short, so the drawing fails the requirement. The drawing is still valid: the loop is fully dimensioned, the GD&T callouts are legal, and the parts do not interfere (G stays positive). The parallelism tilt amplification of 0.18 assumes the tilt is taken over the 38 mm contact width, since no pad length is given.\"\n}\n```"
+  }
+}

@@ -1,0 +1,43 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — GDT-HARD-004 (OPTICAL SENSOR TOWER)
+VIEW: SECTION A-A: 3-PART ASSEMBLED VIEW (TIP CLEARANCE GAP G AT THE TOP OF PART 3)
+
+GEOMETRY AS DRAWN (ASSEMBLED VIEW):
+- Part 1 ("PART 1: BASE") is a horizontal base with a tall wall at its left end, labelled "WALL S1". To the right of the wall the top of the base is flat. A vertical bore goes down into the base near its right end (centre line drawn).
+- Part 2 ("PART 2: ADAPTER") is a plate resting on the top of the Part 1 base, with a cylindrical pin projecting down from its underside into the Part 1 bore. Its top surface is a lower pad at the left and, to the right of the pad, a slightly raised shoulder whose left-facing step face ends the pad.
+- Part 3 ("PART 3: TOWER"), a tall rectangular block, sits on the Part 2 pad. Its right face touches the shoulder step face; its left face is to the right of Wall S1, with open space between them.
+- Gap G (red dimension "GAP G") is the horizontal distance between the inner (right-hand) face of Wall S1 and the left face of Part 3, at the top of Part 3.
+- H = 96.00: height of Part 3, shown in the assembled view without a tolerance.
+
+GENERAL NOTES (UNLESS OTHERWISE SPECIFIED) (VERBATIM):
+- 1. INTERPRET DRAWING PER ASME Y14.5-2018. UNITS: mm.
+- 2. BREAK ALL SHARP EDGES 0.25 MAX.
+- 3. PART 3 BASE (DATUM F) SITS FLAT ON THE PART 2 PAD; PART 3 RIGHT FACE BEARS ON THE STOP SHOULDER. SHOULDER HEIGHT ABOVE THE PAD IS 0.50 MAX. WALL S1 EXTENDS ABOVE THE TOP OF PART 3.
+- 4. FUNCTIONAL SPEC: TIP GAP G ≥ 12.10 mm (WC).
+- 5. REFERENCE DIMENSIONS SHOWN IN PARENTHESES: (13.00).
+- 6. ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+
+DETAIL 1: PART 1 — BASE HOUSING:
+- Datum feature symbol A on the bottom face of Part 1.
+- [BASIC 66.00]: from the inner face of Wall S1 to the bore centre line.
+- Label "WALL S1 (INNER FACE)" with [profile of a surface | 0.36 Ⓤ 0.08 | A | B Ⓜ], leader to the inner face of Wall S1.
+- Callout "Ø16.00 ±0.08 THRU" with [perpendicularity | Ø0.04 Ⓜ | A], leader to the bore. A datum feature symbol B is attached to the right end of this feature control frame.
+- Text "OVERALL L = 110.0 ±0.5  |  BASE THICK = 22.0 ±0.2".
+
+DETAIL 2: PART 2 — ADAPTER PLATE:
+- Datum feature symbol C on the bottom face of the plate.
+- PAD W = 32.00 ±0.10: from the left end of Part 2 to the shoulder step face.
+- 21.00 ±0.15: from the shoulder step face to the pin centre line.
+- [parallelism | 0.08 | C], leader to the pad surface.
+- Ø15.80 ±0.04: diameter of the pin.
+- Text "THICK = 14.0 ±0.15."
+
+DETAIL 3: PART 3 — SENSOR TOWER:
+- 32.00 ±0.14: width of Part 3, left face to right face.
+- 96.00 ±0.20: height of Part 3, bottom face to top face.
+- Datum feature symbol F on the bottom face of Part 3; datum feature symbol G on its right face.
+- [perpendicularity | 0.08 | F], leader to the left face of Part 3.
+
+TITLE BLOCK: DWG NO: GDT-HARD-004  |  ASME Y14.5-2018  |  UNITS: mm  |  THIRD ANGLE PROJECTION
+TARGET: HORIZONTAL TIP CLEARANCE GAP G AT THE TOP OF PART 3  |  REQ: G ≥ 12.10 mm

@@ -1,0 +1,8 @@
+TEXT TRANSCRIPT (EXCERPT) OF NIST MBE PMI DRAWING nist_ctc_02.pdf. A full transcript of this 3-page production drawing is impractical, so this excerpt gives, exactly as printed, the callout on the features named in the task, plus the standard and units stated on the drawing. Feature control frames are written [symbol name | tolerance and modifiers | datums].
+
+STANDARD CITED ON THE DRAWING: ASME Y14.5M-1994
+UNITS: mm
+
+VIEW 1 (PAGE 1), CALLOUT ON THE 2X INTERNAL BORES:
+- Size: 2X Ø52 ±0.15
+- Feature control frame directly beneath the size: [position | Ø1 Ⓛ | A | B | C]

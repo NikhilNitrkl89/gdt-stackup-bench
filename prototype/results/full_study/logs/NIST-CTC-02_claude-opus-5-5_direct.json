@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 6.64,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "The internal bore is \u00d852 \u00b10.15, so MMC = \u00d851.85 (smallest hole) and LMC = \u00d852.15 (largest hole). The position tolerance is \u00d81 at LMC relative to A|B|C. With the LMC modifier, bonus tolerance grows as the hole departs from LMC toward MMC, up to 0.30, giving a total of \u00d81.30 at MMC. Worst-case outer boundary is the LMC virtual condition: LMC + geometric tolerance = 52.15 + 1.0 = 53.15. Worst-case inner boundary is the resultant condition: MMC \u2212 (geometric tolerance + full bonus) = 51.85 \u2212 (1.0 + 0.30) = 50.55. The callout is legal and complete, so passes_wc is true as requested. The drawing itself invokes ASME Y14.5M-1994, but the boundary math is the same under Y14.5-2018."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"The internal bore is \u00d852 \u00b10.15, so MMC = \u00d851.85 (smallest hole) and LMC = \u00d852.15 (largest hole). The position tolerance is \u00d81 at LMC relative to A|B|C. With the LMC modifier, bonus tolerance grows as the hole departs from LMC toward MMC, up to 0.30, giving a total of \u00d81.30 at MMC. Worst-case outer boundary is the LMC virtual condition: LMC + geometric tolerance = 52.15 + 1.0 = 53.15. Worst-case inner boundary is the resultant condition: MMC \u2212 (geometric tolerance + full bonus) = 51.85 \u2212 (1.0 + 0.30) = 50.55. The callout is legal and complete, so passes_wc is true as requested. The drawing itself invokes ASME Y14.5M-1994, but the boundary math is the same under Y14.5-2018.\"\n}\n```"
+  }
+}

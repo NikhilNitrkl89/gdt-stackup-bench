@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 100.27,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.07,
+    "gt_max": 12.93,
+    "pred_min": 12.07,
+    "pred_max": 12.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 100.27
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 12.07,
+      "wc_max_gap": 12.93,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 pad length L1 (36.50 \u00b10.08)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear size tolerance (\u00b10.08 mm)"
+        },
+        {
+          "link": "Part 2 width L2 (24.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Rule #1 limits of size (23.85 mm LMC to 24.15 mm MMC)"
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.08 A)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Datum F sits flat across L2 = 24.00 mm; max slope 0.08/24.00 rad projected over H = 60.00 mm (first-order, stop height 0 to 0.50 max)"
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.10 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Subsumed by Rule #1 on L2 (23.85 to 24.15 mm) because the uncontrolled right face is perfect in form and orientation to Datum F"
+        },
+        {
+          "link": "Part 2 height H (60.00 \u00b10.20)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "First-order stack; \u0394H\u00b7\u0394\u03b8 is second-order and neglected"
+        }
+      ],
+      "notes": "Per ASME Y14.5-2018, nominal Gap G = 36.50 - 24.00 = 12.50 mm. Part 1 pad parallelism (0.08 mm to A) allows Datum F to tilt by up to 0.08/24.00 rad across Part 2's 24.00 mm base, shifting the top at H = 60.00 mm by \u00b10.20 mm (worst-case max occurs as stop height approaches 0 within 0.50 max). Rule #1 on L2 = 24.00 \u00b10.15 combined with the perfect right face bounds the left face between 23.85 and 24.15 mm everywhere, so \u22a5 0.10 F adds 0.00 mm to the worst-case extreme. Worst-case min Gap G is 12.07 mm, which fails the \u2265 12.17 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.5,\n  \"wc_min_gap\": 12.07,\n  \"wc_max_gap\": 12.93,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 pad length L1 (36.50 \u00b10.08)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear size tolerance (\u00b10.08 mm)\"\n    },\n    {\n      \"link\": \"Part 2 width L2 (24.00 \u00b10.15)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Rule #1 limits of size (23.85 mm LMC to 24.15 mm MMC)\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.08 A)\",\n      \"neg_mm\": -0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"Datum F sits flat across L2 = 24.00 mm; max slope 0.08/24.00 rad projected over H = 60.00 mm (first-order, stop height 0 to 0.50 max)\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.10 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Subsumed by Rule #1 on L2 (23.85 to 24.15 mm) because the uncontrolled right face is perfect in form and orientation to Datum F\"\n    },\n    {\n      \"link\": \"Part 2 height H (60.00 \u00b10.20)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"First-order stack; \u0394H\u00b7\u0394\u03b8 is second-order and neglected\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5-2018, nominal Gap G = 36.50 - 24.00 = 12.50 mm. Part 1 pad parallelism (0.08 mm to A) allows Datum F to tilt by up to 0.08/24.00 rad across Part 2's 24.00 mm base, shifting the top at H = 60.00 mm by \u00b10.20 mm (worst-case max occurs as stop height approaches 0 within 0.50 max). Rule #1 on L2 = 24.00 \u00b10.15 combined with the perfect right face bounds the left face between 23.85 and 24.15 mm everywhere, so \u22a5 0.10 F adds 0.00 mm to the worst-case extreme. Worst-case min Gap G is 12.07 mm, which fails the \u2265 12.17 mm requirement.\"\n}"
+  }
+}

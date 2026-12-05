@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 50.26,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 50.26
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Hole Position (Basic)",
+          "neg_mm": 45.0,
+          "pos_mm": 45.0,
+          "rule": "Basic dimension from Datum B to hole center"
+        },
+        {
+          "link": "Hole Position Tolerance (MMC)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Position tolerance \u00d80.20 at MMC -> \u00b10.10"
+        },
+        {
+          "link": "Hole Bonus Tolerance",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Bonus tolerance (LMC - MMC)/2 = (10.30 - 10.10)/2 = \u00b10.10"
+        },
+        {
+          "link": "Minimum Clearance (MMC)",
+          "neg_mm": -0.155,
+          "pos_mm": 0.155,
+          "rule": "Clearance at MMC = (Hole MMC - Pin MMC)/2 = (10.10 - 9.79)/2 = \u00b10.155"
+        },
+        {
+          "link": "Hole Size Variation (Clearance)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Additional clearance from hole size = (Hole LMC - Hole MMC)/2 = \u00b10.10"
+        },
+        {
+          "link": "Pin Size Variation (Clearance)",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "Additional clearance from pin size = (Pin MMC - Pin LMC)/2 = (9.79 - 9.71)/2 = \u00b10.04"
+        },
+        {
+          "link": "L2 Dimension",
+          "neg_mm": -30.15,
+          "pos_mm": -29.85,
+          "rule": "Distance from pin center to left edge of Part 2 = -30.00 \u00b10.15"
+        }
+      ],
+      "notes": "The worst-case minimum gap occurs when the hole is at LMC and shifted maximally to the left, the pin is at LMC and shifted maximally to the left within the hole, and L2 is at its maximum. The calculated minimum gap of 14.355 mm is less than the required 14.40 mm, so it fails the specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Hole Position (Basic)\",\n      \"neg_mm\": 45.00,\n      \"pos_mm\": 45.00,\n      \"rule\": \"Basic dimension from Datum B to hole center\"\n    },\n    {\n      \"link\": \"Hole Position Tolerance (MMC)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Position tolerance \u00d80.20 at MMC -> \u00b10.10\"\n    },\n    {\n      \"link\": \"Hole Bonus Tolerance\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Bonus tolerance (LMC - MMC)/2 = (10.30 - 10.10)/2 = \u00b10.10\"\n    },\n    {\n      \"link\": \"Minimum Clearance (MMC)\",\n      \"neg_mm\": -0.155,\n      \"pos_mm\": 0.155,\n      \"rule\": \"Clearance at MMC = (Hole MMC - Pin MMC)/2 = (10.10 - 9.79)/2 = \u00b10.155\"\n    },\n    {\n      \"link\": \"Hole Size Variation (Clearance)\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Additional clearance from hole size = (Hole LMC - Hole MMC)/2 = \u00b10.10\"\n    },\n    {\n      \"link\": \"Pin Size Variation (Clearance)\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Additional clearance from pin size = (Pin MMC - Pin LMC)/2 = (9.79 - 9.71)/2 = \u00b10.04\"\n    },\n    {\n      \"link\": \"L2 Dimension\",\n      \"neg_mm\": -30.15,\n      \"pos_mm\": -29.85,\n      \"rule\": \"Distance from pin center to left edge of Part 2 = -30.00 \u00b10.15\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap occurs when the hole is at LMC and shifted maximally to the left, the pin is at LMC and shifted maximally to the left within the hole, and L2 is at its maximum. The calculated minimum gap of 14.355 mm is less than the required 14.40 mm, so it fails the specification.\"\n}"
+  }
+}

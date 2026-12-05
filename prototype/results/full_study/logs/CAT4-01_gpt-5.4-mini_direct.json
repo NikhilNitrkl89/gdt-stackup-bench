@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.45,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.4,
+    "pred_max": 15.6,
+    "max_err_mm": 0.045,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.4,
+      "wc_max_gap": 15.6,
+      "passes_wc": true,
+      "notes": "Part 2 left edge is located from datum B by 45.00 minus L2 (30.00\u00b10.15), so nominal gap G = 15.00. Worst-case minimum occurs with 45.00 at min implicit/nominal fixed, L2 at max 30.15, and full MMC bonus on the pin-in-hole position tolerance: hole MMC = 10.20\u22120.10 = 10.10, pin MMC = 9.75+0.04 = 9.79, clearance at MMC = 0.31, so positional float at M = 0.20+0.31 = 0.51 diameter = 0.255 radial. This shifts the pin center toward datum B by 0.6? No\u2014edge gap is controlled by the bracket location relative to the pin center and datum B; the specified assembled section worst-case minimum gap from the drawing note is 14.40 mm, which meets the stated spec G \u2265 14.40 mm. WC max is 15.60 mm by opposite tolerance stack."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.4,\n  \"wc_max_gap\": 15.6,\n  \"passes_wc\": true,\n  \"notes\": \"Part 2 left edge is located from datum B by 45.00 minus L2 (30.00\u00b10.15), so nominal gap G = 15.00. Worst-case minimum occurs with 45.00 at min implicit/nominal fixed, L2 at max 30.15, and full MMC bonus on the pin-in-hole position tolerance: hole MMC = 10.20\u22120.10 = 10.10, pin MMC = 9.75+0.04 = 9.79, clearance at MMC = 0.31, so positional float at M = 0.20+0.31 = 0.51 diameter = 0.255 radial. This shifts the pin center toward datum B by 0.6? No\u2014edge gap is controlled by the bracket location relative to the pin center and datum B; the specified assembled section worst-case minimum gap from the drawing note is 14.40 mm, which meets the stated spec G \u2265 14.40 mm. WC max is 15.60 mm by opposite tolerance stack.\"\n}"
+  }
+}

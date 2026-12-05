@@ -1,0 +1,62 @@
+[
+  {
+    "problem_id": "CAT1-01",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "dir": "CAT1-01"
+  },
+  {
+    "problem_id": "CAT1-02",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "dir": "CAT1-02"
+  },
+  {
+    "problem_id": "CAT2-01",
+    "category": "Cat 2: Form & Orientation",
+    "dir": "CAT2-01"
+  },
+  {
+    "problem_id": "CAT2-02",
+    "category": "Cat 2: Form & Orientation",
+    "dir": "CAT2-02"
+  },
+  {
+    "problem_id": "CAT3-01",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "dir": "CAT3-01"
+  },
+  {
+    "problem_id": "CAT3-02",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "dir": "CAT3-02"
+  },
+  {
+    "problem_id": "CAT4-01",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "dir": "CAT4-01"
+  },
+  {
+    "problem_id": "CAT4-02",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "dir": "CAT4-02"
+  },
+  {
+    "problem_id": "CAT5-01",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "dir": "CAT5-01"
+  },
+  {
+    "problem_id": "CAT5-02",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "dir": "CAT5-02"
+  },
+  {
+    "problem_id": "CAT6-01",
+    "category": "Cat 6: Adversarial / Invalid",
+    "dir": "CAT6-01"
+  },
+  {
+    "problem_id": "CAT6-02",
+    "category": "Cat 6: Adversarial / Invalid",
+    "dir": "CAT6-02"
+  }
+]

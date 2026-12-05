@@ -1,0 +1,11 @@
+TEXT TRANSCRIPT (EXCERPT) OF NIST MBE PMI DRAWING nist_ftc_10.pdf. A full transcript of this production drawing is impractical, so this excerpt gives, exactly as printed, the callout on the features named in the task, plus the standard and units that apply. Feature control frames are written [symbol name | tolerance and modifiers | datums].
+
+STANDARD: ASME Y14.5M-1994 (cited in note 3 on page 1)
+UNITS: mm
+
+NOTE 3 (PAGE 1): APPLICABLE STANDARDS: ASME Y14.41-2003 APPLIES TO DATASET AND MOVABLE DATUM TARGETS. ASME Y14.5M-1994 APPLIES TO DIMENSIONING AND TOLERANCING.
+
+VIEW C (PAGE 3), CALLOUT ON THE 3X HOLES IN THE TOP OF THE OVAL BOSS (top to bottom):
+- Line 1: flag note 4, then 3X Ø3.5 ±0.2
+- Line 2: [position | Ø0 Ⓛ | H | K | L]
+- Line 3: [cylindricity | 0.1]

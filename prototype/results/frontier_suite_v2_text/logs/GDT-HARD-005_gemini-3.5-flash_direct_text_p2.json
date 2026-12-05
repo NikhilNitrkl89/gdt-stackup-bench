@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 41.78,
+    "wall_s": 41.78,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.715,
+    "pred_max": 11.085,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.715,
+      "wc_max_gap": 11.085,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile Tolerance",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequally disposed profile 0.30 U 0.25 allows 0.25 mm material addition (reducing gap) and 0.05 mm material removal (increasing gap)."
+        },
+        {
+          "link": "Part 1 Datum B MMB Shift",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum B MMB size = 12.44 - 0.06 = 12.38 mm. Hole LMC = 12.56 mm. Maximum radial shift = (12.56 - 12.38)/2 = 0.09 mm."
+        },
+        {
+          "link": "Part 2 Pin to Part 1 Bore Clearance",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Max radial clearance between Bore LMC (12.56 mm) and Pin LMC (12.27 mm) = (12.56 - 12.27)/2 = 0.145 mm."
+        },
+        {
+          "link": "Part 2 Pin Centerline to Shoulder Step Distance",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral tolerance \u00b10.10 mm on 14.00 mm dimension directly shifts shoulder location."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral tolerance \u00b10.12 mm on 20.00 mm width directly affects left face location."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity control 0.08 mm to Datum F allows horizontal surface tilt variation at top of Part 3."
+        }
+      ],
+      "notes": "Nominal Gap G = 44.50 - 14.00 - 20.00 = 10.50 mm. The worst-case minimum clearance is 9.715 mm, which falls below the required 9.80 mm specification (passes_wc = false)."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.715,\n  \"wc_max_gap\": 11.085,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile Tolerance\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Unequally disposed profile 0.30 U 0.25 allows 0.25 mm material addition (reducing gap) and 0.05 mm material removal (increasing gap).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B MMB Shift\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Datum B MMB size = 12.44 - 0.06 = 12.38 mm. Hole LMC = 12.56 mm. Maximum radial shift = (12.56 - 12.38)/2 = 0.09 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin to Part 1 Bore Clearance\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Max radial clearance between Bore LMC (12.56 mm) and Pin LMC (12.27 mm) = (12.56 - 12.27)/2 = 0.145 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Centerline to Shoulder Step Distance\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Bilateral tolerance \u00b10.10 mm on 14.00 mm dimension directly shifts shoulder location.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Bilateral tolerance \u00b10.12 mm on 20.00 mm width directly affects left face location.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity control 0.08 mm to Datum F allows horizontal surface tilt variation at top of Part 3.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 44.50 - 14.00 - 20.00 = 10.50 mm. The worst-case minimum clearance is 9.715 mm, which falls below the required 9.80 mm specification (passes_wc = false).\"\n}"
+  }
+}

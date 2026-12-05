@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 12.93,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 12.93
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Cavity A",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "Bilateral tolerance \u00b10.20 mm on housing cavity"
+        },
+        {
+          "link": "Part 2: Spacer (B)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral tolerance \u00b10.10 mm on spacer width"
+        },
+        {
+          "link": "Part 3: Gear (C)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral tolerance \u00b10.15 mm on gear width"
+        },
+        {
+          "link": "Part 4 (D)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Bilateral tolerance \u00b10.08 mm on Part 4 width"
+        }
+      ],
+      "notes": "Gap G is calculated as Cavity A - (B + C + D). Total stack tolerance is \u00b10.53 mm (0.20 + 0.10 + 0.15 + 0.08). Nominal Gap = 8.00 mm, Worst-Case Min = 7.47 mm, Worst-Case Max = 8.53 mm. Since 7.47 mm \u2265 7.40 mm, the assembly meets the specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Cavity A\",\n      \"neg_mm\": 0.20,\n      \"pos_mm\": 0.20,\n      \"rule\": \"Bilateral tolerance \u00b10.20 mm on housing cavity\"\n    },\n    {\n      \"link\": \"Part 2: Spacer (B)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Bilateral tolerance \u00b10.10 mm on spacer width\"\n    },\n    {\n      \"link\": \"Part 3: Gear (C)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Bilateral tolerance \u00b10.15 mm on gear width\"\n    },\n    {\n      \"link\": \"Part 4 (D)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Bilateral tolerance \u00b10.08 mm on Part 4 width\"\n    }\n  ],\n  \"notes\": \"Gap G is calculated as Cavity A - (B + C + D). Total stack tolerance is \u00b10.53 mm (0.20 + 0.10 + 0.15 + 0.08). Nominal Gap = 8.00 mm, Worst-Case Min = 7.47 mm, Worst-Case Max = 8.53 mm. Since 7.47 mm \u2265 7.40 mm, the assembly meets the specification.\"\n}"
+  }
+}

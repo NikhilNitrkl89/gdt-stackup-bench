@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-03",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 44.14,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.2,
+    "gt_max": 14.1,
+    "pred_min": 12.9,
+    "pred_max": 13.8,
+    "max_err_mm": 0.3,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 44.14
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-03. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.5,
+      "wc_min_gap": 12.9,
+      "wc_max_gap": 13.8,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 left face profile",
+          "neg_mm": -0.4,
+          "pos_mm": 0.1,
+          "rule": "Profile tolerance 0.50 (U) 0.10 relative to A, B. The 0.10 outside material allows the face to move 0.10 mm left (increasing the gap). The remaining 0.40 inside material allows the face to move 0.40 mm right (decreasing the gap)."
+        },
+        {
+          "link": "Part 1 bore position",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Position tolerance \u00d80.10 relative to A, B allows the bore axis to shift horizontally by \u00b10.05 mm, which directly shifts the press-fit pin."
+        },
+        {
+          "link": "Part 2 dimension L2",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Tolerance \u00b10.15 on dimension L2 directly affects the position of the pin's left face relative to its center."
+        }
+      ],
+      "notes": "The nominal gap is calculated from the basic dimensions and nominal pin length: (44.00 + 13.00) - 13.00 - 30.50 = 13.50 mm. The worst-case minimum gap occurs when the housing left face is at its LMC limit (0.40 mm right), the bore is shifted to its left limit (0.05 mm left), and the pin length L2 is at its maximum (30.65 mm). Min Gap = 13.50 - 0.40 - 0.05 - 0.15 = 12.90 mm. This is less than the required 13.10 mm, so it fails the specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.50,\n  \"wc_min_gap\": 12.90,\n  \"wc_max_gap\": 13.80,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 left face profile\",\n      \"neg_mm\": -0.40,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Profile tolerance 0.50 (U) 0.10 relative to A, B. The 0.10 outside material allows the face to move 0.10 mm left (increasing the gap). The remaining 0.40 inside material allows the face to move 0.40 mm right (decreasing the gap).\"\n    },\n    {\n      \"link\": \"Part 1 bore position\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Position tolerance \u00d80.10 relative to A, B allows the bore axis to shift horizontally by \u00b10.05 mm, which directly shifts the press-fit pin.\"\n    },\n    {\n      \"link\": \"Part 2 dimension L2\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Tolerance \u00b10.15 on dimension L2 directly affects the position of the pin's left face relative to its center.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is calculated from the basic dimensions and nominal pin length: (44.00 + 13.00) - 13.00 - 30.50 = 13.50 mm. The worst-case minimum gap occurs when the housing left face is at its LMC limit (0.40 mm right), the bore is shifted to its left limit (0.05 mm left), and the pin length L2 is at its maximum (30.65 mm). Min Gap = 13.50 - 0.40 - 0.05 - 0.15 = 12.90 mm. This is less than the required 13.10 mm, so it fails the specification.\"\n}"
+  }
+}

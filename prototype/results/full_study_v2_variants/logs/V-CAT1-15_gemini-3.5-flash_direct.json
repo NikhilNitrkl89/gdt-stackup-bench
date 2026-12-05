@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.53,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.59,
+    "gt_max": 9.41,
+    "pred_min": 8.59,
+    "pred_max": 9.41,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.53
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.0,
+      "wc_min_gap": 8.59,
+      "wc_max_gap": 9.41,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "CAVITY A",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Housing cavity width (+ vector towards gap)"
+        },
+        {
+          "link": "PART 2: B",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Spacer width (- vector subtracts from gap)"
+        },
+        {
+          "link": "PART 3: C",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Gear width (- vector subtracts from gap)"
+        },
+        {
+          "link": "PART 4: D",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Part 4 width (- vector subtracts from gap)"
+        }
+      ],
+      "notes": "Nominal Gap G = 78.00 - (24.00 + 27.00 + 18.00) = 9.00 mm. Total worst-case stack tolerance = \u00b1(0.15 + 0.10 + 0.08 + 0.08) = \u00b10.41 mm. Thus, WC Min Gap G = 8.59 mm and WC Max Gap G = 9.41 mm. The worst-case minimum (8.59 mm) satisfies the requirement (\u2265 8.57 mm)."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 9.00,\n  \"wc_min_gap\": 8.59,\n  \"wc_max_gap\": 9.41,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"CAVITY A\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Housing cavity width (+ vector towards gap)\"\n    },\n    {\n      \"link\": \"PART 2: B\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Spacer width (- vector subtracts from gap)\"\n    },\n    {\n      \"link\": \"PART 3: C\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Gear width (- vector subtracts from gap)\"\n    },\n    {\n      \"link\": \"PART 4: D\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Part 4 width (- vector subtracts from gap)\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 78.00 - (24.00 + 27.00 + 18.00) = 9.00 mm. Total worst-case stack tolerance = \u00b1(0.15 + 0.10 + 0.08 + 0.08) = \u00b10.41 mm. Thus, WC Min Gap G = 8.59 mm and WC Max Gap G = 9.41 mm. The worst-case minimum (8.59 mm) satisfies the requirement (\u2265 8.57 mm).\"\n}"
+  }
+}

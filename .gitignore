@@ -1,0 +1,23 @@
+# --- secrets: never commit ---
+*.rtf
+.env
+.env.*
+!.env.example
+
+# --- not part of the release ---
+# reviewer's blind package (answer keys before review)
+review_package_nilesh/
+review_package_nilesh.zip
+# superseded v1 planning notes, inputs, results and early prototypes
+research_plan.md
+prototype/archive/
+prototype/output/
+prototype/generate_hard_problem.py
+prototype/generate_stackup_problem.py
+# NIST definition packages: download from NIST (see README)
+datasets/nist_mbe/definitions/
+
+# --- local clutter ---
+__pycache__/
+*.pyc
+.DS_Store

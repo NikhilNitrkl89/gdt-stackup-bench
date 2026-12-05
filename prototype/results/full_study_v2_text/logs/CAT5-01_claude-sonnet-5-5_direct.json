@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 89.81,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.344,
+    "pred_max": 10.856,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 89.81
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.344,
+      "wc_max_gap": 10.856,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to bore datum axis B: basic 55.00 with profile 0.40 \u24ca 0.10 | A | B(M)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "The \u24ca value 0.10 is the part of the 0.40 zone outside the material. The face can sit 0.10 toward the gap and 0.30 into the wall material. Basic 55.00 has no tolerance of its own. The profile zone already includes the wall's orientation at the top."
+        },
+        {
+          "link": "Datum shift of bore B at MMB: virtual condition 11.95 \u2212 0.04 = 11.91, LMC 12.05",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "The bore axis can float (12.05 \u2212 11.91)/2 = \u00b10.07 from the datum simulator. The bore perpendicularity \u00d80.04 is already inside the virtual condition."
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 in bore \u00d812.00\u00b10.05 (radial clearance)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case float is (12.05 \u2212 11.82)/2 = \u00b10.115. The smallest clearance is 11.95 \u2212 11.88 = 0.07, so the parts do not interfere."
+        },
+        {
+          "link": "Pin centre to shoulder step face: 15.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus dimension, direct in the loop. The gap is reduced when this dimension is larger."
+        },
+        {
+          "link": "Part 3 width: 30.00 \u00b10.12 (right face against step face, zero contact gap)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance under Rule #1. The left-face perpendicularity 0.08 | F is a refinement inside the \u00b10.12 size limits, so it adds nothing. The right face is perfect per note 6."
+        },
+        {
+          "link": "Part 3 lean from pad parallelism 0.06 | C, evaluated at the top of Part 3 (H max 75.20)",
+          "neg_mm": 0.151,
+          "pos_mm": 0.151,
+          "rule": "Part 3 sits flat on the pad, so it tilts with it. The tilt is 0.06 over the 29.88 minimum contact width, which is 0.002 rad. At H = 75.20 the top moves 75.20 \u00d7 0.06 / 29.88 \u2248 \u00b10.151. The 0.5 shoulder height is not credited. The undimensioned H = 75.00 in the assembled view is replaced by 75.00 \u00b10.20 from Detail 3."
+        }
+      ],
+      "notes": "Loop: Gap G = 55.00 (basic, wall face to bore axis) \u2212 15.00 (pin to step face) \u2212 30.00 (Part 3 width) = 10.00 nominal; the step-face-to-Part-3 contact adds 0. Worst-case sum of negative contributors is 0.10 + 0.07 + 0.115 + 0.10 + 0.12 + 0.151 = 0.656, so G min = 9.344. The positive sum is 0.30 + 0.07 + 0.115 + 0.10 + 0.12 + 0.151 = 0.856, so G max = 10.856. Because 9.344 < 9.40, the worst case fails the functional requirement by about 0.056 mm. The drawing is still valid: the loop closes, every callout is legal under ASME Y14.5-2018, and there is no interference (G stays positive and the pin clears the bore). Vertical dimensions (thicknesses, 22.0, 14.0) and the Part 3 height tolerance do not enter the horizontal gap except as the lever arm for the tilt. Note that the transcript names the drawing GDT-HARD-001, not CAT5-01."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.00,\n  \"wc_min_gap\": 9.344,\n  \"wc_max_gap\": 10.856,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to bore datum axis B: basic 55.00 with profile 0.40 \u24ca 0.10 | A | B(M)\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"The \u24ca value 0.10 is the part of the 0.40 zone outside the material. The face can sit 0.10 toward the gap and 0.30 into the wall material. Basic 55.00 has no tolerance of its own. The profile zone already includes the wall's orientation at the top.\"},\n    {\"link\": \"Datum shift of bore B at MMB: virtual condition 11.95 \u2212 0.04 = 11.91, LMC 12.05\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"The bore axis can float (12.05 \u2212 11.91)/2 = \u00b10.07 from the datum simulator. The bore perpendicularity \u00d80.04 is already inside the virtual condition.\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 in bore \u00d812.00\u00b10.05 (radial clearance)\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Worst-case float is (12.05 \u2212 11.82)/2 = \u00b10.115. The smallest clearance is 11.95 \u2212 11.88 = 0.07, so the parts do not interfere.\"},\n    {\"link\": \"Pin centre to shoulder step face: 15.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus dimension, direct in the loop. The gap is reduced when this dimension is larger.\"},\n    {\"link\": \"Part 3 width: 30.00 \u00b10.12 (right face against step face, zero contact gap)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size tolerance under Rule #1. The left-face perpendicularity 0.08 | F is a refinement inside the \u00b10.12 size limits, so it adds nothing. The right face is perfect per note 6.\"},\n    {\"link\": \"Part 3 lean from pad parallelism 0.06 | C, evaluated at the top of Part 3 (H max 75.20)\", \"neg_mm\": 0.151, \"pos_mm\": 0.151, \"rule\": \"Part 3 sits flat on the pad, so it tilts with it. The tilt is 0.06 over the 29.88 minimum contact width, which is 0.002 rad. At H = 75.20 the top moves 75.20 \u00d7 0.06 / 29.88 \u2248 \u00b10.151. The 0.5 shoulder height is not credited. The undimensioned H = 75.00 in the assembled view is replaced by 75.00 \u00b10.20 from Detail 3.\"}\n  ],\n  \"notes\": \"Loop: Gap G = 55.00 (basic, wall face to bore axis) \u2212 15.00 (pin to step face) \u2212 30.00 (Part 3 width) = 10.00 nominal; the step-face-to-Part-3 contact adds 0. Worst-case sum of negative contributors is 0.10 + 0.07 + 0.115 + 0.10 + 0.12 + 0.151 = 0.656, so G min = 9.344. The positive sum is 0.30 + 0.07 + 0.115 + 0.10 + 0.12 + 0.151 = 0.856, so G max = 10.856. Because 9.344 < 9.40, the worst case fails the functional requirement by about 0.056 mm. The drawing is still valid: the loop closes, every callout is legal under ASME Y14.5-2018, and there is no interference (G stays positive and the pin clears the bore). Vertical dimensions (thicknesses, 22.0, 14.0) and the Part 3 height tolerance do not enter the horizontal gap except as the lever arm for the tilt. Note that the transcript names the drawing GDT-HARD-001, not CAT5-01.\"\n}\n```"
+  }
+}

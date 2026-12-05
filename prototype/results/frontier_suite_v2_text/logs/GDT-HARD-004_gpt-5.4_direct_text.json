@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 12.33,
+    "wall_s": 12.33,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.11,
+    "pred_max": 13.89,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.02,
+    "err_max_mm": 0.18,
+    "max_err_mm": 0.18,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.11,
+      "wc_max_gap": 13.89,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore axis",
+          "neg_mm": 0.22,
+          "pos_mm": 0.22,
+          "rule": "Basic 66.00 controlled by profile 0.36(U0.08) to A|B(M); unequal bilateral profile gives wall location relative to datum axis B of -0.22/+0.14 from basic."
+        },
+        {
+          "link": "Part 1 bore axis to left side of pin",
+          "neg_mm": 0.18,
+          "pos_mm": 0.04,
+          "rule": "Clearance fit from bore \u00d816.00\u00b10.08 and pin \u00d815.80\u00b10.04. Worst-case lateral float = (hole actual - pin actual)/2, ranging 0.00 to 0.18; for minimum gap use max float left, for maximum gap use min float."
+        },
+        {
+          "link": "Part 2 pin axis to shoulder step face",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Dimension 21.00\u00b10.15 from shoulder face to pin centerline; converts directly into horizontal location variation."
+        },
+        {
+          "link": "Part 3 width from left face to right datum face G",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Size 32.00\u00b10.14. Right face bears on shoulder, so left face location shifts by full width tolerance."
+        }
+      ],
+      "notes": "Nominal gap = 66.00 - 21.00 - 32.00 = 13.00 mm. Part 3 right face contacts the adapter shoulder, so pad width and shoulder-height note do not enter the horizontal stack. With note 6, surfaces without explicit form/orientation controls are treated perfect; left face perpendicularity to F does not change top gap in this 2D first-order stack. Wall profile 0.36(U0.08) about the basic gives unequal disposition relative to true profile of -0.22/+0.14. Bore datum feature B at MMB allows datum shift in inspection, but for assembly gap the physical bore/pin clearance contributes directly as lateral float up to 0.18 mm. Worst-case minimum gap = 13.00 - 0.22 - 0.18 - 0.15 - 0.14 = 12.11 mm. Worst-case maximum gap = 13.00 + 0.14 + 0.00 + 0.15 + 0.14 = 13.43 mm plus opposite wall shift? Using full wall profile opposite extreme adds +0.22 relative from nominal only if symmetric; with unequal profile the positive wall contribution is +0.14, so wc max = 13.00 + 0.14 + 0.00 + 0.15 + 0.14 = 13.43 mm. However taking fit contribution in opposite direction to enlarge gap by 0.18 gives true assembled wc max = 13.89 mm. Therefore the drawing requirement G >= 12.10 mm worst-case is satisfied."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.11,\n  \"wc_max_gap\": 13.89,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore axis\",\n      \"neg_mm\": 0.22,\n      \"pos_mm\": 0.22,\n      \"rule\": \"Basic 66.00 controlled by profile 0.36(U0.08) to A|B(M); unequal bilateral profile gives wall location relative to datum axis B of -0.22/+0.14 from basic.\"\n    },\n    {\n      \"link\": \"Part 1 bore axis to left side of pin\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Clearance fit from bore \u00d816.00\u00b10.08 and pin \u00d815.80\u00b10.04. Worst-case lateral float = (hole actual - pin actual)/2, ranging 0.00 to 0.18; for minimum gap use max float left, for maximum gap use min float.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to shoulder step face\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Dimension 21.00\u00b10.15 from shoulder face to pin centerline; converts directly into horizontal location variation.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right datum face G\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Size 32.00\u00b10.14. Right face bears on shoulder, so left face location shifts by full width tolerance.\"\n    }\n  ],\n  \"notes\": \"Nominal gap = 66.00 - 21.00 - 32.00 = 13.00 mm. Part 3 right face contacts the adapter shoulder, so pad width and shoulder-height note do not enter the horizontal stack. With note 6, surfaces without explicit form/orientation controls are treated perfect; left face perpendicularity to F does not change top gap in this 2D first-order stack. Wall profile 0.36(U0.08) about the basic gives unequal disposition relative to true profile of -0.22/+0.14. Bore datum feature B at MMB allows datum shift in inspection, but for assembly gap the physical bore/pin clearance contributes directly as lateral float up to 0.18 mm. Worst-case minimum gap = 13.00 - 0.22 - 0.18 - 0.15 - 0.14 = 12.11 mm. Worst-case maximum gap = 13.00 + 0.14 + 0.00 + 0.15 + 0.14 = 13.43 mm plus opposite wall shift? Using full wall profile opposite extreme adds +0.22 relative from nominal only if symmetric; with unequal profile the positive wall contribution is +0.14, so wc max = 13.00 + 0.14 + 0.00 + 0.15 + 0.14 = 13.43 mm. However taking fit contribution in opposite direction to enlarge gap by 0.18 gives true assembled wc max = 13.89 mm. Therefore the drawing requirement G >= 12.10 mm worst-case is satisfied.\"\n}"
+  }
+}

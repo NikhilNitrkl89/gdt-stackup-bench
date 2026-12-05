@@ -1,0 +1,31 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — V-CAT6B-03: PIN-IN-HOLE MOUNTING PLATE
+VIEW: ASSEMBLED SECTION VIEW — FIND EDGE CLEARANCE GAP G (mm)
+
+GEOMETRY AS DRAWN (NO PART LABELS):
+- The lower part (Part 1) is a rectangular plate with a vertical through hole (centre line drawn).
+- The upper part (Part 2) is a plate resting on top of Part 1, with an integral cylindrical pin projecting down into the hole. The left edge of Part 2 is to the right of the left face of Part 1.
+- Gap G (red dimension "GAP G") is the horizontal distance from the left face of Part 1 to the left edge of Part 2.
+
+DIMENSIONS AND TEXT:
+- [BASIC 45.00]: from the left face of Part 1 to the hole centre line.
+- Text "L2 = 27.00 ±0.10" above Part 2 (no dimension line is drawn with it).
+
+DATUM FEATURE SYMBOLS:
+- B: on the left face of Part 1.
+- A: on the bottom face of Part 1.
+
+FEATURE CONTROL FRAMES AND CALLOUTS:
+- [flatness | 0.08 Ⓜ], leader to the bottom face of Part 1; text beside it: "(ON PLANAR BOTTOM FACE DATUM A)".
+- Text "HOLE: Ø12.00 ±0.08 THRU" with [position | Ø0.25 Ⓜ | A | B] beneath it.
+- Text "INTEGRAL PIN: Ø11.97 ±0.05 (CLEARANCE FIT REQ.)".
+
+GENERAL NOTES (VERBATIM):
+- 1. INTERPRET PER ASME Y14.5-2018. UNITS: mm.
+- 2. PIN MUST ASSEMBLE WITH CLEARANCE FIT.
+- 3. SPEC: WC MIN GAP G ≥ 17.00 mm.
+- 4. NOMINAL GAP: (18.00 REF).
+
+PRINTED BELOW THE VIEW: ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+TITLE BLOCK: DWG NO: V-CAT6B-03  |  ASME Y14.5-2018  |  UNITS: mm

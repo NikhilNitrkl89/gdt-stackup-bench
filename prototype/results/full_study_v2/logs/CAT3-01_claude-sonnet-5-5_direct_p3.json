@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 23.26,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.68,
+    "pred_max": 14.52,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 23.26
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.68,
+      "wc_max_gap": 14.52,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Housing wall face: profile 0.40 U 0.10 to A|B, with the 40.00 basic dimension to the bore axis",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The unequally disposed profile zone is 0.40 total, with 0.10 outside the material (toward the gap) and 0.30 inside the material (away from the gap). The wall face can therefore move 0.10 toward the pin, which reduces the gap, or 0.30 away from it, which increases the gap. The 40.00 is basic, so it adds no tolerance."
+        },
+        {
+          "link": "Bore axis location: position \u00d80.20 to A|B, with the 13.00 basic dimension from datum B",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The pin has zero clearance in the bore, so the pin axis is the bore axis. A \u00d80.20 position zone (RFS, no modifier) gives \u00b10.10 in the horizontal direction. The \u00d810\u00b10.05 bore size does not shift the axis."
+        },
+        {
+          "link": "Pin: L2 = 26.00 \u00b10.12 from the pin axis to the pin end face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size dimension, so the full \u00b10.12 is taken in the worst-case stack."
+        }
+      ],
+      "notes": "Gap G = 40.00 (basic, wall face to bore axis) \u2212 L2 (26.00) = 14.00 nominal, which matches the 14.00 REF. The loop closes: the wall profile and the bore position are both referenced to A|B, with the 13.00 and 40.00 basic dimensions locating them, so there is no datum-shift term. Worst-case minimum = 14.00 \u2212 0.10 \u2212 0.10 \u2212 0.12 = 13.68 mm. Worst-case maximum = 14.00 + 0.30 + 0.10 + 0.12 = 14.52 mm. The requirement is G \u2265 13.70 mm, so the minimum of 13.68 mm fails by 0.02 mm. The drawing is still valid, since the callouts are legal, the loop closes, and the parts do not interfere."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.00,\n  \"wc_min_gap\": 13.68,\n  \"wc_max_gap\": 14.52,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Housing wall face: profile 0.40 U 0.10 to A|B, with the 40.00 basic dimension to the bore axis\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"The unequally disposed profile zone is 0.40 total, with 0.10 outside the material (toward the gap) and 0.30 inside the material (away from the gap). The wall face can therefore move 0.10 toward the pin, which reduces the gap, or 0.30 away from it, which increases the gap. The 40.00 is basic, so it adds no tolerance.\"\n    },\n    {\n      \"link\": \"Bore axis location: position \u00d80.20 to A|B, with the 13.00 basic dimension from datum B\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"The pin has zero clearance in the bore, so the pin axis is the bore axis. A \u00d80.20 position zone (RFS, no modifier) gives \u00b10.10 in the horizontal direction. The \u00d810\u00b10.05 bore size does not shift the axis.\"\n    },\n    {\n      \"link\": \"Pin: L2 = 26.00 \u00b10.12 from the pin axis to the pin end face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Plus/minus size dimension, so the full \u00b10.12 is taken in the worst-case stack.\"\n    }\n  ],\n  \"notes\": \"Gap G = 40.00 (basic, wall face to bore axis) \u2212 L2 (26.00) = 14.00 nominal, which matches the 14.00 REF. The loop closes: the wall profile and the bore position are both referenced to A|B, with the 13.00 and 40.00 basic dimensions locating them, so there is no datum-shift term. Worst-case minimum = 14.00 \u2212 0.10 \u2212 0.10 \u2212 0.12 = 13.68 mm. Worst-case maximum = 14.00 + 0.30 + 0.10 + 0.12 = 14.52 mm. The requirement is G \u2265 13.70 mm, so the minimum of 13.68 mm fails by 0.02 mm. The drawing is still valid, since the callouts are legal, the loop closes, and the parts do not interfere.\"\n}\n```"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 8.69,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "notes": "Using ASME Y14.5-2018 boundary terminology, the internal counterbore has MMC \u00d80.605 and LMC \u00d80.645. Its virtual condition is \u00d8(0.605 \u2212 0.025) = \u00d80.580 in. At LMC, the 0.040 in bonus increases the diametrical position tolerance to 0.065 in, giving a resultant condition of \u00d8(0.645 + 0.065) = \u00d80.710 in. The drawing cites ASME Y14.5M-1994."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.580,\n  \"wc_max_gap\": 0.710,\n  \"passes_wc\": true,\n  \"notes\": \"Using ASME Y14.5-2018 boundary terminology, the internal counterbore has MMC \u00d80.605 and LMC \u00d80.645. Its virtual condition is \u00d8(0.605 \u2212 0.025) = \u00d80.580 in. At LMC, the 0.040 in bonus increases the diametrical position tolerance to 0.065 in, giving a resultant condition of \u00d8(0.645 + 0.065) = \u00d80.710 in. The drawing cites ASME Y14.5M-1994.\"\n}"
+  }
+}

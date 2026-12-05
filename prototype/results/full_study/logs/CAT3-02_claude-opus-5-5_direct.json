@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 3781.03,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "notes": "Nominal gap is 50.00 (basic) - 32.00 = 18.00. The bore position is \u00d80.16 at RFS, which allows the bore axis to shift \u00b10.08 radially. Because the pin is a zero-float press fit, the pin axis coincides with the bore axis, so bore size (\u00b10.05) does not affect the gap. L2 is 32.00 \u00b10.10. The wall carries an unequal-bilateral profile of 0.36 U 0.28 (ASME Y14.5-2018 \u00a711.3.1.2). Of the 0.36 zone, 0.28 lies on the material-addition side, into the gap, and 0.08 lies on the material-removal side. WC min = 18.00 - 0.08 (position) - 0.10 (L2 max) - 0.28 (profile) = 17.54, which is at least 17.50, so it passes. WC max = 18.00 + 0.08 + 0.10 + 0.08 = 18.26. Assumptions: datum A is referenced in both feature control frames but is not identified on the sheet, so it is assumed to be the primary datum common to both features. The 50.00 dimension is taken as basic from the wall's true profile to the bore's true position."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.00,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"notes\": \"Nominal gap is 50.00 (basic) - 32.00 = 18.00. The bore position is \u00d80.16 at RFS, which allows the bore axis to shift \u00b10.08 radially. Because the pin is a zero-float press fit, the pin axis coincides with the bore axis, so bore size (\u00b10.05) does not affect the gap. L2 is 32.00 \u00b10.10. The wall carries an unequal-bilateral profile of 0.36 U 0.28 (ASME Y14.5-2018 \u00a711.3.1.2). Of the 0.36 zone, 0.28 lies on the material-addition side, into the gap, and 0.08 lies on the material-removal side. WC min = 18.00 - 0.08 (position) - 0.10 (L2 max) - 0.28 (profile) = 17.54, which is at least 17.50, so it passes. WC max = 18.00 + 0.08 + 0.10 + 0.08 = 18.26. Assumptions: datum A is referenced in both feature control frames but is not identified on the sheet, so it is assumed to be the primary datum common to both features. The 50.00 dimension is taken as basic from the wall's true profile to the bore's true position.\"\n}\n```"
+  }
+}

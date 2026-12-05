@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 9.88,
+    "wall_s": 9.88,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.72,
+    "pred_max": 11.28,
+    "err_min_mm": 0.065,
+    "err_max_mm": 0.135,
+    "max_err_mm": 0.135,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.065,
+    "err_max_mm": 0.135,
+    "max_err_mm": 0.135,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.72,
+      "wc_max_gap": 11.28,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore axis",
+          "neg_mm": -0.4,
+          "pos_mm": 0.4,
+          "rule": "Basic 44.50 controlled by profile 0.30(U0.25) to A|B(M): unequal profile zone gives wall location relative to datum axis B shift of -0.40/+0.40 from true position."
+        },
+        {
+          "link": "Part 1 bore axis to Part 2 pin axis fit offset",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "Clearance fit from \u00d812.50\u00b10.06 bore and \u00d812.30\u00b10.03 pin; worst-case radial offset = (bore MMC-LMC? actual hole max minus pin min)/2 = (12.56-12.27)/2 = 0.145."
+        },
+        {
+          "link": "Part 2 pin axis to shoulder step face",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "14.00\u00b10.10 direct size/location dimension."
+        },
+        {
+          "link": "Part 3 right face to left face width",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Part 3 width 20.00\u00b10.12; with right face bearing on shoulder, gap varies inversely with width."
+        },
+        {
+          "link": "Part 3 left face top shift from perpendicularity to datum F",
+          "neg_mm": -0.015,
+          "pos_mm": 0.015,
+          "rule": "Left face perpendicularity 0.08 to F over height 70; under stated first-order planar rigid analysis, top horizontal shift taken as half the orientation tolerance projected at the top = \u00b10.015."
+        }
+      ],
+      "notes": "Nominal gap: 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case stack uses the wall location from profile to A|B(M), pin/bore clearance as possible horizontal axis offset, shoulder-to-pin distance, Part 3 width, and Part 3 left-face perpendicularity at the top. Surfaces without explicit controls are taken perfect per note 6; pad/shoulder height affects seating only, not horizontal gap. Worst-case Gmin = 10.50 - (0.40+0.145+0.10+0.12+0.015) = 9.72 mm; Gmax = 10.50 + same = 11.28 mm. Therefore the ASME Y14.5 worst-case minimum does not meet the required G \u2265 9.80 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.72,\n  \"wc_max_gap\": 11.28,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore axis\",\n      \"neg_mm\": -0.4,\n      \"pos_mm\": 0.4,\n      \"rule\": \"Basic 44.50 controlled by profile 0.30(U0.25) to A|B(M): unequal profile zone gives wall location relative to datum axis B shift of -0.40/+0.40 from true position.\"\n    },\n    {\n      \"link\": \"Part 1 bore axis to Part 2 pin axis fit offset\",\n      \"neg_mm\": -0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Clearance fit from \u00d812.50\u00b10.06 bore and \u00d812.30\u00b10.03 pin; worst-case radial offset = (bore MMC-LMC? actual hole max minus pin min)/2 = (12.56-12.27)/2 = 0.145.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to shoulder step face\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"14.00\u00b10.10 direct size/location dimension.\"\n    },\n    {\n      \"link\": \"Part 3 right face to left face width\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Part 3 width 20.00\u00b10.12; with right face bearing on shoulder, gap varies inversely with width.\"\n    },\n    {\n      \"link\": \"Part 3 left face top shift from perpendicularity to datum F\",\n      \"neg_mm\": -0.015,\n      \"pos_mm\": 0.015,\n      \"rule\": \"Left face perpendicularity 0.08 to F over height 70; under stated first-order planar rigid analysis, top horizontal shift taken as half the orientation tolerance projected at the top = \u00b10.015.\"\n    }\n  ],\n  \"notes\": \"Nominal gap: 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case stack uses the wall location from profile to A|B(M), pin/bore clearance as possible horizontal axis offset, shoulder-to-pin distance, Part 3 width, and Part 3 left-face perpendicularity at the top. Surfaces without explicit controls are taken perfect per note 6; pad/shoulder height affects seating only, not horizontal gap. Worst-case Gmin = 10.50 - (0.40+0.145+0.10+0.12+0.015) = 9.72 mm; Gmax = 10.50 + same = 11.28 mm. Therefore the ASME Y14.5 worst-case minimum does not meet the required G \u2265 9.80 mm.\"\n}"
+  }
+}

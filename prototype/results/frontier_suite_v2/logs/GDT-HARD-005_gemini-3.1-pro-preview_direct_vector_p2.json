@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 148.97,
+    "wall_s": 148.97,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.605,
+    "pred_max": 11.195,
+    "err_min_mm": 0.05,
+    "err_max_mm": 0.05,
+    "max_err_mm": 0.05,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.05,
+    "err_max_mm": 0.05,
+    "max_err_mm": 0.05,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.605,
+      "wc_max_gap": 11.195,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": -0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequal bilateral profile 0.30 (U) 0.25 allows 0.25 material addition (towards gap) and 0.05 material removal"
+        },
+        {
+          "link": "Part 1 to Part 2 Assembly Shift",
+          "neg_mm": -0.205,
+          "pos_mm": 0.205,
+          "rule": "Datum B shift at LMC (0.06) + Pin clearance at LMC (0.145) = 0.205 max radial shift"
+        },
+        {
+          "link": "Part 2 Stop Shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear dimension tolerance of 14.00 \u00b10.10"
+        },
+        {
+          "link": "Part 3 Effective Width",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Size tolerance (\u00b10.12) plus Perpendicularity (0.08) creates an effective width variation of \u00b10.20 at the top"
+        },
+        {
+          "link": "Part 2 Pad Parallelism",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "0.04 parallelism over 20.00 pad width projected to the 70.00 tower height (70 * 0.04 / 20 = 0.14)"
+        }
+      ],
+      "notes": "The worst-case minimum gap is 9.605 mm, which fails the functional specification of G >= 9.80 mm. The stack-up accounts for the unequal profile tolerance on Wall S1, the maximum datum shift and pin clearance when both the hole and pin are at LMC, the linear tolerance of the stop shoulder, the combined effect of Part 3's size and perpendicularity (Rule #1 boundary tilt), and the projected tilt of Part 3 due to the adapter pad's parallelism."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.605,\n  \"wc_max_gap\": 11.195,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Unequal bilateral profile 0.30 (U) 0.25 allows 0.25 material addition (towards gap) and 0.05 material removal\"\n    },\n    {\n      \"link\": \"Part 1 to Part 2 Assembly Shift\",\n      \"neg_mm\": -0.205,\n      \"pos_mm\": 0.205,\n      \"rule\": \"Datum B shift at LMC (0.06) + Pin clearance at LMC (0.145) = 0.205 max radial shift\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Linear dimension tolerance of 14.00 \u00b10.10\"\n    },\n    {\n      \"link\": \"Part 3 Effective Width\",\n      \"neg_mm\": -0.20,\n      \"pos_mm\": 0.20,\n      \"rule\": \"Size tolerance (\u00b10.12) plus Perpendicularity (0.08) creates an effective width variation of \u00b10.20 at the top\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"0.04 parallelism over 20.00 pad width projected to the 70.00 tower height (70 * 0.04 / 20 = 0.14)\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap is 9.605 mm, which fails the functional specification of G >= 9.80 mm. The stack-up accounts for the unequal profile tolerance on Wall S1, the maximum datum shift and pin clearance when both the hole and pin are at LMC, the linear tolerance of the stop shoulder, the combined effect of Part 3's size and perpendicularity (Rule #1 boundary tilt), and the projected tilt of Part 3 due to the adapter pad's parallelism.\"\n}"
+  }
+}

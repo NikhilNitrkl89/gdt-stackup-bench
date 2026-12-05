@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 34.81,
+    "wall_s": 34.81,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.495,
+    "pred_max": 10.705,
+    "err_min_mm": 0.15,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.15,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.495,
+      "wc_max_gap": 10.705,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.40 U0.10 to A|B(M): 0.10 allowed outside material (toward the gap), 0.30 inside material (away from the gap)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequal-disposition profile zone (U). Outside-material side closes the gap, inside-material side opens it. Basic 55.00 to the bore axis contributes 0."
+        },
+        {
+          "link": "Datum B (bore) shift at MMB: bore \u00d812.05 at LMC vs MMB 11.95 \u2212 0.04 = 11.91 virtual condition",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum feature of size referenced at MMB (\u24c2): shift = (12.05 \u2212 11.91)/2 = \u00b10.07"
+        },
+        {
+          "link": "Pin-in-bore float: bore \u00d812.05 max vs pin \u00d811.82 min",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance (12.05 \u2212 11.82)/2 = \u00b10.115. The parts are rigid and rotation is prevented, so only translation counts."
+        },
+        {
+          "link": "Pin centre line to shoulder step face 15.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension, worst case"
+        },
+        {
+          "link": "Part 3 width 30.00 \u00b10.12 (right face on the shoulder step face, left face sets the gap)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size dimension. The right face is perfect and bears on the step face. The 0.08 perpendicularity of the left face to F lies within the size limits, so it adds nothing at the top."
+        }
+      ],
+      "notes": "Loop: Wall S1 inner face \u2192 (basic 55.00) bore axis \u2192 pin axis \u2192 (15.00) shoulder step face \u2192 Part 3 right face \u2192 (30.00) Part 3 left face. Nominal gap = 55 \u2212 15 \u2212 30 = 10.00, which matches the reference (10.00). The gap runs from Wall S1 to the Part 3 left face at the top. Worst-case minimum = 10.00 \u2212 0.505 = 9.495 mm. Worst-case maximum = 10.00 + 0.705 = 10.705 mm. The minimum is at least 9.40 mm, so the stack passes with 0.095 mm margin. Not in the loop: PAD W 30\u00b10.10, because the Part 2 left end is not used. Part 3 height 75, Part 1 length and thickness, Part 2 thickness, the pad parallelism 0.06 and the shoulder height 0.50 also do not enter, because they act vertically and surfaces with no orientation control are treated as perfect. Part 3 perpendicularity 0.08 is a refinement inside the size limits (Rule #1 applies to the 30\u00b10.12 width), so it is not added to the width tolerance. The bore perpendicularity \u00d80.04 is an orientation control and does not add to the horizontal location. The profile tolerance is treated as 0.10 outside material and 0.30 inside material (0.40 total)."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.00,\n  \"wc_min_gap\": 9.495,\n  \"wc_max_gap\": 10.705,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.40 U0.10 to A|B(M): 0.10 allowed outside material (toward the gap), 0.30 inside material (away from the gap)\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Unequal-disposition profile zone (U). Outside-material side closes the gap, inside-material side opens it. Basic 55.00 to the bore axis contributes 0.\"},\n    {\"link\": \"Datum B (bore) shift at MMB: bore \u00d812.05 at LMC vs MMB 11.95 \u2212 0.04 = 11.91 virtual condition\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"Datum feature of size referenced at MMB (\u24c2): shift = (12.05 \u2212 11.91)/2 = \u00b10.07\"},\n    {\"link\": \"Pin-in-bore float: bore \u00d812.05 max vs pin \u00d811.82 min\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance (12.05 \u2212 11.82)/2 = \u00b10.115. The parts are rigid and rotation is prevented, so only translation counts.\"},\n    {\"link\": \"Pin centre line to shoulder step face 15.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size dimension, worst case\"},\n    {\"link\": \"Part 3 width 30.00 \u00b10.12 (right face on the shoulder step face, left face sets the gap)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size dimension. The right face is perfect and bears on the step face. The 0.08 perpendicularity of the left face to F lies within the size limits, so it adds nothing at the top.\"}\n  ],\n  \"notes\": \"Loop: Wall S1 inner face \u2192 (basic 55.00) bore axis \u2192 pin axis \u2192 (15.00) shoulder step face \u2192 Part 3 right face \u2192 (30.00) Part 3 left face. Nominal gap = 55 \u2212 15 \u2212 30 = 10.00, which matches the reference (10.00). The gap runs from Wall S1 to the Part 3 left face at the top. Worst-case minimum = 10.00 \u2212 0.505 = 9.495 mm. Worst-case maximum = 10.00 + 0.705 = 10.705 mm. The minimum is at least 9.40 mm, so the stack passes with 0.095 mm margin. Not in the loop: PAD W 30\u00b10.10, because the Part 2 left end is not used. Part 3 height 75, Part 1 length and thickness, Part 2 thickness, the pad parallelism 0.06 and the shoulder height 0.50 also do not enter, because they act vertically and surfaces with no orientation control are treated as perfect. Part 3 perpendicularity 0.08 is a refinement inside the size limits (Rule #1 applies to the 30\u00b10.12 width), so it is not added to the width tolerance. The bore perpendicularity \u00d80.04 is an orientation control and does not add to the horizontal location. The profile tolerance is treated as 0.10 outside material and 0.30 inside material (0.40 total).\"\n}\n```"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 48.93,
+    "wall_s": 48.93,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.145,
+    "pred_max": 10.655,
+    "err_min_mm": 0.2,
+    "err_max_mm": 0.2,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.2,
+    "err_max_mm": 0.2,
+    "max_err_mm": 0.2,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.145,
+      "wc_max_gap": 10.655,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.3,
+          "pos_mm": 0.1,
+          "rule": "The 0.40 U 0.10 zone permits 0.10 outside the wall material, toward the tower, and 0.30 inside the wall material."
+        },
+        {
+          "link": "Datum B displacement at MMB",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "The secondary datum boundary is \u00d811.91 (11.95 minus 0.04). A \u00d812.05 bore permits (12.05 minus 11.91)/2 of lateral datum displacement."
+        },
+        {
+          "link": "Adapter pin-to-bore clearance",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "A \u00d811.82 pin in a \u00d812.05 bore can shift by (12.05 minus 11.82)/2. The pin and datum simulator can lie on opposite sides of the bore axis."
+        },
+        {
+          "link": "Shoulder-to-pin distance",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b10.10 dimension transfers directly to the shoulder location."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 30.00 \u00b10.12 width bounds the local tip width. Left-face perpendicularity limits variation of that width with height; it does not add another 0.08 beyond the size limits."
+        },
+        {
+          "link": "Pad parallelism projected to the tower tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Using the nominal 30.00 seating span and 75.00 tower height, the first-order tip motion is 0.06 \u00d7 75.00/30.00. The shoulder has no specified minimum height, so contact cannot be credited with shortening the worst-case lever arm."
+        }
+      ],
+      "notes": "The nominal gap is 55.00 minus 15.00 minus 30.00. The first-order stack uses the theoretical faces and omits products of pad tilt with height and seating-span tolerances. The minimum is 0.255 mm below the 9.40 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.145,\n  \"wc_max_gap\": 10.655,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.3,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 0.40 U 0.10 zone permits 0.10 outside the wall material, toward the tower, and 0.30 inside the wall material.\"\n    },\n    {\n      \"link\": \"Datum B displacement at MMB\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"The secondary datum boundary is \u00d811.91 (11.95 minus 0.04). A \u00d812.05 bore permits (12.05 minus 11.91)/2 of lateral datum displacement.\"\n    },\n    {\n      \"link\": \"Adapter pin-to-bore clearance\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"A \u00d811.82 pin in a \u00d812.05 bore can shift by (12.05 minus 11.82)/2. The pin and datum simulator can lie on opposite sides of the bore axis.\"\n    },\n    {\n      \"link\": \"Shoulder-to-pin distance\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 15.00 \u00b10.10 dimension transfers directly to the shoulder location.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 30.00 \u00b10.12 width bounds the local tip width. Left-face perpendicularity limits variation of that width with height; it does not add another 0.08 beyond the size limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism projected to the tower tip\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Using the nominal 30.00 seating span and 75.00 tower height, the first-order tip motion is 0.06 \u00d7 75.00/30.00. The shoulder has no specified minimum height, so contact cannot be credited with shortening the worst-case lever arm.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 55.00 minus 15.00 minus 30.00. The first-order stack uses the theoretical faces and omits products of pad tilt with height and seating-span tolerances. The minimum is 0.255 mm below the 9.40 mm requirement.\"\n}"
+  }
+}

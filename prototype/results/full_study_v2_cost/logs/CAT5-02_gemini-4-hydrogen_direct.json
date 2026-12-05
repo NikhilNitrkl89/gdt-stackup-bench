@@ -1,0 +1,103 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 127.28,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 127.28,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 1488,
+      "output_tokens": 20164,
+      "reasoning_tokens": 19014,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "STOP"
+      ],
+      "per_call": [
+        {
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "input_tokens": 1488,
+          "output_tokens": 20164,
+          "reasoning_tokens": 19014,
+          "cached_input_tokens": 0,
+          "stop_reason": "STOP"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile (0.44 U 0.32 | A | B(M))",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5-2018 unequally disposed profile: 0.32 mm adds material (shifts Wall S1 right, reducing Gap G); 0.12 mm removes material (shifts Wall S1 left, increasing Gap G)."
+        },
+        {
+          "link": "Part 1 Datum B(M) datum shift (MMB 9.90 to LMC 10.05)",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum B MMB = MMC (9.95) - perpendicularity (0.05) = 9.90 mm. At hole LMC (10.05 mm, perp = 0), Part 1 shifts +/- (10.05 - 9.90)/2 = +/- 0.075 mm relative to Datum B MMB simulator."
+        },
+        {
+          "link": "Part 1 hole (LMC 10.05) to Part 2 pin (LMC 9.79) radial clearance",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "At hole LMC (10.05 mm, perp = 0) and pin LMC (9.79 mm), radial clearance between mating features is +/- (10.05 - 9.79)/2 = +/- 0.130 mm (maximizes simultaneously with Datum B shift)."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder (16.00 +/- 0.08)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced coordinate dimension; pin and stop shoulder are perfect in form and orientation per Note 6."
+        },
+        {
+          "link": "Part 2 pad parallelism (// 0.06 C) amplified over Part 3 height",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "First-order tilt of Part 3 sitting flat on Part 2 pad: +/- 0.06 * (72.00 / 24.00) = +/- 0.180 mm at the top of Part 3."
+        },
+        {
+          "link": "Part 3 width (24.00 +/- 0.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Feature of size tolerance between Datum G (perfectly perpendicular to F per Note 6) and left face."
+        },
+        {
+          "link": "Part 3 left face perpendicularity (perp 0.06 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle): perpendicularity of the left face refines orientation within the 24.00 +/- 0.10 size limits and cannot exceed the 24.10 MMC or 23.90 LMC boundaries."
+        }
+      ],
+      "notes": "Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Under ASME Y14.5-2018 worst-case rules, both Datum B(M) shift (+/- 0.075 mm) and pin-to-hole radial clearance (+/- 0.130 mm) reach their simultaneous maximum (+/- 0.205 mm total) when the Part 1 hole is at LMC (10.05 mm, zero perpendicularity error) and the Part 2 pin is at LMC (9.79 mm). Combined with the unequally disposed profile (-0.32/+0.12 mm), stop shoulder (+/- 0.08 mm), pad parallelism tilt amplification (+/- 0.18 mm), and Part 3 width (+/- 0.10 mm, which bounds the left face perpendicularity per Rule #1), wc_min_gap = 12.115 mm, failing the 12.20 mm minimum requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile (0.44 U 0.32 | A | B(M))\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile: 0.32 mm adds material (shifts Wall S1 right, reducing Gap G); 0.12 mm removes material (shifts Wall S1 left, increasing Gap G).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B(M) datum shift (MMB 9.90 to LMC 10.05)\",\n      \"neg_mm\": -0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Datum B MMB = MMC (9.95) - perpendicularity (0.05) = 9.90 mm. At hole LMC (10.05 mm, perp = 0), Part 1 shifts +/- (10.05 - 9.90)/2 = +/- 0.075 mm relative to Datum B MMB simulator.\"\n    },\n    {\n      \"link\": \"Part 1 hole (LMC 10.05) to Part 2 pin (LMC 9.79) radial clearance\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"At hole LMC (10.05 mm, perp = 0) and pin LMC (9.79 mm), radial clearance between mating features is +/- (10.05 - 9.79)/2 = +/- 0.130 mm (maximizes simultaneously with Datum B shift).\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder (16.00 +/- 0.08)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Directly toleranced coordinate dimension; pin and stop shoulder are perfect in form and orientation per Note 6.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism (// 0.06 C) amplified over Part 3 height\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"First-order tilt of Part 3 sitting flat on Part 2 pad: +/- 0.06 * (72.00 / 24.00) = +/- 0.180 mm at the top of Part 3.\"\n    },\n    {\n      \"link\": \"Part 3 width (24.00 +/- 0.10)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Feature of size tolerance between Datum G (perfectly perpendicular to F per Note 6) and left face.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity (perp 0.06 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle): perpendicularity of the left face refines orientation within the 24.00 +/- 0.10 size limits and cannot exceed the 24.10 MMC or 23.90 LMC boundaries.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Under ASME Y14.5-2018 worst-case rules, both Datum B(M) shift (+/- 0.075 mm) and pin-to-hole radial clearance (+/- 0.130 mm) reach their simultaneous maximum (+/- 0.205 mm total) when the Part 1 hole is at LMC (10.05 mm, zero perpendicularity error) and the Part 2 pin is at LMC (9.79 mm). Combined with the unequally disposed profile (-0.32/+0.12 mm), stop shoulder (+/- 0.08 mm), pad parallelism tilt amplification (+/- 0.18 mm), and Part 3 width (+/- 0.10 mm, which bounds the left face perpendicularity per Rule #1), wc_min_gap = 12.115 mm, failing the 12.20 mm minimum requirement.\"\n}"
+  }
+}

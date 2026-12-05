@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 30.68,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.15,
+    "gt_max": 8.93,
+    "pred_min": 7.15,
+    "pred_max": 8.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 30.68
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.15,
+      "wc_max_gap": 8.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Base: wall S1 profile",
+          "neg_mm": -0.16,
+          "pos_mm": 0.24,
+          "rule": "The 0.40 unequally disposed profile zone permits 0.16 outside the wall material, into the gap, and 0.24 inside the wall material, away from the gap."
+        },
+        {
+          "link": "Base datum B at MMB and adapter pin clearance",
+          "neg_mm": -0.21,
+          "pos_mm": 0.21,
+          "rule": "The hole's MMB is 11.94 - 0.03 = 11.91. A perfect hole at 12.06 permits 0.075 radial datum shift and 0.135 radial clearance with the 11.79 minimum pin. The 11.85 maximum pin also clears the 11.91 virtual condition."
+        },
+        {
+          "link": "Adapter: pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 18.00 \u00b10.10 dimension directly locates the shoulder. Pad width does not independently locate the shoulder-seated tower."
+        },
+        {
+          "link": "Tower: width at the tip",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "The 32.00 \u00b10.14 width limits apply at the tip. The left-face perpendicularity limits variation with height; it does not add another 0.10 beyond the local width limits."
+        },
+        {
+          "link": "Adapter: pad parallelism",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "For the specified flat seating, the first-order tip displacement is 96.00 \u00d7 (0.08 / 32.00) = 0.24, using the nominal height and pad span."
+        }
+      ],
+      "notes": "The nominal loop at the theoretical tip is 58.00 - 18.00 - 32.00 = 8.00 mm. The first-order worst-case minimum exceeds the 7.00 mm requirement by 0.15 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.15,\n  \"wc_max_gap\": 8.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Base: wall S1 profile\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.24,\n      \"rule\": \"The 0.40 unequally disposed profile zone permits 0.16 outside the wall material, into the gap, and 0.24 inside the wall material, away from the gap.\"\n    },\n    {\n      \"link\": \"Base datum B at MMB and adapter pin clearance\",\n      \"neg_mm\": -0.21,\n      \"pos_mm\": 0.21,\n      \"rule\": \"The hole's MMB is 11.94 - 0.03 = 11.91. A perfect hole at 12.06 permits 0.075 radial datum shift and 0.135 radial clearance with the 11.79 minimum pin. The 11.85 maximum pin also clears the 11.91 virtual condition.\"\n    },\n    {\n      \"link\": \"Adapter: pin axis to stop shoulder\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"The 18.00 \u00b10.10 dimension directly locates the shoulder. Pad width does not independently locate the shoulder-seated tower.\"\n    },\n    {\n      \"link\": \"Tower: width at the tip\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"The 32.00 \u00b10.14 width limits apply at the tip. The left-face perpendicularity limits variation with height; it does not add another 0.10 beyond the local width limits.\"\n    },\n    {\n      \"link\": \"Adapter: pad parallelism\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"For the specified flat seating, the first-order tip displacement is 96.00 \u00d7 (0.08 / 32.00) = 0.24, using the nominal height and pad span.\"\n    }\n  ],\n  \"notes\": \"The nominal loop at the theoretical tip is 58.00 - 18.00 - 32.00 = 8.00 mm. The first-order worst-case minimum exceeds the 7.00 mm requirement by 0.15 mm.\"\n}"
+  }
+}

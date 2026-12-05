@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 33.76,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 33.76,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 4541,
+      "output_tokens": 3324,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 4541,
+          "output_tokens": 3324,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 - Part 1 wall inner face to stop/datum for Part 2 right face (55.00 +/-0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Linear size tolerance, 1:1 contribution"
+        },
+        {
+          "link": "L2 - Part 2 width (38.00 +/-0.15), local size at the top section",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Rule #1: every two-point local size, including at the top, must lie within 37.85-38.15"
+        },
+        {
+          "link": "Pad parallelism 0.06 to A, rocking Part 2 (F) over its 38 base and projected to H = 114",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Orientation tilt, 0.06 x 114/38 = 0.18 at top; datum F seats on the pad high points"
+        },
+        {
+          "link": "Part 2 left face perpendicularity 0.10 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refinement of size; non-additive because the right face is perfect (general note) and top width is bounded by Rule #1"
+        },
+        {
+          "link": "Left wall of Part 1 perpendicular to A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Stated perfect (Note 4)"
+        },
+        {
+          "link": "Stop contact height 0.50 max combined with block tilt",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Second-order, 0.5 x 0.06/38 = 0.0008, neglected"
+        }
+      ],
+      "notes": "Assumes L1 runs from the wall inner face to the stop location that the Part 2 right face bears on. G = L1 - L2 - tilt: nominal 55.00 - 38.00 = 17.00. The pad parallelism zone (0.06 to A) lets datum F rock over the 38 mm base, giving a slope of 0.06/38 that lean-projects 0.18 at the top of the 114 mm block. The left wall is perfect to A, and the right face of Part 2 is perfect to F because it has no orientation control. So the top width of Part 2 is a local size limited to 38+/-0.15 by Rule #1, and the 0.10 perpendicularity refines size rather than adding to the stack. WC min = 17.00 - 0.12 - 0.15 - 0.18 = 16.55; WC max = 17.00 + 0.12 + 0.15 + 0.18 = 17.45. 16.55 >= 16.50, so the requirement is met with a 0.05 mm margin. The margin is sensitive to two choices: if the perpendicularity were wrongly stacked additively, WC min would be 16.45 and fail; if the pad tilt were taken over the full 55 mm pad instead of the 38 mm base, the tilt would be about 0.12 and WC min about 16.61."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1 - Part 1 wall inner face to stop/datum for Part 2 right face (55.00 +/-0.12)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Linear size tolerance, 1:1 contribution\"},\n    {\"link\": \"L2 - Part 2 width (38.00 +/-0.15), local size at the top section\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Rule #1: every two-point local size, including at the top, must lie within 37.85-38.15\"},\n    {\"link\": \"Pad parallelism 0.06 to A, rocking Part 2 (F) over its 38 base and projected to H = 114\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Orientation tilt, 0.06 x 114/38 = 0.18 at top; datum F seats on the pad high points\"},\n    {\"link\": \"Part 2 left face perpendicularity 0.10 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refinement of size; non-additive because the right face is perfect (general note) and top width is bounded by Rule #1\"},\n    {\"link\": \"Left wall of Part 1 perpendicular to A\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Stated perfect (Note 4)\"},\n    {\"link\": \"Stop contact height 0.50 max combined with block tilt\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Second-order, 0.5 x 0.06/38 = 0.0008, neglected\"}\n  ],\n  \"notes\": \"Assumes L1 runs from the wall inner face to the stop location that the Part 2 right face bears on. G = L1 - L2 - tilt: nominal 55.00 - 38.00 = 17.00. The pad parallelism zone (0.06 to A) lets datum F rock over the 38 mm base, giving a slope of 0.06/38 that lean-projects 0.18 at the top of the 114 mm block. The left wall is perfect to A, and the right face of Part 2 is perfect to F because it has no orientation control. So the top width of Part 2 is a local size limited to 38+/-0.15 by Rule #1, and the 0.10 perpendicularity refines size rather than adding to the stack. WC min = 17.00 - 0.12 - 0.15 - 0.18 = 16.55; WC max = 17.00 + 0.12 + 0.15 + 0.18 = 17.45. 16.55 >= 16.50, so the requirement is met with a 0.05 mm margin. The margin is sensitive to two choices: if the perpendicularity were wrongly stacked additively, WC min would be 16.45 and fail; if the pad tilt were taken over the full 55 mm pad instead of the 38 mm base, the tilt would be about 0.12 and WC min about 16.61.\"\n}\n```"
+  }
+}

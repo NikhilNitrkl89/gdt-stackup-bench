@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 44.61,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.225,
+    "gt_max": 19.775,
+    "pred_min": 19.225,
+    "pred_max": 19.775,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 44.61,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 4543,
+      "output_tokens": 4401,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 4543,
+          "output_tokens": 4401,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 19.225,
+      "wc_max_gap": 19.775,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: Part 1 left wall inner face to stop (43.50)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral +/- size/location dimension, used directly."
+        },
+        {
+          "link": "L2: Part 2 width (24.00), subtracted",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Feature of size. Under Rule #1 every local size is within 23.90-24.10, including at the stop-contact height."
+        },
+        {
+          "link": "Part 2 tilt from pad parallelism 0.03 to A, amplified to top of block",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Part 2 base F sits on the pad. The worst rock across its 24 mm footprint is 0.03, a slope of 0.03/24. At the 60 mm top this moves the left edge 0.03 x 60/24 = 0.075 in either direction."
+        },
+        {
+          "link": "Part 2 right face perpendicularity 0.10 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Contact is on the stop at 0.50 max height. Part 2's left face is uncontrolled, so per the drawing note it is perfect (perpendicular to F). The right-face lean cancels between the top width and the right-face position. Only the width at contact height matters, which Rule #1 already bounds (about 0.10 x 0.5/60 = 0.0008, absorbed in L2)."
+        },
+        {
+          "link": "Part 1 left wall perpendicular to A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Stated as perfect (Note 4)."
+        }
+      ],
+      "notes": "Loop: G = L1 - L2 +/- tilt. Nominal: 43.50 - 24.00 = 19.50, matching the 19.50 REF. Worst case: L1 and L2 contribute +/-0.10 each. Pad parallelism 0.03 to A lets the block rock across its 24 mm base, giving a tilt magnified to 0.075 at the 60 mm top. Right-face perpendicularity 0.10 to F does not add: the right face bears on the stop within 0.50 of the pad and the left face is perfectly perpendicular to F, so the lean is absorbed in the Rule #1 width envelope. Results: WC min = 19.50 - 0.275 = 19.225; WC max = 19.775. The drawing is complete, and the parts cannot interfere. However, WC min 19.225 < 19.38 required, so the design fails the worst-case spec. Even the size tolerances alone (19.30) fail."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.50,\n  \"wc_min_gap\": 19.225,\n  \"wc_max_gap\": 19.775,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1: Part 1 left wall inner face to stop (43.50)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Bilateral +/- size/location dimension, used directly.\"},\n    {\"link\": \"L2: Part 2 width (24.00), subtracted\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Feature of size. Under Rule #1 every local size is within 23.90-24.10, including at the stop-contact height.\"},\n    {\"link\": \"Part 2 tilt from pad parallelism 0.03 to A, amplified to top of block\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"Part 2 base F sits on the pad. The worst rock across its 24 mm footprint is 0.03, a slope of 0.03/24. At the 60 mm top this moves the left edge 0.03 x 60/24 = 0.075 in either direction.\"},\n    {\"link\": \"Part 2 right face perpendicularity 0.10 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Contact is on the stop at 0.50 max height. Part 2's left face is uncontrolled, so per the drawing note it is perfect (perpendicular to F). The right-face lean cancels between the top width and the right-face position. Only the width at contact height matters, which Rule #1 already bounds (about 0.10 x 0.5/60 = 0.0008, absorbed in L2).\"},\n    {\"link\": \"Part 1 left wall perpendicular to A\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Stated as perfect (Note 4).\"}\n  ],\n  \"notes\": \"Loop: G = L1 - L2 +/- tilt. Nominal: 43.50 - 24.00 = 19.50, matching the 19.50 REF. Worst case: L1 and L2 contribute +/-0.10 each. Pad parallelism 0.03 to A lets the block rock across its 24 mm base, giving a tilt magnified to 0.075 at the 60 mm top. Right-face perpendicularity 0.10 to F does not add: the right face bears on the stop within 0.50 of the pad and the left face is perfectly perpendicular to F, so the lean is absorbed in the Rule #1 width envelope. Results: WC min = 19.50 - 0.275 = 19.225; WC max = 19.775. The drawing is complete, and the parts cannot interfere. However, WC min 19.225 < 19.38 required, so the design fails the worst-case spec. Even the size tolerances alone (19.30) fail.\"\n}\n```"
+  }
+}

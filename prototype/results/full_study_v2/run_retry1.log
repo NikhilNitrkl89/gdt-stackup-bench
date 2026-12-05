@@ -1,0 +1,846 @@
+[SKIP]  NIST-CTC-01: v1 task was misattributed: on the drawing the [position 0.75 | A | B | C] frames are attached by dimension lines to the edge notch/slot widths, not to the Ø34.8-35.2 bores, and no hole in this view has both a size tolerance and a position tolerance. Kept for traceability; not used in v2.
+Running 840 evaluations (14 problems x 10 models x 2 modes x 3 passes)...
+[CACHE] CAT1-01     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT1-01     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT1-01     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT1-01     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT1-01     | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT1-01     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT1-01     | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT1-01     | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT1-02     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT1-01     | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT1-02     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT1-02     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT1-02     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] CAT1-02     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT1-02     | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] CAT1-02     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] CAT2-01     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT2-01     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT2-01     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT2-01     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT1-02     | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] CAT2-01     | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] CAT2-01     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT2-01     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT2-01     | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] CAT2-01     | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] CAT2-01     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT2-01     | gemini-3.5-flash       | direct  | p1 | pass=False
+[CACHE] CAT2-01     | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] CAT2-01     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT2-01     | gemini-3.5-flash       | agentic | p1 | pass=False
+[CACHE] CAT2-01     | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] CAT2-01     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT2-01     | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] CAT2-01     | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] CAT2-02     | gemini-4-neon          | direct  | p1 | pass=False
+[CACHE] CAT2-02     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT2-02     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT2-02     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT2-02     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT2-02     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT2-02     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT2-02     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-astra          | direct  | p1 | pass=False
+[CACHE] CAT2-02     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT2-02     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT2-02     | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] CAT2-02     | gemini-3.5-flash       | direct  | p1 | pass=False
+[CACHE] CAT2-02     | gemini-3.5-flash       | agentic | p1 | pass=False
+[CACHE] CAT2-02     | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] CAT2-02     | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] CAT2-02     | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] CAT2-02     | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] CAT3-01     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-01     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT3-01     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT3-01     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT3-01     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT3-01     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT3-01     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] CAT3-01     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT3-01     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT3-01     | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] CAT3-01     | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] CAT3-01     | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] CAT3-02     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT3-02     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT3-02     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT3-02     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT3-02     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT3-02     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT3-02     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT3-02     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT3-02     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT3-02     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT3-02     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT3-02     | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] CAT3-02     | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] CAT3-02     | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] CAT3-02     | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] CAT3-02     | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] CAT3-02     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT4-01     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-01     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT4-01     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT4-01     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT4-01     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT4-01     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT4-01     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT4-01     | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] CAT4-01     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT4-01     | gemini-3.5-flash       | direct  | p1 | pass=False
+[CACHE] CAT4-02     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT4-01     | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] CAT4-02     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT4-02     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT4-02     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT4-02     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT4-02     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT4-02     | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] CAT4-02     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT4-02     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] CAT4-02     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT4-02     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT4-02     | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] CAT4-02     | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] CAT5-01     | gemini-4-hydrogen      | direct  | p1 | pass=False
+[CACHE] CAT5-01     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT5-01     | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] CAT5-01     | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] CAT5-01     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT5-01     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT5-01     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT5-01     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT5-01     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT5-01     | gemini-3.5-flash       | direct  | p1 | pass=False
+[CACHE] CAT5-01     | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] CAT5-01     | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] CAT5-01     | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] CAT5-02     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT5-01     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT5-02     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT5-01     | gemini-3.5-flash       | agentic | p1 | pass=False
+[CACHE] CAT5-01     | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] CAT5-02     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT5-02     | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] CAT5-02     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT5-02     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT5-02     | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] CAT5-02     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-astra          | direct  | p1 | pass=False
+[CACHE] CAT5-02     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT5-02     | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] CAT5-02     | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] CAT5-02     | gemini-3.5-flash       | direct  | p1 | pass=False
+[CACHE] CAT5-02     | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] CAT5-02     | gemini-3.5-flash       | agentic | p1 | pass=False
+[CACHE] CAT5-02     | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] CAT6-01     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT5-02     | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] CAT5-02     | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] CAT6-01     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-01     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT6-01     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT6-01     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT6-01     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT6-01     | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] CAT6-01     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT6-01     | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] CAT6-01     | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] CAT6-01     | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] CAT6-02     | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] CAT6-02     | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] CAT6-02     | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] CAT6-02     | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] CAT6-02     | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] CAT6-02     | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] NIST-CTC-02 | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] NIST-CTC-02 | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.5-flash       | direct  | p1 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] NIST-CTC-02 | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.5-flash       | agentic | p1 | pass=False
+[CACHE] NIST-CTC-02 | gemma-4-31b-it         | agentic | p1 | pass=False
+[CACHE] NIST-CTC-02 | gemma-4-31b-it         | direct  | p1 | pass=False
+[CACHE] NIST-FTC-06 | gemini-4-hydrogen      | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | gemini-4-hydrogen      | agentic | p1 | pass=True
+[CACHE] NIST-FTC-06 | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] NIST-FTC-06 | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | claude-opus-5-5        | agentic | p1 | pass=False
+[CACHE] NIST-FTC-06 | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] NIST-FTC-06 | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] NIST-FTC-06 | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] NIST-FTC-06 | gemini-3.5-flash       | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | gemini-3.5-flash       | agentic | p1 | pass=True
+[CACHE] NIST-FTC-06 | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] NIST-FTC-06 | gemma-4-31b-it         | direct  | p1 | pass=True
+[CACHE] NIST-FTC-06 | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] NIST-FTC-06 | gemma-4-31b-it         | agentic | p1 | pass=True
+[CACHE] CAT1-01     | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gemini-4-neon          | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gemini-4-hydrogen      | agentic | p2 | pass=True
+[CACHE] CAT1-01     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT1-01     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT1-01     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT1-01     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gpt-5.4                | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gpt-5.4                | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gemini-3.5-flash       | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gemini-3.1-pro-preview | direct  | p2 | pass=True
+[CACHE] CAT1-01     | gemini-3.5-flash       | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gemini-3.1-pro-preview | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gemma-4-31b-it         | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gemini-4-hydrogen      | agentic | p2 | pass=True
+[CACHE] CAT1-01     | gemma-4-31b-it         | agentic | p2 | pass=True
+[CACHE] CAT1-02     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gemini-4-neon          | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT1-02     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT1-02     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT1-02     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gemini-3.5-flash       | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gpt-5.4                | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gemini-3.1-pro-preview | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gemini-3.5-flash       | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gemini-3.1-pro-preview | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gpt-5.4                | direct  | p2 | pass=True
+[CACHE] CAT2-01     | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT1-02     | gemma-4-31b-it         | agentic | p2 | pass=True
+[CACHE] CAT2-01     | gemini-4-hydrogen      | agentic | p2 | pass=True
+[CACHE] CAT1-02     | gemma-4-31b-it         | direct  | p2 | pass=True
+[CACHE] CAT2-01     | gemini-4-neon          | agentic | p2 | pass=True
+[CACHE] CAT2-01     | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-01     | claude-sonnet-5-5      | direct  | p2 | pass=False
+[CACHE] CAT2-01     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT2-01     | claude-sonnet-5-5      | agentic | p2 | pass=False
+[CACHE] CAT2-01     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT2-01     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT2-01     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT2-01     | gpt-5.4                | agentic | p2 | pass=False
+[CACHE] CAT2-01     | gemini-3.5-flash       | direct  | p2 | pass=False
+[CACHE] CAT2-01     | gemini-3.1-pro-preview | direct  | p2 | pass=False
+[CACHE] CAT2-01     | gemini-3.5-flash       | agentic | p2 | pass=False
+[CACHE] CAT2-01     | gemini-3.1-pro-preview | agentic | p2 | pass=True
+[CACHE] CAT2-02     | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT2-01     | gemma-4-31b-it         | agentic | p2 | pass=False
+[CACHE] CAT2-02     | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT2-02     | gemini-4-hydrogen      | agentic | p2 | pass=True
+[CACHE] CAT2-02     | claude-sonnet-5-5      | direct  | p2 | pass=False
+[CACHE] CAT2-01     | gemma-4-31b-it         | direct  | p2 | pass=False
+[CACHE] CAT2-02     | claude-sonnet-5-5      | agentic | p2 | pass=False
+[CACHE] CAT2-02     | gemini-4-neon          | agentic | p2 | pass=False
+[CACHE] CAT2-02     | claude-opus-5-5        | direct  | p2 | pass=False
+[CACHE] CAT2-02     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT2-02     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT2-02     | gemini-3.5-flash       | direct  | p2 | pass=False
+[CACHE] CAT2-02     | gemini-3.1-pro-preview | direct  | p2 | pass=False
+[CACHE] CAT2-02     | gpt-5.4                | agentic | p2 | pass=False
+[CACHE] CAT2-02     | gemini-3.1-pro-preview | agentic | p2 | pass=True
+[CACHE] CAT2-02     | gemini-3.5-flash       | agentic | p2 | pass=False
+[CACHE] CAT2-02     | gemma-4-31b-it         | direct  | p2 | pass=False
+[CACHE] CAT3-01     | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT3-01     | gemini-4-hydrogen      | agentic | p2 | pass=True
+[CACHE] CAT3-01     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT3-01     | gemini-4-neon          | agentic | p2 | pass=True
+[CACHE] CAT3-01     | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT3-01     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT3-01     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT3-01     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT3-01     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT3-01     | gpt-5.4                | agentic | p2 | pass=False
+[CACHE] CAT3-01     | gemini-3.5-flash       | direct  | p2 | pass=True
+[CACHE] CAT3-01     | gemini-3.5-flash       | agentic | p2 | pass=True
+[CACHE] CAT3-01     | gemini-3.1-pro-preview | direct  | p2 | pass=False
+[CACHE] CAT3-01     | gemini-3.1-pro-preview | agentic | p2 | pass=False
+[CACHE] CAT3-02     | gemini-4-hydrogen      | direct  | p2 | pass=True
+[CACHE] CAT3-02     | gemini-4-neon          | direct  | p2 | pass=True
+[CACHE] CAT3-02     | gemini-4-hydrogen      | agentic | p2 | pass=True
+[CACHE] CAT3-02     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT3-02     | gemini-4-neon          | agentic | p2 | pass=True
+[CACHE] CAT3-02     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT3-02     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT3-02     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT3-02     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT3-02     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT3-02     | gpt-5.4                | agentic | p2 | pass=False
+[OK]    CAT3-02     | gemini-3.5-flash       | direct  | p2 | pass=True | err=0.0 | valid=True/True (23.71s)
+[OK]    CAT3-02     | gemini-3.5-flash       | agentic | p2 | pass=True | err=0.0 | valid=True/True (63.64s)
+[OK]    CAT3-02     | gemini-3.1-pro-preview | direct  | p2 | pass=False | err=0.2 | valid=True/True (64.0s)
+[OK]    CAT3-02     | gemini-3.1-pro-preview | agentic | p2 | pass=False | err=0.2 | valid=True/True (202.5s)
+[OK]    CAT4-01     | gemini-4-hydrogen      | direct  | p2 | pass=True | err=0.0 | valid=True/True (21.17s)
+[OK]    CAT3-02     | gemma-4-31b-it         | direct  | p2 | pass=False | err=0.2 | valid=True/True (201.54s)
+[OK]    CAT3-01     | gemma-4-31b-it         | agentic | p2 | pass=True | err=0.0 | valid=True/True (305.86s)
+[OK]    CAT4-01     | gemini-4-hydrogen      | agentic | p2 | pass=True | err=0.0 | valid=True/True (64.79s)
+[CACHE] CAT4-01     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT4-01     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT4-01     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT4-01     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT4-01     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT4-01     | gpt-5.4                | agentic | p2 | pass=False
+[OK]    CAT3-02     | gemma-4-31b-it         | agentic | p2 | pass=False | err=0.2 | valid=True/True (265.92s)
+[OK]    CAT4-01     | gemini-3.5-flash       | direct  | p2 | pass=True | err=0.0 | valid=True/True (24.04s)
+[OK]    CAT4-01     | gemini-4-neon          | direct  | p2 | pass=True | err=0.0 | valid=True/True (77.73s)
+[OK]    CAT4-01     | gemini-3.5-flash       | agentic | p2 | pass=True | err=0.0 | valid=True/True (40.28s)
+[OK]    CAT4-01     | gemini-3.1-pro-preview | direct  | p2 | pass=True | err=0.0 | valid=True/True (57.46s)
+[OK]    CAT4-01     | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=0.0 | valid=True/True (89.02s)
+[OK]    CAT4-02     | gemini-4-hydrogen      | direct  | p2 | pass=True | err=0.0 | valid=True/True (23.61s)
+[OK]    CAT4-01     | gemini-4-neon          | agentic | p2 | pass=True | err=0.0 | valid=True/True (157.79s)
+[OK]    CAT4-02     | gemini-4-hydrogen      | agentic | p2 | pass=True | err=0.0 | valid=True/True (51.79s)
+[OK]    CAT4-02     | gemini-4-neon          | direct  | p2 | pass=True | err=0.0 | valid=True/True (88.59s)
+[CACHE] CAT4-02     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT4-02     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT4-02     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT4-02     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT4-02     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT4-02     | gpt-5.4                | agentic | p2 | pass=False
+[OK]    CAT4-02     | gemini-3.5-flash       | direct  | p2 | pass=True | err=0.0 | valid=True/True (18.88s)
+[OK]    CAT4-01     | gemma-4-31b-it         | direct  | p2 | pass=True | err=0.0 | valid=True/True (240.14s)
+[OK]    CAT4-02     | gemini-3.5-flash       | agentic | p2 | pass=True | err=0.0 | valid=True/True (42.6s)
+[OK]    CAT4-02     | gemini-3.1-pro-preview | direct  | p2 | pass=True | err=0.0 | valid=True/True (46.53s)
+[OK]    CAT4-02     | gemini-4-neon          | agentic | p2 | pass=True | err=0.0 | valid=True/True (157.54s)
+[OK]    CAT4-02     | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=0.0 | valid=True/True (90.48s)
+[OK]    CAT2-02     | gemma-4-31b-it         | agentic | p2 | pass=False | err=0.0449 | valid=True/True (401.58s)
+[OK]    CAT4-02     | gemma-4-31b-it         | direct  | p2 | pass=True | err=0.0 | valid=True/True (103.48s)
+[OK]    CAT5-01     | gemini-4-hydrogen      | direct  | p2 | pass=True | err=0.0 | valid=True/True (87.02s)
+[OK]    CAT4-02     | gemma-4-31b-it         | agentic | p2 | pass=True | err=0.0 | valid=True/True (241.82s)
+[CACHE] CAT5-01     | claude-sonnet-5-5      | direct  | p2 | pass=False
+[CACHE] CAT5-01     | claude-sonnet-5-5      | agentic | p2 | pass=False
+[CACHE] CAT5-01     | claude-opus-5-5        | direct  | p2 | pass=False
+[CACHE] CAT5-01     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-astra          | direct  | p2 | pass=False
+[CACHE] CAT5-01     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT5-01     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT5-01     | gpt-5.4                | agentic | p2 | pass=False
+[OK]    CAT5-01     | gemini-4-hydrogen      | agentic | p2 | pass=False | err=None | valid=False/True (164.21s)
+[OK]    CAT5-01     | gemini-3.5-flash       | direct  | p2 | pass=False | err=30.08 | valid=True/True (43.23s)
+[OK]    CAT5-01     | gemini-3.5-flash       | agentic | p2 | pass=False | err=None | valid=False/True (48.76s)
+[OK]    CAT5-01     | gemini-4-neon          | direct  | p2 | pass=True | err=0.0 | valid=True/True (218.76s)
+[OK]    CAT4-01     | gemma-4-31b-it         | agentic | p2 | pass=False | err=0.1 | valid=True/True (252.06s)
+[OK]    CAT5-01     | gemini-3.1-pro-preview | direct  | p2 | pass=False | err=30.0 | valid=True/True (189.49s)
+[OK]    CAT5-01     | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=0.001 | valid=True/True (213.54s)
+[OK]    CAT5-02     | gemini-4-hydrogen      | direct  | p2 | pass=False | err=None | valid=False/True (37.36s)
+[NOANS] CAT3-01     | gemma-4-31b-it         | direct  | p2 | timeout: TimeoutError: The read operation timed out
+[OK]    CAT5-01     | gemini-4-neon          | agentic | p2 | pass=True | err=0.0 | valid=True/True (475.95s)
+[CACHE] CAT5-02     | claude-sonnet-5-5      | direct  | p2 | pass=False
+[CACHE] CAT5-02     | claude-sonnet-5-5      | agentic | p2 | pass=False
+[CACHE] CAT5-02     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT5-02     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-astra          | direct  | p2 | pass=False
+[CACHE] CAT5-02     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT5-02     | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] CAT5-02     | gpt-5.4                | agentic | p2 | pass=False
+[OK]    CAT5-02     | gemini-4-hydrogen      | agentic | p2 | pass=False | err=None | valid=False/True (126.34s)
+[OK]    CAT5-02     | gemini-3.5-flash       | direct  | p2 | pass=False | err=0.195 | valid=True/True (43.69s)
+[OK]    CAT5-02     | gemini-3.5-flash       | agentic | p2 | pass=False | err=0.12 | valid=True/True (78.12s)
+[OK]    CAT5-02     | gemini-4-neon          | direct  | p2 | pass=True | err=0.0 | valid=True/True (254.29s)
+[OK]    CAT5-02     | gemini-3.1-pro-preview | direct  | p2 | pass=False | err=32.024 | valid=True/True (132.38s)
+[OK]    CAT5-01     | gemma-4-31b-it         | agentic | p2 | pass=False | err=30.02 | valid=True/True (433.68s)
+[OK]    CAT6-01     | gemini-4-hydrogen      | direct  | p2 | pass=True | err=None | valid=False/False (7.16s)
+[OK]    CAT6-01     | gemini-4-hydrogen      | agentic | p2 | pass=True | err=None | valid=False/False (27.13s)
+[OK]    CAT6-01     | gemini-4-neon          | direct  | p2 | pass=True | err=None | valid=False/False (15.97s)
+[OK]    CAT6-01     | gemini-4-neon          | agentic | p2 | pass=True | err=None | valid=False/False (59.39s)
+[CACHE] CAT6-01     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT6-01     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT6-01     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT6-01     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT6-01     | gpt-5.4                | direct  | p2 | pass=True
+[CACHE] CAT6-01     | gpt-5.4                | agentic | p2 | pass=False
+[OK]    CAT6-01     | gemini-3.5-flash       | direct  | p2 | pass=True | err=None | valid=False/False (5.62s)
+[OK]    CAT6-01     | gemini-3.5-flash       | agentic | p2 | pass=True | err=None | valid=False/False (15.97s)
+[OK]    CAT6-01     | gemini-3.1-pro-preview | direct  | p2 | pass=True | err=None | valid=False/False (9.8s)
+[OK]    CAT6-01     | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=None | valid=False/False (40.26s)
+[OK]    CAT5-02     | gemini-3.1-pro-preview | agentic | p2 | pass=False | err=32.001 | valid=True/True (344.74s)
+[OK]    CAT6-01     | gemma-4-31b-it         | direct  | p2 | pass=True | err=None | valid=False/False (56.64s)
+[OK]    CAT5-02     | gemma-4-31b-it         | direct  | p2 | pass=False | err=32.87 | valid=True/True (324.13s)
+[OK]    CAT6-02     | gemini-4-hydrogen      | direct  | p2 | pass=True | err=None | valid=False/False (8.58s)
+[OK]    CAT6-02     | gemini-4-neon          | direct  | p2 | pass=True | err=None | valid=False/False (28.54s)
+[OK]    CAT5-02     | gemini-4-neon          | agentic | p2 | pass=True | err=0.0 | valid=True/True (588.6s)
+[CACHE] CAT6-02     | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] CAT6-02     | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] CAT6-02     | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] CAT6-02     | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] CAT6-02     | gpt-5.4                | direct  | p2 | pass=True
+[CACHE] CAT6-02     | gpt-5.4                | agentic | p2 | pass=True
+[OK]    CAT6-02     | gemini-4-hydrogen      | agentic | p2 | pass=True | err=None | valid=False/False (39.92s)
+[OK]    CAT6-02     | gemini-3.5-flash       | direct  | p2 | pass=True | err=None | valid=False/False (8.17s)
+[OK]    CAT6-02     | gemini-3.1-pro-preview | direct  | p2 | pass=True | err=None | valid=False/False (25.45s)
+[OK]    CAT6-02     | gemini-3.5-flash       | agentic | p2 | pass=True | err=None | valid=False/False (27.9s)
+[OK]    CAT6-02     | gemini-4-neon          | agentic | p2 | pass=True | err=None | valid=False/False (115.32s)
+[OK]    CAT5-02     | gemma-4-31b-it         | agentic | p2 | pass=False | err=16.635 | valid=False/True (470.03s)
+[OK]    CAT6-02     | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=None | valid=False/False (92.27s)
+[OK]    NIST-CTC-02 | gemini-4-hydrogen      | direct  | p2 | pass=True | err=0.0 | valid=True/True (18.04s)
+[OK]    CAT6-02     | gemma-4-31b-it         | direct  | p2 | pass=True | err=None | valid=False/False (111.27s)
+[OK]    NIST-CTC-02 | gemini-4-hydrogen      | agentic | p2 | pass=True | err=0.0 | valid=True/True (37.91s)
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5      | direct  | p2 | pass=True
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5      | agentic | p2 | pass=True
+[CACHE] NIST-CTC-02 | claude-opus-5-5        | direct  | p2 | pass=True
+[CACHE] NIST-CTC-02 | claude-opus-5-5        | agentic | p2 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] NIST-CTC-02 | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] NIST-CTC-02 | gpt-5.4                | agentic | p2 | pass=False
+[OK]    NIST-CTC-02 | gemini-3.5-flash       | direct  | p2 | pass=False | err=0.3 | valid=True/True (7.15s)
+[OK]    NIST-CTC-02 | gemini-4-neon          | direct  | p2 | pass=True | err=0.0 | valid=True/True (39.32s)
+[OK]    NIST-CTC-02 | gemini-3.5-flash       | agentic | p2 | pass=False | err=0.3 | valid=True/True (18.53s)
+[OK]    NIST-CTC-02 | gemini-3.1-pro-preview | direct  | p2 | pass=False | err=0.3 | valid=True/True (13.65s)
+[OK]    NIST-CTC-02 | gemini-4-neon          | agentic | p2 | pass=True | err=0.0 | valid=True/True (150.65s)
+[OK]    NIST-CTC-02 | gemma-4-31b-it         | direct  | p2 | pass=False | err=0.3 | valid=True/True (154.66s)
+[OK]    NIST-FTC-06 | gemini-4-hydrogen      | direct  | p2 | pass=True | err=0.0 | valid=True/True (21.32s)
+[NOANS] CAT5-01     | gemma-4-31b-it         | direct  | p2 | timeout: TimeoutError: The read operation timed out
+[OK]    CAT6-01     | gemma-4-31b-it         | agentic | p2 | pass=True | err=None | valid=False/False (200.21s)
+[OK]    CAT6-02     | gemma-4-31b-it         | agentic | p2 | pass=True | err=None | valid=False/False (304.32s)
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5      | direct  | p2 | pass=False
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5      | agentic | p2 | pass=False
+[CACHE] NIST-FTC-06 | claude-opus-5-5        | direct  | p2 | pass=False
+[CACHE] NIST-FTC-06 | claude-opus-5-5        | agentic | p2 | pass=False
+[CACHE] NIST-FTC-06 | gpt-6.2-astra          | direct  | p2 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-astra          | agentic | p2 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-sol            | direct  | p2 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-sol            | agentic | p2 | pass=True
+[CACHE] NIST-FTC-06 | gpt-5.4                | direct  | p2 | pass=False
+[CACHE] NIST-FTC-06 | gpt-5.4                | agentic | p2 | pass=False
+[OK]    NIST-FTC-06 | gemini-4-hydrogen      | agentic | p2 | pass=False | err=0.2 | valid=True/True (55.12s)
+[OK]    NIST-FTC-06 | gemini-3.5-flash       | direct  | p2 | pass=True | err=0.0 | valid=True/True (9.67s)
+[OK]    NIST-FTC-06 | gemini-4-neon          | direct  | p2 | pass=True | err=0.0 | valid=True/True (49.41s)
+[OK]    NIST-FTC-06 | gemini-3.5-flash       | agentic | p2 | pass=False | err=0.2 | valid=True/True (23.27s)
+[OK]    NIST-FTC-06 | gemini-3.1-pro-preview | direct  | p2 | pass=True | err=0.0 | valid=True/True (30.26s)
+[OK]    NIST-CTC-02 | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=0.0 | valid=True/True (308.84s)
+[OK]    NIST-FTC-06 | gemini-3.1-pro-preview | agentic | p2 | pass=True | err=0.0 | valid=True/True (63.37s)
+[OK]    CAT1-01     | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (8.69s)
+[OK]    CAT1-01     | gemini-4-hydrogen      | agentic | p3 | pass=True | err=0.0 | valid=True/True (27.14s)
+[OK]    CAT1-01     | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (26.6s)
+[CACHE] CAT1-01     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT1-01     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT1-01     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT1-01     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT1-01     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT1-01     | gpt-5.4                | direct  | p3 | pass=True
+[CACHE] CAT1-01     | gpt-5.4                | agentic | p3 | pass=True
+[OK]    CAT1-01     | gemini-3.5-flash       | direct  | p3 | pass=True | err=0.0 | valid=True/True (7.79s)
+[OK]    NIST-FTC-06 | gemma-4-31b-it         | direct  | p2 | pass=True | err=0.0 | valid=True/True (93.89s)
+[OK]    CAT1-01     | gemini-3.1-pro-preview | direct  | p3 | pass=True | err=0.0 | valid=True/True (18.57s)
+[OK]    CAT1-01     | gemini-3.5-flash       | agentic | p3 | pass=True | err=0.0 | valid=True/True (21.88s)
+[OK]    CAT1-01     | gemini-4-neon          | agentic | p3 | pass=True | err=0.0 | valid=True/True (68.14s)
+[OK]    NIST-FTC-06 | gemini-4-neon          | agentic | p2 | pass=True | err=0.0 | valid=True/True (213.85s)
+[OK]    CAT1-02     | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (6.21s)
+[OK]    CAT1-01     | gemini-3.1-pro-preview | agentic | p3 | pass=True | err=0.0 | valid=True/True (58.36s)
+[OK]    CAT1-01     | gemma-4-31b-it         | direct  | p3 | pass=True | err=0.0 | valid=True/True (71.41s)
+[OK]    NIST-FTC-06 | gemma-4-31b-it         | agentic | p2 | pass=True | err=0.0 | valid=True/True (177.18s)
+[CACHE] CAT1-02     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT1-02     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT1-02     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT1-02     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT1-02     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT1-02     | gpt-5.4                | direct  | p3 | pass=True
+[CACHE] CAT1-02     | gpt-5.4                | agentic | p3 | pass=True
+[OK]    CAT1-02     | gemini-4-hydrogen      | agentic | p3 | pass=True | err=0.0 | valid=True/True (27.47s)
+[OK]    CAT1-02     | gemini-3.5-flash       | direct  | p3 | pass=True | err=0.0 | valid=True/True (12.93s)
+[OK]    CAT1-02     | gemini-3.5-flash       | agentic | p3 | pass=True | err=0.0 | valid=True/True (28.54s)
+[OK]    CAT1-02     | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (53.81s)
+[OK]    CAT1-02     | gemini-3.1-pro-preview | direct  | p3 | pass=True | err=0.0 | valid=True/True (33.0s)
+[OK]    CAT1-02     | gemini-4-neon          | agentic | p3 | pass=True | err=0.0 | valid=True/True (72.08s)
+[OK]    CAT1-02     | gemini-3.1-pro-preview | agentic | p3 | pass=True | err=0.0 | valid=True/True (58.54s)
+[OK]    CAT1-02     | gemma-4-31b-it         | direct  | p3 | pass=True | err=0.0 | valid=True/True (59.79s)
+[OK]    CAT1-01     | gemma-4-31b-it         | agentic | p3 | pass=True | err=0.0 | valid=True/True (145.5s)
+[OK]    CAT2-01     | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (102.82s)
+[CACHE] CAT2-01     | claude-sonnet-5-5      | direct  | p3 | pass=False
+[CACHE] CAT2-01     | claude-sonnet-5-5      | agentic | p3 | pass=False
+[CACHE] CAT2-01     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT2-01     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-astra          | direct  | p3 | pass=False
+[CACHE] CAT2-01     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT2-01     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT2-01     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT2-01     | gpt-5.4                | agentic | p3 | pass=False
+[OK]    CAT2-01     | gemini-3.5-flash       | direct  | p3 | pass=False | err=0.08 | valid=True/True (27.93s)
+[OK]    CAT2-01     | gemini-4-hydrogen      | agentic | p3 | pass=True | err=0.0 | valid=True/True (124.82s)
+[OK]    CAT1-02     | gemma-4-31b-it         | agentic | p3 | pass=True | err=0.0 | valid=True/True (180.94s)
+[OK]    CAT2-01     | gemini-3.5-flash       | agentic | p3 | pass=False | err=0.08 | valid=True/True (40.72s)
+[OK]    CAT2-01     | gemini-3.1-pro-preview | direct  | p3 | pass=False | err=0.08 | valid=True/True (108.87s)
+[OK]    CAT2-01     | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (331.92s)
+[OK]    CAT2-01     | gemma-4-31b-it         | direct  | p3 | pass=False | err=0.03 | valid=True/True (256.73s)
+[OK]    CAT2-02     | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (106.49s)
+[OK]    CAT2-01     | gemini-3.1-pro-preview | agentic | p3 | pass=False | err=0.05 | valid=True/True (336.88s)
+[OK]    CAT2-02     | gemini-4-hydrogen      | agentic | p3 | pass=True | err=0.0 | valid=True/True (132.26s)
+[CACHE] CAT2-02     | claude-sonnet-5-5      | direct  | p3 | pass=False
+[CACHE] CAT2-02     | claude-sonnet-5-5      | agentic | p3 | pass=False
+[CACHE] CAT2-02     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT2-02     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT2-02     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT2-02     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT2-02     | gpt-5.4                | agentic | p3 | pass=False
+[OK]    CAT2-02     | gemini-3.5-flash       | direct  | p3 | pass=False | err=0.1 | valid=True/True (17.43s)
+[OK]    CAT2-01     | gemini-4-neon          | agentic | p3 | pass=True | err=0.0 | valid=True/True (571.05s)
+[OK]    CAT2-02     | gemini-3.5-flash       | agentic | p3 | pass=False | err=0.1 | valid=True/True (43.68s)
+[OK]    CAT2-01     | gemma-4-31b-it         | agentic | p3 | pass=False | err=0.03 | valid=True/True (392.01s)
+[OK]    CAT2-02     | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (230.38s)
+[OK]    CAT2-02     | gemini-3.1-pro-preview | direct  | p3 | pass=False | err=0.1 | valid=True/True (112.24s)
+[OK]    CAT3-01     | gemini-4-hydrogen      | direct  | p3 | pass=True | err=0.0 | valid=True/True (21.76s)
+[OK]    CAT3-01     | gemini-4-hydrogen      | agentic | p3 | pass=True | err=0.0 | valid=True/True (45.01s)
+[NOANS] NIST-CTC-02 | gemma-4-31b-it         | agentic | p2 | timeout: TimeoutError: The read operation timed out
+[ERR]   CAT2-02     | gemini-4-neon          | agentic | p3 | IncompleteRead: IncompleteRead(0 bytes read)
+[CACHE] CAT3-01     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT3-01     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT3-01     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT3-01     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT3-01     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT3-01     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT3-01     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT3-01     | gemini-3.5-flash       | direct  | p3 | pass=True
+[OK]    CAT2-02     | gemini-3.1-pro-preview | agentic | p3 | pass=True | err=0.0 | valid=True/True (231.58s)
+[OK]    CAT3-01     | gemini-4-neon          | direct  | p3 | pass=True | err=0.0 | valid=True/True (79.63s)
+[CACHE] CAT3-01     | gemini-3.1-pro-preview | agentic | p3 | pass=False
+[CACHE] CAT3-01     | gemma-4-31b-it         | direct  | p3 | pass=False
+[CACHE] CAT3-01     | gemma-4-31b-it         | agentic | p3 | pass=True
+[CACHE] CAT3-02     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT3-02     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT3-02     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT3-02     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT3-02     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT3-02     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT3-02     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT3-02     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT3-02     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT3-02     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT3-02     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT3-02     | gemini-3.5-flash       | direct  | p3 | pass=True
+[CACHE] CAT3-02     | gemini-3.5-flash       | agentic | p3 | pass=True
+[CACHE] CAT3-02     | gemini-3.1-pro-preview | direct  | p3 | pass=False
+[CACHE] CAT3-02     | gemini-3.1-pro-preview | agentic | p3 | pass=False
+[CACHE] CAT3-02     | gemma-4-31b-it         | direct  | p3 | pass=False
+[CACHE] CAT3-02     | gemma-4-31b-it         | agentic | p3 | pass=False
+[CACHE] CAT4-01     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT4-01     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT4-01     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT4-01     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT4-01     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT4-01     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT4-01     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT4-01     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT4-01     | gemini-3.5-flash       | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gemini-3.5-flash       | agentic | p3 | pass=True
+[CACHE] CAT4-01     | gemini-3.1-pro-preview | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] CAT4-01     | gemma-4-31b-it         | direct  | p3 | pass=True
+[CACHE] CAT4-01     | gemma-4-31b-it         | agentic | p3 | pass=False
+[CACHE] CAT4-02     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT4-02     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT4-02     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT4-02     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT4-02     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT4-02     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT4-02     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT4-02     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT4-02     | gemini-3.5-flash       | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gemini-3.5-flash       | agentic | p3 | pass=True
+[CACHE] CAT4-02     | gemini-3.1-pro-preview | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] CAT4-02     | gemma-4-31b-it         | direct  | p3 | pass=True
+[CACHE] CAT4-02     | gemma-4-31b-it         | agentic | p3 | pass=True
+[CACHE] CAT5-01     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT5-01     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT5-01     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT5-01     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT5-01     | claude-sonnet-5-5      | direct  | p3 | pass=False
+[CACHE] CAT5-01     | claude-sonnet-5-5      | agentic | p3 | pass=False
+[CACHE] CAT5-01     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT5-01     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT5-01     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT5-01     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT5-01     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT5-01     | gemini-3.5-flash       | direct  | p3 | pass=False
+[CACHE] CAT5-01     | gemini-3.5-flash       | agentic | p3 | pass=False
+[CACHE] CAT5-01     | gemini-3.1-pro-preview | direct  | p3 | pass=False
+[CACHE] CAT5-01     | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] CAT5-01     | gemma-4-31b-it         | direct  | p3 | pass=False
+[CACHE] CAT5-01     | gemma-4-31b-it         | agentic | p3 | pass=False
+[CACHE] CAT5-02     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT5-02     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT5-02     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT5-02     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT5-02     | claude-sonnet-5-5      | direct  | p3 | pass=False
+[CACHE] CAT5-02     | claude-sonnet-5-5      | agentic | p3 | pass=False
+[CACHE] CAT5-02     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT5-02     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT5-02     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT5-02     | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] CAT5-02     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT5-02     | gemini-3.5-flash       | direct  | p3 | pass=False
+[CACHE] CAT5-02     | gemini-3.5-flash       | agentic | p3 | pass=False
+[CACHE] CAT5-02     | gemini-3.1-pro-preview | direct  | p3 | pass=False
+[CACHE] CAT5-02     | gemini-3.1-pro-preview | agentic | p3 | pass=False
+[CACHE] CAT5-02     | gemma-4-31b-it         | direct  | p3 | pass=False
+[CACHE] CAT5-02     | gemma-4-31b-it         | agentic | p3 | pass=False
+[CACHE] CAT6-01     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT6-01     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT6-01     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT6-01     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT6-01     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT6-01     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT6-01     | gpt-5.4                | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] CAT6-01     | gemini-3.5-flash       | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gemini-3.5-flash       | agentic | p3 | pass=True
+[CACHE] CAT6-01     | gemini-3.1-pro-preview | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] CAT6-01     | gemma-4-31b-it         | direct  | p3 | pass=True
+[CACHE] CAT6-01     | gemma-4-31b-it         | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] CAT6-02     | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] CAT6-02     | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] CAT6-02     | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] CAT6-02     | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gpt-5.4                | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gpt-5.4                | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gemini-3.5-flash       | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gemini-3.5-flash       | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gemini-3.1-pro-preview | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] CAT6-02     | gemma-4-31b-it         | direct  | p3 | pass=True
+[CACHE] CAT6-02     | gemma-4-31b-it         | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-hydrogen      | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] NIST-CTC-02 | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5      | direct  | p3 | pass=True
+[CACHE] NIST-CTC-02 | claude-sonnet-5-5      | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | claude-opus-5-5        | direct  | p3 | pass=True
+[CACHE] NIST-CTC-02 | claude-opus-5-5        | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] NIST-CTC-02 | gpt-6.2-sol            | agentic | p3 | pass=False
+[CACHE] NIST-CTC-02 | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] NIST-CTC-02 | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.5-flash       | direct  | p3 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.5-flash       | agentic | p3 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.1-pro-preview | direct  | p3 | pass=False
+[CACHE] NIST-CTC-02 | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] NIST-CTC-02 | gemma-4-31b-it         | direct  | p3 | pass=False
+[CACHE] NIST-CTC-02 | gemma-4-31b-it         | agentic | p3 | pass=False
+[CACHE] NIST-FTC-06 | gemini-4-hydrogen      | direct  | p3 | pass=True
+[CACHE] NIST-FTC-06 | gemini-4-hydrogen      | agentic | p3 | pass=False
+[CACHE] NIST-FTC-06 | gemini-4-neon          | direct  | p3 | pass=True
+[CACHE] NIST-FTC-06 | gemini-4-neon          | agentic | p3 | pass=True
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5      | direct  | p3 | pass=False
+[CACHE] NIST-FTC-06 | claude-sonnet-5-5      | agentic | p3 | pass=False
+[CACHE] NIST-FTC-06 | claude-opus-5-5        | direct  | p3 | pass=False
+[CACHE] NIST-FTC-06 | claude-opus-5-5        | agentic | p3 | pass=False
+[CACHE] NIST-FTC-06 | gpt-6.2-astra          | direct  | p3 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-astra          | agentic | p3 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-sol            | direct  | p3 | pass=True
+[CACHE] NIST-FTC-06 | gpt-6.2-sol            | agentic | p3 | pass=True
+[CACHE] NIST-FTC-06 | gpt-5.4                | direct  | p3 | pass=False
+[CACHE] NIST-FTC-06 | gpt-5.4                | agentic | p3 | pass=False
+[CACHE] NIST-FTC-06 | gemini-3.5-flash       | direct  | p3 | pass=False
+[CACHE] NIST-FTC-06 | gemini-3.5-flash       | agentic | p3 | pass=True
+[CACHE] NIST-FTC-06 | gemini-3.1-pro-preview | direct  | p3 | pass=True
+[CACHE] NIST-FTC-06 | gemini-3.1-pro-preview | agentic | p3 | pass=True
+[CACHE] NIST-FTC-06 | gemma-4-31b-it         | direct  | p3 | pass=True
+[CACHE] NIST-FTC-06 | gemma-4-31b-it         | agentic | p3 | pass=True
+[OK]    CAT3-01     | gemini-3.5-flash       | agentic | p3 | pass=True | err=0.0 | valid=True/True (63.39s)
+[OK]    CAT3-01     | gemini-3.1-pro-preview | direct  | p3 | pass=False | err=0.2 | valid=True/True (66.06s)
+[OK]    CAT3-01     | gemini-4-neon          | agentic | p3 | pass=True | err=0.0 | valid=True/True (162.96s)
+[OK]    CAT2-02     | gemma-4-31b-it         | direct  | p3 | pass=False | err=0.0444 | valid=True/True (328.54s)
+[OK]    CAT2-02     | gemma-4-31b-it         | agentic | p3 | pass=False | err=0.0449 | valid=True/True (397.37s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2/full_study_report.md
+API errors (rerun to retry): 1

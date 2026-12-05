@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 49.65,
+    "wall_s": 49.65,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.654,
+    "pred_max": 11.146,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.654,
+      "wc_max_gap": 11.146,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 profile",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Of the 0.30 profile zone, 0.25 lies outside the wall material, toward the tower; the remaining 0.05 lies away from the tower."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The hole MMB is 12.44 - 0.06 = 12.38. A perfect hole at its largest diameter permits radial datum displacement of (12.56 - 12.38)/2."
+        },
+        {
+          "link": "Part 2 pin clearance in Part 1 hole",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "The largest hole and smallest pin permit (12.56 - 12.27)/2 of lateral travel from center in either direction."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Increasing the 14.00 axis-to-shoulder distance moves the tower toward S1; decreasing it moves the tower away."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "The 19.88 to 20.12 size limits apply at the tip, not just at the base. With the right face perfect in orientation per Note 6, the left-face perpendicularity tolerance does not add another 0.08 beyond those limits."
+        },
+        {
+          "link": "Pad tilt transferred to tower tip",
+          "neg_mm": 0.1411,
+          "pos_mm": 0.1411,
+          "rule": "Worst-case first-order tip displacement is 70.20 \u00d7 0.04/19.90. The shoulder has no specified minimum contact height, so no lever-arm reduction is credited."
+        }
+      ],
+      "notes": "Nominal gap is 44.50 - 14.00 - 20.00 = 10.50 mm. Datum mobility and pin clearance can act in the same direction with the same largest hole. The minimum misses the 9.80 mm requirement by 0.146 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.654,\n  \"wc_max_gap\": 11.146,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 wall S1 profile\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"Of the 0.30 profile zone, 0.25 lies outside the wall material, toward the tower; the remaining 0.05 lies away from the tower.\"},\n    {\"link\": \"Datum B mobility at MMB\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"The hole MMB is 12.44 - 0.06 = 12.38. A perfect hole at its largest diameter permits radial datum displacement of (12.56 - 12.38)/2.\"},\n    {\"link\": \"Part 2 pin clearance in Part 1 hole\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"The largest hole and smallest pin permit (12.56 - 12.27)/2 of lateral travel from center in either direction.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"Increasing the 14.00 axis-to-shoulder distance moves the tower toward S1; decreasing it moves the tower away.\"},\n    {\"link\": \"Tower width at the tip\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"The 19.88 to 20.12 size limits apply at the tip, not just at the base. With the right face perfect in orientation per Note 6, the left-face perpendicularity tolerance does not add another 0.08 beyond those limits.\"},\n    {\"link\": \"Pad tilt transferred to tower tip\", \"neg_mm\": 0.1411, \"pos_mm\": 0.1411, \"rule\": \"Worst-case first-order tip displacement is 70.20 \u00d7 0.04/19.90. The shoulder has no specified minimum contact height, so no lever-arm reduction is credited.\"}\n  ],\n  \"notes\": \"Nominal gap is 44.50 - 14.00 - 20.00 = 10.50 mm. Datum mobility and pin clearance can act in the same direction with the same largest hole. The minimum misses the 9.80 mm requirement by 0.146 mm.\"\n}"
+  }
+}

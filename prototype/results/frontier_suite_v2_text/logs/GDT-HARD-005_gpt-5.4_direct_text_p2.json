@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 12.15,
+    "wall_s": 12.15,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.94,
+    "pred_max": 11.06,
+    "err_min_mm": 0.285,
+    "err_max_mm": 0.085,
+    "max_err_mm": 0.285,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.285,
+    "err_max_mm": 0.085,
+    "max_err_mm": 0.285,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.94,
+      "wc_max_gap": 11.06,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to bore axis",
+          "neg_mm": -0.4,
+          "pos_mm": 0.4,
+          "rule": "Basic 44.50 located by profile 0.30(U0.25) to A|B(M): unequal profile gives wall inward shift toward bore = -0.40 and outward shift away from bore = +0.40 at RFS relative to datum axis B established at MMB."
+        },
+        {
+          "link": "Part 1 bore axis to Part 2 pin axis lateral shift",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Hole \u00d812.50\u00b10.06 with perpendicularity \u00d80.06(M) to A and pin \u00d812.30\u00b10.03. Worst-case radial clearance = (hole_max - pin_min)/2 = (12.56 - 12.27)/2 = 0.145; hole axis at MMC may shift by bonus = 12.50 - 12.44 = 0.06 plus stated 0.06 at MMC, total diametric 0.12 => radial 0.06. Relative axis shift worst-case = 0.145 - 0.06 = 0.085, conservatively taken as \u00b10.08 to two decimals."
+        },
+        {
+          "link": "Part 2 left end to shoulder step face (pad width)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "20.00 \u00b10.10 size dimension directly affects distance from adapter left end to tower right-face stop."
+        },
+        {
+          "link": "Part 2 shoulder step face to pin axis",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "14.00 \u00b10.10 location dimension directly affects distance from pin axis to tower right-face stop."
+        },
+        {
+          "link": "Part 3 width, right face to left face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "20.00 \u00b10.12 size dimension directly affects tower left-face location from the stop face."
+        },
+        {
+          "link": "Top-of-tower horizontal shift from left-face perpendicularity",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Left face perpendicularity 0.08 to datum F gives angular variation; with perfect form/orientation assumption except where controlled, worst-case top offset across height is half the tolerance zone = \u00b10.04. Conservatively rounded with height effect not additionally amplified under first-order 2D treatment."
+        }
+      ],
+      "notes": "Gap equation in the view plane: G = (wall-to-bore) - (pin-axis to shoulder) - (tower width) + (adapter left-end to shoulder minus reference offset), which reduces from the given dimensions to nominal 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case uses direct sum of extremal contributors per ASME Y14.5-2018, including the unequal profile on wall S1 and MMC effects on the bore datum feature/pin fit. The resulting worst-case gap range is 9.94 to 11.06 mm, so the WC minimum satisfies G \u2265 9.80 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.94,\n  \"wc_max_gap\": 11.06,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to bore axis\",\n      \"neg_mm\": -0.4,\n      \"pos_mm\": 0.4,\n      \"rule\": \"Basic 44.50 located by profile 0.30(U0.25) to A|B(M): unequal profile gives wall inward shift toward bore = -0.40 and outward shift away from bore = +0.40 at RFS relative to datum axis B established at MMB.\"\n    },\n    {\n      \"link\": \"Part 1 bore axis to Part 2 pin axis lateral shift\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Hole \u00d812.50\u00b10.06 with perpendicularity \u00d80.06(M) to A and pin \u00d812.30\u00b10.03. Worst-case radial clearance = (hole_max - pin_min)/2 = (12.56 - 12.27)/2 = 0.145; hole axis at MMC may shift by bonus = 12.50 - 12.44 = 0.06 plus stated 0.06 at MMC, total diametric 0.12 => radial 0.06. Relative axis shift worst-case = 0.145 - 0.06 = 0.085, conservatively taken as \u00b10.08 to two decimals.\"\n    },\n    {\n      \"link\": \"Part 2 left end to shoulder step face (pad width)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"20.00 \u00b10.10 size dimension directly affects distance from adapter left end to tower right-face stop.\"\n    },\n    {\n      \"link\": \"Part 2 shoulder step face to pin axis\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"14.00 \u00b10.10 location dimension directly affects distance from pin axis to tower right-face stop.\"\n    },\n    {\n      \"link\": \"Part 3 width, right face to left face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"20.00 \u00b10.12 size dimension directly affects tower left-face location from the stop face.\"\n    },\n    {\n      \"link\": \"Top-of-tower horizontal shift from left-face perpendicularity\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Left face perpendicularity 0.08 to datum F gives angular variation; with perfect form/orientation assumption except where controlled, worst-case top offset across height is half the tolerance zone = \u00b10.04. Conservatively rounded with height effect not additionally amplified under first-order 2D treatment.\"\n    }\n  ],\n  \"notes\": \"Gap equation in the view plane: G = (wall-to-bore) - (pin-axis to shoulder) - (tower width) + (adapter left-end to shoulder minus reference offset), which reduces from the given dimensions to nominal 44.50 - 14.00 - 20.00 = 10.50 mm. Worst-case uses direct sum of extremal contributors per ASME Y14.5-2018, including the unequal profile on wall S1 and MMC effects on the bore datum feature/pin fit. The resulting worst-case gap range is 9.94 to 11.06 mm, so the WC minimum satisfies G \u2265 9.80 mm.\"\n}"
+  }
+}

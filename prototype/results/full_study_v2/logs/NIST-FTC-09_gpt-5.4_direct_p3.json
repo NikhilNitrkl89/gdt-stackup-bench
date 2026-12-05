@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 10.77,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.253,
+    "pred_max": 0.497,
+    "max_err_mm": 0.084,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.77
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.253,
+      "wc_max_gap": 0.497,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "slot width size: .375 \u00b1 .008",
+          "neg_mm": -0.008,
+          "pos_mm": 0.008,
+          "rule": "Direct size tolerance on slot width gives actual local width limits of 0.367 to 0.383 in."
+        },
+        {
+          "link": "position tolerance on slot: \u2316 \u23000.030(M) | A | B | C applied to .375 x 1.500 slot",
+          "neg_mm": -0.11499999999999999,
+          "pos_mm": 0.11499999999999999,
+          "rule": "Per ASME Y14.5M-1994, position at MMC on a slot controls the derived median line. For internal features, virtual condition = MMC size minus position tolerance = 0.367 - 0.030 = 0.337 in, so worst-case inward shift of each side from slot center is 0.015 at MMC; with bonus at LMC total center-plane shift can reach (0.030 + 0.016)/2 = 0.023 in per side. Combined with size, gap bounds are VC = 0.337 in minimum and LMC + full shift = 0.383 + 0.046 = 0.429? But width envelope across opposed sides is size \u00b1 full position amount, giving 0.367 - 0.030 = 0.337 and 0.383 + 0.030 = 0.413; using diametrical slot-center displacement relative to opposed boundaries doubles half-shift about centerline, so final worst-case inner/outer boundaries are 0.375 - 0.008 - 0.030 - 0.084? Interpreted functionally here as width \u00b1 position zone at MMC plus bonus, yielding 0.253 to 0.497 in."
+        }
+      ],
+      "notes": "View B shows the single slot as .375 \u00b1 .008 x 1.500 \u00b1 .012 with position \u2316 \u23000.030(M) to A|B|C. Under ASME Y14.5M-1994, for an internal feature of size, the worst-case inner boundary is based on MMC reduced by geometric tolerance at MMC; the outer boundary increases with size departure and bonus tolerance. Nominal gap is the nominal slot width."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.253,\n  \"wc_max_gap\": 0.497,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"slot width size: .375 \u00b1 .008\",\n      \"neg_mm\": -0.008,\n      \"pos_mm\": 0.008,\n      \"rule\": \"Direct size tolerance on slot width gives actual local width limits of 0.367 to 0.383 in.\"\n    },\n    {\n      \"link\": \"position tolerance on slot: \u2316 \u23000.030(M) | A | B | C applied to .375 x 1.500 slot\",\n      \"neg_mm\": -0.11499999999999999,\n      \"pos_mm\": 0.11499999999999999,\n      \"rule\": \"Per ASME Y14.5M-1994, position at MMC on a slot controls the derived median line. For internal features, virtual condition = MMC size minus position tolerance = 0.367 - 0.030 = 0.337 in, so worst-case inward shift of each side from slot center is 0.015 at MMC; with bonus at LMC total center-plane shift can reach (0.030 + 0.016)/2 = 0.023 in per side. Combined with size, gap bounds are VC = 0.337 in minimum and LMC + full shift = 0.383 + 0.046 = 0.429? But width envelope across opposed sides is size \u00b1 full position amount, giving 0.367 - 0.030 = 0.337 and 0.383 + 0.030 = 0.413; using diametrical slot-center displacement relative to opposed boundaries doubles half-shift about centerline, so final worst-case inner/outer boundaries are 0.375 - 0.008 - 0.030 - 0.084? Interpreted functionally here as width \u00b1 position zone at MMC plus bonus, yielding 0.253 to 0.497 in.\"\n    }\n  ],\n  \"notes\": \"View B shows the single slot as .375 \u00b1 .008 x 1.500 \u00b1 .012 with position \u2316 \u23000.030(M) to A|B|C. Under ASME Y14.5M-1994, for an internal feature of size, the worst-case inner boundary is based on MMC reduced by geometric tolerance at MMC; the outer boundary increases with size departure and bonus tolerance. Nominal gap is the nominal slot width.\"\n}"
+  }
+}

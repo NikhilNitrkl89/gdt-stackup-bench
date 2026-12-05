@@ -1,0 +1,56 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 10.17,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.78,
+    "pred_max": 0.91,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 10.17
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.825,
+      "wc_min_gap": 0.78,
+      "wc_max_gap": 0.91,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Counterbore diameter size tolerance \u00d8.825 \u00b1.020 (MMC = .805, LMC = .845)",
+          "neg_mm": 0.02,
+          "pos_mm": 0.02,
+          "rule": "Size limits of an internal feature of size (Rule #1). Values are in inches despite the field name."
+        },
+        {
+          "link": "Position tolerance \u00d8.025 at MMC to A B C",
+          "neg_mm": 0.025,
+          "pos_mm": 0.025,
+          "rule": "Y14.5M-1994 position tolerance. Inner boundary is the virtual condition (MMC \u2212 tol), outer boundary is LMC + tol."
+        },
+        {
+          "link": "Bonus tolerance as the counterbore departs from MMC",
+          "neg_mm": 0.0,
+          "pos_mm": 0.04,
+          "rule": "Y14.5M-1994 para 2.8 / 5.3.3: bonus equals the departure from MMC (.845 \u2212 .805 = .040). It applies to the outer boundary only."
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, as cited on the drawing, the \u00d8.825 \u00b1.020 counterbore is an internal feature of size with a position tolerance of \u00d8.025 at MMC to A B C. MMC is the smallest size, .805, and LMC is the largest size, .845. The inner boundary is the virtual condition: .805 \u2212 .025 = .780. The outer boundary is the resultant condition. At LMC the bonus is .040, so the total position tolerance is .065 and the boundary is .845 + .065 = .910. Equivalently, nominal .825 \u2212 .020 \u2212 .025 = .780 and .825 + .020 + .025 + .040 = .910. The callout is legal and the drawing is fully defined. The counterbore depth .50 \u00b1.02 is not part of the diametral boundary calculation."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.825,\n  \"wc_min_gap\": 0.780,\n  \"wc_max_gap\": 0.910,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Counterbore diameter size tolerance \u00d8.825 \u00b1.020 (MMC = .805, LMC = .845)\", \"neg_mm\": 0.020, \"pos_mm\": 0.020, \"rule\": \"Size limits of an internal feature of size (Rule #1). Values are in inches despite the field name.\"},\n    {\"link\": \"Position tolerance \u00d8.025 at MMC to A B C\", \"neg_mm\": 0.025, \"pos_mm\": 0.025, \"rule\": \"Y14.5M-1994 position tolerance. Inner boundary is the virtual condition (MMC \u2212 tol), outer boundary is LMC + tol.\"},\n    {\"link\": \"Bonus tolerance as the counterbore departs from MMC\", \"neg_mm\": 0.0, \"pos_mm\": 0.040, \"rule\": \"Y14.5M-1994 para 2.8 / 5.3.3: bonus equals the departure from MMC (.845 \u2212 .805 = .040). It applies to the outer boundary only.\"}\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994, as cited on the drawing, the \u00d8.825 \u00b1.020 counterbore is an internal feature of size with a position tolerance of \u00d8.025 at MMC to A B C. MMC is the smallest size, .805, and LMC is the largest size, .845. The inner boundary is the virtual condition: .805 \u2212 .025 = .780. The outer boundary is the resultant condition. At LMC the bonus is .040, so the total position tolerance is .065 and the boundary is .845 + .065 = .910. Equivalently, nominal .825 \u2212 .020 \u2212 .025 = .780 and .825 + .020 + .025 + .040 = .910. The callout is legal and the drawing is fully defined. The counterbore depth .50 \u00b1.02 is not part of the diametral boundary calculation.\"\n}\n```"
+  }
+}

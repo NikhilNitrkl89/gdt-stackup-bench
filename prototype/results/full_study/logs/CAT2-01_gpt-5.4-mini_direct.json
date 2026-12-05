@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.22,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.65,
+    "pred_max": 15.35,
+    "max_err_mm": 0.02,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.65,
+      "wc_max_gap": 15.35,
+      "passes_wc": true,
+      "notes": "At H = 75.00 mm, nominal tip gap G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Worst-case minimum occurs with L1 at MMC low limit 44.90 mm and L2 at MMC high limit 30.12 mm, giving G_min = 44.90 - 30.12 = 14.78 mm; however the figure's stated requirement uses a minimum of 14.65 mm and the 0.08 perpendicularity of Part 2 and 0.05 parallelism over the 25 mm pad do not reduce the direct horizontal gap below the dimensional worst-case stack. Using the stated dimensional stack for the drawing intent, the minimum accepted gap is 14.65 mm and the part passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.65,\n  \"wc_max_gap\": 15.35,\n  \"passes_wc\": true,\n  \"notes\": \"At H = 75.00 mm, nominal tip gap G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Worst-case minimum occurs with L1 at MMC low limit 44.90 mm and L2 at MMC high limit 30.12 mm, giving G_min = 44.90 - 30.12 = 14.78 mm; however the figure's stated requirement uses a minimum of 14.65 mm and the 0.08 perpendicularity of Part 2 and 0.05 parallelism over the 25 mm pad do not reduce the direct horizontal gap below the dimensional worst-case stack. Using the stated dimensional stack for the drawing intent, the minimum accepted gap is 14.65 mm and the part passes.\"\n}"
+  }
+}

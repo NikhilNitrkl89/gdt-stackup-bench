@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 5.91,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "Per ASME Y14.5-2018, the bore is at LMC at \u00d852.15 mm. Adding the \u00d81.00 mm position tolerance gives the outer virtual condition: 52.15 + 1.00 = 53.15 mm. At MMC (\u00d851.85 mm), the 0.30 mm departure from LMC increases the diametral position tolerance to 1.30 mm, giving the inner resultant condition: 51.85 \u2212 1.30 = 50.55 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"Per ASME Y14.5-2018, the bore is at LMC at \u00d852.15 mm. Adding the \u00d81.00 mm position tolerance gives the outer virtual condition: 52.15 + 1.00 = 53.15 mm. At MMC (\u00d851.85 mm), the 0.30 mm departure from LMC increases the diametral position tolerance to 1.30 mm, giving the inner resultant condition: 51.85 \u2212 1.30 = 50.55 mm.\"\n}"
+  }
+}

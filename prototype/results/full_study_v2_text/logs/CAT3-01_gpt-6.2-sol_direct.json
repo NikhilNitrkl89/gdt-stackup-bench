@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.48,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.68,
+    "pred_max": 14.52,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.48
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.68,
+      "wc_max_gap": 14.52,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Housing inner wall profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The 0.40 \u24ca 0.10 profile zone allows 0.10 mm toward the gap (adding wall material) and 0.30 mm away from the gap."
+        },
+        {
+          "link": "Bore position relative to A and B",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The \u00d80.20 position tolerance applies at RFS and allows up to 0.10 mm of horizontal axis displacement in either direction."
+        },
+        {
+          "link": "Part 2 left face to pin axis (L2)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Increasing L2 by 0.12 mm reduces the gap by 0.12 mm; decreasing L2 increases it by the same amount."
+        }
+      ],
+      "notes": "The basic dimensions establish a nominal wall-to-bore distance of 40.00 mm, so the nominal gap is 40.00 \u2212 26.00 = 14.00 mm. The stipulated zero-clearance fit makes the pin and bore axes coincident in the 2D stack; bore size does not add lateral play or position bonus. The worst-case minimum is 0.02 mm below the 13.70 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.00,\n  \"wc_min_gap\": 13.68,\n  \"wc_max_gap\": 14.52,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Housing inner wall profile\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"The 0.40 \u24ca 0.10 profile zone allows 0.10 mm toward the gap (adding wall material) and 0.30 mm away from the gap.\"\n    },\n    {\n      \"link\": \"Bore position relative to A and B\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"The \u00d80.20 position tolerance applies at RFS and allows up to 0.10 mm of horizontal axis displacement in either direction.\"\n    },\n    {\n      \"link\": \"Part 2 left face to pin axis (L2)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Increasing L2 by 0.12 mm reduces the gap by 0.12 mm; decreasing L2 increases it by the same amount.\"\n    }\n  ],\n  \"notes\": \"The basic dimensions establish a nominal wall-to-bore distance of 40.00 mm, so the nominal gap is 40.00 \u2212 26.00 = 14.00 mm. The stipulated zero-clearance fit makes the pin and bore axes coincident in the 2D stack; bore size does not add lateral play or position bonus. The worst-case minimum is 0.02 mm below the 13.70 mm requirement.\"\n}"
+  }
+}

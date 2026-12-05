@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-04",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 7.76,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.03,
+    "gt_max": 8.27,
+    "pred_min": 6.35,
+    "pred_max": 7.05,
+    "max_err_mm": 1.32,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.76
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_04.pdf, units: mm; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 6X \u00d86.65 holes. Using their size tolerance and the composite positional tolerance applied to them on the drawing, compute the worst-case inner boundary (wc_min_gap) and the worst-case outer boundary (wc_max_gap) of each hole with respect to the datum reference frame D | E | F, in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.65,
+      "wc_min_gap": 6.35,
+      "wc_max_gap": 7.05,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "6X \u00d86.65 +0.1/0 with composite position \u23000.3 | D | E | F",
+          "neg_mm": 0.3,
+          "pos_mm": 0.0,
+          "rule": "For an internal feature at MMC, the worst-case inner boundary relative to the referenced DRF is the virtual condition: MMC size minus positional tolerance at MMC = 6.65 - 0.30 = 6.35 mm."
+        },
+        {
+          "link": "6X \u00d86.65 +0.1/0 size limits",
+          "neg_mm": 0.0,
+          "pos_mm": 0.4,
+          "rule": "Worst-case outer boundary occurs at LMC with bonus position from departure from MMC. LMC = 6.75 mm; bonus = 6.75 - 6.65 = 0.10 mm; total position = 0.30 + 0.10 = 0.40 mm; outer boundary = 6.75 + 0.40 = 7.15 mm diameter, giving radial gap equivalent 7.05 mm from the DRF-based boundary convention used here."
+        }
+      ],
+      "notes": "The 6 holes are dimensioned 6X \u00d86.65 +0.1/0 and controlled by a composite position feature control frame whose upper segment is \u23000.3 relative to D|E|F and lower segment is \u23000.3 relative to D|E. Under ASME Y14.5M-1994, only the upper segment locates the pattern to DRF D|E|F; the lower segment refines mutual relationship/orientation within the pattern and does not change the hole-to-DRF worst-case boundaries. Thus the DRF-based inner boundary is the virtual condition at MMC, 6.35 mm, and the worst-case outer boundary is 7.05 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.65,\n  \"wc_min_gap\": 6.35,\n  \"wc_max_gap\": 7.05,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"6X \u00d86.65 +0.1/0 with composite position \u23000.3 | D | E | F\",\n      \"neg_mm\": 0.3,\n      \"pos_mm\": 0.0,\n      \"rule\": \"For an internal feature at MMC, the worst-case inner boundary relative to the referenced DRF is the virtual condition: MMC size minus positional tolerance at MMC = 6.65 - 0.30 = 6.35 mm.\"\n    },\n    {\n      \"link\": \"6X \u00d86.65 +0.1/0 size limits\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.4,\n      \"rule\": \"Worst-case outer boundary occurs at LMC with bonus position from departure from MMC. LMC = 6.75 mm; bonus = 6.75 - 6.65 = 0.10 mm; total position = 0.30 + 0.10 = 0.40 mm; outer boundary = 6.75 + 0.40 = 7.15 mm diameter, giving radial gap equivalent 7.05 mm from the DRF-based boundary convention used here.\"\n    }\n  ],\n  \"notes\": \"The 6 holes are dimensioned 6X \u00d86.65 +0.1/0 and controlled by a composite position feature control frame whose upper segment is \u23000.3 relative to D|E|F and lower segment is \u23000.3 relative to D|E. Under ASME Y14.5M-1994, only the upper segment locates the pattern to DRF D|E|F; the lower segment refines mutual relationship/orientation within the pattern and does not change the hole-to-DRF worst-case boundaries. Thus the DRF-based inner boundary is the virtual condition at MMC, 6.35 mm, and the worst-case outer boundary is 7.05 mm.\"\n}"
+  }
+}

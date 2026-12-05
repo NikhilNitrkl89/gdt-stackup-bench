@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 32.3,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.69,
+    "gt_max": 20.31,
+    "pred_min": 19.6894,
+    "pred_max": 20.3106,
+    "max_err_mm": 0.0006,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 32.3
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 20.0,
+      "wc_min_gap": 19.6894,
+      "wc_max_gap": 20.3106,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1, wall to stop",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "G increases with L1."
+        },
+        {
+          "link": "L2, block width at the tip",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "G decreases with L2. The width limits apply to actual local size, including at the top."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": 0.0906,
+          "pos_mm": 0.0906,
+          "rule": "Full-width seating bounds the slope by 0.03/24.90. The maximum first-order tip shift is 75.20 times that slope; the stop has no specified minimum contact height."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 zone limits variation of the left face, but does not permit the tip width to exceed the L2 limits. The opposite face is perfectly oriented to F under the drawing assumptions."
+        }
+      ],
+      "notes": "G is L1 minus the local tip width, corrected for seating tilt. Adding 0.08 mm independently to the width stack would double-count left-face displacement. The minimum exceeds 19.54 mm by 0.1494 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 20.00,\n  \"wc_min_gap\": 19.6894,\n  \"wc_max_gap\": 20.3106,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1, wall to stop\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"G increases with L1.\"},\n    {\"link\": \"L2, block width at the tip\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"G decreases with L2. The width limits apply to actual local size, including at the top.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": 0.0906, \"pos_mm\": 0.0906, \"rule\": \"Full-width seating bounds the slope by 0.03/24.90. The maximum first-order tip shift is 75.20 times that slope; the stop has no specified minimum contact height.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The 0.08 zone limits variation of the left face, but does not permit the tip width to exceed the L2 limits. The opposite face is perfectly oriented to F under the drawing assumptions.\"}\n  ],\n  \"notes\": \"G is L1 minus the local tip width, corrected for seating tilt. Adding 0.08 mm independently to the width stack would double-count left-face displacement. The minimum exceeds 19.54 mm by 0.1494 mm.\"\n}"
+  }
+}

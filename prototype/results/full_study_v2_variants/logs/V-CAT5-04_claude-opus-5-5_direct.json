@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-04",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 52.06,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.655,
+    "gt_max": 10.305,
+    "pred_min": 8.78,
+    "pred_max": 10.18,
+    "max_err_mm": 0.125,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 52.06
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-04. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 9.5,
+      "wc_min_gap": 8.78,
+      "wc_max_gap": 10.18,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to datum B axis, 55.00 BASIC, profile 0.40 U 0.22 |A|B(M)|",
+          "neg_mm": 0.22,
+          "pos_mm": 0.18,
+          "rule": "Unequal-bilateral profile (Y14.5-2018 11.3.1.2). 0.22 is on the material-adding side, so the wall can move 0.22 into the gap or 0.18 away from it."
+        },
+        {
+          "link": "Datum B shift (hole \u00d814.50\u00b10.08 referenced at MMB)",
+          "neg_mm": 0.11,
+          "pos_mm": 0.11,
+          "rule": "MMB = MMC 14.42 - perpendicularity \u00d80.06(M) = 14.36. Shift = (LMC 14.58 - 14.36)/2 = \u00b10.11 (Y14.5-2018 7.11)."
+        },
+        {
+          "link": "Part 2 pin \u00d814.29\u00b10.03 float in Part 1 hole",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Radial clearance = (hole LMC 14.58 - pin LMC 14.26)/2 = \u00b10.16. Minimum clearance (14.42 - 14.32 = 0.10, and 14.36 - 14.32 = 0.04 against the hole's virtual condition) is positive, so the pin always fits."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder, 13.50\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced linear dimension in the loop."
+        },
+        {
+          "link": "Part 3 width, 32.00\u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Local size at the shoulder contact (contact height \u2264 0.50). The left face is perfect in orientation per Note 6, so this width sets the left-face position at the top."
+        },
+        {
+          "link": "Part 3 right face perpendicularity 0.08 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Orientation tolerance applies within the size limits. Contact is within 0.50 of the base, and the gap-side face is perfect per Note 6, so the contribution is zero (about 0.0005 mm at most)."
+        },
+        {
+          "link": "Pad parallelism 0.05 to C, pad W 32.00\u00b10.10, H 80.00, base dimensions",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "These are vertical or out-of-loop features and do not affect the horizontal gap."
+        }
+      ],
+      "notes": "Loop: wall S1 face -> 55.00 BASIC -> datum B axis -> pin axis -> 13.50 -> shoulder -> 32.00 -> Part 3 left face. Nominal gap = 55.00 - 13.50 - 32.00 = 9.50, matching reference (9.50). Worst-case minimum = 9.50 - (0.22 + 0.11 + 0.16 + 0.08 + 0.15) = 8.78. Worst-case maximum = 9.50 + (0.18 + 0.11 + 0.16 + 0.08 + 0.15) = 10.18. The U modifier makes the profile zone asymmetric, and the B(M) reference adds datum-feature shift based on the MMB, which includes the \u00d80.06 perpendicularity. The pin/hole float is taken at the LMC of both features. All callouts are legal, the loop closes, and no interference is possible. The worst-case minimum of 8.78 meets the requirement G \u2265 8.60, with 0.18 margin."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 9.50,\n  \"wc_min_gap\": 8.78,\n  \"wc_max_gap\": 10.18,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to datum B axis, 55.00 BASIC, profile 0.40 U 0.22 |A|B(M)|\", \"neg_mm\": 0.22, \"pos_mm\": 0.18, \"rule\": \"Unequal-bilateral profile (Y14.5-2018 11.3.1.2). 0.22 is on the material-adding side, so the wall can move 0.22 into the gap or 0.18 away from it.\"},\n    {\"link\": \"Datum B shift (hole \u00d814.50\u00b10.08 referenced at MMB)\", \"neg_mm\": 0.11, \"pos_mm\": 0.11, \"rule\": \"MMB = MMC 14.42 - perpendicularity \u00d80.06(M) = 14.36. Shift = (LMC 14.58 - 14.36)/2 = \u00b10.11 (Y14.5-2018 7.11).\"},\n    {\"link\": \"Part 2 pin \u00d814.29\u00b10.03 float in Part 1 hole\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Radial clearance = (hole LMC 14.58 - pin LMC 14.26)/2 = \u00b10.16. Minimum clearance (14.42 - 14.32 = 0.10, and 14.36 - 14.32 = 0.04 against the hole's virtual condition) is positive, so the pin always fits.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder, 13.50\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced linear dimension in the loop.\"},\n    {\"link\": \"Part 3 width, 32.00\u00b10.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Local size at the shoulder contact (contact height \u2264 0.50). The left face is perfect in orientation per Note 6, so this width sets the left-face position at the top.\"},\n    {\"link\": \"Part 3 right face perpendicularity 0.08 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Orientation tolerance applies within the size limits. Contact is within 0.50 of the base, and the gap-side face is perfect per Note 6, so the contribution is zero (about 0.0005 mm at most).\"},\n    {\"link\": \"Pad parallelism 0.05 to C, pad W 32.00\u00b10.10, H 80.00, base dimensions\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"These are vertical or out-of-loop features and do not affect the horizontal gap.\"}\n  ],\n  \"notes\": \"Loop: wall S1 face -> 55.00 BASIC -> datum B axis -> pin axis -> 13.50 -> shoulder -> 32.00 -> Part 3 left face. Nominal gap = 55.00 - 13.50 - 32.00 = 9.50, matching reference (9.50). Worst-case minimum = 9.50 - (0.22 + 0.11 + 0.16 + 0.08 + 0.15) = 8.78. Worst-case maximum = 9.50 + (0.18 + 0.11 + 0.16 + 0.08 + 0.15) = 10.18. The U modifier makes the profile zone asymmetric, and the B(M) reference adds datum-feature shift based on the MMB, which includes the \u00d80.06 perpendicularity. The pin/hole float is taken at the LMC of both features. All callouts are legal, the loop closes, and no interference is possible. The worst-case minimum of 8.78 meets the requirement G \u2265 8.60, with 0.18 margin.\"\n}\n```"
+  }
+}

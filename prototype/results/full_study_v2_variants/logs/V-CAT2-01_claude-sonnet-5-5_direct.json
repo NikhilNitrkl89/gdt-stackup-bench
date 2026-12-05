@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 46.73,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 15.16,
+    "gt_max": 15.84,
+    "pred_min": 15.16,
+    "pred_max": 15.84,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 46.73
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.5,
+      "wc_min_gap": 15.16,
+      "wc_max_gap": 15.84,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 43.50 \u00b10.10 (inner face of Part 1 left wall to the stop that Part 2's right face bears on)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance applied directly to the loop. A larger L1 gives a larger G."
+        },
+        {
+          "link": "L2 = 28.00 \u00b10.12 (Part 2 width)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance applied directly to the loop. A larger L2 gives a smaller G. Rule #1 limits the local width at the top to 27.88\u201328.12."
+        },
+        {
+          "link": "Pad parallelism 0.04 to A, under Part 2, amplified by the H = 84.00 \u00b10.20 lever arm",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Part 2 sits flat on the pad, so it can tilt by up to 0.04/L2 (worst case about 0.04/27.88). Over the 84.2 mm height the top moves about 0.12 mm horizontally. This is taken as \u00b10.12 in either direction, since the stop does not block a rotation about its corner in either sense. The 0.50 max stop height only shortens the lever arm slightly, so it is ignored as conservative."
+        },
+        {
+          "link": "Part 2 left-face perpendicularity 0.05 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "This is an orientation refinement inside the L2 size limits. Under Rule #1 the local width at the top cannot go below 27.88 or above 28.12, so it adds nothing beyond the L2 tolerance."
+        },
+        {
+          "link": "Part 1 left wall perpendicular to A (perfect, note 4)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "No orientation control is stated, so by the drawing basis it is perfect and contributes nothing."
+        }
+      ],
+      "notes": "The loop is G = L1 \u2212 L2. The nominal is 43.50 \u2212 28.00 = 15.50, which matches the 15.50 REF on the drawing. The worst-case stack adds three contributors: L1 \u00b10.10, L2 \u00b10.12, and a pad-parallelism tilt of about \u00b10.12 at the top of Part 2. The total is \u00b10.34, so G ranges from 15.16 to 15.84 mm. The 0.05 perpendicularity to F is absorbed by the L2 size limits and adds nothing. All callouts are legal, the loop is fully dimensioned, and the parts do not interfere at worst case, so the drawing is valid. The worst-case minimum of 15.16 mm is below the required 15.26 mm minimum in note 5, so the spec is not met."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.5,\n  \"wc_min_gap\": 15.16,\n  \"wc_max_gap\": 15.84,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1 = 43.50 \u00b10.10 (inner face of Part 1 left wall to the stop that Part 2's right face bears on)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Plus/minus size tolerance applied directly to the loop. A larger L1 gives a larger G.\"\n    },\n    {\n      \"link\": \"L2 = 28.00 \u00b10.12 (Part 2 width)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Plus/minus size tolerance applied directly to the loop. A larger L2 gives a smaller G. Rule #1 limits the local width at the top to 27.88\u201328.12.\"\n    },\n    {\n      \"link\": \"Pad parallelism 0.04 to A, under Part 2, amplified by the H = 84.00 \u00b10.20 lever arm\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Part 2 sits flat on the pad, so it can tilt by up to 0.04/L2 (worst case about 0.04/27.88). Over the 84.2 mm height the top moves about 0.12 mm horizontally. This is taken as \u00b10.12 in either direction, since the stop does not block a rotation about its corner in either sense. The 0.50 max stop height only shortens the lever arm slightly, so it is ignored as conservative.\"\n    },\n    {\n      \"link\": \"Part 2 left-face perpendicularity 0.05 to F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"This is an orientation refinement inside the L2 size limits. Under Rule #1 the local width at the top cannot go below 27.88 or above 28.12, so it adds nothing beyond the L2 tolerance.\"\n    },\n    {\n      \"link\": \"Part 1 left wall perpendicular to A (perfect, note 4)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"No orientation control is stated, so by the drawing basis it is perfect and contributes nothing.\"\n    }\n  ],\n  \"notes\": \"The loop is G = L1 \u2212 L2. The nominal is 43.50 \u2212 28.00 = 15.50, which matches the 15.50 REF on the drawing. The worst-case stack adds three contributors: L1 \u00b10.10, L2 \u00b10.12, and a pad-parallelism tilt of about \u00b10.12 at the top of Part 2. The total is \u00b10.34, so G ranges from 15.16 to 15.84 mm. The 0.05 perpendicularity to F is absorbed by the L2 size limits and adds nothing. All callouts are legal, the loop is fully dimensioned, and the parts do not interfere at worst case, so the drawing is valid. The worst-case minimum of 15.16 mm is below the required 15.26 mm minimum in note 5, so the spec is not met.\"\n}\n```"
+  }
+}

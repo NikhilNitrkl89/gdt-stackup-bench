@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 50.11,
+    "wall_s": 50.11,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.50 \u24ca 0.15 to A|B(M) (basic 55.00 from the wall to the bore axis)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "Unequal profile zone: 0.15 lies outside the material, toward the gap, and 0.35 lies inside the wall. The basic dimension adds no tolerance. The profile also covers the wall's orientation at the top of Part 3."
+        },
+        {
+          "link": "Bore datum B at MMB: datum shift of the bore axis",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "Bore MMC is 13.94 and perpendicularity \u00d80.06 at MMC gives a virtual condition (MMB) of 13.88. LMC is 14.06, so the bore can shift by (14.06-13.88)/2 = \u00b10.09 from the datum axis."
+        },
+        {
+          "link": "Pin \u00d813.80\u00b10.04 floating in bore \u00d814.00\u00b10.06 (pin centre relative to bore axis)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Worst-case radial clearance is (14.06-13.76)/2 = \u00b10.15. Form is perfect (Rule #1) and the pin has no orientation error."
+        },
+        {
+          "link": "18.00\u00b10.12 (shoulder step face to pin centre line)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral dimension. A larger value moves Part 3 toward the wall, so it reduces the gap."
+        },
+        {
+          "link": "Part 3 width 25.00\u00b10.15 (left face to right face, right face on the shoulder)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Bilateral dimension. A larger width reduces the gap. The perpendicularity 0.10 to F is a refinement within the size limits, so it adds nothing at the top."
+        },
+        {
+          "link": "Pad parallelism 0.05 to C tilting Part 3 (top displacement over height)",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Part 3 sits on the pad, so a pad tilt of 0.05/25 = 0.002 rad moves the top of the tower by about 80.2 \u00d7 0.002 = 0.16 mm either way."
+        }
+      ],
+      "notes": "Gap G = 55.00 - 18.00 - 25.00 = 12.00 nominal. The loop runs from the Wall S1 inner face to the bore/datum B axis (basic 55.00), then to the pin centre (bore datum shift and pin float), then to the shoulder step face (18.00\u00b10.12), then across Part 3 (25.00\u00b10.15) to its left face. The pad parallelism adds a tilt term at the top of the tower. The worst-case sums are -0.82 and +1.02, giving a minimum of 11.18 and a maximum of 13.02. The minimum is at least 11.10, so the part passes by 0.08 mm. Left out of the loop: pad width 25\u00b10.10 (it does not lie in the loop), Part 3 height 80\u00b10.20 (used only to size the tilt term), Part 2 thickness, base thickness and overall length (all vertical or out of the loop), the shoulder height of 0.50 max (vertical), and the Part 3 perpendicularity 0.10 (a refinement within the width tolerance). Per Note 6, surfaces with no form or orientation control are taken as perfect, and the 80.00 shown in the assembled view without a tolerance is superseded by the \u00b10.20 in Detail 3."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.50 \u24ca 0.15 to A|B(M) (basic 55.00 from the wall to the bore axis)\", \"neg_mm\": -0.15, \"pos_mm\": 0.35, \"rule\": \"Unequal profile zone: 0.15 lies outside the material, toward the gap, and 0.35 lies inside the wall. The basic dimension adds no tolerance. The profile also covers the wall's orientation at the top of Part 3.\"},\n    {\"link\": \"Bore datum B at MMB: datum shift of the bore axis\", \"neg_mm\": -0.09, \"pos_mm\": 0.09, \"rule\": \"Bore MMC is 13.94 and perpendicularity \u00d80.06 at MMC gives a virtual condition (MMB) of 13.88. LMC is 14.06, so the bore can shift by (14.06-13.88)/2 = \u00b10.09 from the datum axis.\"},\n    {\"link\": \"Pin \u00d813.80\u00b10.04 floating in bore \u00d814.00\u00b10.06 (pin centre relative to bore axis)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Worst-case radial clearance is (14.06-13.76)/2 = \u00b10.15. Form is perfect (Rule #1) and the pin has no orientation error.\"},\n    {\"link\": \"18.00\u00b10.12 (shoulder step face to pin centre line)\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Bilateral dimension. A larger value moves Part 3 toward the wall, so it reduces the gap.\"},\n    {\"link\": \"Part 3 width 25.00\u00b10.15 (left face to right face, right face on the shoulder)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Bilateral dimension. A larger width reduces the gap. The perpendicularity 0.10 to F is a refinement within the size limits, so it adds nothing at the top.\"},\n    {\"link\": \"Pad parallelism 0.05 to C tilting Part 3 (top displacement over height)\", \"neg_mm\": -0.16, \"pos_mm\": 0.16, \"rule\": \"Part 3 sits on the pad, so a pad tilt of 0.05/25 = 0.002 rad moves the top of the tower by about 80.2 \u00d7 0.002 = 0.16 mm either way.\"}\n  ],\n  \"notes\": \"Gap G = 55.00 - 18.00 - 25.00 = 12.00 nominal. The loop runs from the Wall S1 inner face to the bore/datum B axis (basic 55.00), then to the pin centre (bore datum shift and pin float), then to the shoulder step face (18.00\u00b10.12), then across Part 3 (25.00\u00b10.15) to its left face. The pad parallelism adds a tilt term at the top of the tower. The worst-case sums are -0.82 and +1.02, giving a minimum of 11.18 and a maximum of 13.02. The minimum is at least 11.10, so the part passes by 0.08 mm. Left out of the loop: pad width 25\u00b10.10 (it does not lie in the loop), Part 3 height 80\u00b10.20 (used only to size the tilt term), Part 2 thickness, base thickness and overall length (all vertical or out of the loop), the shoulder height of 0.50 max (vertical), and the Part 3 perpendicularity 0.10 (a refinement within the width tolerance). Per Note 6, surfaces with no form or orientation control are taken as perfect, and the 80.00 shown in the assembled view without a tolerance is superseded by the \u00b10.20 in Detail 3.\"\n}\n```"
+  }
+}

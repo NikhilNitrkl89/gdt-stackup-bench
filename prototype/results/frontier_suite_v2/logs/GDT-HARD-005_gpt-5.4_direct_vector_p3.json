@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 12.94,
+    "wall_s": 12.94,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.88,
+    "pred_max": 11.12,
+    "err_min_mm": 0.225,
+    "err_max_mm": 0.025,
+    "max_err_mm": 0.225,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.225,
+    "err_max_mm": 0.025,
+    "max_err_mm": 0.225,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.88,
+      "wc_max_gap": 11.12,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 hole centerline to Wall S1 inner face = 44.50",
+          "neg_mm": -0.275,
+          "pos_mm": 0.275,
+          "rule": "\u00b10.5 overall length on Part 1 gives \u00b10.25 to the wall location about the hole axis; profile of S1 0.30 to A|B(M) adds \u00b10.15. Worst-case summed linearly."
+        },
+        {
+          "link": "Part 1 hole/Part 2 pin lateral fit shift",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Clearance fit between \u00d812.50\u00b10.06 hole and \u00d812.30\u00b10.03 pin. Worst-case diametral clearance = 12.56-12.27 = 0.29, so radial lateral shift = 0.145; nominal radial shift = (12.50-12.30)/2 = 0.10. Increment from nominal = \u00b10.045. Combined with Part 1 hole perpendicularity \u00d80.06(M) to A at MMC gives axis mobility up to 0.06 at MMC plus bonus 0.12 at LMC = 0.18 dia, i.e. 0.09 radial. Total from nominal = \u00b1(0.045+0.09)=\u00b10.135, rounded to 0.13."
+        },
+        {
+          "link": "Part 2 pad left face to stop shoulder face = 14.00",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct \u00b10.10 size tolerance; shoulder bears against Part 3 right face."
+        },
+        {
+          "link": "Part 3 width from left face to right bearing face = 20.00",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct \u00b10.12 size tolerance."
+        }
+      ],
+      "notes": "Gap G = (Wall S1 to Part 1 hole axis) + (Part 1-to-Part 2 lateral datum-feature shift) + (Part 2 pad-to-stop distance) - (Part 3 width to right bearing face). Nominal = 44.50 + 0.10 + 14.00 - 20.00 - 28.10 = 10.50 as shown. Under the drawing\u2019s stated 2D first-order worst-case basis, all contributing tolerances are summed linearly with sign chosen to minimize or maximize the gap. Worst-case minimum gap = 9.88 mm, maximum gap = 11.12 mm. Since 9.88 \u2265 9.80, the assembly meets the functional requirement at worst case."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.88,\n  \"wc_max_gap\": 11.12,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 hole centerline to Wall S1 inner face = 44.50\",\n      \"neg_mm\": -0.275,\n      \"pos_mm\": 0.275,\n      \"rule\": \"\u00b10.5 overall length on Part 1 gives \u00b10.25 to the wall location about the hole axis; profile of S1 0.30 to A|B(M) adds \u00b10.15. Worst-case summed linearly.\"\n    },\n    {\n      \"link\": \"Part 1 hole/Part 2 pin lateral fit shift\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Clearance fit between \u00d812.50\u00b10.06 hole and \u00d812.30\u00b10.03 pin. Worst-case diametral clearance = 12.56-12.27 = 0.29, so radial lateral shift = 0.145; nominal radial shift = (12.50-12.30)/2 = 0.10. Increment from nominal = \u00b10.045. Combined with Part 1 hole perpendicularity \u00d80.06(M) to A at MMC gives axis mobility up to 0.06 at MMC plus bonus 0.12 at LMC = 0.18 dia, i.e. 0.09 radial. Total from nominal = \u00b1(0.045+0.09)=\u00b10.135, rounded to 0.13.\"\n    },\n    {\n      \"link\": \"Part 2 pad left face to stop shoulder face = 14.00\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct \u00b10.10 size tolerance; shoulder bears against Part 3 right face.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right bearing face = 20.00\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct \u00b10.12 size tolerance.\"\n    }\n  ],\n  \"notes\": \"Gap G = (Wall S1 to Part 1 hole axis) + (Part 1-to-Part 2 lateral datum-feature shift) + (Part 2 pad-to-stop distance) - (Part 3 width to right bearing face). Nominal = 44.50 + 0.10 + 14.00 - 20.00 - 28.10 = 10.50 as shown. Under the drawing\u2019s stated 2D first-order worst-case basis, all contributing tolerances are summed linearly with sign chosen to minimize or maximize the gap. Worst-case minimum gap = 9.88 mm, maximum gap = 11.12 mm. Since 9.88 \u2265 9.80, the assembly meets the functional requirement at worst case.\"\n}"
+  }
+}

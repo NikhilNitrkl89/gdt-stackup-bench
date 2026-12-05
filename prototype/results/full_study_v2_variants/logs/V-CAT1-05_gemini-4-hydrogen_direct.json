@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 6.2,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.07,
+    "gt_max": 8.93,
+    "pred_min": 8.07,
+    "pred_max": 8.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.2
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.07,
+      "wc_max_gap": 8.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Cavity A (Part 1)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Linear size tolerance \u00b10.15 mm (+ direction)"
+        },
+        {
+          "link": "Part 2 Spacer (B)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear size tolerance \u00b10.10 mm (- direction)"
+        },
+        {
+          "link": "Part 3 Gear (C)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear size tolerance \u00b10.10 mm (- direction)"
+        },
+        {
+          "link": "Part 4 (D)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Linear size tolerance \u00b10.08 mm (- direction)"
+        }
+      ],
+      "notes": "1D worst-case stack: G = A - B - C - D. Nominal = 52.00 - 11.00 - 20.50 - 12.00 = 8.50 mm. Total worst-case tolerance = \u00b1(0.15 + 0.10 + 0.10 + 0.08) = \u00b10.43 mm, giving WC min = 8.07 mm and WC max = 8.93 mm. Surfaces without form/orientation controls are treated as perfect per analysis basis. WC min (8.07 mm) meets the \u2265 8.05 mm specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.07,\n  \"wc_max_gap\": 8.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Cavity A (Part 1)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Linear size tolerance \u00b10.15 mm (+ direction)\"\n    },\n    {\n      \"link\": \"Part 2 Spacer (B)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Linear size tolerance \u00b10.10 mm (- direction)\"\n    },\n    {\n      \"link\": \"Part 3 Gear (C)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Linear size tolerance \u00b10.10 mm (- direction)\"\n    },\n    {\n      \"link\": \"Part 4 (D)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Linear size tolerance \u00b10.08 mm (- direction)\"\n    }\n  ],\n  \"notes\": \"1D worst-case stack: G = A - B - C - D. Nominal = 52.00 - 11.00 - 20.50 - 12.00 = 8.50 mm. Total worst-case tolerance = \u00b1(0.15 + 0.10 + 0.10 + 0.08) = \u00b10.43 mm, giving WC min = 8.07 mm and WC max = 8.93 mm. Surfaces without form/orientation controls are treated as perfect per analysis basis. WC min (8.07 mm) meets the \u2265 8.05 mm specification.\"\n}"
+  }
+}

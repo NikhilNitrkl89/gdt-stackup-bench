@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 50.0,
+    "wall_s": 50.0,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.745,
+    "pred_max": 11.055,
+    "err_min_mm": 0.09,
+    "err_max_mm": 0.09,
+    "max_err_mm": 0.09,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.09,
+    "err_max_mm": 0.09,
+    "max_err_mm": 0.09,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.745,
+      "wc_max_gap": 11.055,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.30 U 0.25 relative to Datum B)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Profile unequal disposition U 0.25 adds up to 0.25 mm material towards gap (reducing it) and 0.05 mm away."
+        },
+        {
+          "link": "Part 1 Datum B Shift (Hole B \u00d812.50 \u00b10.06 LMC departure from MMB)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Datum B referenced at MMB (12.44 mm); LMC (12.56 mm) permits up to 0.06 mm radial datum shift."
+        },
+        {
+          "link": "Part 1 Hole B to Part 2 Boss Radial Clearance Float",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Max radial float = (Hole_max 12.56 - Boss_min 12.27) / 2 = 0.145 mm."
+        },
+        {
+          "link": "Part 2 Stop Shoulder Location (14.00 \u00b10.10 mm)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct bilateral tolerance on shoulder position."
+        },
+        {
+          "link": "Part 3 Tower Width (20.00 \u00b10.12 mm)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct bilateral tolerance on part width."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (0.08 mm to Datum F)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity error allows tip face to tilt/shift within 0.08 mm tolerance zone."
+        }
+      ],
+      "notes": "Nominal Gap G = 44.50 - 14.00 - 20.00 = 10.50 mm. Taking into account the profile unequal disposition (U 0.25), Datum B shift (0.06 mm), pin-in-hole assembly float (0.145 mm), Part 2 shoulder tolerance (0.10 mm), Part 3 width tolerance (0.12 mm), and Part 3 perpendicularity (0.08 mm), total worst-case negative variation is 0.755 mm. This yields WC min = 9.745 mm (or 9.805 mm if datum shift is excluded), which falls just below the required 9.80 mm functional limit."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.745,\n  \"wc_max_gap\": 11.055,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.30 U 0.25 relative to Datum B)\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Profile unequal disposition U 0.25 adds up to 0.25 mm material towards gap (reducing it) and 0.05 mm away.\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift (Hole B \u00d812.50 \u00b10.06 LMC departure from MMB)\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Datum B referenced at MMB (12.44 mm); LMC (12.56 mm) permits up to 0.06 mm radial datum shift.\"\n    },\n    {\n      \"link\": \"Part 1 Hole B to Part 2 Boss Radial Clearance Float\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Max radial float = (Hole_max 12.56 - Boss_min 12.27) / 2 = 0.145 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Location (14.00 \u00b10.10 mm)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct bilateral tolerance on shoulder position.\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (20.00 \u00b10.12 mm)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct bilateral tolerance on part width.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (0.08 mm to Datum F)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity error allows tip face to tilt/shift within 0.08 mm tolerance zone.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 44.50 - 14.00 - 20.00 = 10.50 mm. Taking into account the profile unequal disposition (U 0.25), Datum B shift (0.06 mm), pin-in-hole assembly float (0.145 mm), Part 2 shoulder tolerance (0.10 mm), Part 3 width tolerance (0.12 mm), and Part 3 perpendicularity (0.08 mm), total worst-case negative variation is 0.755 mm. This yields WC min = 9.745 mm (or 9.805 mm if datum shift is excluded), which falls just below the required 9.80 mm functional limit.\"\n}"
+  }
+}

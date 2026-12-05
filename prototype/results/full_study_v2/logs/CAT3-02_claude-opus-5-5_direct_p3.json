@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 17.29,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.26,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 17.29
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.26,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall inner face to bore axis (basic 50.00, via datum B and basic 13.00)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; variation is carried only by the geometric tolerances."
+        },
+        {
+          "link": "Wall inner face profile 0.36 (U) 0.28 |A|B|",
+          "neg_mm": 0.28,
+          "pos_mm": 0.08,
+          "rule": "Unequally disposed profile (Y14.5-2018 para. 11.3.1.2): 0.28 lies in the material-adding direction, which moves the face into the gap. The remaining 0.08 lies in the material-removing direction, which opens the gap."
+        },
+        {
+          "link": "Bore position \u00d80.16 |A|B| (sets pin axis)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Cylindrical position zone \u00d80.16 gives \u00b10.08 radial axis shift along the stack direction. No bonus is used because no material condition modifier is applied (RFS)."
+        },
+        {
+          "link": "Bore size \u00d810.00 \u00b10.05",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Zero-clearance press fit keeps the pin axis coincident with the bore axis, so size variation does not shift the pin."
+        },
+        {
+          "link": "Pin axis to pin left face L2 = 32.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Directly toleranced linear dimension, added arithmetically."
+        }
+      ],
+      "notes": "Loop: G = 50.00 (basic, wall face to bore axis) - 32.00 (L2) = 18.00 nominal. The press fit makes the pin axis equal the bore axis, so the bore's position tolerance (\u00b10.08) transfers directly to the pin. The wall face is controlled by the unequal profile tolerance. Under the 2018 standard, the U value (0.28) is the portion of the zone in the direction that adds material, and adding material at the wall face narrows the gap. That gives -0.28 and +0.08. WC min = 18.00 - 0.28 - 0.08 - 0.10 = 17.54. WC max = 18.00 + 0.08 + 0.08 + 0.10 = 18.26. Since 17.54 >= 17.50, the WC requirement in Note 3 is met, with 0.04 margin."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.00,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.26,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall inner face to bore axis (basic 50.00, via datum B and basic 13.00)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; variation is carried only by the geometric tolerances.\"},\n    {\"link\": \"Wall inner face profile 0.36 (U) 0.28 |A|B|\", \"neg_mm\": 0.28, \"pos_mm\": 0.08, \"rule\": \"Unequally disposed profile (Y14.5-2018 para. 11.3.1.2): 0.28 lies in the material-adding direction, which moves the face into the gap. The remaining 0.08 lies in the material-removing direction, which opens the gap.\"},\n    {\"link\": \"Bore position \u00d80.16 |A|B| (sets pin axis)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Cylindrical position zone \u00d80.16 gives \u00b10.08 radial axis shift along the stack direction. No bonus is used because no material condition modifier is applied (RFS).\"},\n    {\"link\": \"Bore size \u00d810.00 \u00b10.05\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Zero-clearance press fit keeps the pin axis coincident with the bore axis, so size variation does not shift the pin.\"},\n    {\"link\": \"Pin axis to pin left face L2 = 32.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Directly toleranced linear dimension, added arithmetically.\"}\n  ],\n  \"notes\": \"Loop: G = 50.00 (basic, wall face to bore axis) - 32.00 (L2) = 18.00 nominal. The press fit makes the pin axis equal the bore axis, so the bore's position tolerance (\u00b10.08) transfers directly to the pin. The wall face is controlled by the unequal profile tolerance. Under the 2018 standard, the U value (0.28) is the portion of the zone in the direction that adds material, and adding material at the wall face narrows the gap. That gives -0.28 and +0.08. WC min = 18.00 - 0.28 - 0.08 - 0.10 = 17.54. WC max = 18.00 + 0.08 + 0.08 + 0.10 = 18.26. Since 17.54 >= 17.50, the WC requirement in Note 3 is met, with 0.04 margin.\"\n}\n```"
+  }
+}

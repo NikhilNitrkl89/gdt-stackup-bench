@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-06",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 22.49,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.82,
+    "gt_max": 15.3,
+    "pred_min": 14.82,
+    "pred_max": 15.3,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 22.49
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-06. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.82,
+      "wc_max_gap": 15.3,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Basic 43.50 from housing wall face to bore axis (theoretical location)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "I treated 43.50 as basic. It locates both the profile zone and the position zone, so it adds no tolerance. It is not drawn with a basic box, which I read as a drafting omission."
+        },
+        {
+          "link": "Wall face profile 0.20 \u24ca 0.04 to A|B",
+          "neg_mm": -0.04,
+          "pos_mm": 0.16,
+          "rule": "The 0.20 zone is unequally disposed. 0.04 lies outside the material, toward the gap, and 0.16 lies inside the material, away from the gap. The wall face can therefore move 0.04 toward the pin (gap smaller) or 0.16 into the wall (gap larger)."
+        },
+        {
+          "link": "Bore/pin axis position \u00d80.12 to A|B",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Position tolerance is applied RFS, so the axis can shift by \u00b10.06 (half of the \u00d80.12 zone) in the stack direction. The bore size tolerance \u00b10.05 does not enter the stack, because the zero-clearance press fit puts the pin axis on the bore axis."
+        },
+        {
+          "link": "L2 = 28.50 \u00b10.08 (pin axis to pin left face)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct bilateral dimension. Because L2 is subtracted from the loop, +0.08 reduces the gap and \u22120.08 increases it. The worst-case contribution is \u00b10.08."
+        }
+      ],
+      "notes": "Gap G = 43.50 \u2212 L2 = 43.50 \u2212 28.50 = 15.00 nominal, which matches the 15.00 REF. Worst-case minimum = 15.00 \u2212 0.04 \u2212 0.06 \u2212 0.08 = 14.82. Worst-case maximum = 15.00 + 0.16 + 0.06 + 0.08 = 15.30. The requirement is WC min G \u2265 14.84, and 14.82 is below it, so the design fails by 0.02 mm. The parts do not interfere, and the drawing is complete enough to close the loop. The \u2312 symbol is a profile of a line, which is legal here. I read the value after \u24ca as the part of the zone lying outside the material."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.82,\n  \"wc_max_gap\": 15.3,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Basic 43.50 from housing wall face to bore axis (theoretical location)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"I treated 43.50 as basic. It locates both the profile zone and the position zone, so it adds no tolerance. It is not drawn with a basic box, which I read as a drafting omission.\"\n    },\n    {\n      \"link\": \"Wall face profile 0.20 \u24ca 0.04 to A|B\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.16,\n      \"rule\": \"The 0.20 zone is unequally disposed. 0.04 lies outside the material, toward the gap, and 0.16 lies inside the material, away from the gap. The wall face can therefore move 0.04 toward the pin (gap smaller) or 0.16 into the wall (gap larger).\"\n    },\n    {\n      \"link\": \"Bore/pin axis position \u00d80.12 to A|B\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Position tolerance is applied RFS, so the axis can shift by \u00b10.06 (half of the \u00d80.12 zone) in the stack direction. The bore size tolerance \u00b10.05 does not enter the stack, because the zero-clearance press fit puts the pin axis on the bore axis.\"\n    },\n    {\n      \"link\": \"L2 = 28.50 \u00b10.08 (pin axis to pin left face)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct bilateral dimension. Because L2 is subtracted from the loop, +0.08 reduces the gap and \u22120.08 increases it. The worst-case contribution is \u00b10.08.\"\n    }\n  ],\n  \"notes\": \"Gap G = 43.50 \u2212 L2 = 43.50 \u2212 28.50 = 15.00 nominal, which matches the 15.00 REF. Worst-case minimum = 15.00 \u2212 0.04 \u2212 0.06 \u2212 0.08 = 14.82. Worst-case maximum = 15.00 + 0.16 + 0.06 + 0.08 = 15.30. The requirement is WC min G \u2265 14.84, and 14.82 is below it, so the design fails by 0.02 mm. The parts do not interfere, and the drawing is complete enough to close the loop. The \u2312 symbol is a profile of a line, which is legal here. I read the value after \u24ca as the part of the zone lying outside the material.\"\n}\n```"
+  }
+}

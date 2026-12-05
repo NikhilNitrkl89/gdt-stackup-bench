@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-07",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemma-4-31b-it",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 72.36,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.16,
+    "gt_max": 7.84,
+    "pred_min": 7.16,
+    "pred_max": 7.84,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 72.36
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-07. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 7.5,
+      "wc_min_gap": 7.16,
+      "wc_max_gap": 7.84,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Cavity A",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "positive"
+        },
+        {
+          "link": "Part 2: Spacer (B)",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "negative"
+        },
+        {
+          "link": "Part 3: Gear (C)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "negative"
+        },
+        {
+          "link": "Part 4 (D)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "negative"
+        }
+      ],
+      "notes": "Worst-case stack-up calculated using the loop G = A - (B + C + D). The minimum gap occurs when the housing cavity is at its lower limit and all internal parts are at their upper limits. G_min = 70.85 - (17.54 + 28.60 + 17.55) = 7.16 mm, which satisfies the requirement G >= 7.11 mm."
+    },
+    "raw": "The objective is to perform a worst-case tolerance stack-up analysis for Gap G based on the provided engineering drawing V-CAT1-07.\n\n    *   Gap G is the distance between the right edge of Part 4 and the right wall of the housing cavity.\n    *   The parts (2, 3, 4) are stacked flush against the left housing wall (zero gap).\n    *   The total length of the cavity is Cavity A.\n    *   The parts contributing to the stack are:\n        *   Part 2: Spacer (Dimension B)\n        *   Part 3: Gear (Dimension C)\n        *   Part 4: (Dimension D)\n        *   Housing Cavity (Dimension A)\n\n    *   Cavity A = $71.00 \\pm 0.15$ mm\n    *   Part 2 (B) = $17.50 \\pm 0.04$ mm\n    *   Part 3 (C) = $28.50 \\pm 0.10$ mm\n    *   Part 4 (D) = $17.50 \\pm 0.05$ mm\n\n    *   Gap G = Cavity A - (B + C + D)\n    *   Nominal G = $71.00 - (17.50 + 28.50 + 17.50)$\n    *   Nominal G = $71.00 - 63.50 = 7.50$ mm. (Matches the \"NOMINAL GAP: (7.50 REF)\" note).\n\n    *   To find the minimum gap (WC Min), we want the smallest cavity and the largest parts.\n    *   $G_{min} = A_{min} - (B_{max} + C_{max} + D_{max})$\n    *   $A_{min} = 71.00 - 0.15 = 70.85$\n    *   $B_{max} = 17.50 + 0.04 = 17.54$\n    *   $C_{max} = 28.50 + 0.10 = 28.60$\n    *   $D_{max} = 17.50 + 0.05 = 17.55$\n    *   $G_{min} = 70.85 - (17.54 + 28.60 + 17.55) = 70.85 - 63.69 = 7.16$ mm.\n\n    *   To find the maximum gap (WC Max), we want the largest cavity and the smallest parts.\n    *   $G_{max} = A_{max} - (B_{min} + C_{min} + D_{min})$\n    *   $A_{max} = 71.00 + 0.15 = 71.15$\n    *   $B_{min} = 17.50 - 0.04 = 17.46$\n    *   $C_{min} = 28.50 - 0.10 = 28.40$\n    *   $D_{min} = 17.50 - 0.05 = 17.45$\n    *   $G_{max} = 71.15 - (17.46 + 28.40 + 17.45) = 71.15 - 63.31 = 7.84$ mm.\n\n    *   Requirement: \"SPEC: WC MIN GAP G $\\ge 7.11$ mm.\"\n    *   Calculated $G_{min} = 7.16$ mm.\n    *   $7.16 \\ge 7.11$ is True.\n    *   Therefore, it passes the worst-case requirement.\n\n    *   `is_valid_drawing`: true\n    *   `defect_reason`: \"\"\n    *   `nominal_gap`: 7.50\n    *   `wc_min_gap`: 7.16\n    *   `wc_max_gap`: 7.84\n    *   `passes_wc`: true\n    *   `contributors`:\n        *   Cavity A: $71.00 \\pm 0.15$. In the loop $G = A - (B+C+D)$, A is positive. So pos_mm = 0.15, neg_mm = -0.15. Wait, the schema asks for `neg_mm` and `pos_mm`. Usually, this means the tolerance values. Let's check. If $A$ increases, $G$ increases. If $A$ decreases, $G$ decreases.\n        *   Part 2 (B): $17.50 \\pm 0.04$. In the loop, B is negative. If B increases, G decreases.\n        *   Part 3 (C): $28.50 \\pm 0.10$. In the loop, C is negative.\n        *   Part 4 (D): $17.50 \\pm 0.05$. In the loop, D is negative.\n    *   Let's refine the contributors list based on the loop $G = A - B - C - D$.\n        *   A: nominal 71.00, tol $\\pm 0.15$. Contribution to G: $+0.15$ (max), $-0.15$ (min).\n        *   B: nominal 17.50, tol $\\pm 0.04$. Contribution to G: $-0.04$ (max B $\\rightarrow$ min G), $+0.04$ (min B $\\rightarrow$ max G).\n        *   C: nominal 28.50, tol $\\pm 0.10$. Contribution to G: $-0.10$ (max C $\\rightarrow$ min G), $+0.10$ (min C $\\rightarrow$ max G).\n        *   D: nominal 17.50, tol $\\pm 0.05$. Contribution to G: $-0.05$ (max D $\\rightarrow$ min G), $+0.05$ (min D $\\rightarrow$ max G).\n\n    *   Wait, the schema asks for `neg_mm` and `pos_mm`. Usually, this refers to the tolerance limits relative to the nominal.\n    *   For A: `pos_mm`: 0.15, `neg_mm`: -0.15.\n    *   For B: `pos_mm`: 0.04, `neg_mm`: -0.04. (But it's subtracted).\n    *   Let's look at the \"rule\" field. I'll specify \"positive\" or \"negative\" contribution.\n    *   Actually, a better way to represent contributors in a stack is:\n        *   A: $71.00 \\pm 0.15$ (Positive)\n        *   B: $17.50 \\pm 0.04$ (Negative)\n        *   C: $28.50 \\pm 0.10$ (Negative)\n        *   D: $17.50 \\pm 0.05$ (Negative)\n\n    *   Let's re-verify the math.\n        *   Nominal: $71.00 - 17.50 - 28.50 - 17.50 = 7.50$\n        *   Worst Case Min: $70.85 - 17.54 - 28.60 - 17.55 = 7.16$\n        *   Worst Case Max: $71.15 - 17.46 - 28.40 - 17.45 = 7.84$\n        *   Requirement: $G \\ge 7.11$. $7.16 \\ge 7.11$ is True.\n\n    *   `is_valid_drawing`: true\n    *   `defect_reason`: \"\"\n    *   `nominal_gap`: 7.5\n    *   `wc_min_gap`: 7.16\n    *   `wc_max_gap`: 7.84\n    *   `passes_wc`: true\n    *   `contributors`:\n        *   {\"link\": \"Cavity A\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"positive\"}\n        *   {\"link\": \"Part 2: Spacer (B)\", \"neg_mm\": -0.04, \"pos_mm\": 0.04, \"rule\": \"negative\"}\n        *   {\"link\": \"Part 3: Gear (C)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"negative\"}\n        *   {\"link\": \"Part 4 (D)\", \"neg_mm\": -0.05, \"pos_mm\": 0.05, \"rule\": \"negative\"}\n    *   `notes`: \"Worst-case stack-up calculated as G = A - (B + C + D). Minimum gap occurs at minimum cavity A and maximum part dimensions B, C, and D.\"\n```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 7.5,\n  \"wc_min_gap\": 7.16,\n  \"wc_max_gap\": 7.84,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Cavity A\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"positive\"\n    },\n    {\n      \"link\": \"Part 2: Spacer (B)\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"negative\"\n    },\n    {\n      \"link\": \"Part 3: Gear (C)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"negative\"\n    },\n    {\n      \"link\": \"Part 4 (D)\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"negative\"\n    }\n  ],\n  \"notes\": \"Worst-case stack-up calculated using the loop G = A - (B + C + D). The minimum gap occurs when the housing cavity is at its lower limit and all internal parts are at their upper limits. G_min = 70.85 - (17.54 + 28.60 + 17.55) = 7.16 mm, which satisfies the requirement G >= 7.11 mm.\"\n}\n```"
+  }
+}

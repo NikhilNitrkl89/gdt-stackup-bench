@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT5-01--poor",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 73.74,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 73.74
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "In Detail 2 (Part 2), a parallelism tolerance (// 0.08 C) is illegally applied to the vertical stop shoulder, which is nominally perpendicular (90 degrees) to horizontal Datum C.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "Under ASME Y14.5-2018, parallelism (//) only applies to features nominally parallel (0 degrees) to the referenced datum. In Detail 2, the feature control frame [// | 0.08 | C] is attached to the extension line of the vertical stop shoulder, while Datum C is the horizontal bottom mounting surface. A perpendicularity callout is required for a surface nominally 90 degrees to Datum C, making the GD&T callout illegal and the drawing invalid for stack-up."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"In Detail 2 (Part 2), a parallelism tolerance (// 0.08 C) is illegally applied to the vertical stop shoulder, which is nominally perpendicular (90 degrees) to horizontal Datum C.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"Under ASME Y14.5-2018, parallelism (//) only applies to features nominally parallel (0 degrees) to the referenced datum. In Detail 2, the feature control frame [// | 0.08 | C] is attached to the extension line of the vertical stop shoulder, while Datum C is the horizontal bottom mounting surface. A perpendicularity callout is required for a surface nominally 90 degrees to Datum C, making the GD&T callout illegal and the drawing invalid for stack-up.\"\n}"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 44.82,
+    "wall_s": 44.82,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.655,
+    "pred_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.655,
+      "wc_max_gap": 11.145,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 profile",
+          "neg_mm": -0.25,
+          "pos_mm": 0.05,
+          "rule": "The 0.30 unequally disposed profile zone places 0.25 outside the material, toward the gap, and 0.05 inside the material, away from the gap."
+        },
+        {
+          "link": "Part 1 datum B mobility at MMB",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "The hole MMB is 12.44 - 0.06 = 12.38 mm. At the largest hole size, radial datum mobility is (12.56 - 12.38)/2."
+        },
+        {
+          "link": "Part 2 pin float in Part 1 hole",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "Maximum radial assembly float is (12.56 - 12.27)/2. The pin and the MMB simulator can occupy opposite extremes relative to the same bore axis."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 14.00 \u00b10.10 mm dimension transfers directly to the horizontal gap."
+        },
+        {
+          "link": "Part 3 tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "A wider tower closes the gap. The 0.08 perpendicularity control constrains the left face within the applicable size limits; it does not add an independent tip-width allowance."
+        },
+        {
+          "link": "Part 2 pad parallelism to datum C",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "For flat seating, the first-order tip shift is bounded by 70.00 \u00d7 (0.04/20.00). The 0.50 mm maximum shoulder height does not guarantee an elevated contact point."
+        }
+      ],
+      "notes": "The nominal gap is 44.50 - 14.00 - 20.00 = 10.50 mm. The first-order worst-case minimum is 0.145 mm below the 9.80 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.655,\n  \"wc_max_gap\": 11.145,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 profile\",\n      \"neg_mm\": -0.250,\n      \"pos_mm\": 0.050,\n      \"rule\": \"The 0.30 unequally disposed profile zone places 0.25 outside the material, toward the gap, and 0.05 inside the material, away from the gap.\"\n    },\n    {\n      \"link\": \"Part 1 datum B mobility at MMB\",\n      \"neg_mm\": -0.090,\n      \"pos_mm\": 0.090,\n      \"rule\": \"The hole MMB is 12.44 - 0.06 = 12.38 mm. At the largest hole size, radial datum mobility is (12.56 - 12.38)/2.\"\n    },\n    {\n      \"link\": \"Part 2 pin float in Part 1 hole\",\n      \"neg_mm\": -0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Maximum radial assembly float is (12.56 - 12.27)/2. The pin and the MMB simulator can occupy opposite extremes relative to the same bore axis.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder\",\n      \"neg_mm\": -0.100,\n      \"pos_mm\": 0.100,\n      \"rule\": \"The 14.00 \u00b10.10 mm dimension transfers directly to the horizontal gap.\"\n    },\n    {\n      \"link\": \"Part 3 tower width at the tip\",\n      \"neg_mm\": -0.120,\n      \"pos_mm\": 0.120,\n      \"rule\": \"A wider tower closes the gap. The 0.08 perpendicularity control constrains the left face within the applicable size limits; it does not add an independent tip-width allowance.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism to datum C\",\n      \"neg_mm\": -0.140,\n      \"pos_mm\": 0.140,\n      \"rule\": \"For flat seating, the first-order tip shift is bounded by 70.00 \u00d7 (0.04/20.00). The 0.50 mm maximum shoulder height does not guarantee an elevated contact point.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 44.50 - 14.00 - 20.00 = 10.50 mm. The first-order worst-case minimum is 0.145 mm below the 9.80 mm requirement.\"\n}"
+  }
+}

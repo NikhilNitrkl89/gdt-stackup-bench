@@ -1,0 +1,1463 @@
+Running 780 evaluations (130 problems x 3 models x 2 modes x 1 passes)...
+[CACHE] V-CAT1-01   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-01   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-01   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-01   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-01   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-02   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-01   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-02   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-02   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-03   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-02   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT1-02   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-03   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-02   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-03   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-04   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-04   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-03   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-03   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-04   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-04   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-04   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-03   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-05   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-04   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-05   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-05   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-05   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-05   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-06   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-06   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-06   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-05   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-06   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-07   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-06   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-07   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-06   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-07   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-07   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-08   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-07   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-08   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-07   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-08   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-08   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-09   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-09   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-08   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-09   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-08   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-09   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-09   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-09   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-10   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-10   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-10   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-10   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-10   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-10   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-11   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-11   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-11   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-11   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-11   | gpt-6.2-sol            | direct  | p1 | pass=True
+[OK]    V-CAT1-12   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.41s)
+[OK]    V-CAT1-12   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.93s)
+[OK]    V-CAT1-12   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.9s)
+[OK]    V-CAT1-13   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.01s)
+[OK]    V-CAT1-13   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.37s)
+[OK]    V-CAT1-12   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.22s)
+[OK]    V-CAT1-11   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.73s)
+[CACHE] V-CAT1-13   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-14   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-14   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-14   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-14   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-14   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-14   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-15   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-15   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-15   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-15   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-15   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-15   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-16   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-16   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-16   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-16   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-16   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-16   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-17   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-17   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-17   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-17   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-17   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-17   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-18   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-18   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-18   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-18   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-18   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-18   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-19   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-19   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-19   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-19   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-19   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-19   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT1-20   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT1-20   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT1-20   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT1-20   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT1-20   | gpt-5.4                | direct  | p1 | pass=True
+[CACHE] V-CAT1-20   | gpt-5.4                | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-01   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-01   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-01   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-02   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-02   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-02   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-02   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-02   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-02   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-03   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-03   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-03   | gpt-6.2-astra          | direct  | p1 | pass=False
+[CACHE] V-CAT2-03   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-03   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-03   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-04   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-04   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-04   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-04   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-04   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-04   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-05   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-05   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-05   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-05   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-05   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-05   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-06   | gpt-6.2-sol            | direct  | p1 | pass=False
+[CACHE] V-CAT2-06   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-06   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-06   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-06   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-06   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-07   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-07   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-07   | gpt-6.2-astra          | direct  | p1 | pass=False
+[CACHE] V-CAT2-07   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-07   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-07   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-08   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-08   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-08   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-08   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-08   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-08   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-09   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-09   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-09   | gpt-6.2-astra          | direct  | p1 | pass=False
+[CACHE] V-CAT2-09   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-09   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-09   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-10   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-10   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-10   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-10   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-10   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-10   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-11   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-11   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-11   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-11   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-11   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-11   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-12   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-12   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-12   | gpt-6.2-astra          | direct  | p1 | pass=False
+[CACHE] V-CAT2-12   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-12   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-12   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-13   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-13   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-13   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-13   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-13   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-13   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-14   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-14   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-14   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-14   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-14   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-14   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-15   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-15   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-15   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-15   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-15   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-15   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-16   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-16   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-16   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-16   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-16   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-16   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-17   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-17   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-17   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-17   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-17   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-17   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-18   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-18   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-18   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-18   | gpt-6.2-astra          | agentic | p1 | pass=True
+[OK]    V-CAT1-12   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.97s)
+[CACHE] V-CAT2-18   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-19   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-19   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-19   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-19   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-19   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-19   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT2-20   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT2-20   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT2-20   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT2-20   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT2-20   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT2-20   | gpt-5.4                | agentic | p1 | pass=False
+[CACHE] V-CAT3-01   | gpt-6.2-sol            | direct  | p1 | pass=True
+[CACHE] V-CAT3-01   | gpt-6.2-sol            | agentic | p1 | pass=True
+[CACHE] V-CAT3-01   | gpt-6.2-astra          | direct  | p1 | pass=True
+[CACHE] V-CAT3-01   | gpt-6.2-astra          | agentic | p1 | pass=True
+[CACHE] V-CAT3-01   | gpt-5.4                | direct  | p1 | pass=False
+[CACHE] V-CAT3-01   | gpt-5.4                | agentic | p1 | pass=False
+[OK]    V-CAT1-13   | gpt-5.4                | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.26s)
+[OK]    V-CAT1-13   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (26.91s)
+[OK]    V-CAT1-12   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.19s)
+[OK]    V-CAT3-02   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.19s)
+[OK]    V-CAT3-02   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.47s)
+[OK]    V-CAT2-18   | gpt-5.4                | direct  | p1 | pass=False | err=0.075 | valid=True/True (9.92s)
+[OK]    V-CAT1-13   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (28.24s)
+[OK]    V-CAT3-02   | gpt-5.4                | direct  | p1 | pass=False | err=0.115 | valid=True/True (7.57s)
+[OK]    V-CAT3-03   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.55s)
+[OK]    V-CAT3-03   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.29s)
+[OK]    V-CAT3-03   | gpt-5.4                | direct  | p1 | pass=False | err=0.2 | valid=True/True (6.83s)
+[OK]    V-CAT3-02   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.18s)
+[OK]    V-CAT3-02   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (41.51s)
+[OK]    V-CAT3-03   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.99s)
+[OK]    V-CAT3-02   | gpt-5.4                | agentic | p1 | pass=False | err=0.04 | valid=True/True (39.84s)
+[OK]    V-CAT3-04   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.25s)
+[OK]    V-CAT3-03   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.15s)
+[OK]    V-CAT3-04   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.54s)
+[OK]    V-CAT3-04   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (6.66s)
+[OK]    V-CAT3-03   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.47s)
+[OK]    V-CAT3-05   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.84s)
+[OK]    V-CAT3-05   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.31s)
+[OK]    V-CAT3-05   | gpt-5.4                | direct  | p1 | pass=False | err=0.225 | valid=True/True (10.77s)
+[OK]    V-CAT3-04   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.93s)
+[OK]    V-CAT3-04   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.96s)
+[OK]    V-CAT3-06   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.33s)
+[OK]    V-CAT3-04   | gpt-5.4                | agentic | p1 | pass=False | err=0.02 | valid=True/True (39.34s)
+[OK]    V-CAT3-05   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (31.66s)
+[OK]    V-CAT3-05   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (41.49s)
+[OK]    V-CAT3-06   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.03s)
+[OK]    V-CAT3-06   | gpt-5.4                | direct  | p1 | pass=False | err=0.2 | valid=True/True (9.52s)
+[OK]    V-CAT3-07   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.23s)
+[OK]    V-CAT3-07   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.69s)
+[OK]    V-CAT3-05   | gpt-5.4                | agentic | p1 | pass=False | err=0.03 | valid=True/True (38.64s)
+[OK]    V-CAT3-06   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.1s)
+[OK]    V-CAT3-06   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.9s)
+[OK]    V-CAT3-07   | gpt-5.4                | direct  | p1 | pass=False | err=0.33 | valid=True/True (12.47s)
+[OK]    V-CAT3-08   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.68s)
+[OK]    V-CAT3-06   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.36s)
+[OK]    V-CAT3-08   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.4s)
+[OK]    V-CAT3-07   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.78s)
+[OK]    V-CAT3-08   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (10.92s)
+[OK]    V-CAT3-07   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.42s)
+[OK]    V-CAT3-07   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.91s)
+[OK]    V-CAT3-09   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.46s)
+[OK]    V-CAT3-09   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.97s)
+[OK]    V-CAT3-08   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.96s)
+[OK]    V-CAT3-08   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.44s)
+[OK]    V-CAT3-09   | gpt-5.4                | direct  | p1 | pass=False | err=0.22 | valid=True/True (11.42s)
+[OK]    V-CAT3-10   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.55s)
+[OK]    V-CAT3-10   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.22s)
+[OK]    V-CAT3-08   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.03s)
+[OK]    V-CAT3-09   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (39.83s)
+[OK]    V-CAT3-09   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.41s)
+[OK]    V-CAT3-10   | gpt-5.4                | direct  | p1 | pass=False | err=0.06 | valid=True/True (11.14s)
+[OK]    V-CAT3-11   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.84s)
+[OK]    V-CAT3-09   | gpt-5.4                | agentic | p1 | pass=False | err=0.17 | valid=True/True (42.04s)
+[OK]    V-CAT3-11   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.63s)
+[OK]    V-CAT3-10   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.0s)
+[OK]    V-CAT3-11   | gpt-5.4                | direct  | p1 | pass=False | err=0.19 | valid=True/True (11.91s)
+[OK]    V-CAT3-10   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.97s)
+[OK]    V-CAT3-10   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.8s)
+[OK]    V-CAT3-12   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.06s)
+[OK]    V-CAT3-12   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.87s)
+[OK]    V-CAT3-11   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.06s)
+[OK]    V-CAT3-12   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (10.54s)
+[OK]    V-CAT3-11   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.25s)
+[OK]    V-CAT3-11   | gpt-5.4                | agentic | p1 | pass=False | err=0.68 | valid=True/True (37.53s)
+[OK]    V-CAT3-13   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.7s)
+[OK]    V-CAT3-13   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.6s)
+[OK]    V-CAT3-12   | gpt-6.2-sol            | agentic | p1 | pass=False | err=0.12 | valid=True/True (38.27s)
+[OK]    V-CAT3-13   | gpt-5.4                | direct  | p1 | pass=False | err=0.195 | valid=True/True (7.53s)
+[OK]    V-CAT3-12   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.74s)
+[OK]    V-CAT3-12   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.93s)
+[OK]    V-CAT3-14   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.88s)
+[OK]    V-CAT3-14   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.62s)
+[OK]    V-CAT3-13   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.39s)
+[OK]    V-CAT3-14   | gpt-5.4                | direct  | p1 | pass=False | err=0.35 | valid=True/True (7.85s)
+[OK]    V-CAT3-13   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.78s)
+[OK]    V-CAT3-13   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.32s)
+[OK]    V-CAT3-15   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.56s)
+[OK]    V-CAT3-14   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.08s)
+[OK]    V-CAT3-15   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.12s)
+[OK]    V-CAT3-15   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (10.0s)
+[OK]    V-CAT3-14   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.72s)
+[OK]    V-CAT3-14   | gpt-5.4                | agentic | p1 | pass=False | err=0.25 | valid=True/True (37.63s)
+[OK]    V-CAT3-16   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.47s)
+[OK]    V-CAT3-16   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (5.83s)
+[OK]    V-CAT3-15   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (41.61s)
+[OK]    V-CAT3-15   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.2s)
+[OK]    V-CAT3-16   | gpt-5.4                | direct  | p1 | pass=False | err=0.27 | valid=True/True (10.72s)
+[OK]    V-CAT3-17   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.49s)
+[OK]    V-CAT3-15   | gpt-5.4                | agentic | p1 | pass=False | err=0.18 | valid=True/True (37.05s)
+[OK]    V-CAT3-17   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.57s)
+[OK]    V-CAT3-16   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.31s)
+[OK]    V-CAT3-17   | gpt-5.4                | direct  | p1 | pass=False | err=0.51 | valid=True/True (8.58s)
+[OK]    V-CAT3-16   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (39.2s)
+[OK]    V-CAT3-16   | gpt-5.4                | agentic | p1 | pass=False | err=0.06 | valid=True/True (31.61s)
+[OK]    V-CAT3-18   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.54s)
+[OK]    V-CAT3-18   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.77s)
+[OK]    V-CAT3-17   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.45s)
+[OK]    V-CAT3-17   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.27s)
+[OK]    V-CAT3-18   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (11.31s)
+[OK]    V-CAT3-19   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.13s)
+[OK]    V-CAT3-17   | gpt-5.4                | agentic | p1 | pass=False | err=0.01 | valid=True/True (36.59s)
+[OK]    V-CAT3-19   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.94s)
+[OK]    V-CAT3-19   | gpt-5.4                | direct  | p1 | pass=False | err=0.25 | valid=True/True (7.18s)
+[OK]    V-CAT3-18   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.45s)
+[OK]    V-CAT3-18   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.25s)
+[OK]    V-CAT3-20   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.69s)
+[OK]    V-CAT3-18   | gpt-5.4                | agentic | p1 | pass=False | err=0.12 | valid=True/True (36.18s)
+[OK]    V-CAT3-19   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.93s)
+[OK]    V-CAT3-20   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.32s)
+[OK]    V-CAT3-20   | gpt-5.4                | direct  | p1 | pass=False | err=0.155 | valid=True/True (10.9s)
+[OK]    V-CAT3-19   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.12s)
+[OK]    V-CAT3-19   | gpt-5.4                | agentic | p1 | pass=False | err=0.06 | valid=True/True (33.25s)
+[OK]    V-CAT4-01   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.81s)
+[OK]    V-CAT4-01   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.35s)
+[OK]    V-CAT3-20   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.03s)
+[OK]    V-CAT3-20   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.81s)
+[OK]    V-CAT3-20   | gpt-5.4                | agentic | p1 | pass=False | err=0.08 | valid=True/True (34.1s)
+[OK]    V-CAT4-02   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.64s)
+[OK]    V-CAT4-01   | gpt-5.4                | direct  | p1 | pass=False | err=0.015 | valid=True/True (12.48s)
+[OK]    V-CAT4-02   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.44s)
+[OK]    V-CAT4-01   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.35s)
+[OK]    V-CAT4-01   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.93s)
+[OK]    V-CAT4-02   | gpt-5.4                | direct  | p1 | pass=False | err=0.05 | valid=True/True (9.13s)
+[OK]    V-CAT4-03   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.93s)
+[OK]    V-CAT4-03   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.05s)
+[OK]    V-CAT4-01   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (43.66s)
+[OK]    V-CAT4-02   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.77s)
+[OK]    V-CAT4-02   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.49s)
+[OK]    V-CAT4-03   | gpt-5.4                | direct  | p1 | pass=False | err=0.13 | valid=True/True (10.81s)
+[OK]    V-CAT4-04   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.7s)
+[OK]    V-CAT4-04   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.88s)
+[OK]    V-CAT4-02   | gpt-5.4                | agentic | p1 | pass=False | err=0.18 | valid=True/True (40.12s)
+[OK]    V-CAT4-03   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.32s)
+[OK]    V-CAT4-04   | gpt-5.4                | direct  | p1 | pass=False | err=0.02 | valid=True/True (8.51s)
+[OK]    V-CAT4-03   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.18s)
+[OK]    V-CAT4-05   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.27s)
+[OK]    V-CAT4-05   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.45s)
+[OK]    V-CAT4-04   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.72s)
+[OK]    V-CAT4-03   | gpt-5.4                | agentic | p1 | pass=False | err=0.27 | valid=True/True (41.21s)
+[OK]    V-CAT4-05   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (11.29s)
+[OK]    V-CAT4-04   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (41.01s)
+[OK]    V-CAT4-06   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.77s)
+[OK]    V-CAT4-04   | gpt-5.4                | agentic | p1 | pass=False | err=0.04 | valid=True/True (40.27s)
+[OK]    V-CAT4-05   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.94s)
+[OK]    V-CAT4-06   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.64s)
+[OK]    V-CAT4-06   | gpt-5.4                | direct  | p1 | pass=False | err=0.155 | valid=True/True (8.59s)
+[OK]    V-CAT4-05   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.39s)
+[OK]    V-CAT4-07   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.44s)
+[OK]    V-CAT4-05   | gpt-5.4                | agentic | p1 | pass=False | err=0.12 | valid=True/True (38.17s)
+[OK]    V-CAT4-07   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.97s)
+[OK]    V-CAT4-06   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.57s)
+[OK]    V-CAT4-07   | gpt-5.4                | direct  | p1 | pass=False | err=0.275 | valid=True/True (10.11s)
+[OK]    V-CAT4-06   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (39.22s)
+[OK]    V-CAT4-08   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.87s)
+[OK]    V-CAT4-07   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.06s)
+[OK]    V-CAT4-06   | gpt-5.4                | agentic | p1 | pass=False | err=0.1 | valid=True/True (41.23s)
+[OK]    V-CAT4-07   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.07s)
+[OK]    V-CAT4-08   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.91s)
+[OK]    V-CAT4-09   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.26s)
+[OK]    V-CAT4-08   | gpt-5.4                | direct  | p1 | pass=False | err=0.295 | valid=True/True (10.58s)
+[OK]    V-CAT4-07   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.01s)
+[OK]    V-CAT4-09   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.09s)
+[OK]    V-CAT4-08   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.3s)
+[OK]    V-CAT4-09   | gpt-5.4                | direct  | p1 | pass=False | err=0.05 | valid=True/True (10.25s)
+[OK]    V-CAT4-10   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.7s)
+[OK]    V-CAT4-08   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.97s)
+[OK]    V-CAT4-08   | gpt-5.4                | agentic | p1 | pass=False | err=0.17 | valid=True/True (38.56s)
+[OK]    V-CAT4-09   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.94s)
+[OK]    V-CAT4-10   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.34s)
+[OK]    V-CAT4-09   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.92s)
+[OK]    V-CAT4-10   | gpt-5.4                | direct  | p1 | pass=False | err=0.015 | valid=True/True (10.04s)
+[OK]    V-CAT4-11   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.54s)
+[OK]    V-CAT4-09   | gpt-5.4                | agentic | p1 | pass=False | err=0.08 | valid=True/True (36.94s)
+[OK]    V-CAT4-11   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.89s)
+[OK]    V-CAT4-10   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.55s)
+[OK]    V-CAT4-10   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.08s)
+[OK]    V-CAT4-11   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (10.33s)
+[OK]    V-CAT4-12   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.58s)
+[OK]    V-CAT4-10   | gpt-5.4                | agentic | p1 | pass=False | err=0.21 | valid=True/True (38.88s)
+[OK]    V-CAT4-11   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.76s)
+[OK]    V-CAT4-12   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.95s)
+[OK]    V-CAT4-11   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.14s)
+[OK]    V-CAT4-12   | gpt-5.4                | direct  | p1 | pass=False | err=0.095 | valid=True/True (11.02s)
+[OK]    V-CAT4-13   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.94s)
+[OK]    V-CAT4-12   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.71s)
+[OK]    V-CAT4-13   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.88s)
+[OK]    V-CAT4-11   | gpt-5.4                | agentic | p1 | pass=False | err=0.13 | valid=True/True (41.26s)
+[OK]    V-CAT4-12   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (32.21s)
+[OK]    V-CAT4-13   | gpt-5.4                | direct  | p1 | pass=False | err=0.025 | valid=True/True (7.66s)
+[OK]    V-CAT4-14   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.98s)
+[OK]    V-CAT4-12   | gpt-5.4                | agentic | p1 | pass=False | err=0.28 | valid=True/True (35.06s)
+[OK]    V-CAT4-14   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (8.49s)
+[OK]    V-CAT4-13   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.62s)
+[OK]    V-CAT4-14   | gpt-5.4                | direct  | p1 | pass=False | err=0.2 | valid=True/True (7.28s)
+[OK]    V-CAT4-15   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.92s)
+[OK]    V-CAT4-13   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (39.1s)
+[OK]    V-CAT4-14   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.12s)
+[OK]    V-CAT4-13   | gpt-5.4                | agentic | p1 | pass=False | err=0.1 | valid=True/True (42.81s)
+[OK]    V-CAT4-15   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.76s)
+[OK]    V-CAT4-14   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (39.7s)
+[OK]    V-CAT4-14   | gpt-5.4                | agentic | p1 | pass=False | err=0.15 | valid=True/True (35.1s)
+[OK]    V-CAT4-15   | gpt-5.4                | direct  | p1 | pass=False | err=0.2 | valid=True/True (15.34s)
+[OK]    V-CAT4-16   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.72s)
+[OK]    V-CAT4-16   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.99s)
+[OK]    V-CAT4-15   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (34.1s)
+[OK]    V-CAT4-15   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.91s)
+[OK]    V-CAT4-16   | gpt-5.4                | direct  | p1 | pass=False | err=0.13 | valid=True/True (13.82s)
+[OK]    V-CAT4-17   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.21s)
+[OK]    V-CAT4-15   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (42.66s)
+[OK]    V-CAT4-16   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.86s)
+[OK]    V-CAT4-17   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.37s)
+[OK]    V-CAT4-16   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.38s)
+[OK]    V-CAT4-17   | gpt-5.4                | direct  | p1 | pass=False | err=0.15 | valid=True/True (8.0s)
+[OK]    V-CAT4-16   | gpt-5.4                | agentic | p1 | pass=False | err=0.05 | valid=True/True (36.85s)
+[OK]    V-CAT4-18   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.22s)
+[OK]    V-CAT4-18   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.8s)
+[OK]    V-CAT4-17   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (35.53s)
+[OK]    V-CAT4-17   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.7s)
+[OK]    V-CAT4-18   | gpt-5.4                | direct  | p1 | pass=False | err=0.16 | valid=True/True (10.35s)
+[OK]    V-CAT4-19   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (7.18s)
+[OK]    V-CAT4-17   | gpt-5.4                | agentic | p1 | pass=False | err=0.15 | valid=True/True (39.22s)
+[OK]    V-CAT4-18   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (37.66s)
+[OK]    V-CAT4-19   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (10.5s)
+[OK]    V-CAT4-18   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (36.5s)
+[OK]    V-CAT4-19   | gpt-5.4                | direct  | p1 | pass=False | err=0.1 | valid=True/True (10.14s)
+[OK]    V-CAT4-20   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (6.52s)
+[OK]    V-CAT4-18   | gpt-5.4                | agentic | p1 | pass=False | err=0.05 | valid=True/True (37.51s)
+[OK]    V-CAT4-20   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0 | valid=True/True (9.41s)
+[OK]    V-CAT4-19   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.78s)
+[OK]    V-CAT4-20   | gpt-5.4                | direct  | p1 | pass=False | err=0.055 | valid=True/True (12.43s)
+[OK]    V-CAT4-19   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (40.28s)
+[OK]    V-CAT4-19   | gpt-5.4                | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.44s)
+[OK]    V-CAT4-20   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (33.36s)
+[OK]    V-CAT4-20   | gpt-5.4                | agentic | p1 | pass=False | err=0.1 | valid=True/True (31.94s)
+[OK]    V-CAT4-20   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0 | valid=True/True (38.28s)
+[OK]    V-CAT5-01   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (25.84s)
+[OK]    V-CAT5-01   | gpt-5.4                | direct  | p1 | pass=False | err=0.44 | valid=True/True (14.67s)
+[OK]    V-CAT5-02   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.5s)
+[OK]    V-CAT5-01   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0018 | valid=True/True (54.12s)
+[OK]    V-CAT5-01   | gpt-5.4                | agentic | p1 | pass=False | err=0.54 | valid=True/True (42.37s)
+[OK]    V-CAT5-02   | gpt-5.4                | direct  | p1 | pass=False | err=0.35 | valid=True/True (9.95s)
+[OK]    V-CAT5-01   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0018 | valid=True/True (91.29s)
+[OK]    V-CAT5-02   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0609 | valid=True/True (51.75s)
+[OK]    V-CAT5-03   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0009 | valid=True/True (19.64s)
+[OK]    V-CAT5-02   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (87.41s)
+[OK]    V-CAT5-01   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0018 | valid=True/True (117.24s)
+[OK]    V-CAT5-02   | gpt-5.4                | agentic | p1 | pass=False | err=0.39 | valid=True/True (56.86s)
+[OK]    V-CAT5-03   | gpt-5.4                | direct  | p1 | pass=False | err=0.09 | valid=True/True (10.51s)
+[OK]    V-CAT5-03   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0809 | valid=True/True (23.33s)
+[OK]    V-CAT5-02   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (91.93s)
+[OK]    V-CAT5-04   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0007 | valid=True/True (23.94s)
+[OK]    V-CAT5-03   | gpt-5.4                | agentic | p1 | pass=False | err=0.02 | valid=True/True (58.77s)
+[OK]    V-CAT5-03   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0012 | valid=True/True (90.57s)
+[OK]    V-CAT5-04   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0007 | valid=True/True (42.89s)
+[OK]    V-CAT5-04   | gpt-5.4                | direct  | p1 | pass=False | err=0.145 | valid=True/True (12.03s)
+[OK]    V-CAT5-05   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.001 | valid=True/True (28.15s)
+[OK]    V-CAT5-04   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.001 | valid=True/True (89.63s)
+[OK]    V-CAT5-03   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (107.61s)
+[OK]    V-CAT5-05   | gpt-5.4                | direct  | p1 | pass=False | err=0.17 | valid=True/True (11.47s)
+[OK]    V-CAT5-04   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (90.8s)
+[OK]    V-CAT5-04   | gpt-5.4                | agentic | p1 | pass=False | err=0.33 | valid=True/True (61.62s)
+[OK]    V-CAT5-05   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.1008 | valid=True/True (43.06s)
+[OK]    V-CAT5-06   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.001 | valid=True/True (28.31s)
+[OK]    V-CAT5-05   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0 | valid=True/True (81.02s)
+[OK]    V-CAT5-06   | gpt-5.4                | direct  | p1 | pass=False | err=0.04 | valid=True/True (12.05s)
+[OK]    V-CAT5-05   | gpt-5.4                | agentic | p1 | pass=False | err=0.24 | valid=True/True (54.63s)
+[OK]    V-CAT5-06   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0807 | valid=True/True (42.8s)
+[OK]    V-CAT5-05   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0008 | valid=True/True (91.74s)
+[OK]    V-CAT5-07   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.001 | valid=True/True (29.17s)
+[OK]    V-CAT5-06   | gpt-5.4                | agentic | p1 | pass=False | err=0.175 | valid=True/True (45.9s)
+[OK]    V-CAT5-06   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0009 | valid=True/True (89.82s)
+[OK]    V-CAT5-07   | gpt-5.4                | direct  | p1 | pass=False | err=0.65 | valid=True/True (10.32s)
+[OK]    V-CAT5-07   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.081 | valid=True/True (49.8s)
+[OK]    V-CAT5-07   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.001 | valid=True/True (80.18s)
+[OK]    V-CAT5-06   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0007 | valid=True/True (108.86s)
+[OK]    V-CAT5-07   | gpt-5.4                | agentic | p1 | pass=False | err=0.345 | valid=True/True (47.02s)
+[OK]    V-CAT5-08   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0013 | valid=True/True (39.88s)
+[OK]    V-CAT5-08   | gpt-5.4                | direct  | p1 | pass=False | err=0.32 | valid=True/True (14.03s)
+[OK]    V-CAT5-08   | gpt-5.4                | agentic | p1 | pass=False | err=0.515 | valid=True/True (50.74s)
+[OK]    V-CAT5-08   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0613 | valid=True/True (55.49s)
+[OK]    V-CAT5-09   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0013 | valid=True/True (44.3s)
+[OK]    V-CAT5-07   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (124.92s)
+[OK]    V-CAT5-08   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0013 | valid=True/True (85.95s)
+[OK]    V-CAT5-09   | gpt-5.4                | direct  | p1 | pass=False | err=0.07 | valid=True/True (13.98s)
+[OK]    V-CAT5-10   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.005 | valid=True/True (30.77s)
+[OK]    V-CAT5-09   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.061 | valid=True/True (52.3s)
+[OK]    V-CAT5-08   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0013 | valid=True/True (116.8s)
+[OK]    V-CAT5-09   | gpt-5.4                | agentic | p1 | pass=False | err=0.37 | valid=True/True (53.53s)
+[OK]    V-CAT5-10   | gpt-5.4                | direct  | p1 | pass=False | err=0.295 | valid=True/True (13.96s)
+[OK]    V-CAT5-09   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0013 | valid=True/True (91.19s)
+[OK]    V-CAT5-10   | gpt-6.2-astra          | direct  | p1 | pass=True | err=0.0011 | valid=True/True (41.19s)
+[OK]    V-CAT5-09   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0013 | valid=True/True (94.1s)
+[OK]    V-CAT5-11   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0018 | valid=True/True (29.78s)
+[OK]    V-CAT5-10   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0014 | valid=True/True (87.23s)
+[OK]    V-CAT5-10   | gpt-5.4                | agentic | p1 | pass=False | err=0.435 | valid=True/True (64.69s)
+[OK]    V-CAT5-11   | gpt-5.4                | direct  | p1 | pass=False | err=0.53 | valid=True/True (13.91s)
+[OK]    V-CAT5-11   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0618 | valid=True/True (58.93s)
+[OK]    V-CAT5-10   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0011 | valid=True/True (108.88s)
+[OK]    V-CAT5-12   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.0 | valid=True/True (30.68s)
+[OK]    V-CAT5-11   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.002 | valid=True/True (94.11s)
+[OK]    V-CAT5-11   | gpt-5.4                | agentic | p1 | pass=False | err=0.48 | valid=True/True (48.14s)
+[OK]    V-CAT5-12   | gpt-5.4                | direct  | p1 | pass=False | err=0.07 | valid=True/True (15.5s)
+[OK]    V-CAT5-12   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.101 | valid=True/True (40.92s)
+[OK]    V-CAT5-13   | gpt-6.2-sol            | direct  | p1 | pass=True | err=0.001 | valid=True/True (29.79s)
+[OK]    V-CAT5-12   | gpt-5.4                | agentic | p1 | pass=False | err=32.35 | valid=True/True (49.05s)
+[OK]    V-CAT5-12   | gpt-6.2-sol            | agentic | p1 | pass=True | err=0.0016 | valid=True/True (106.69s)
+[ERR]   V-CAT5-13   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-13   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-14   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-14   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-14   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-14   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-14   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-14   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-15   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-15   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-15   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-15   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-15   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-13   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-15   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-16   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[OK]    V-CAT5-13   | gpt-6.2-astra          | direct  | p1 | pass=False | err=0.0609 | valid=True/True (41.0s)
+[ERR]   V-CAT5-16   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-16   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-16   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-16   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-17   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[OK]    V-CAT5-11   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.0018 | valid=True/True (155.43s)
+[ERR]   V-CAT5-17   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-17   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-17   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-17   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-17   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-18   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-18   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-18   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-18   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-18   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-18   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-19   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-19   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-19   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-19   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-19   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-19   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-20   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-20   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-20   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-20   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-20   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-20   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-21   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-21   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-21   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-21   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-21   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-21   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-22   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-22   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-22   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-22   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-22   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-22   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-23   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-23   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-23   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-23   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-23   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-23   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-24   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-24   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-24   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-24   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-24   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-24   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-25   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-25   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-25   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[OK]    V-CAT5-12   | gpt-6.2-astra          | agentic | p1 | pass=True | err=0.001 | valid=True/True (102.18s)
+[ERR]   V-CAT5-25   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-25   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-25   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-26   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-26   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-26   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-26   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-26   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-26   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-27   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-27   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-27   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-27   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-27   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-27   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-28   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-28   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-28   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-28   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-28   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-28   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-29   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-29   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-29   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-29   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-29   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-29   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-30   | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-30   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT5-30   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-30   | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-30   | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-30   | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-01  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-01  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-01  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-01  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-01  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-01  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-02  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-02  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-02  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-02  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-02  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-02  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-03  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-03  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-03  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-03  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-03  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-04  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-03  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-04  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-04  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-04  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-04  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-04  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-05  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-05  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-05  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-05  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-05  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-05  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-06  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-06  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-06  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-06  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-06  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-06  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-07  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-07  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-07  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-07  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-07  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-07  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-08  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-08  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-08  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-08  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-08  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-08  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-09  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-09  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-09  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-09  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-09  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-09  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-10  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-10  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6A-10  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-10  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6A-10  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6A-10  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-01  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-01  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-01  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-01  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-01  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-02  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-01  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-02  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-02  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-02  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-02  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-02  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-03  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-03  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-03  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-03  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-03  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-03  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-04  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-04  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-04  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-04  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-04  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-04  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-05  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-05  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-05  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-05  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-05  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-05  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-06  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-06  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-06  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-06  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-06  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-06  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-07  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-07  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-07  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-07  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-07  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-08  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-08  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-07  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-08  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-08  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-08  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-09  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-08  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-09  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-09  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-09  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-09  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-10  | gpt-6.2-sol            | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-09  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-10  | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+[ERR]   V-CAT6B-10  | gpt-6.2-astra          | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-10  | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT6B-10  | gpt-5.4                | direct  | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT6B-10  | gpt-5.4                | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-5.4: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    "mes
+[ERR]   V-CAT5-13   | gpt-6.2-astra          | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-astra: {
+  "error": {
+    "code": "credit_balance_exhausted",
+  
+[ERR]   V-CAT5-16   | gpt-6.2-sol            | agentic | p1 | RuntimeError: OpenAI API HTTP 429 for gpt-6.2-sol: {
+  "error": {
+    "code": "credit_balance_exhausted",
+    
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants/full_study_report.md
+API errors (rerun to retry): 226

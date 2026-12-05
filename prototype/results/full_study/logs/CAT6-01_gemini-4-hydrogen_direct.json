@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 5.31,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Missing axial width dimension and tolerance for PART 2: SPACER, leaving the tolerance stack-up for GAP G underspecified.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Per ASME Y14.5-2018, all functional features in an assembly stack-up must be completely defined. While CAVITY (50.00 \u00b10.15 mm) and GEAR WIDTH (22.00 \u00b10.10 mm) are specified, PART 2: SPACER lacks an axial length dimension and tolerance, making GAP G unsolvable."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Missing axial width dimension and tolerance for PART 2: SPACER, leaving the tolerance stack-up for GAP G underspecified.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Per ASME Y14.5-2018, all functional features in an assembly stack-up must be completely defined. While CAVITY (50.00 \u00b10.15 mm) and GEAR WIDTH (22.00 \u00b10.10 mm) are specified, PART 2: SPACER lacks an axial length dimension and tolerance, making GAP G unsolvable.\"\n}"
+  }
+}

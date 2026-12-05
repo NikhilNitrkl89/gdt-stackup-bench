@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 5.76,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "notes": "Parts 2, 3 and 4 sit flush against the left wall, so G = A - B - C - D. Nominal G = 85.00 - 22.50 - 36.00 - 18.50 = 8.00. Worst-case tolerance is the sum of the tolerances: 0.20 + 0.10 + 0.15 + 0.08 = \u00b10.53. WC min G = (85.00-0.20) - (22.50+0.10) - (36.00+0.15) - (18.50+0.08) = 7.47. WC max G = (85.00+0.20) - (22.50-0.10) - (36.00-0.15) - (18.50-0.08) = 8.53. The overall 105.00 \u00b10.50 dimension and the housing height 42.0 \u00b10.3 (REF) are not part of this loop. WC min 7.47 is at or above the 7.40 spec, so it passes with 0.07 mm margin."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"notes\": \"Parts 2, 3 and 4 sit flush against the left wall, so G = A - B - C - D. Nominal G = 85.00 - 22.50 - 36.00 - 18.50 = 8.00. Worst-case tolerance is the sum of the tolerances: 0.20 + 0.10 + 0.15 + 0.08 = \u00b10.53. WC min G = (85.00-0.20) - (22.50+0.10) - (36.00+0.15) - (18.50+0.08) = 7.47. WC max G = (85.00+0.20) - (22.50-0.10) - (36.00-0.15) - (18.50-0.08) = 8.53. The overall 105.00 \u00b10.50 dimension and the housing height 42.0 \u00b10.3 (REF) are not part of this loop. WC min 7.47 is at or above the 7.40 spec, so it passes with 0.07 mm margin.\"\n}"
+  }
+}

@@ -1,0 +1,9 @@
+TEXT TRANSCRIPT (EXCERPT) OF NIST MBE PMI DRAWING nist_ftc_06.pdf. A full transcript of this 3-page production drawing is impractical, so this excerpt gives, exactly as printed, the callout on the features named in the task, plus the standard and units stated on the drawing. Feature control frames are written [symbol name | tolerance and modifiers | datums].
+
+STANDARD CITED ON THE DRAWING: ASME Y14.5M-1994
+UNITS: inches
+
+VIEW A (PAGE 1), CALLOUT ON THE 4X THRU HOLES WITH COUNTERBORES (three lines, top to bottom):
+- Line 1: 4X Ø.415 ±.008 THRU
+- Line 2: ⌴ (counterbore) Ø.625 ±.020 ↧ (depth) .50 ±.02
+- Line 3, a feature control frame beneath the whole callout: [position | Ø.025 Ⓜ | A | B | C]

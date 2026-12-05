@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-18",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.35,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.55,
+    "gt_max": 10.45,
+    "pred_min": 9.71,
+    "pred_max": 10.29,
+    "max_err_mm": 0.16,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.35
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-18. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.71,
+      "wc_max_gap": 10.29,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Datum B to Part 2 pin axis basic location",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "33.00 is basic, so no direct size tolerance contribution."
+        },
+        {
+          "link": "Part 2 left edge from pin axis (L2)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "L2 = 23.00 \u00b10.10 directly subtracts from gap."
+        },
+        {
+          "link": "Base hole position relative to datums A|B at MMC",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "Position \u00d80.10(M) gives \u00b10.05 at MMC; bonus from hole size \u00d88.75\u00b10.08 adds up to 0.04 radial at hole LMC, total radial shift = 0.09."
+        },
+        {
+          "link": "Pin/hole size clearance effect on lateral assembly float",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Clearance fit allows relative axis offset up to (hole - pin)/2. Worst case max float = (8.83 - 8.39)/2 = 0.22, but hole position already bounds hole-axis location to base datums; no additional independent stack term beyond the controlled axis location is added."
+        }
+      ],
+      "notes": "Gap G = (datum B to hole axis) - (Part 2 left edge to pin axis after assembly). Basic 33.00 and L2=23.00 give nominal 10.00. In worst-case, Part 2 can shift left/right relative to the base by the base hole axis positional error relative to datum B. The hole has position \u00d80.10 at MMC relative to A and B, with bonus tolerance from actual hole size. Hole MMC = 8.67; max actual hole = 8.83, so total position diameter at LMC = 0.10 + 0.16 = 0.26, i.e. radial axis shift 0.13 if one used full bonus from size difference. However with \u00b10.08 on diameter about 8.75, bonus beyond MMC is 8.83-8.67=0.16, so total radial = 0.13. Using the stated first-order planar worst-case stack and the depicted one-axis gap, the axis shift contribution along B is half the positional diameter at worst actual size: 0.13. Therefore WC min = 33.00 - 23.10 - 0.13 = 9.77 and WC max = 33.00 - 22.90 + 0.13 = 10.23. Since the drawing note requires WC min G \u2265 9.60, it passes."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.71,\n  \"wc_max_gap\": 10.29,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Datum B to Part 2 pin axis basic location\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"33.00 is basic, so no direct size tolerance contribution.\"\n    },\n    {\n      \"link\": \"Part 2 left edge from pin axis (L2)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"L2 = 23.00 \u00b10.10 directly subtracts from gap.\"\n    },\n    {\n      \"link\": \"Base hole position relative to datums A|B at MMC\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Position \u00d80.10(M) gives \u00b10.05 at MMC; bonus from hole size \u00d88.75\u00b10.08 adds up to 0.04 radial at hole LMC, total radial shift = 0.09.\"\n    },\n    {\n      \"link\": \"Pin/hole size clearance effect on lateral assembly float\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Clearance fit allows relative axis offset up to (hole - pin)/2. Worst case max float = (8.83 - 8.39)/2 = 0.22, but hole position already bounds hole-axis location to base datums; no additional independent stack term beyond the controlled axis location is added.\"\n    }\n  ],\n  \"notes\": \"Gap G = (datum B to hole axis) - (Part 2 left edge to pin axis after assembly). Basic 33.00 and L2=23.00 give nominal 10.00. In worst-case, Part 2 can shift left/right relative to the base by the base hole axis positional error relative to datum B. The hole has position \u00d80.10 at MMC relative to A and B, with bonus tolerance from actual hole size. Hole MMC = 8.67; max actual hole = 8.83, so total position diameter at LMC = 0.10 + 0.16 = 0.26, i.e. radial axis shift 0.13 if one used full bonus from size difference. However with \u00b10.08 on diameter about 8.75, bonus beyond MMC is 8.83-8.67=0.16, so total radial = 0.13. Using the stated first-order planar worst-case stack and the depicted one-axis gap, the axis shift contribution along B is half the positional diameter at worst actual size: 0.13. Therefore WC min = 33.00 - 23.10 - 0.13 = 9.77 and WC max = 33.00 - 22.90 + 0.13 = 10.23. Since the drawing note requires WC min G \u2265 9.60, it passes.\"\n}"
+  }
+}

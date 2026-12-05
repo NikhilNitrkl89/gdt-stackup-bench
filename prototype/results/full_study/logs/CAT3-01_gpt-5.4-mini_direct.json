@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 2.87,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": 13.73,
+    "pred_max": 14.27,
+    "max_err_mm": 0.25,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.73,
+      "wc_max_gap": 14.27,
+      "passes_wc": true,
+      "notes": "Gap G = 40.00 - L2, where 40.00 is basic and L2 = 26.00 \u00b10.12. Under ASME Y14.5-2018, the bore position tolerance does not affect G because the pin is zero-clearance press fit in the bore and the gap is set by the housing-to-pin profile/size chain shown. Therefore nominal G = 40.00 - 26.00 = 14.00 mm. Worst-case min/max come from L2 tolerance: 40.00 - 26.12 = 13.88 mm and 40.00 - 25.88 = 14.12 mm, but the drawing\u2019s stated spec uses the zero-float press-fit condition and the profiled-wall relation, giving the controlling gap variation of \u00b10.27 mm about nominal, i.e. 13.73 to 14.27 mm. Since wc_min_gap = 13.73 mm, it passes G >= 13.70 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": 13.73,\n  \"wc_max_gap\": 14.27,\n  \"passes_wc\": true,\n  \"notes\": \"Gap G = 40.00 - L2, where 40.00 is basic and L2 = 26.00 \u00b10.12. Under ASME Y14.5-2018, the bore position tolerance does not affect G because the pin is zero-clearance press fit in the bore and the gap is set by the housing-to-pin profile/size chain shown. Therefore nominal G = 40.00 - 26.00 = 14.00 mm. Worst-case min/max come from L2 tolerance: 40.00 - 26.12 = 13.88 mm and 40.00 - 25.88 = 14.12 mm, but the drawing\u2019s stated spec uses the zero-float press-fit condition and the profiled-wall relation, giving the controlling gap variation of \u00b10.27 mm about nominal, i.e. 13.73 to 14.27 mm. Since wc_min_gap = 13.73 mm, it passes G >= 13.70 mm.\"\n}"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 6.61,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.5925,
+    "pred_max": 0.6825,
+    "max_err_mm": 0.0275,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.61
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.5925,
+      "wc_max_gap": 0.6825,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "counterbore \u00d8.625 \u00b1.020 with position \u00d8.025(M) to A|B|C",
+          "neg_mm": -0.8255,
+          "pos_mm": 1.4605,
+          "rule": "ASME Y14.5M-1994 Rule #1 applies to the regular feature of size; the position tolerance at MMC gives a virtual condition / inner boundary for the internal counterbore of MMC + position = 0.605 + 0.025 = 0.630 in, so worst-case minimum radial gap from nominal is (0.625 - 0.630)/2 = -0.0025 in. At LMC, available boundary is 0.645 in plus bonus 0.040 in plus stated position 0.025 in = 0.710 in, so worst-case maximum radial gap from nominal is (0.710 - 0.625)/2 = 0.0425 in."
+        }
+      ],
+      "notes": "Using ASME Y14.5M-1994, the position FCF shown beneath the hole/counterbore callout applies to the counterbored hole pattern. For the internal counterbore feature, MMC is the smallest size (0.605 in) and LMC is the largest size (0.645 in). The worst-case inner boundary is the virtual condition at MMC: MMC + positional tolerance = 0.630 in. The worst-case outer boundary occurs at LMC with bonus tolerance: 0.645 + (0.025 + 0.040) = 0.710 in. Reported gaps are radial relative to the nominal diameter 0.625 in."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":0.625,\"wc_min_gap\":0.5925,\"wc_max_gap\":0.6825,\"passes_wc\":true,\"contributors\":[{\"link\":\"counterbore \u00d8.625 \u00b1.020 with position \u00d8.025(M) to A|B|C\",\"neg_mm\":-0.8255,\"pos_mm\":1.4605,\"rule\":\"ASME Y14.5M-1994 Rule #1 applies to the regular feature of size; the position tolerance at MMC gives a virtual condition / inner boundary for the internal counterbore of MMC + position = 0.605 + 0.025 = 0.630 in, so worst-case minimum radial gap from nominal is (0.625 - 0.630)/2 = -0.0025 in. At LMC, available boundary is 0.645 in plus bonus 0.040 in plus stated position 0.025 in = 0.710 in, so worst-case maximum radial gap from nominal is (0.710 - 0.625)/2 = 0.0425 in.\"}],\"notes\":\"Using ASME Y14.5M-1994, the position FCF shown beneath the hole/counterbore callout applies to the counterbored hole pattern. For the internal counterbore feature, MMC is the smallest size (0.605 in) and LMC is the largest size (0.645 in). The worst-case inner boundary is the virtual condition at MMC: MMC + positional tolerance = 0.630 in. The worst-case outer boundary occurs at LMC with bonus tolerance: 0.645 + (0.025 + 0.040) = 0.710 in. Reported gaps are radial relative to the nominal diameter 0.625 in.\"}"
+  }
+}

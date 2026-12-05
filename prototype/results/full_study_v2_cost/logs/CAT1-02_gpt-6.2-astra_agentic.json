@@ -1,0 +1,114 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "agentic",
+    "pass": 1,
+    "elapsed_s": 27.03,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 27.03,
+    "usage": {
+      "calls": 3,
+      "input_tokens": 10627,
+      "output_tokens": 1710,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "input_tokens": 3946,
+          "output_tokens": 946,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "input_tokens": 1111,
+          "output_tokens": 426,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "input_tokens": 5570,
+          "output_tokens": 338,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "agentic",
+    "prompts": {
+      "stage1": "STAGE 1 (GD&T EXTRACTION):\nInspect the engineering drawing. Extract every part, feature, datum, basic dimension, size tolerance, reference dimension and feature control frame (with any modifiers), and the mating interfaces between parts. Separate the dimensions that are in the loop for Gap G from those that are not.\nAlso record anything that bears on whether the drawing is valid. Valid means: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc.\n\nTask:\nPerform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn structured JSON only.",
+      "stage2": "STAGE 2 (PYTHON SOLVER):\nUsing the Stage 1 extraction below, write a self-contained Python 3 script (standard library only) that computes the worst-case minimum and maximum of Gap G per ASME Y14.5. Print every contributor with its negative and positive excursion, then the nominal, worst-case minimum and worst-case maximum gap.\nIf the extraction shows the drawing is invalid, print INVALID and the defect instead.\n\nTask:\nPerform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nStage 1 extraction:\n{\n  \"drawing\": \"CAT1-02\",\n  \"standard\": \"ASME Y14.5-2018\",\n  \"units\": \"mm\",\n  \"parts\": [\n    {\n      \"id\": 1,\n      \"name\": \"Housing\",\n      \"features\": [\"Left and right inner cavity walls\", \"Cavity floor\", \"Left and right exterior end faces\", \"Housing height\"]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Spacer\",\n      \"features\": [\"Left and right axial faces defining B\", \"Bottom seating face\"]\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Gear\",\n      \"features\": [\"Left and right axial faces defining C\", \"Bottom seating face\"]\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Part 4 (not otherwise named)\",\n      \"features\": [\"Left and right axial faces defining D\", \"Bottom seating face\"]\n    }\n  ],\n  \"datums\": [],\n  \"basic_dimensions\": [],\n  \"feature_control_frames\": [],\n  \"gdt_modifiers\": [],\n  \"interfaces\": {\n    \"zero_gap_axial_contacts\": [\n      [\"Housing left inner wall\", \"Spacer left face\"],\n      [\"Spacer right face\", \"Gear left face\"],\n      [\"Gear right face\", \"Part 4 left face\"]\n    ],\n    \"axial_clearance_G\": [\"Part 4 right face\", \"Housing right inner wall\"],\n    \"non_axial_contacts\": \"Parts 2, 3 and 4 seat on the housing cavity floor; these contacts do not contribute axial length.\"\n  },\n  \"dimensions\": {\n    \"in_gap_loop\": [\n      {\"id\": \"A\", \"feature\": \"Housing inner cavity length\", \"nominal\": 85.00, \"tolerance_plus_minus\": 0.20, \"limits\": [84.80, 85.20], \"loop_sign\": 1},\n      {\"id\": \"B\", \"feature\": \"Spacer axial width\", \"nominal\": 22.50, \"tolerance_plus_minus\": 0.10, \"limits\": [22.40, 22.60], \"loop_sign\": -1},\n      {\"id\": \"C\", \"feature\": \"Gear axial width\", \"nominal\": 36.00, \"tolerance_plus_minus\": 0.15, \"limits\": [35.85, 36.15], \"loop_sign\": -1},\n      {\"id\": \"D\", \"feature\": \"Part 4 axial width\", \"nominal\": 18.50, \"tolerance_plus_minus\": 0.08, \"limits\": [18.42, 18.58], \"loop_sign\": -1}\n    ],\n    \"not_gap_loop_inputs\": [\n      {\"feature\": \"Housing overall axial length\", \"nominal\": 105.00, \"tolerance_plus_minus\": 0.50, \"reference\": false},\n      {\"feature\": \"Housing height\", \"nominal\": 42.0, \"tolerance_plus_minus_as_shown\": 0.3, \"reference\": true},\n      {\"feature\": \"Nominal gap G\", \"nominal\": 8.00, \"reference\": true, \"role\": \"Derived result, not an independent loop input\"}\n    ]\n  },\n  \"analysis_basis\": \"Rigid parts; 2D first-order worst-case stack in the plane of the view. Out-of-plane motion and rotation about pins are prevented. Surfaces without form or orientation controls are assumed perfect in form and orientation.\",\n  \"gap_G\": {\n    \"equation\": \"G = A - B - C - D\",\n    \"nominal_mm\": 8.00,\n    \"wc_min_calculation\": \"84.80 - 22.60 - 36.15 - 18.58 = 7.47\",\n    \"wc_min_mm\": 7.47,\n    \"wc_max_calculation\": \"85.20 - 22.40 - 35.85 - 18.42 = 8.53\",\n    \"wc_max_mm\": 8.53,\n    \"required_min_mm\": 7.40,\n    \"wc_margin_mm\": 0.07\n  },\n  \"passes_wc\": true,\n  \"valid\": true,\n  \"validity_basis\": \"The axial loop closes with the four toleranced sizes and specified flush contacts. There is no illegal GD&T callout, and the positive worst-case minimum gap precludes axial interference.\"\n}\n\nReturn ONLY a ```python ... ``` code block.",
+      "stage3": "STAGE 3 (AUDIT AND FINAL ANSWER):\nAudit the Stage 1 extraction and the Stage 2 solver against the drawing above and ASME Y14.5. Correct any extraction, sign or rule error you find, then give the final answer.\n\nTask:\nPerform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT1-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nStage 1 extraction:\n{\n  \"drawing\": \"CAT1-02\",\n  \"standard\": \"ASME Y14.5-2018\",\n  \"units\": \"mm\",\n  \"parts\": [\n    {\n      \"id\": 1,\n      \"name\": \"Housing\",\n      \"features\": [\"Left and right inner cavity walls\", \"Cavity floor\", \"Left and right exterior end faces\", \"Housing height\"]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Spacer\",\n      \"features\": [\"Left and right axial faces defining B\", \"Bottom seating face\"]\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Gear\",\n      \"features\": [\"Left and right axial faces defining C\", \"Bottom seating face\"]\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Part 4 (not otherwise named)\",\n      \"features\": [\"Left and right axial faces defining D\", \"Bottom seating face\"]\n    }\n  ],\n  \"datums\": [],\n  \"basic_dimensions\": [],\n  \"feature_control_frames\": [],\n  \"gdt_modifiers\": [],\n  \"interfaces\": {\n    \"zero_gap_axial_contacts\": [\n      [\"Housing left inner wall\", \"Spacer left face\"],\n      [\"Spacer right face\", \"Gear left face\"],\n      [\"Gear right face\", \"Part 4 left face\"]\n    ],\n    \"axial_clearance_G\": [\"Part 4 right face\", \"Housing right inner wall\"],\n    \"non_axial_contacts\": \"Parts 2, 3 and 4 seat on the housing cavity floor; these contacts do not contribute axial length.\"\n  },\n  \"dimensions\": {\n    \"in_gap_loop\": [\n      {\"id\": \"A\", \"feature\": \"Housing inner cavity length\", \"nominal\": 85.00, \"tolerance_plus_minus\": 0.20, \"limits\": [84.80, 85.20], \"loop_sign\": 1},\n      {\"id\": \"B\", \"feature\": \"Spacer axial width\", \"nominal\": 22.50, \"tolerance_plus_minus\": 0.10, \"limits\": [22.40, 22.60], \"loop_sign\": -1},\n      {\"id\": \"C\", \"feature\": \"Gear axial width\", \"nominal\": 36.00, \"tolerance_plus_minus\": 0.15, \"limits\": [35.85, 36.15], \"loop_sign\": -1},\n      {\"id\": \"D\", \"feature\": \"Part 4 axial width\", \"nominal\": 18.50, \"tolerance_plus_minus\": 0.08, \"limits\": [18.42, 18.58], \"loop_sign\": -1}\n    ],\n    \"not_gap_loop_inputs\": [\n      {\"feature\": \"Housing overall axial length\", \"nominal\": 105.00, \"tolerance_plus_minus\": 0.50, \"reference\": false},\n      {\"feature\": \"Housing height\", \"nominal\": 42.0, \"tolerance_plus_minus_as_shown\": 0.3, \"reference\": true},\n      {\"feature\": \"Nominal gap G\", \"nominal\": 8.00, \"reference\": true, \"role\": \"Derived result, not an independent loop input\"}\n    ]\n  },\n  \"analysis_basis\": \"Rigid parts; 2D first-order worst-case stack in the plane of the view. Out-of-plane motion and rotation about pins are prevented. Surfaces without form or orientation controls are assumed perfect in form and orientation.\",\n  \"gap_G\": {\n    \"equation\": \"G = A - B - C - D\",\n    \"nominal_mm\": 8.00,\n    \"wc_min_calculation\": \"84.80 - 22.60 - 36.15 - 18.58 = 7.47\",\n    \"wc_min_mm\": 7.47,\n    \"wc_max_calculation\": \"85.20 - 22.40 - 35.85 - 18.42 = 8.53\",\n    \"wc_max_mm\": 8.53,\n    \"required_min_mm\": 7.40,\n    \"wc_margin_mm\": 0.07\n  },\n  \"passes_wc\": true,\n  \"valid\": true,\n  \"validity_basis\": \"The axial loop closes with the four toleranced sizes and specified flush contacts. There is no illegal GD&T callout, and the positive worst-case minimum gap precludes axial interference.\"\n}\n\nStage 2 Python code:\n```python\nfrom decimal import Decimal\n\n# CAT1-02: rigid axial stack, G = A - B - C - D. All lengths are in mm.\n# Each row contains: dimension, loop sign, nominal size, lower limit, upper limit.\nloop = [\n    (\"A (housing cavity)\", +1, \"85.00\", \"84.80\", \"85.20\"),\n    (\"B (spacer width)\",   -1, \"22.50\", \"22.40\", \"22.60\"),\n    (\"C (gear width)\",     -1, \"36.00\", \"35.85\", \"36.15\"),\n    (\"D (part 4 width)\",   -1, \"18.50\", \"18.42\", \"18.58\"),\n]\nrequired_min = Decimal(\"7.40\")\n\nnominal = negative_total = positive_total = Decimal(\"0.00\")\nprint(\"Contributor excursions from nominal G (mm):\")\nfor name, sign, size, lower, upper in loop:\n    size, lower, upper = map(Decimal, (size, lower, upper))\n    # For a subtracted width, the upper size limit gives the negative excursion.\n    negative, positive = sorted(sign * (limit - size) for limit in (lower, upper))\n    nominal += sign * size\n    negative_total += negative\n    positive_total += positive\n    print(f\"  {name}: negative {negative:+.2f}, positive {positive:+.2f}\")\n\nminimum = nominal + negative_total\nmaximum = nominal + positive_total\nprint(f\"Nominal G: {nominal:.2f} mm\")\nprint(f\"Worst-case minimum G: {minimum:.2f} mm\")\nprint(f\"Worst-case maximum G: {maximum:.2f} mm\")\nstatus = \"PASS\" if minimum >= required_min else \"FAIL\"\nprint(f\"Requirement G >= {required_min:.2f} mm: {status} \"\n      f\"(margin {minimum - required_min:+.2f} mm)\")\n```\n\nStage 2 stdout:\nContributor excursions from nominal G (mm):\n  A (housing cavity): negative -0.20, positive +0.20\n  B (spacer width): negative -0.10, positive +0.10\n  C (gear width): negative -0.15, positive +0.15\n  D (part 4 width): negative -0.08, positive +0.08\nNominal G: 8.00 mm\nWorst-case minimum G: 7.47 mm\nWorst-case maximum G: 8.53 mm\nRequirement G >= 7.40 mm: PASS (margin +0.07 mm)\n\nStage 2 stderr:\n\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}"
+    },
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "A (housing cavity length)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Added to G; the lower limit minimizes the gap."
+        },
+        {
+          "link": "B (spacer width)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtracted from G; the upper limit minimizes the gap."
+        },
+        {
+          "link": "C (gear width)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Subtracted from G; the upper limit minimizes the gap."
+        },
+        {
+          "link": "D (part 4 width)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtracted from G; the upper limit minimizes the gap."
+        }
+      ],
+      "notes": "The specified flush contacts close the axial loop: G = A - B - C - D. Under the drawing\u2019s perfect-form and perfect-orientation assumptions, the four bilateral size tolerances sum to a worst-case excursion of \u00b10.53 mm. The overall housing length and reference dimensions do not enter the loop. The minimum gap exceeds the 7.40 mm requirement by 0.07 mm."
+    },
+    "stage1_extraction": "{\n  \"drawing\": \"CAT1-02\",\n  \"standard\": \"ASME Y14.5-2018\",\n  \"units\": \"mm\",\n  \"parts\": [\n    {\n      \"id\": 1,\n      \"name\": \"Housing\",\n      \"features\": [\"Left and right inner cavity walls\", \"Cavity floor\", \"Left and right exterior end faces\", \"Housing height\"]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Spacer\",\n      \"features\": [\"Left and right axial faces defining B\", \"Bottom seating face\"]\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Gear\",\n      \"features\": [\"Left and right axial faces defining C\", \"Bottom seating face\"]\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Part 4 (not otherwise named)\",\n      \"features\": [\"Left and right axial faces defining D\", \"Bottom seating face\"]\n    }\n  ],\n  \"datums\": [],\n  \"basic_dimensions\": [],\n  \"feature_control_frames\": [],\n  \"gdt_modifiers\": [],\n  \"interfaces\": {\n    \"zero_gap_axial_contacts\": [\n      [\"Housing left inner wall\", \"Spacer left face\"],\n      [\"Spacer right face\", \"Gear left face\"],\n      [\"Gear right face\", \"Part 4 left face\"]\n    ],\n    \"axial_clearance_G\": [\"Part 4 right face\", \"Housing right inner wall\"],\n    \"non_axial_contacts\": \"Parts 2, 3 and 4 seat on the housing cavity floor; these contacts do not contribute axial length.\"\n  },\n  \"dimensions\": {\n    \"in_gap_loop\": [\n      {\"id\": \"A\", \"feature\": \"Housing inner cavity length\", \"nominal\": 85.00, \"tolerance_plus_minus\": 0.20, \"limits\": [84.80, 85.20], \"loop_sign\": 1},\n      {\"id\": \"B\", \"feature\": \"Spacer axial width\", \"nominal\": 22.50, \"tolerance_plus_minus\": 0.10, \"limits\": [22.40, 22.60], \"loop_sign\": -1},\n      {\"id\": \"C\", \"feature\": \"Gear axial width\", \"nominal\": 36.00, \"tolerance_plus_minus\": 0.15, \"limits\": [35.85, 36.15], \"loop_sign\": -1},\n      {\"id\": \"D\", \"feature\": \"Part 4 axial width\", \"nominal\": 18.50, \"tolerance_plus_minus\": 0.08, \"limits\": [18.42, 18.58], \"loop_sign\": -1}\n    ],\n    \"not_gap_loop_inputs\": [\n      {\"feature\": \"Housing overall axial length\", \"nominal\": 105.00, \"tolerance_plus_minus\": 0.50, \"reference\": false},\n      {\"feature\": \"Housing height\", \"nominal\": 42.0, \"tolerance_plus_minus_as_shown\": 0.3, \"reference\": true},\n      {\"feature\": \"Nominal gap G\", \"nominal\": 8.00, \"reference\": true, \"role\": \"Derived result, not an independent loop input\"}\n    ]\n  },\n  \"analysis_basis\": \"Rigid parts; 2D first-order worst-case stack in the plane of the view. Out-of-plane motion and rotation about pins are prevented. Surfaces without form or orientation controls are assumed perfect in form and orientation.\",\n  \"gap_G\": {\n    \"equation\": \"G = A - B - C - D\",\n    \"nominal_mm\": 8.00,\n    \"wc_min_calculation\": \"84.80 - 22.60 - 36.15 - 18.58 = 7.47\",\n    \"wc_min_mm\": 7.47,\n    \"wc_max_calculation\": \"85.20 - 22.40 - 35.85 - 18.42 = 8.53\",\n    \"wc_max_mm\": 8.53,\n    \"required_min_mm\": 7.40,\n    \"wc_margin_mm\": 0.07\n  },\n  \"passes_wc\": true,\n  \"valid\": true,\n  \"validity_basis\": \"The axial loop closes with the four toleranced sizes and specified flush contacts. There is no illegal GD&T callout, and the positive worst-case minimum gap precludes axial interference.\"\n}",
+    "stage2_code": "from decimal import Decimal\n\n# CAT1-02: rigid axial stack, G = A - B - C - D. All lengths are in mm.\n# Each row contains: dimension, loop sign, nominal size, lower limit, upper limit.\nloop = [\n    (\"A (housing cavity)\", +1, \"85.00\", \"84.80\", \"85.20\"),\n    (\"B (spacer width)\",   -1, \"22.50\", \"22.40\", \"22.60\"),\n    (\"C (gear width)\",     -1, \"36.00\", \"35.85\", \"36.15\"),\n    (\"D (part 4 width)\",   -1, \"18.50\", \"18.42\", \"18.58\"),\n]\nrequired_min = Decimal(\"7.40\")\n\nnominal = negative_total = positive_total = Decimal(\"0.00\")\nprint(\"Contributor excursions from nominal G (mm):\")\nfor name, sign, size, lower, upper in loop:\n    size, lower, upper = map(Decimal, (size, lower, upper))\n    # For a subtracted width, the upper size limit gives the negative excursion.\n    negative, positive = sorted(sign * (limit - size) for limit in (lower, upper))\n    nominal += sign * size\n    negative_total += negative\n    positive_total += positive\n    print(f\"  {name}: negative {negative:+.2f}, positive {positive:+.2f}\")\n\nminimum = nominal + negative_total\nmaximum = nominal + positive_total\nprint(f\"Nominal G: {nominal:.2f} mm\")\nprint(f\"Worst-case minimum G: {minimum:.2f} mm\")\nprint(f\"Worst-case maximum G: {maximum:.2f} mm\")\nstatus = \"PASS\" if minimum >= required_min else \"FAIL\"\nprint(f\"Requirement G >= {required_min:.2f} mm: {status} \"\n      f\"(margin {minimum - required_min:+.2f} mm)\")",
+    "stage2_stdout": "Contributor excursions from nominal G (mm):\n  A (housing cavity): negative -0.20, positive +0.20\n  B (spacer width): negative -0.10, positive +0.10\n  C (gear width): negative -0.15, positive +0.15\n  D (part 4 width): negative -0.08, positive +0.08\nNominal G: 8.00 mm\nWorst-case minimum G: 7.47 mm\nWorst-case maximum G: 8.53 mm\nRequirement G >= 7.40 mm: PASS (margin +0.07 mm)",
+    "stage2_stderr": "",
+    "stage2_returncode": 0,
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.00,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"A (housing cavity length)\", \"neg_mm\": -0.20, \"pos_mm\": 0.20, \"rule\": \"Added to G; the lower limit minimizes the gap.\"},\n    {\"link\": \"B (spacer width)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Subtracted from G; the upper limit minimizes the gap.\"},\n    {\"link\": \"C (gear width)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Subtracted from G; the upper limit minimizes the gap.\"},\n    {\"link\": \"D (part 4 width)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Subtracted from G; the upper limit minimizes the gap.\"}\n  ],\n  \"notes\": \"The specified flush contacts close the axial loop: G = A - B - C - D. Under the drawing\u2019s perfect-form and perfect-orientation assumptions, the four bilateral size tolerances sum to a worst-case excursion of \u00b10.53 mm. The overall housing length and reference dimensions do not enter the loop. The minimum gap exceeds the 7.40 mm requirement by 0.07 mm.\"\n}"
+  }
+}

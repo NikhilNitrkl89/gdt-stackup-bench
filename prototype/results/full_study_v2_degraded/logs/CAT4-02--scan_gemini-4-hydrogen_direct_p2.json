@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-02--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 34.48,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 34.48
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1: Hole position to Datum B (55.00 basic, \u00d80.24 MMC + bonus at hole LMC \u00d812.42)",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "ASME Y14.5-2018 position at MMC with bonus tolerance: \u00b1(0.24 + (12.42 - 12.18))/2 = \u00b10.240 mm"
+        },
+        {
+          "link": "Assembly: Pin-to-hole radial clearance float (Hole LMC \u00d812.42, Pin LMC \u00d811.75)",
+          "neg_mm": 0.335,
+          "pos_mm": 0.335,
+          "rule": "Worst-case radial clearance between internal hole and external pin at LMC: \u00b1(12.42 - 11.75)/2 = \u00b10.335 mm"
+        },
+        {
+          "link": "Part 2: L2 (36.00 \u00b10.12, Pin CL to Part 2 left edge)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct \u00b10.120 mm linear tolerance on bracket dimension L2"
+        }
+      ],
+      "notes": "Per ASME Y14.5-2018, the Part 1 hole (\u00d812.30 \u00b10.12, MMC = \u00d812.18, LMC = \u00d812.42) has a virtual condition of 12.18 - 0.24 = \u00d811.94 at MMC, which clears the Part 2 integral pin at MMC (\u00d811.85) with no interference (min diametral clearance = 0.09 mm). Maximum positional shift of the pin relative to Datum B occurs when both the hole and pin are at LMC: the hole gains 0.24 mm bonus tolerance (total zone \u00d80.48, or \u00b10.240 mm) and provides (12.42 - 11.75)/2 = \u00b10.335 mm radial clearance float, totaling \u00b10.575 mm. Combining with L2 = 36.00 \u00b10.12 gives Nominal Gap G = 55.00 - 36.00 = 19.00 mm, WC Min Gap G = 19.00 - 0.695 = 18.305 mm (meets \u2265 18.20 mm spec), and WC Max Gap G = 19.00 + 0.695 = 19.695 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: Hole position to Datum B (55.00 basic, \u00d80.24 MMC + bonus at hole LMC \u00d812.42)\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"ASME Y14.5-2018 position at MMC with bonus tolerance: \u00b1(0.24 + (12.42 - 12.18))/2 = \u00b10.240 mm\"\n    },\n    {\n      \"link\": \"Assembly: Pin-to-hole radial clearance float (Hole LMC \u00d812.42, Pin LMC \u00d811.75)\",\n      \"neg_mm\": 0.335,\n      \"pos_mm\": 0.335,\n      \"rule\": \"Worst-case radial clearance between internal hole and external pin at LMC: \u00b1(12.42 - 11.75)/2 = \u00b10.335 mm\"\n    },\n    {\n      \"link\": \"Part 2: L2 (36.00 \u00b10.12, Pin CL to Part 2 left edge)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct \u00b10.120 mm linear tolerance on bracket dimension L2\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5-2018, the Part 1 hole (\u00d812.30 \u00b10.12, MMC = \u00d812.18, LMC = \u00d812.42) has a virtual condition of 12.18 - 0.24 = \u00d811.94 at MMC, which clears the Part 2 integral pin at MMC (\u00d811.85) with no interference (min diametral clearance = 0.09 mm). Maximum positional shift of the pin relative to Datum B occurs when both the hole and pin are at LMC: the hole gains 0.24 mm bonus tolerance (total zone \u00d80.48, or \u00b10.240 mm) and provides (12.42 - 11.75)/2 = \u00b10.335 mm radial clearance float, totaling \u00b10.575 mm. Combining with L2 = 36.00 \u00b10.12 gives Nominal Gap G = 55.00 - 36.00 = 19.00 mm, WC Min Gap G = 19.00 - 0.695 = 18.305 mm (meets \u2265 18.20 mm spec), and WC Max Gap G = 19.00 + 0.695 = 19.695 mm.\"\n}"
+  }
+}

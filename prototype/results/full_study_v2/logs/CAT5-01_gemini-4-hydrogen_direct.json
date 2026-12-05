@@ -1,0 +1,37 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 35.75,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 35.75
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Illegal self-referencing GD&T callout on Part 1: the \u00d812.00 \u00b10.05 THRU hole is identified as Datum Feature B, yet its own perpendicularity feature control frame (\u22a5 \u00d80.04 (M) | A | B) references Datum B as a secondary datum.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "Under ASME Y14.5-2018, a feature cannot be controlled relative to a datum established by itself. In Detail 1, Datum B is attached to the \u00d812.00 \u00b10.05 THRU hole's feature control frame, making the inclusion of Datum B inside that same perpendicularity FCF (\u22a5 \u00d80.04 (M) | A | B) invalid. Additionally, a perpendicularity tolerance of an axis to primary planar Datum A already constrains all relevant orientation degrees of freedom relative to A."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Illegal self-referencing GD&T callout on Part 1: the \u00d812.00 \u00b10.05 THRU hole is identified as Datum Feature B, yet its own perpendicularity feature control frame (\u22a5 \u00d80.04 (M) | A | B) references Datum B as a secondary datum.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"Under ASME Y14.5-2018, a feature cannot be controlled relative to a datum established by itself. In Detail 1, Datum B is attached to the \u00d812.00 \u00b10.05 THRU hole's feature control frame, making the inclusion of Datum B inside that same perpendicularity FCF (\u22a5 \u00d80.04 (M) | A | B) invalid. Additionally, a perpendicularity tolerance of an axis to primary planar Datum A already constrains all relevant orientation degrees of freedom relative to A.\"\n}"
+  }
+}

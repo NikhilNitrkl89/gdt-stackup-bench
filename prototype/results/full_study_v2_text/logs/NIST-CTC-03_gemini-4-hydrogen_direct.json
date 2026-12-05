@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-03",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.27,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.57,
+    "gt_max": 0.69,
+    "pred_min": 0.57,
+    "pred_max": 0.69,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.27
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X \u00d8.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.57,
+      "wc_max_gap": 0.69,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "4X \u00d8.625 \u00b1.005 hole size (in inches)",
+          "neg_mm": -0.005,
+          "pos_mm": 0.005,
+          "rule": "ASME Y14.5M-1994 Rule #1 / size limits: MMC = 0.620 in, LMC = 0.630 in"
+        },
+        {
+          "link": "Position \u00d8.05 (M) | D | B | C (in inches)",
+          "neg_mm": -0.05,
+          "pos_mm": 0.06,
+          "rule": "ASME Y14.5M-1994 MMC modifier: 0.050 in at MMC plus 0.010 in bonus at LMC"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994 (units in inches), the hole has MMC = 0.625 - 0.005 = 0.620 in and LMC = 0.625 + 0.005 = 0.630 in. Worst-case inner boundary (Virtual Condition) = MMC - 0.050 = 0.570 in. At LMC, bonus tolerance = 0.630 - 0.620 = 0.010 in (total position tolerance = 0.060 in), so worst-case outer boundary (Resultant Condition) = LMC + 0.060 = 0.690 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.57,\n  \"wc_max_gap\": 0.69,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"4X \u00d8.625 \u00b1.005 hole size (in inches)\",\n      \"neg_mm\": -0.005,\n      \"pos_mm\": 0.005,\n      \"rule\": \"ASME Y14.5M-1994 Rule #1 / size limits: MMC = 0.620 in, LMC = 0.630 in\"\n    },\n    {\n      \"link\": \"Position \u00d8.05 (M) | D | B | C (in inches)\",\n      \"neg_mm\": -0.05,\n      \"pos_mm\": 0.06,\n      \"rule\": \"ASME Y14.5M-1994 MMC modifier: 0.050 in at MMC plus 0.010 in bonus at LMC\"\n    }\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994 (units in inches), the hole has MMC = 0.625 - 0.005 = 0.620 in and LMC = 0.625 + 0.005 = 0.630 in. Worst-case inner boundary (Virtual Condition) = MMC - 0.050 = 0.570 in. At LMC, bonus tolerance = 0.630 - 0.620 = 0.010 in (total position tolerance = 0.060 in), so worst-case outer boundary (Resultant Condition) = LMC + 0.060 = 0.690 in.\"\n}"
+  }
+}

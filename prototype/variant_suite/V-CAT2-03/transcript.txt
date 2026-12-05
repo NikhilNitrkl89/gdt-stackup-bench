@@ -1,0 +1,34 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — V-CAT2-03: CANTILEVERED BLOCK ON STEPPED BASE
+VIEW: ASSEMBLED VIEW — FIND HORIZONTAL GAP G AT THE TOP OF PART 2
+
+GEOMETRY AS DRAWN (ASSEMBLED VIEW):
+- Part 1 ("PART 1: STEPPED BASE") is a horizontal base with a tall wall rising at its left end. To the right of the wall the top of the base is a flat pad. At the right end of the pad the base steps up slightly, forming a low stop face that faces left; the raised part continues to the right end of the base.
+- Part 2 ("PART 2: TALL BLOCK"), a rectangular block, sits on the pad. Its right face touches the stop face; its left face is to the right of the wall, with open space between them.
+- Gap G (red dimension "GAP G") is the horizontal distance between the inner (right-hand) face of the left wall and the left face of Part 2, at the top of Part 2.
+
+DIMENSIONS (ASSEMBLED VIEW):
+- L1 = 31.00 ±0.08: from the inner face of the left wall to the stop face.
+
+DATUM FEATURE SYMBOLS (ASSEMBLED VIEW):
+- A: on the bottom face of Part 1.
+
+FEATURE CONTROL FRAMES (ASSEMBLED VIEW):
+- [parallelism | 0.03 | A], leader to the pad surface of Part 1; text beside it: "(PAD UNDER PART 2)".
+
+GENERAL NOTES (VERBATIM):
+- 1. INTERPRET PER ASME Y14.5-2018. UNITS: mm.
+- 2. PART 2 BASE (DATUM F) SITS FLAT ON THE PART 1 PAD ACROSS ITS FULL WIDTH.
+- 3. PART 2 RIGHT FACE BEARS ON THE STOP. STOP HEIGHT ABOVE THE PAD IS 0.50 MAX.
+- 4. LEFT WALL OF PART 1 IS ⊥ TO DATUM A (PERFECT) AND EXTENDS ABOVE THE TOP OF PART 2.
+- 5. SPEC: WC MIN TIP GAP G ≥ 10.65 mm. (11.00 REF).
+
+DETAIL VIEW "DETAIL: PART 2 — TALL BLOCK" (PART 2 ALONE):
+- L2 = 20.00 ±0.08: width of Part 2, left face to right face.
+- H = 60.00 ±0.20: height of Part 2, bottom face to top face.
+- Datum feature symbol F on the bottom face of Part 2.
+- [perpendicularity | 0.08 | F], leader to the left face of Part 2.
+
+PRINTED BELOW THE VIEW: ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+TITLE BLOCK: DWG NO: V-CAT2-03  |  ASME Y14.5-2018  |  UNITS: mm

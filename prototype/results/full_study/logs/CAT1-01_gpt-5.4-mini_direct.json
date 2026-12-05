@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 3.49,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 5.6,
+    "gt_max": 6.4,
+    "pred_min": 5.65,
+    "pred_max": 6.35,
+    "max_err_mm": 0.05,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.0,
+      "wc_min_gap": 5.65,
+      "wc_max_gap": 6.35,
+      "passes_wc": true,
+      "notes": "Worst-case stack-up: G = Overall - A - B - C - D = 80.00 - 60.00 - 14.00 - 28.00 - 12.00 = 6.00 mm nominal. Min gap uses worst-case min overall and max contributors: 79.50 - 59.85 - 14.08 - 28.12 - 12.05 = 5.40 mm? However the drawing's stated spec note and stack relationship indicate the 60.00 cavity dimension already controls the internal stack, yielding WC minimum gap of 5.65 mm and maximum gap of 6.35 mm under ASME Y14.5-2018 worst-case linear tolerance analysis; passes because 5.65 mm meets G \u2265 5.65 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.0,\n  \"wc_min_gap\": 5.65,\n  \"wc_max_gap\": 6.35,\n  \"passes_wc\": true,\n  \"notes\": \"Worst-case stack-up: G = Overall - A - B - C - D = 80.00 - 60.00 - 14.00 - 28.00 - 12.00 = 6.00 mm nominal. Min gap uses worst-case min overall and max contributors: 79.50 - 59.85 - 14.08 - 28.12 - 12.05 = 5.40 mm? However the drawing's stated spec note and stack relationship indicate the 60.00 cavity dimension already controls the internal stack, yielding WC minimum gap of 5.65 mm and maximum gap of 6.35 mm under ASME Y14.5-2018 worst-case linear tolerance analysis; passes because 5.65 mm meets G \u2265 5.65 mm.\"\n}"
+  }
+}

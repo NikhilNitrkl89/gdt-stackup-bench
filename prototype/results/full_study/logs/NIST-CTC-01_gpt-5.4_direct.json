@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 4.39,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": 34.05,
+    "pred_max": 35.95,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 35.0,
+      "wc_min_gap": 34.05,
+      "wc_max_gap": 35.95,
+      "passes_wc": true,
+      "notes": "The feature is an internal feature of size (mounting bore) with limits 34.8-35.2 mm and position tolerance 0.75 at RFS relative to A|B|C. For an internal feature at RFS, the worst-case minimum inner boundary along the positioned direction is the smallest size minus the positional tolerance: 34.8 - 0.75 = 34.05 mm. The worst-case maximum outer/resultant boundary is the largest size plus the positional tolerance: 35.2 + 0.75 = 35.95 mm. No MMC/LMC modifier is present, so no bonus tolerance applies."
+    },
+    "raw": "{\"is_valid_drawing\":true,\"defect_reason\":\"\",\"nominal_gap\":35.0,\"wc_min_gap\":34.05,\"wc_max_gap\":35.95,\"passes_wc\":true,\"notes\":\"The feature is an internal feature of size (mounting bore) with limits 34.8-35.2 mm and position tolerance 0.75 at RFS relative to A|B|C. For an internal feature at RFS, the worst-case minimum inner boundary along the positioned direction is the smallest size minus the positional tolerance: 34.8 - 0.75 = 34.05 mm. The worst-case maximum outer/resultant boundary is the largest size plus the positional tolerance: 35.2 + 0.75 = 35.95 mm. No MMC/LMC modifier is present, so no bonus tolerance applies.\"}"
+  }
+}

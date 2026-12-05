@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 10.65,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.78,
+    "pred_max": 0.91,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.825,
+      "wc_min_gap": 0.78,
+      "wc_max_gap": 0.91,
+      "passes_wc": true,
+      "notes": "Correction to the prompt: View A specifies the counterbore as \u00d8.825 \u00b1.020, not \u00d8.625, so the values above use .825. The full callout is 4X \u00d8.415 \u00b1.008 THRU, counterbore \u00d8.825 \u00b1.020 deep .50 \u00b1.02, with position \u00d8.025(M) to A|B|C. Because the frame sits under the full hole/counterbore callout, it applies to both features. Counterbore size limits: MMC = .805, LMC = .845. Virtual condition (internal feature) = MMC - position tolerance = .805 - .025 = .780. Resultant condition = LMC + position tolerance + bonus (.845 - .805 = .040) = .845 + .025 + .040 = .910. If \u00d8.625 \u00b1.020 were used as the prompt states, the results would be VC = .605 - .025 = .580 and RC = .645 + .065 = .710. For reference, the \u00d8.415 \u00b1.008 thru hole has VC = .407 - .025 = .382 and RC = .423 + .025 + .016 = .464. The drawing invokes Y14.5M-1994, but the VC/RC calculations are the same under Y14.5-2018. The feature control frame is legal, the datums A, B and C exist, and there is no interference."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.825,\n  \"wc_min_gap\": 0.780,\n  \"wc_max_gap\": 0.910,\n  \"passes_wc\": true,\n  \"notes\": \"Correction to the prompt: View A specifies the counterbore as \u00d8.825 \u00b1.020, not \u00d8.625, so the values above use .825. The full callout is 4X \u00d8.415 \u00b1.008 THRU, counterbore \u00d8.825 \u00b1.020 deep .50 \u00b1.02, with position \u00d8.025(M) to A|B|C. Because the frame sits under the full hole/counterbore callout, it applies to both features. Counterbore size limits: MMC = .805, LMC = .845. Virtual condition (internal feature) = MMC - position tolerance = .805 - .025 = .780. Resultant condition = LMC + position tolerance + bonus (.845 - .805 = .040) = .845 + .025 + .040 = .910. If \u00d8.625 \u00b1.020 were used as the prompt states, the results would be VC = .605 - .025 = .580 and RC = .645 + .065 = .710. For reference, the \u00d8.415 \u00b1.008 thru hole has VC = .407 - .025 = .382 and RC = .423 + .025 + .016 = .464. The drawing invokes Y14.5M-1994, but the VC/RC calculations are the same under Y14.5-2018. The feature control frame is legal, the datums A, B and C exist, and there is no interference.\"\n}\n```"
+  }
+}

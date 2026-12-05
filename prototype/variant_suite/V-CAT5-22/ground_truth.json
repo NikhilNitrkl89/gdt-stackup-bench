@@ -1,0 +1,104 @@
+{
+  "problem_id": "V-CAT5-22",
+  "standard": "ASME Y14.5-2018",
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "notes": "Part 3 wall perpendicularity adds 0: Part 3 right face (no orientation control) is perfect per the analysis basis and bears on a stop shoulder at most 0.50 mm high, so the left face at the tip is located by the actual local size of L3 (Rule #1). Pad tilt = pad parallelism / contact span (tower width L3) x tower height. A tilt toward the shoulder moves contact to its top and lowers the maximum gap by at most 0.50 x tilt (<= 0.0013 mm); the key uses the worst case (low-shoulder limit).",
+  "spec": {
+    "problem_id": "V-CAT5-22",
+    "L1_basic": 65.0,
+    "Db_nom": 14.5,
+    "Db_tol": 0.05,
+    "perp_b_mmc": 0.03,
+    "profile_total": 0.3,
+    "profile_outward": 0.08,
+    "Dp_nom": 14.36,
+    "Dp_tol": 0.02,
+    "L2_nom": 22.0,
+    "L2_tol": 0.15,
+    "pad_width": 30.0,
+    "pad_parallelism": 0.06,
+    "tower_height": 90.0,
+    "L3_nom": 30.0,
+    "L3_tol": 0.12,
+    "wall_perp": 0.1,
+    "min_req_gap": 12.45
+  },
+  "gdt_limits": {
+    "Datum_B_MMC": 14.45,
+    "Datum_B_LMC": 14.55,
+    "Datum_B_VC_MMB": 14.42,
+    "Pin_MMC": 14.38,
+    "Pin_LMC": 14.34,
+    "lever_ratio": 3.0
+  },
+  "contributors_wc": [
+    {
+      "link": "Part 1 Wall S1 Profile (0.30 U 0.08)",
+      "neg_mm": -0.08,
+      "pos_mm": 0.22
+    },
+    {
+      "link": "Part 1 Datum B Shift at LMC (VC 14.42)",
+      "neg_mm": -0.065,
+      "pos_mm": 0.065
+    },
+    {
+      "link": "Part 1-2 Pin-in-Hole Radial Float (LMC/LMC)",
+      "neg_mm": -0.105,
+      "pos_mm": 0.105
+    },
+    {
+      "link": "Part 2 Linear L2 (22.00 \u00b10.15)",
+      "neg_mm": -0.15,
+      "pos_mm": 0.15
+    },
+    {
+      "link": "Part 2 Pad Parallelism Lever-Arm (0.06/30.00*90.00)",
+      "neg_mm": -0.18,
+      "pos_mm": 0.18
+    },
+    {
+      "link": "Part 3 Width L3 (30.00 \u00b10.12)",
+      "neg_mm": -0.12,
+      "pos_mm": 0.12
+    },
+    {
+      "link": "Part 3 Wall Perp (0.10 | F) [Rule #1 Absorbed]",
+      "neg_mm": 0.0,
+      "pos_mm": 0.0
+    }
+  ],
+  "worst_case": {
+    "nominal_gap": 13.0,
+    "total_neg_excursion": -0.7,
+    "total_pos_excursion": 0.84,
+    "min_gap": 12.3,
+    "max_gap": 13.84,
+    "min_required_gap": 12.45,
+    "passes_wc": false
+  },
+  "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+  "is_valid_drawing": true,
+  "template": "cat5",
+  "params": {
+    "problem_id": "V-CAT5-22",
+    "L1_basic": 65.0,
+    "Db_nom": 14.5,
+    "Db_tol": 0.05,
+    "perp_b_mmc": 0.03,
+    "profile_total": 0.3,
+    "profile_outward": 0.08,
+    "Dp_nom": 14.36,
+    "Dp_tol": 0.02,
+    "L2_nom": 22.0,
+    "L2_tol": 0.15,
+    "pad_width": 30.0,
+    "pad_parallelism": 0.06,
+    "tower_height": 90.0,
+    "L3_nom": 30.0,
+    "L3_tol": 0.12,
+    "wall_perp": 0.1,
+    "min_req_gap": 12.45
+  },
+  "seed": 20261204
+}

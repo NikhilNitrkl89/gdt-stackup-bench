@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-10",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 81.31,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 2.9,
+    "gt_max": 3.7,
+    "pred_min": 2.9,
+    "pred_max": 3.7,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 81.31
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 5-page official NIST MBE PMI drawing (nist_ftc_10.pdf, units: mm). On View C (page 3), locate the 3X \u00d83.5 holes in the top of the oval boss. Using the size tolerance and the positional tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 3.5,
+      "wc_min_gap": 2.9,
+      "wc_max_gap": 3.7,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "3X \u00d83.5 \u00b10.2 hole size tolerance (View C)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "ASME Y14.5M-1994 Rule #1: establishes hole size limits MMC = 3.3 mm and LMC = 3.7 mm (total size tolerance = 0.4 mm)"
+        },
+        {
+          "link": "Positional tolerance \u2295 \u00d80 (L) | H | K | L (View C)",
+          "neg_mm": -0.4,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5M-1994 Sec. 2.11 & 5.3.6.1: zero positional tolerance at LMC yields constant Virtual Condition (outer boundary) = LMC + 0 = 3.7 mm; at MMC (3.3 mm), departure from LMC grants 0.4 mm bonus positional tolerance, reducing Resultant Condition (inner boundary) to MMC - 0.4 = 2.9 mm"
+        },
+        {
+          "link": "Cylindricity tolerance \u232d 0.1 (View C)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5M-1994 Rule #1: refines form within the 0.4 mm size tolerance without expanding the outer boundary or shrinking the inner boundary"
+        },
+        {
+          "link": "Datum references H | K | L (Views C & D)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5M-1994 Rule #2: RFS applies by default to datums H, K, and L (with movable datum targets per ASME Y14.41-2003), contributing zero datum shift"
+        }
+      ],
+      "notes": "Per Note 3, ASME Y14.5M-1994 governs dimensioning and tolerancing. For the 3X \u00d83.5 \u00b10.2 internal holes on View C with \u2295 \u00d80 (L) | H | K | L, MMC = 3.3 mm and LMC = 3.7 mm. Under Sec. 2.11 and 5.3.6.1 (zero positional tolerance at LMC), the worst-case outer boundary (Virtual Condition) is LMC + t_LMC = 3.7 + 0 = 3.7 mm, and the worst-case inner boundary (Resultant Condition, occurring at MMC with 0.4 mm bonus tolerance) is MMC - (LMC - MMC) - t_LMC = 3.3 - 0.4 - 0 = 2.9 mm. Cylindricity (0.1 mm) operates within the size limits, and datums H, K, L apply RFS with no datum shift."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 3.5,\n  \"wc_min_gap\": 2.9,\n  \"wc_max_gap\": 3.7,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"3X \u00d83.5 \u00b10.2 hole size tolerance (View C)\",\n      \"neg_mm\": -0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"ASME Y14.5M-1994 Rule #1: establishes hole size limits MMC = 3.3 mm and LMC = 3.7 mm (total size tolerance = 0.4 mm)\"\n    },\n    {\n      \"link\": \"Positional tolerance \u2295 \u00d80 (L) | H | K | L (View C)\",\n      \"neg_mm\": -0.4,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5M-1994 Sec. 2.11 & 5.3.6.1: zero positional tolerance at LMC yields constant Virtual Condition (outer boundary) = LMC + 0 = 3.7 mm; at MMC (3.3 mm), departure from LMC grants 0.4 mm bonus positional tolerance, reducing Resultant Condition (inner boundary) to MMC - 0.4 = 2.9 mm\"\n    },\n    {\n      \"link\": \"Cylindricity tolerance \u232d 0.1 (View C)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5M-1994 Rule #1: refines form within the 0.4 mm size tolerance without expanding the outer boundary or shrinking the inner boundary\"\n    },\n    {\n      \"link\": \"Datum references H | K | L (Views C & D)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5M-1994 Rule #2: RFS applies by default to datums H, K, and L (with movable datum targets per ASME Y14.41-2003), contributing zero datum shift\"\n    }\n  ],\n  \"notes\": \"Per Note 3, ASME Y14.5M-1994 governs dimensioning and tolerancing. For the 3X \u00d83.5 \u00b10.2 internal holes on View C with \u2295 \u00d80 (L) | H | K | L, MMC = 3.3 mm and LMC = 3.7 mm. Under Sec. 2.11 and 5.3.6.1 (zero positional tolerance at LMC), the worst-case outer boundary (Virtual Condition) is LMC + t_LMC = 3.7 + 0 = 3.7 mm, and the worst-case inner boundary (Resultant Condition, occurring at MMC with 0.4 mm bonus tolerance) is MMC - (LMC - MMC) - t_LMC = 3.3 - 0.4 - 0 = 2.9 mm. Cylindricity (0.1 mm) operates within the size limits, and datums H, K, L apply RFS with no datum shift.\"\n}"
+  }
+}

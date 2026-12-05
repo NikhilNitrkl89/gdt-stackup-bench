@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 38.91,
+    "wall_s": 38.91,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.113745,
+    "pred_max": 13.686255,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.113745,
+      "wc_max_gap": 13.686255,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 unequal surface profile",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "The 0.44 profile zone allows 0.32 outside the base material, toward the tower, and 0.12 inside the material."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "B's MMB is 9.95 - 0.05 = 9.90. The maximum radial mobility is (10.05 - 9.90)/2."
+        },
+        {
+          "link": "Adapter pin-to-base hole clearance",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Maximum radial clearance is (10.05 - 9.79)/2. The pin and the B datum simulator can occupy opposite extremes relative to the hole center."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The 16.00 \u00b10.08 horizontal dimension shifts the stop directly relative to the pin axis."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 24.00 \u00b10.10 local width bounds the tip face relative to the right face. The 0.06 perpendicularity control does not extend those width limits and is not added separately."
+        },
+        {
+          "link": "Adapter pad tilt transferred to tower tip",
+          "neg_mm": -0.181255,
+          "pos_mm": 0.181255,
+          "rule": "The first-order tilt bound is 0.06/23.90 radians. The limiting tip displacement uses the maximum tower height of 72.20 because the shoulder has no specified positive minimum contact height."
+        }
+      ],
+      "notes": "The nominal gap is 53.00 - 16.00 - 24.00 = 13.00 mm. The signed first-order worst-case stack gives a minimum about 0.086 mm below the 12.20 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.113745,\n  \"wc_max_gap\": 13.686255,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 unequal surface profile\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 0.44 profile zone allows 0.32 outside the base material, toward the tower, and 0.12 inside the material.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"B's MMB is 9.95 - 0.05 = 9.90. The maximum radial mobility is (10.05 - 9.90)/2.\"\n    },\n    {\n      \"link\": \"Adapter pin-to-base hole clearance\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Maximum radial clearance is (10.05 - 9.79)/2. The pin and the B datum simulator can occupy opposite extremes relative to the hole center.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The 16.00 \u00b10.08 horizontal dimension shifts the stop directly relative to the pin axis.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 24.00 \u00b10.10 local width bounds the tip face relative to the right face. The 0.06 perpendicularity control does not extend those width limits and is not added separately.\"\n    },\n    {\n      \"link\": \"Adapter pad tilt transferred to tower tip\",\n      \"neg_mm\": -0.181255,\n      \"pos_mm\": 0.181255,\n      \"rule\": \"The first-order tilt bound is 0.06/23.90 radians. The limiting tip displacement uses the maximum tower height of 72.20 because the shoulder has no specified positive minimum contact height.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is 53.00 - 16.00 - 24.00 = 13.00 mm. The signed first-order worst-case stack gives a minimum about 0.086 mm below the 12.20 mm requirement.\"\n}"
+  }
+}

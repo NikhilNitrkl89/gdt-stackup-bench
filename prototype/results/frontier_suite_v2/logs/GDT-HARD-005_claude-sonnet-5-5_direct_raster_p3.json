@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 50.07,
+    "wall_s": 50.07,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.795,
+    "pred_max": 11.005,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.14,
+    "err_max_mm": 0.14,
+    "max_err_mm": 0.14,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.795,
+      "wc_max_gap": 11.005,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face profile 0.30 \u24ca0.25 to A|B(M), on the 44.50 basic dimension",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "The 44.50 is a basic dimension, so only the profile zone contributes. The unequal-disposition zone is 0.30 wide, with 0.25 outside the material (toward the gap) and 0.05 inside. The wall can therefore be 0.25 closer to the tower or 0.05 farther away."
+        },
+        {
+          "link": "Datum B (\u00d812.50\u00b10.06 hole) referenced at MMC: datum shift in the Wall S1 profile",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The MMB is the MMC virtual condition: 12.44 \u2212 0.06 (perpendicularity at MMC) = 12.38. At LMC (12.56) the shift is 12.56 \u2212 12.38 = 0.18 total, or \u00b10.09 of axis translation relative to the datum simulator."
+        },
+        {
+          "link": "Part 2 pin \u00d812.30\u00b10.03 floating in the Part 1 hole \u00d812.50\u00b10.06 (radial clearance)",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Worst-case radial play is (12.56 \u2212 12.27)/2 = 0.145 each way. Hole size and pin size are taken at the same extremes used for the datum shift."
+        },
+        {
+          "link": "Part 2 pin centerline to stop shoulder: 14.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Linear size tolerance, taken directly in the 2D stack. The Part 2 pad parallelism of 0.04 to C acts only in the vertical direction and does not affect the horizontal gap."
+        },
+        {
+          "link": "Part 3 tower width 20.00\u00b10.12 (right face on the shoulder, left face forms the gap)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "The right face bears on the stop shoulder, so the tower left face is located by the width size limits. The 0.08 perpendicularity to F refines the face within the size limits (Rule #1) and adds nothing. The 70.00 height, the 0.50 max shoulder height and the 22 / 14 / 110 thicknesses and lengths do not enter the horizontal chain."
+        }
+      ],
+      "notes": "Gap G = 44.50 (basic, Wall S1 to hole axis) \u2212 14.00 \u2212 20.00 = 10.50, which matches the reference dimension (10.50); the reference dimension is not used as a stack input. The stack is a 2D first-order worst-case sum, as stated in General Note 6. Worst-case reduction is 0.25 + 0.09 + 0.145 + 0.10 + 0.12 = 0.705, giving a minimum of 9.795 mm. Worst-case increase is 0.05 + 0.09 + 0.145 + 0.10 + 0.12 = 0.505, giving a maximum of 11.005 mm. The functional spec is G \u2265 9.80 mm (WC). The minimum of 9.795 is 0.005 below the requirement, so the worst-case check FAILS by a marginal amount."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.795,\n  \"wc_max_gap\": 11.005,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 inner face profile 0.30 \u24ca0.25 to A|B(M), on the 44.50 basic dimension\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"The 44.50 is a basic dimension, so only the profile zone contributes. The unequal-disposition zone is 0.30 wide, with 0.25 outside the material (toward the gap) and 0.05 inside. The wall can therefore be 0.25 closer to the tower or 0.05 farther away.\"\n    },\n    {\n      \"link\": \"Datum B (\u00d812.50\u00b10.06 hole) referenced at MMC: datum shift in the Wall S1 profile\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"The MMB is the MMC virtual condition: 12.44 \u2212 0.06 (perpendicularity at MMC) = 12.38. At LMC (12.56) the shift is 12.56 \u2212 12.38 = 0.18 total, or \u00b10.09 of axis translation relative to the datum simulator.\"\n    },\n    {\n      \"link\": \"Part 2 pin \u00d812.30\u00b10.03 floating in the Part 1 hole \u00d812.50\u00b10.06 (radial clearance)\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Worst-case radial play is (12.56 \u2212 12.27)/2 = 0.145 each way. Hole size and pin size are taken at the same extremes used for the datum shift.\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to stop shoulder: 14.00\u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Linear size tolerance, taken directly in the 2D stack. The Part 2 pad parallelism of 0.04 to C acts only in the vertical direction and does not affect the horizontal gap.\"\n    },\n    {\n      \"link\": \"Part 3 tower width 20.00\u00b10.12 (right face on the shoulder, left face forms the gap)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The right face bears on the stop shoulder, so the tower left face is located by the width size limits. The 0.08 perpendicularity to F refines the face within the size limits (Rule #1) and adds nothing. The 70.00 height, the 0.50 max shoulder height and the 22 / 14 / 110 thicknesses and lengths do not enter the horizontal chain.\"\n    }\n  ],\n  \"notes\": \"Gap G = 44.50 (basic, Wall S1 to hole axis) \u2212 14.00 \u2212 20.00 = 10.50, which matches the reference dimension (10.50); the reference dimension is not used as a stack input. The stack is a 2D first-order worst-case sum, as stated in General Note 6. Worst-case reduction is 0.25 + 0.09 + 0.145 + 0.10 + 0.12 = 0.705, giving a minimum of 9.795 mm. Worst-case increase is 0.05 + 0.09 + 0.145 + 0.10 + 0.12 = 0.505, giving a maximum of 11.005 mm. The functional spec is G \u2265 9.80 mm (WC). The minimum of 9.795 is 0.005 below the requirement, so the worst-case check FAILS by a marginal amount.\"\n}\n```"
+  }
+}

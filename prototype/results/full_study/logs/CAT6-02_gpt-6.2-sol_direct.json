@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 12.53,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The MMC modifier is illegal on a flatness tolerance applied directly to a single planar surface. Datum B is referenced but not identified, so the hole position tolerance does not establish the hole location relative to the gap-measuring edge. The pin and hole size limits also permit interference, contrary to the required clearance fit.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "The 15.00 mm nominal gap is the layout value (40.00 \u2212 25.00), assuming L2 runs from the upper part's left face to the pin axis and the axes are coincident. It is not an achievable nominal assembly: the nominal diametral clearance is \u22120.05 mm, and the worst-case size-only diametral clearance is 9.95 \u2212 10.15 = \u22120.20 mm. Some size combinations do clear, but clearance is not guaranteed. The drawing does not establish valid worst-case gap limits."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The MMC modifier is illegal on a flatness tolerance applied directly to a single planar surface. Datum B is referenced but not identified, so the hole position tolerance does not establish the hole location relative to the gap-measuring edge. The pin and hole size limits also permit interference, contrary to the required clearance fit.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"The 15.00 mm nominal gap is the layout value (40.00 \u2212 25.00), assuming L2 runs from the upper part's left face to the pin axis and the axes are coincident. It is not an achievable nominal assembly: the nominal diametral clearance is \u22120.05 mm, and the worst-case size-only diametral clearance is 9.95 \u2212 10.15 = \u22120.20 mm. Some size combinations do clear, but clearance is not guaranteed. The drawing does not establish valid worst-case gap limits.\"\n}"
+  }
+}

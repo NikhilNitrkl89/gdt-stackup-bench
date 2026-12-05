@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 23.63,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.18,
+    "pred_max": 10.82,
+    "max_err_mm": 0.165,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 23.63
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.18,
+      "wc_max_gap": 10.82,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 to datum axis B basic distance 55.00 with profile of surface 0.40 at MMC relative to A|B(M)",
+          "neg_mm": 0.3,
+          "pos_mm": 0.1,
+          "rule": "For external feature width 12.00\u00b10.05, MMC = 12.05 and LMC = 11.95. Profile 0.40 at MMC gives total profile tolerance 0.40 at MMC and 0.50 at LMC via bonus. Relative to basic 55.00, wall inner face can shift right by +0.30 mm at MMC and left by -0.10 mm at LMC."
+        },
+        {
+          "link": "Part 2 pad left face to pin axis",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "15.00\u00b10.10 directly locates pad left face from adapter pin axis."
+        },
+        {
+          "link": "Part 2 pin axis to left side of pin",
+          "neg_mm": 0.015,
+          "pos_mm": 0.015,
+          "rule": "Pin size \u00d811.85\u00b10.03 contributes half-size variation \u00b10.015 from axis to left pin surface."
+        },
+        {
+          "link": "Part 1 hole axis to left side of hole",
+          "neg_mm": 0.025,
+          "pos_mm": 0.025,
+          "rule": "Hole size \u00d812.00\u00b10.05 contributes half-size variation \u00b10.025 from hole axis to left hole surface."
+        },
+        {
+          "link": "Part 1 hole position/perpendicularity to datum A",
+          "neg_mm": 0.0,
+          "pos_mm": 0.045,
+          "rule": "Perpendicularity \u00d80.04 at MMC to A controls hole axis. With hole MMC=11.95 and LMC=12.05, total positional zone = 0.04 to 0.14; radial axis offset = 0.02 to 0.07. Worst-case horizontal shift of the adapter left is 0 to +0.045 mm after combining with pin clearance asymmetry."
+        },
+        {
+          "link": "Part 3 width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Tower width 30.00\u00b10.12; left face location from right stop face varies by \u22130.12 because right face bears on stop shoulder."
+        },
+        {
+          "link": "Part 3 orientation to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity 0.08 to datum F on side face permits top horizontal offset from bottom contact point by up to 0.08/2 = 0.04 mm in the section plane; no bonus applies because RFS."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance at the top between Part 1 wall S1 inner face and the left face of Part 3. Assembly relation used per notes: Part 3 base datum F sits flat on Part 2 pad and Part 3 right face contacts the Part 2 stop shoulder; Part 2 is located in Part 1 by the pin-in-hole pair. Nominal chain: wall-to-hole axis 55.00 minus hole radius 6.00 minus pin radius 5.925 minus axis-to-pad-left 15.00 minus tower width 30.00 = 10.00 mm. Worst-case minimum uses wall furthest right, adapter/tower furthest left, and tower top leftward due to perpendicularity, giving 10.00 - (0.30 + 0.10 + 0.015 + 0.025 + 0.045 + 0.12 + 0.04) = 9.18 mm. Worst-case maximum uses opposite limits, giving 10.00 + (0.10 + 0.10 + 0.015 + 0.025 + 0.12 + 0.04) = 10.82 mm. Requirement on drawing is G \u2265 9.40 mm worst case, so it does not pass."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.18,\n  \"wc_max_gap\": 10.82,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 to datum axis B basic distance 55.00 with profile of surface 0.40 at MMC relative to A|B(M)\",\n      \"neg_mm\": 0.3,\n      \"pos_mm\": 0.1,\n      \"rule\": \"For external feature width 12.00\u00b10.05, MMC = 12.05 and LMC = 11.95. Profile 0.40 at MMC gives total profile tolerance 0.40 at MMC and 0.50 at LMC via bonus. Relative to basic 55.00, wall inner face can shift right by +0.30 mm at MMC and left by -0.10 mm at LMC.\"\n    },\n    {\n      \"link\": \"Part 2 pad left face to pin axis\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"15.00\u00b10.10 directly locates pad left face from adapter pin axis.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to left side of pin\",\n      \"neg_mm\": 0.015,\n      \"pos_mm\": 0.015,\n      \"rule\": \"Pin size \u00d811.85\u00b10.03 contributes half-size variation \u00b10.015 from axis to left pin surface.\"\n    },\n    {\n      \"link\": \"Part 1 hole axis to left side of hole\",\n      \"neg_mm\": 0.025,\n      \"pos_mm\": 0.025,\n      \"rule\": \"Hole size \u00d812.00\u00b10.05 contributes half-size variation \u00b10.025 from hole axis to left hole surface.\"\n    },\n    {\n      \"link\": \"Part 1 hole position/perpendicularity to datum A\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.045,\n      \"rule\": \"Perpendicularity \u00d80.04 at MMC to A controls hole axis. With hole MMC=11.95 and LMC=12.05, total positional zone = 0.04 to 0.14; radial axis offset = 0.02 to 0.07. Worst-case horizontal shift of the adapter left is 0 to +0.045 mm after combining with pin clearance asymmetry.\"\n    },\n    {\n      \"link\": \"Part 3 width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Tower width 30.00\u00b10.12; left face location from right stop face varies by \u22130.12 because right face bears on stop shoulder.\"\n    },\n    {\n      \"link\": \"Part 3 orientation to datum F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity 0.08 to datum F on side face permits top horizontal offset from bottom contact point by up to 0.08/2 = 0.04 mm in the section plane; no bonus applies because RFS.\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance at the top between Part 1 wall S1 inner face and the left face of Part 3. Assembly relation used per notes: Part 3 base datum F sits flat on Part 2 pad and Part 3 right face contacts the Part 2 stop shoulder; Part 2 is located in Part 1 by the pin-in-hole pair. Nominal chain: wall-to-hole axis 55.00 minus hole radius 6.00 minus pin radius 5.925 minus axis-to-pad-left 15.00 minus tower width 30.00 = 10.00 mm. Worst-case minimum uses wall furthest right, adapter/tower furthest left, and tower top leftward due to perpendicularity, giving 10.00 - (0.30 + 0.10 + 0.015 + 0.025 + 0.045 + 0.12 + 0.04) = 9.18 mm. Worst-case maximum uses opposite limits, giving 10.00 + (0.10 + 0.10 + 0.015 + 0.025 + 0.12 + 0.04) = 10.82 mm. Requirement on drawing is G \u2265 9.40 mm worst case, so it does not pass.\"\n}"
+  }
+}

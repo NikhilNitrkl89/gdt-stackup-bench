@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 63.59,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 63.59
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.44 U0.32 to A|B(M): 0.32 outside material (toward gap), 0.12 inside material; basic 53.00 from wall to bore axis",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile zone (U): outside-material portion 0.32 reduces gap, inside portion 0.12 increases it. The basic dimension adds no tolerance."
+        },
+        {
+          "link": "Bore datum B (MMC) and pin float: datum shift plus pin-to-bore clearance, giving bore axis to pin axis",
+          "neg_mm": -0.205,
+          "pos_mm": 0.205,
+          "rule": "The datum simulator is the virtual condition 9.95 - 0.05 = 9.90. Bore at LMC 10.05 gives a datum shift of \u00b10.075. Pin at LMC 9.79 in a 10.05 bore gives \u00b10.13 float. Total \u00b10.205. The pin always clears the bore: max pin 9.85 < min bore 9.95."
+        },
+        {
+          "link": "16.00 \u00b10.08 (pin centre line to shoulder step face)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus dimension, taken at its full limits. It is subtracted in the loop, but the effect is symmetric."
+        },
+        {
+          "link": "Part 3 right face against shoulder step face (zero-length link)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Face-to-face contact. The 0.50 max shoulder height is vertical and does not enter a horizontal gap."
+        },
+        {
+          "link": "24.00 \u00b10.10 (Part 3 width)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Size limits at full \u00b1. The left-face perpendicularity 0.06 to F is a refinement inside the size limits and adds nothing at the top of the face."
+        },
+        {
+          "link": "Pad parallelism 0.06 to C: Part 3 tilts with the pad, lever arm H = 72 over the 24 pad width",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "First-order in-plane tilt: 72 x 0.06 / 24 = 0.18 at the top of Part 3. Part 3 sits flat on the pad (Datum F), so it leans with the pad."
+        }
+      ],
+      "notes": "Loop: G = 53.00 (basic, wall inner face to bore axis) - 16.00 (pin axis to step face) - 24.00 (Part 3 width) = 13.00, which matches the reference (13.00). Worst case sums the contributors above: negative total -0.885 and positive total +0.685. Min G = 13.00 - 0.885 = 12.115 mm. Max G = 13.00 + 0.685 = 13.685 mm. The requirement is G >= 12.20, so the worst-case minimum fails by 0.085 mm. The drawing itself is valid: the loop closes, the callouts are legal, and the parts do not interfere. Part 3 height (72 \u00b10.20) and shoulder height (0.50 max) do not affect the horizontal gap beyond the 72 mm lever arm in the tilt term. The drawing is titled GDT-HARD-003, not CAT5-02, so the CAT5-02 reference was ignored."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.44 U0.32 to A|B(M): 0.32 outside material (toward gap), 0.12 inside material; basic 53.00 from wall to bore axis\", \"neg_mm\": -0.32, \"pos_mm\": 0.12, \"rule\": \"Unequally disposed profile zone (U): outside-material portion 0.32 reduces gap, inside portion 0.12 increases it. The basic dimension adds no tolerance.\"},\n    {\"link\": \"Bore datum B (MMC) and pin float: datum shift plus pin-to-bore clearance, giving bore axis to pin axis\", \"neg_mm\": -0.205, \"pos_mm\": 0.205, \"rule\": \"The datum simulator is the virtual condition 9.95 - 0.05 = 9.90. Bore at LMC 10.05 gives a datum shift of \u00b10.075. Pin at LMC 9.79 in a 10.05 bore gives \u00b10.13 float. Total \u00b10.205. The pin always clears the bore: max pin 9.85 < min bore 9.95.\"},\n    {\"link\": \"16.00 \u00b10.08 (pin centre line to shoulder step face)\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus dimension, taken at its full limits. It is subtracted in the loop, but the effect is symmetric.\"},\n    {\"link\": \"Part 3 right face against shoulder step face (zero-length link)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Face-to-face contact. The 0.50 max shoulder height is vertical and does not enter a horizontal gap.\"},\n    {\"link\": \"24.00 \u00b10.10 (Part 3 width)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Size limits at full \u00b1. The left-face perpendicularity 0.06 to F is a refinement inside the size limits and adds nothing at the top of the face.\"},\n    {\"link\": \"Pad parallelism 0.06 to C: Part 3 tilts with the pad, lever arm H = 72 over the 24 pad width\", \"neg_mm\": -0.18, \"pos_mm\": 0.18, \"rule\": \"First-order in-plane tilt: 72 x 0.06 / 24 = 0.18 at the top of Part 3. Part 3 sits flat on the pad (Datum F), so it leans with the pad.\"}\n  ],\n  \"notes\": \"Loop: G = 53.00 (basic, wall inner face to bore axis) - 16.00 (pin axis to step face) - 24.00 (Part 3 width) = 13.00, which matches the reference (13.00). Worst case sums the contributors above: negative total -0.885 and positive total +0.685. Min G = 13.00 - 0.885 = 12.115 mm. Max G = 13.00 + 0.685 = 13.685 mm. The requirement is G >= 12.20, so the worst-case minimum fails by 0.085 mm. The drawing itself is valid: the loop closes, the callouts are legal, and the parts do not interfere. Part 3 height (72 \u00b10.20) and shoulder height (0.50 max) do not affect the horizontal gap beyond the 72 mm lever arm in the tilt term. The drawing is titled GDT-HARD-003, not CAT5-02, so the CAT5-02 reference was ignored.\"\n}\n```"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 61.64,
+    "wall_s": 61.64,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.113745,
+    "pred_max": 13.686255,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.113745,
+      "wc_max_gap": 13.686255,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 profile",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "The 0.44 unequally disposed profile allocates 0.32 toward added material, closing the gap, and 0.12 in the opposite direction."
+        },
+        {
+          "link": "Part 1 datum B mobility",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "The hole MMB is 9.95 - 0.05 = 9.90. A perfect 10.05 hole permits (10.05 - 9.90)/2 = 0.075 of lateral datum mobility."
+        },
+        {
+          "link": "Part 1 hole to Part 2 pin clearance",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "The maximum lateral pin offset is (10.05 - 9.79)/2 = 0.13. The assembled pin and the inspection datum simulator can lie on opposite sides of the hole center."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The 16.00 \u00b1 0.08 distance enters the gap stack directly."
+        },
+        {
+          "link": "Part 3 width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 24.00 \u00b1 0.10 local width limits apply at the tip. Left-face perpendicularity constrains variation within those limits and is not an additional tip offset."
+        },
+        {
+          "link": "Part 2 pad tilt transferred to Part 3 tip",
+          "neg_mm": -0.181255,
+          "pos_mm": 0.181255,
+          "rule": "With flat seating, the first-order tip shift is bounded by 72.20 \u00d7 0.06/23.90. The shoulder has no specified minimum contact height that would reduce this worst-case lever arm."
+        }
+      ],
+      "notes": "Nominal closure is 53.00 - 16.00 - 24.00 = 13.00 mm. Under the drawing's 2D first-order assumptions, the minimum gap is about 0.086 mm below the 12.20 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.113745,\n  \"wc_max_gap\": 13.686255,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 profile\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 0.44 unequally disposed profile allocates 0.32 toward added material, closing the gap, and 0.12 in the opposite direction.\"\n    },\n    {\n      \"link\": \"Part 1 datum B mobility\",\n      \"neg_mm\": -0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"The hole MMB is 9.95 - 0.05 = 9.90. A perfect 10.05 hole permits (10.05 - 9.90)/2 = 0.075 of lateral datum mobility.\"\n    },\n    {\n      \"link\": \"Part 1 hole to Part 2 pin clearance\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"The maximum lateral pin offset is (10.05 - 9.79)/2 = 0.13. The assembled pin and the inspection datum simulator can lie on opposite sides of the hole center.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to stop shoulder\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The 16.00 \u00b1 0.08 distance enters the gap stack directly.\"\n    },\n    {\n      \"link\": \"Part 3 width at the tip\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 24.00 \u00b1 0.10 local width limits apply at the tip. Left-face perpendicularity constrains variation within those limits and is not an additional tip offset.\"\n    },\n    {\n      \"link\": \"Part 2 pad tilt transferred to Part 3 tip\",\n      \"neg_mm\": -0.181255,\n      \"pos_mm\": 0.181255,\n      \"rule\": \"With flat seating, the first-order tip shift is bounded by 72.20 \u00d7 0.06/23.90. The shoulder has no specified minimum contact height that would reduce this worst-case lever arm.\"\n    }\n  ],\n  \"notes\": \"Nominal closure is 53.00 - 16.00 - 24.00 = 13.00 mm. Under the drawing's 2D first-order assumptions, the minimum gap is about 0.086 mm below the 12.20 mm requirement.\"\n}"
+  }
+}

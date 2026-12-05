@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-02--poor",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 113.85,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 113.85
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 L1 (left wall to stop): 55.00 \u00b10.12 mm",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral linear size tolerance (\u00b10.12 mm)"
+        },
+        {
+          "link": "Part 2 L2 (block width): 38.00 \u00b10.15 mm",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) bounds width between 37.85 mm (LMC) and 38.15 mm (MMC)"
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.06 A) under Part 2",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Parallelism zone of 0.06 mm over Part 2 base width (38.00 mm) tilts Part 2 by \u00b10.06/38.00 rad, amplified at top H=114.00 mm by H/L2 = 3.00 (\u00b10.18 mm)"
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.10 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Right face has no orientation control (perfect \u22a5 to F per Analysis Basis); Rule #1 on L2 (38.00 \u00b10.15 mm) caps local width within [37.85, 38.15] mm so \u22a5 0.10 F adds no extra worst-case tip excursion"
+        }
+      ],
+      "notes": "Nominal Gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. Under ASME Y14.5-2018 first-order worst-case analysis, L1 contributes \u00b10.12 mm and L2 contributes \u00b10.15 mm. Because Part 2 sits flat across its 38.00 mm base on Part 1's pad (// 0.06 A), the pad can slope by \u00b10.06/38.00 rad, shifting the top of Part 2 (H = 114.00 mm) by \u00b1114.00*(0.06/38.00) = \u00b10.18 mm about the stop contact near the base (0.50 mm max stop height is second-order/bounded at 0 for max gap, and H \u00b10.20 mm is second-order). Per the Analysis Basis, Part 2's right face is perfect in form and orientation (\u22a5 to Datum F), so Rule #1 on L2 (38.00 \u00b10.15 mm) prevents the left face from exceeding MMC (38.15 mm) or going below LMC (37.85 mm), absorbing \u22a5 0.10 F. Total worst-case stack = \u00b1(0.12 + 0.15 + 0.18) = \u00b10.45 mm, giving wc_min_gap = 16.55 mm (meets \u2265 16.50 mm spec) and wc_max_gap = 17.45 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 L1 (left wall to stop): 55.00 \u00b10.12 mm\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Bilateral linear size tolerance (\u00b10.12 mm)\"\n    },\n    {\n      \"link\": \"Part 2 L2 (block width): 38.00 \u00b10.15 mm\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) bounds width between 37.85 mm (LMC) and 38.15 mm (MMC)\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.06 A) under Part 2\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Parallelism zone of 0.06 mm over Part 2 base width (38.00 mm) tilts Part 2 by \u00b10.06/38.00 rad, amplified at top H=114.00 mm by H/L2 = 3.00 (\u00b10.18 mm)\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.10 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Right face has no orientation control (perfect \u22a5 to F per Analysis Basis); Rule #1 on L2 (38.00 \u00b10.15 mm) caps local width within [37.85, 38.15] mm so \u22a5 0.10 F adds no extra worst-case tip excursion\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. Under ASME Y14.5-2018 first-order worst-case analysis, L1 contributes \u00b10.12 mm and L2 contributes \u00b10.15 mm. Because Part 2 sits flat across its 38.00 mm base on Part 1's pad (// 0.06 A), the pad can slope by \u00b10.06/38.00 rad, shifting the top of Part 2 (H = 114.00 mm) by \u00b1114.00*(0.06/38.00) = \u00b10.18 mm about the stop contact near the base (0.50 mm max stop height is second-order/bounded at 0 for max gap, and H \u00b10.20 mm is second-order). Per the Analysis Basis, Part 2's right face is perfect in form and orientation (\u22a5 to Datum F), so Rule #1 on L2 (38.00 \u00b10.15 mm) prevents the left face from exceeding MMC (38.15 mm) or going below LMC (37.85 mm), absorbing \u22a5 0.10 F. Total worst-case stack = \u00b1(0.12 + 0.15 + 0.18) = \u00b10.45 mm, giving wc_min_gap = 16.55 mm (meets \u2265 16.50 mm spec) and wc_max_gap = 17.45 mm.\"\n}"
+  }
+}

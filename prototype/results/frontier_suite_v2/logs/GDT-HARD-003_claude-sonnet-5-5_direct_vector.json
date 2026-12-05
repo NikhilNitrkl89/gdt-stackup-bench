@@ -1,0 +1,77 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 105.77,
+    "wall_s": 105.77,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.114,
+    "pred_max": 13.686,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.114,
+      "wc_max_gap": 13.686,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to Part 1 hole axis (B): basic 53.00, profile 0.44 \u24ca 0.32 |A|B(M)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "The basic dimension has no tolerance of its own. Unequally disposed profile: 0.32 lies outside the material (toward the gap) and the other 0.12 lies inside the material."
+        },
+        {
+          "link": "Datum B shift at MMB plus pin-in-hole float",
+          "neg_mm": 0.205,
+          "pos_mm": 0.205,
+          "rule": "The B(M) boundary is the virtual condition, 9.95 \u2212 0.05 = 9.90. Hole axis shift at LMC (10.05) is (10.05 \u2212 9.90)/2 = 0.075. Pin float in the hole is (10.05 \u2212 9.79)/2 = 0.13. Total \u00b10.205."
+        },
+        {
+          "link": "Pin axis to stop shoulder: 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size tolerance, taken in full."
+        },
+        {
+          "link": "Part 3 width: 24.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The right face bears on the shoulder, so the left face moves with the width limits. The \u22a50.06 on the left face is a refinement inside the size limits and adds nothing. Pad W 24.00 and thickness are not in the chain."
+        },
+        {
+          "link": "Tower lean at the top from pad parallelism 0.06 to C",
+          "neg_mm": 0.181,
+          "pos_mm": 0.181,
+          "rule": "The tower sits flat on the pad, so it tilts with it. Tilt angle is 0.06/23.90 (shortest pad). Lever arm is the tower top height, 72.20. Lateral shift is about 72.20 \u00d7 0.06/23.90 = 0.181. The 0.50 shoulder height only moves the pivot slightly, which is negligible."
+        }
+      ],
+      "notes": "Gap G = 53.00 \u2212 16.00 \u2212 24.00 = 13.00 nominal, matching the reference (13.00). Worst-case negative total is 0.32 + 0.205 + 0.08 + 0.10 + 0.181 = 0.886, giving a minimum of 12.114. Worst-case positive total is 0.12 + 0.205 + 0.08 + 0.10 + 0.181 = 0.686, giving a maximum of 13.686. The 12.114 minimum is below the 12.20 requirement, so it fails by about 0.09 mm. Assumptions: the 53.00 is a basic dimension. The U value (0.32) is read as the portion of the zone outside the material. Without the tower lean term the minimum would be 12.295 and would pass. Datum shift at MMB is included because B is referenced at MMC. The pad lean term uses the shortest pad length and the full tower height as lever arm."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.114,\n  \"wc_max_gap\": 13.686,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 inner face to Part 1 hole axis (B): basic 53.00, profile 0.44 \u24ca 0.32 |A|B(M)\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The basic dimension has no tolerance of its own. Unequally disposed profile: 0.32 lies outside the material (toward the gap) and the other 0.12 lies inside the material.\"\n    },\n    {\n      \"link\": \"Datum B shift at MMB plus pin-in-hole float\",\n      \"neg_mm\": 0.205,\n      \"pos_mm\": 0.205,\n      \"rule\": \"The B(M) boundary is the virtual condition, 9.95 \u2212 0.05 = 9.90. Hole axis shift at LMC (10.05) is (10.05 \u2212 9.90)/2 = 0.075. Pin float in the hole is (10.05 \u2212 9.79)/2 = 0.13. Total \u00b10.205.\"\n    },\n    {\n      \"link\": \"Pin axis to stop shoulder: 16.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Plus/minus size tolerance, taken in full.\"\n    },\n    {\n      \"link\": \"Part 3 width: 24.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"The right face bears on the shoulder, so the left face moves with the width limits. The \u22a50.06 on the left face is a refinement inside the size limits and adds nothing. Pad W 24.00 and thickness are not in the chain.\"\n    },\n    {\n      \"link\": \"Tower lean at the top from pad parallelism 0.06 to C\",\n      \"neg_mm\": 0.181,\n      \"pos_mm\": 0.181,\n      \"rule\": \"The tower sits flat on the pad, so it tilts with it. Tilt angle is 0.06/23.90 (shortest pad). Lever arm is the tower top height, 72.20. Lateral shift is about 72.20 \u00d7 0.06/23.90 = 0.181. The 0.50 shoulder height only moves the pivot slightly, which is negligible.\"\n    }\n  ],\n  \"notes\": \"Gap G = 53.00 \u2212 16.00 \u2212 24.00 = 13.00 nominal, matching the reference (13.00). Worst-case negative total is 0.32 + 0.205 + 0.08 + 0.10 + 0.181 = 0.886, giving a minimum of 12.114. Worst-case positive total is 0.12 + 0.205 + 0.08 + 0.10 + 0.181 = 0.686, giving a maximum of 13.686. The 12.114 minimum is below the 12.20 requirement, so it fails by about 0.09 mm. Assumptions: the 53.00 is a basic dimension. The U value (0.32) is read as the portion of the zone outside the material. Without the tower lean term the minimum would be 12.295 and would pass. Datum shift at MMB is included because B is referenced at MMC. The pad lean term uses the shortest pad length and the full tower height as lever arm.\"\n}\n```"
+  }
+}

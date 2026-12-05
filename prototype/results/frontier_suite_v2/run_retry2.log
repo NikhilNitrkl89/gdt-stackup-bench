@@ -1,0 +1,68 @@
+Launching 45 benchmark runs...
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p2 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p2 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p2 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p3 | pass=False
+[CACHE] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p3 | pass=False
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_summary.md
+API errors (rerun to retry): 6

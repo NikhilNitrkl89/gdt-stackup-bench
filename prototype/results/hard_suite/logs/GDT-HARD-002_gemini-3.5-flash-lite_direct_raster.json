@@ -1,0 +1,66 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "model": "gemini-3.5-flash-lite",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 2.77,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.1,
+    "pred_max": 12.9,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.12,
+    "max_err_mm": 0.12,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.12,
+    "max_err_mm": 0.12,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.1,
+      "wc_max_gap": 12.9,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Base to Hole Center",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Tolerance allocation from datum B"
+        },
+        {
+          "link": "Adapter Pin to Pad",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Tolerance stack at interface"
+        },
+        {
+          "link": "Sensor Tower width",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Part dimension variation"
+        },
+        {
+          "link": "Profile and positional shifts",
+          "neg_mm": -0.25,
+          "pos_mm": 0.25,
+          "rule": "Geometric tolerance contributions"
+        }
+      ],
+      "notes": "Worst-case minimum gap G = 11.10 mm satisfies the functional requirement G >= 11.10 mm per ASME Y14.5-2018."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.1,\n  \"wc_max_gap\": 12.9,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Base to Hole Center\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Tolerance allocation from datum B\"\n    },\n    {\n      \"link\": \"Adapter Pin to Pad\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Tolerance stack at interface\"\n    },\n    {\n      \"link\": \"Sensor Tower width\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Part dimension variation\"\n    },\n    {\n      \"link\": \"Profile and positional shifts\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.25,\n      \"rule\": \"Geometric tolerance contributions\"\n    }\n  ],\n  \"notes\": \"Worst-case minimum gap G = 11.10 mm satisfies the functional requirement G >= 11.10 mm per ASME Y14.5-2018.\"\n}"
+  }
+}

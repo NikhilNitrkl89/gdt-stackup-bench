@@ -1,0 +1,878 @@
+Launching 495 benchmark runs...
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | claude-opus-5-5        | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-001 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[OK] GDT-HARD-001 | gpt-5.4                | direct_raster  | p1 | WC=[9.04, 10.96] | err=0.305 | pass=False (14.32s)
+[OK] GDT-HARD-001 | gpt-5.4                | direct_vector  | p1 | WC=[8.82, 11.18] | err=0.525 | pass=False (19.19s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | direct_vector  | p1 | WC=[9.485, 10.715] | err=0.14 | pass=False (46.96s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | direct_raster  | p1 | WC=[9.485, 10.715] | err=0.14 | pass=False (74.26s)
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | direct_vector  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | direct_raster  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-001 | gpt-5.4                | agentic_raster | p1 | WC=[39.185, 40.615] | err=29.84 | pass=False (80.79s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | agentic_raster | p1 | WC=[9.335, 10.865] | err=0.01 | pass=False (87.09s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | direct_vector  | p1 | WC=[9.365, 10.835] | err=0.02 | pass=False (124.38s)
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | claude-sonnet-5-5      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-002 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-002 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[OK] GDT-HARD-002 | gpt-5.4                | direct_vector  | p1 | WC=[11.13, 12.87] | err=0.15 | pass=False (16.01s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | direct_raster  | p1 | WC=[39.495, 40.705] | err=30.15 | pass=False (138.77s)
+[OK] GDT-HARD-002 | gpt-5.4                | direct_raster  | p1 | WC=[11.02, 12.98] | err=0.16 | pass=False (18.47s)
+[OK] GDT-HARD-002 | gpt-5.4                | agentic_raster | p1 | WC=[36.25, 37.75] | err=25.07 | pass=False (82.49s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | direct_vector  | p1 | WC=[11.34, 12.86] | err=0.16 | pass=False (68.97s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | agentic_raster | p1 | WC=[9.345, 10.855] | err=0.0 | pass=True (212.62s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | direct_raster  | p1 | WC=[11.27, 12.93] | err=0.09 | pass=False (67.71s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | agentic_raster | p1 | WC=[11.24, 12.96] | err=0.06 | pass=False (91.29s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | direct_vector  | p1 | WC=[11.18, 13.02] | err=0.0 | pass=True (139.93s)
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | direct_vector  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | direct_raster  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p1 | WC=[39.765, 40.835] | err=30.42 | pass=False (344.88s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | direct_raster  | p1 | WC=[11.08, 13.12] | err=0.1 | pass=False (144.15s)
+[OK] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p1 | WC=[9.445, 10.555] | err=0.3 | pass=False (433.75s)
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-003 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-003 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[OK] GDT-HARD-003 | gpt-5.4                | direct_vector  | p1 | WC=[12.24, 13.76] | err=0.125 | pass=False (15.38s)
+[OK] GDT-HARD-003 | gpt-5.4                | direct_raster  | p1 | WC=[12.15, 13.85] | err=0.165 | pass=False (14.49s)
+[OK] GDT-HARD-003 | gpt-5.4                | agentic_raster | p1 | WC=[12.7, 13.52] | err=0.585 | pass=False (73.11s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | agentic_raster | p1 | WC=[47.18, 49.02] | err=36.0 | pass=False (325.34s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | direct_vector  | p1 | WC=[12.31, 13.49] | err=0.195 | pass=False (55.44s)
+[OK] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p1 | WC=[47.14, 48.66] | err=35.96 | pass=False (293.89s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | direct_raster  | p1 | WC=[12.25, 13.55] | err=0.135 | pass=False (63.78s)
+[OK] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p1 | WC=[46.88, 49.32] | err=36.3 | pass=False (359.84s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | agentic_raster | p1 | WC=[12.26, 13.54] | err=0.145 | pass=False (107.93s)
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | direct_vector  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | direct_raster  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | direct_vector  | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (129.28s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | direct_raster  | p1 | WC=[44.32, 45.48] | err=32.205 | pass=False (136.05s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | agentic_raster | p1 | WC=[12.115, 13.685] | err=0.0 | pass=True (297.68s)
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-004 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-004 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[OK] GDT-HARD-004 | gpt-5.4                | direct_vector  | p1 | WC=[11.89, 14.11] | err=0.24 | pass=False (18.4s)
+[OK] GDT-HARD-004 | gpt-5.4                | direct_raster  | p1 | WC=[12.19, 13.81] | err=0.26 | pass=False (13.65s)
+[OK] GDT-HARD-004 | gpt-5.4                | agentic_raster | p1 | WC=[54.31, 55.61] | err=42.18 | pass=False (66.04s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p1 | WC=[12.56, 13.88] | err=0.445 | pass=False (402.26s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | direct_vector  | p1 | WC=[12.47, 13.73] | err=0.34 | pass=False (35.12s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p1 | WC=[44.445, 45.555] | err=32.33 | pass=False (346.86s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | direct_raster  | p1 | WC=[12.39, 13.81] | err=0.26 | pass=False (54.24s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | agentic_raster | p1 | WC=[12.15, 14.05] | err=0.02 | pass=False (98.3s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | direct_vector  | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (142.69s)
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | direct_vector  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | direct_raster  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | direct_raster  | p1 | WC=[12.15, 14.05] | err=0.02 | pass=False (180.11s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | agentic_raster | p1 | WC=[12.13, 14.07] | err=0.0 | pass=True (320.47s)
+[OK] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p1 | WC=[14.27, 15.73] | err=2.14 | pass=False (322.81s)
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | direct_raster  | p1 | pass=False
+[CACHE] GDT-HARD-005 | claude-sonnet-5-5      | agentic_raster | p1 | pass=False
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | claude-opus-5-5        | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_vector  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-astra          | agentic_raster | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_vector  | p1 | pass=False
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | direct_raster  | p1 | pass=True
+[CACHE] GDT-HARD-005 | gpt-6.2-sol            | agentic_raster | p1 | pass=True
+[OK] GDT-HARD-005 | gpt-5.4                | direct_vector  | p1 | WC=[9.91, 11.09] | err=0.255 | pass=False (18.0s)
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[OK] GDT-HARD-005 | gpt-5.4                | direct_raster  | p1 | WC=[9.52, 11.48] | err=0.335 | pass=False (15.6s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | direct_vector  | p1 | WC=[9.575, 11.225] | err=0.08 | pass=False (47.37s)
+[OK] GDT-HARD-005 | gpt-5.4                | agentic_raster | p1 | WC=[10.1, 11.1] | err=0.445 | pass=False (66.0s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p1 | WC=[14.575, 15.425] | err=2.46 | pass=False (512.35s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | direct_raster  | p1 | WC=[23.675, 25.125] | err=14.02 | pass=False (64.61s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | agentic_raster | p1 | WC=[9.745, 11.055] | err=0.09 | pass=False (99.59s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | direct_vector  | p1 | WC=[9.605, 11.195] | err=0.05 | pass=False (145.72s)
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | direct_vector  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | direct_raster  | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | direct_raster  | p1 | WC=[9.825, 10.975] | err=0.17 | pass=False (142.44s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | agentic_raster | p1 | WC=[9.795, 11.005] | err=0.14 | pass=False (260.35s)
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p1 | RuntimeError: Gemini API HTTP 429 for gemma-4-31b-it: {
+  "error": {
+    "code": 429,
+    "message": "You exce
+[OK] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p1 | WC=[54.19, 55.81] | err=42.06 | pass=False (630.88s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | direct_vector  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (87.94s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p1 | WC=[33.82, 35.19] | err=24.165 | pass=False (320.3s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (90.47s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p1 | WC=[38.0, 38.8] | err=28.345 | pass=False (371.94s)
+[OK] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p2 | WC=[9.344, 10.856] | err=0.001 | pass=True (171.0s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5      | direct_vector  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (76.07s)
+[NOANS] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p1 | timeout: TimeoutError: The read operation timed out
+[OK] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (225.64s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5      | direct_raster  | p2 | WC=[9.495, 10.705] | err=0.15 | pass=False (56.62s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_vector  | p2 | WC=[9.495, 10.705] | err=0.15 | pass=False (42.77s)
+[OK] GDT-HARD-001 | gemini-4-neon          | direct_vector  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (308.16s)
+[OK] GDT-HARD-001 | gpt-6.2-astra          | direct_vector  | p2 | WC=[9.3441, 10.8559] | err=0.0009 | pass=True (32.21s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (56.35s)
+[OK] GDT-HARD-001 | gpt-6.2-astra          | direct_raster  | p2 | WC=[9.3441, 10.8559] | err=0.0009 | pass=True (41.31s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5      | agentic_raster | p2 | WC=[9.495, 10.705] | err=0.15 | pass=False (141.57s)
+[OK] GDT-HARD-001 | gpt-6.2-sol            | direct_vector  | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (35.94s)
+[OK] GDT-HARD-001 | gpt-6.2-sol            | direct_raster  | p2 | WC=[9.344, 10.856] | err=0.001 | pass=True (39.11s)
+[OK] GDT-HARD-001 | gpt-5.4                | direct_vector  | p2 | WC=[9.12, 10.88] | err=0.225 | pass=False (16.29s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | agentic_raster | p2 | WC=[9.345, 10.854] | err=0.001 | pass=True (149.49s)
+[OK] GDT-HARD-001 | gpt-5.4                | direct_raster  | p2 | WC=[9.19, 10.81] | err=0.155 | pass=False (16.42s)
+[OK] GDT-HARD-001 | gpt-6.2-astra          | agentic_raster | p2 | WC=[9.344, 10.856] | err=0.001 | pass=True (103.29s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | direct_vector  | p2 | WC=[9.325, 10.475] | err=0.38 | pass=False (37.22s)
+[OK] GDT-HARD-001 | gpt-5.4                | agentic_raster | p2 | WC=[39.265, 40.535] | err=29.92 | pass=False (83.77s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | direct_raster  | p2 | WC=[9.335, 10.865] | err=0.01 | pass=False (81.25s)
+[OK] GDT-HARD-001 | gpt-6.2-sol            | agentic_raster | p2 | WC=[9.344, 10.856] | err=0.001 | pass=True (141.92s)
+[OK] GDT-HARD-001 | gemini-3.5-flash       | agentic_raster | p2 | WC=[39.415, 40.785] | err=30.07 | pass=False (72.08s)
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (495.28s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p1 | WC=[37.905, 39.095] | err=28.25 | pass=False (364.38s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | direct_vector  | p2 | WC=[9.365, 10.835] | err=0.02 | pass=False (123.68s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | direct_raster  | p2 | WC=[39.495, 40.705] | err=30.15 | pass=False (137.76s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | direct_vector  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (95.44s)
+[OK] GDT-HARD-001 | gemini-3.1-pro-preview | agentic_raster | p2 | WC=[9.345, 10.855] | err=0.0 | pass=True (201.8s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (93.88s)
+[OK] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p2 | WC=[11.34, 12.86] | err=0.16 | pass=False (141.74s)
+[OK] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p2 | WC=[39.765, 40.835] | err=30.42 | pass=False (347.81s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5      | direct_vector  | p2 | WC=[11.34, 12.86] | err=0.16 | pass=False (50.08s)
+[OK] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p2 | WC=[9.445, 10.555] | err=0.3 | pass=False (446.56s)
+[OK] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (255.39s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5      | direct_raster  | p2 | WC=[11.37, 12.83] | err=0.19 | pass=False (66.24s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_vector  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (37.94s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p2 | WC=[11.339, 12.86] | err=0.16 | pass=False (44.16s)
+[OK] GDT-HARD-002 | gemini-4-neon          | direct_vector  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (344.78s)
+[OK] GDT-HARD-002 | gpt-6.2-astra          | direct_raster  | p2 | WC=[11.17896, 13.02104] | err=0.001 | pass=True (48.11s)
+[OK] GDT-HARD-002 | gpt-6.2-astra          | direct_vector  | p2 | WC=[11.179, 13.021] | err=0.001 | pass=True (54.61s)
+[OK] GDT-HARD-002 | gpt-6.2-sol            | direct_vector  | p2 | WC=[11.179, 13.021] | err=0.001 | pass=True (46.61s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | agentic_raster | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (170.26s)
+[OK] GDT-HARD-002 | gpt-6.2-astra          | agentic_raster | p2 | WC=[11.179, 13.021] | err=0.001 | pass=True (82.32s)
+[OK] GDT-HARD-002 | gpt-6.2-sol            | direct_raster  | p2 | WC=[11.179, 13.021] | err=0.001 | pass=True (45.03s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5      | agentic_raster | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (238.67s)
+[OK] GDT-HARD-002 | gpt-5.4                | direct_vector  | p2 | WC=[11.13, 12.87] | err=0.15 | pass=False (18.22s)
+[OK] GDT-HARD-002 | gpt-5.4                | direct_raster  | p2 | WC=[11.02, 13.02] | err=0.16 | pass=False (22.78s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | direct_vector  | p2 | WC=[11.43, 12.77] | err=0.25 | pass=False (30.93s)
+[OK] GDT-HARD-002 | gpt-5.4                | agentic_raster | p2 | WC=[47.18, 48.52] | err=36.0 | pass=False (63.69s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | direct_raster  | p2 | WC=[11.11, 13.09] | err=0.07 | pass=False (63.67s)
+[OK] GDT-HARD-002 | gpt-6.2-sol            | agentic_raster | p2 | WC=[11.179, 13.021] | err=0.001 | pass=True (120.31s)
+[OK] GDT-HARD-002 | gemini-3.5-flash       | agentic_raster | p2 | WC=[11.17, 13.03] | err=0.01 | pass=False (91.45s)
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (498.47s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | direct_vector  | p2 | WC=[11.18, 13.02] | err=0.0 | pass=True (142.76s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | direct_raster  | p2 | WC=[11.08, 13.12] | err=0.1 | pass=False (142.26s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | direct_vector  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (92.43s)
+[OK] GDT-HARD-002 | gemini-3.1-pro-preview | agentic_raster | p2 | WC=[11.08, 13.12] | err=0.1 | pass=False (277.39s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (93.73s)
+[OK] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p2 | WC=[47.14, 48.66] | err=35.96 | pass=False (285.98s)
+[OK] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (134.32s)
+[OK] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p2 | WC=[46.88, 49.32] | err=36.3 | pass=False (362.5s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5      | direct_vector  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (74.24s)
+[OK] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (196.67s)
+[OK] GDT-HARD-003 | gemini-4-neon          | direct_vector  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (258.97s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5      | direct_raster  | p2 | WC=[12.32, 13.48] | err=0.205 | pass=False (58.3s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_vector  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (43.73s)
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (61.23s)
+[OK] GDT-HARD-003 | gpt-6.2-astra          | direct_vector  | p2 | WC=[12.113745, 13.686255] | err=0.0013 | pass=True (35.83s)
+[ERR] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK] GDT-HARD-003 | gpt-6.2-astra          | direct_raster  | p2 | WC=[12.113745, 13.686255] | err=0.0013 | pass=True (45.85s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5      | agentic_raster | p2 | WC=[12.114, 13.686] | err=0.001 | pass=True (151.62s)
+[OK] GDT-HARD-003 | gpt-6.2-sol            | direct_raster  | p2 | WC=[12.113745, 13.686255] | err=0.0013 | pass=True (24.57s)
+[OK] GDT-HARD-003 | gpt-6.2-sol            | direct_vector  | p2 | WC=[12.113745, 13.686255] | err=0.0013 | pass=True (61.64s)
+[OK] GDT-HARD-003 | gpt-6.2-astra          | agentic_raster | p2 | WC=[12.1137, 13.6863] | err=0.0013 | pass=True (76.84s)
+[OK] GDT-HARD-003 | gpt-5.4                | direct_vector  | p2 | WC=[12.22, 13.78] | err=0.105 | pass=False (17.11s)
+[ERR] GDT-HARD-003 | gemini-3.5-flash       | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-003 | gemini-3.5-flash       | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-003 | gemini-3.5-flash       | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-003 | gemini-3.1-pro-preview | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-003 | gemini-3.1-pro-preview | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-003 | gemini-3.1-pro-preview | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-004 | gemini-4-hydrogen      | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-004 | gemini-4-neon          | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK] GDT-HARD-003 | gpt-5.4                | direct_raster  | p2 | WC=[11.94, 14.06] | err=0.375 | pass=False (20.0s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | agentic_raster | p2 | WC=[12.115, 13.685] | err=0.0 | pass=True (150.8s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5      | direct_raster  | p2 | WC=[12.37, 13.83] | err=0.24 | pass=False (45.11s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5      | direct_vector  | p2 | WC=[12.37, 13.83] | err=0.24 | pass=False (50.22s)
+[OK] GDT-HARD-003 | gpt-6.2-sol            | agentic_raster | p2 | WC=[12.1137, 13.6863] | err=0.0013 | pass=True (97.39s)
+[OK] GDT-HARD-003 | gpt-5.4                | agentic_raster | p2 | WC=[12.37, 13.43] | err=0.255 | pass=False (98.1s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_vector  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (55.29s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (58.48s)
+[OK] GDT-HARD-004 | gpt-6.2-astra          | direct_vector  | p2 | WC=[12.128746, 14.071254] | err=0.0013 | pass=True (32.97s)
+[OK] GDT-HARD-004 | gpt-6.2-astra          | direct_raster  | p2 | WC=[12.12874, 14.07126] | err=0.0013 | pass=True (53.16s)
+[OK] GDT-HARD-004 | gpt-6.2-sol            | direct_vector  | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (50.78s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5      | agentic_raster | p2 | WC=[12.37, 13.83] | err=0.24 | pass=False (153.32s)
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[OK] GDT-HARD-004 | gpt-5.4                | direct_vector  | p2 | WC=[11.83, 14.17] | err=0.3 | pass=False (20.4s)
+[OK] GDT-HARD-004 | gpt-6.2-sol            | direct_raster  | p2 | WC=[12.129, 14.071] | err=0.001 | pass=True (44.0s)
+[ERR] GDT-HARD-004 | gemini-3.5-flash       | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-004 | gemini-3.5-flash       | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-004 | gemini-3.5-flash       | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-004 | gemini-3.1-pro-preview | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-004 | gemini-3.1-pro-preview | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-004 | gemini-3.1-pro-preview | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-005 | gemini-4-hydrogen      | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-005 | gemini-4-neon          | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK] GDT-HARD-004 | gpt-6.2-astra          | agentic_raster | p2 | WC=[12.128746, 14.071254] | err=0.0013 | pass=True (100.32s)
+[OK] GDT-HARD-004 | gpt-5.4                | direct_raster  | p2 | WC=[11.85, 14.15] | err=0.28 | pass=False (15.64s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | agentic_raster | p2 | WC=[12.13, 14.07] | err=0.0 | pass=True (173.55s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5      | direct_raster  | p2 | WC=[9.795, 11.005] | err=0.14 | pass=False (39.54s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5      | direct_vector  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (64.81s)
+[OK] GDT-HARD-004 | gpt-5.4                | agentic_raster | p2 | WC=[12.45, 13.75] | err=0.32 | pass=False (76.43s)
+[OK] GDT-HARD-004 | gpt-6.2-sol            | agentic_raster | p2 | WC=[12.12875, 14.07156] | err=0.0016 | pass=True (117.04s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_vector  | p2 | WC=[9.654, 11.146] | err=0.001 | pass=True (54.91s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (49.86s)
+[OK] GDT-HARD-005 | gpt-6.2-astra          | direct_vector  | p2 | WC=[9.654, 11.146] | err=0.001 | pass=True (30.23s)
+[OK] GDT-HARD-005 | gpt-6.2-sol            | direct_vector  | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (30.98s)
+[OK] GDT-HARD-005 | gpt-6.2-astra          | direct_raster  | p2 | WC=[9.6539, 11.1461] | err=0.0011 | pass=True (55.49s)
+[OK] GDT-HARD-005 | gpt-6.2-sol            | direct_raster  | p2 | WC=[9.654, 11.146] | err=0.001 | pass=True (43.18s)
+[OK] GDT-HARD-005 | gpt-5.4                | direct_vector  | p2 | WC=[9.41, 11.59] | err=0.445 | pass=False (16.06s)
+[OK] GDT-HARD-005 | gpt-5.4                | direct_raster  | p2 | WC=[9.96, 11.04] | err=0.305 | pass=False (18.59s)
+[ERR] GDT-HARD-005 | gemini-3.5-flash       | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-005 | gemini-3.5-flash       | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-005 | gemini-3.5-flash       | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-005 | gemini-3.1-pro-preview | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-005 | gemini-3.1-pro-preview | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-005 | gemini-3.1-pro-preview | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p2 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-001 | gemini-4-hydrogen      | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-001 | gemini-4-hydrogen      | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-001 | gemini-4-hydrogen      | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-001 | gemini-4-neon          | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-001 | gemini-4-neon          | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-001 | gemini-4-neon          | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK] GDT-HARD-005 | claude-sonnet-5-5      | agentic_raster | p2 | WC=[9.795, 11.005] | err=0.14 | pass=False (173.68s)
+[OK] GDT-HARD-005 | gpt-6.2-astra          | agentic_raster | p2 | WC=[9.654, 11.146] | err=0.001 | pass=True (108.05s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | agentic_raster | p2 | WC=[9.655, 11.145] | err=0.0 | pass=True (156.67s)
+[OK] GDT-HARD-005 | gpt-6.2-sol            | agentic_raster | p2 | WC=[9.65, 11.15] | err=0.005 | pass=True (98.96s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5      | direct_raster  | p3 | WC=[9.495, 10.705] | err=0.15 | pass=False (47.34s)
+[OK] GDT-HARD-005 | gpt-5.4                | agentic_raster | p2 | WC=[17.93, 18.87] | err=8.275 | pass=False (81.33s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5      | direct_vector  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (96.55s)
+[OK] GDT-HARD-001 | gpt-6.2-astra          | direct_vector  | p3 | WC=[9.3441, 10.8559] | err=0.0009 | pass=True (29.58s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_vector  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (46.43s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | direct_raster  | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (55.47s)
+[OK] GDT-HARD-001 | gpt-6.2-astra          | direct_raster  | p3 | WC=[9.3441, 10.8559] | err=0.0009 | pass=True (41.97s)
+[OK] GDT-HARD-001 | gpt-6.2-sol            | direct_raster  | p3 | WC=[9.344, 10.856] | err=0.001 | pass=True (39.22s)
+[OK] GDT-HARD-001 | gpt-6.2-sol            | direct_vector  | p3 | WC=[9.3441, 10.856] | err=0.001 | pass=True (67.23s)
+[OK] GDT-HARD-001 | gpt-5.4                | direct_vector  | p3 | WC=[9.17, 10.83] | err=0.175 | pass=False (17.96s)
+[OK] GDT-HARD-001 | gpt-5.4                | direct_raster  | p3 | WC=[9.11, 10.89] | err=0.235 | pass=False (25.39s)
+[OK] GDT-HARD-001 | gpt-6.2-astra          | agentic_raster | p3 | WC=[9.344, 10.856] | err=0.001 | pass=True (92.91s)
+[ERR] GDT-HARD-001 | gemini-3.5-flash       | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-001 | gemini-3.5-flash       | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-001 | gemini-3.5-flash       | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-001 | gemini-3.1-pro-preview | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-001 | gemini-3.1-pro-preview | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-001 | gemini-3.1-pro-preview | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-001 | gemini-2.5-pro         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-001 | gemma-4-31b-it         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-002 | gemini-4-hydrogen      | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-002 | gemini-4-hydrogen      | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-002 | gemini-4-hydrogen      | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-002 | gemini-4-neon          | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-002 | gemini-4-neon          | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-002 | gemini-4-neon          | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK] GDT-HARD-002 | claude-sonnet-5-5      | direct_raster  | p3 | WC=[11.37, 12.83] | err=0.19 | pass=False (36.43s)
+[OK] GDT-HARD-001 | claude-opus-5-5        | agentic_raster | p3 | WC=[9.345, 10.855] | err=0.0 | pass=True (174.16s)
+[OK] GDT-HARD-001 | claude-sonnet-5-5      | agentic_raster | p3 | WC=[9.3446, 10.8554] | err=0.0004 | pass=True (215.8s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5      | direct_vector  | p3 | WC=[11.34, 12.86] | err=0.16 | pass=False (51.54s)
+[OK] GDT-HARD-001 | gpt-6.2-sol            | agentic_raster | p3 | WC=[9.344, 10.856] | err=0.001 | pass=True (113.23s)
+[OK] GDT-HARD-001 | gpt-5.4                | agentic_raster | p3 | WC=[9.355, 10.31] | err=0.545 | pass=False (86.06s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_vector  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (47.9s)
+[OK] GDT-HARD-002 | gpt-6.2-astra          | direct_vector  | p3 | WC=[11.179, 13.021] | err=0.001 | pass=True (41.83s)
+[OK] GDT-HARD-002 | gpt-6.2-astra          | direct_raster  | p3 | WC=[11.179, 13.021] | err=0.001 | pass=True (49.31s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | direct_raster  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (68.18s)
+[OK] GDT-HARD-002 | gpt-6.2-sol            | direct_vector  | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (56.78s)
+[OK] GDT-HARD-002 | gpt-6.2-sol            | direct_raster  | p3 | WC=[11.179, 13.021] | err=0.001 | pass=True (43.57s)
+[OK] GDT-HARD-002 | gpt-5.4                | direct_raster  | p3 | WC=[11.02, 12.98] | err=0.16 | pass=False (17.02s)
+[OK] GDT-HARD-002 | gpt-5.4                | direct_vector  | p3 | WC=[11.08, 12.93] | err=0.1 | pass=False (20.69s)
+[ERR] GDT-HARD-002 | gemini-3.5-flash       | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-002 | gemini-3.5-flash       | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-002 | gemini-3.5-flash       | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[ERR] GDT-HARD-002 | gemini-3.1-pro-preview | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-002 | gemini-3.1-pro-preview | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-002 | gemini-3.1-pro-preview | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-002 | gemini-2.5-pro         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-2.5-pro: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-002 | gemma-4-31b-it         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemma-4-31b-it: {
+  "error": {
+    "code": 402,
+    "message": "Your pre
+[ERR] GDT-HARD-003 | gemini-4-hydrogen      | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-003 | gemini-4-hydrogen      | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-003 | gemini-4-hydrogen      | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-hydrogen: {
+  "error": {
+    "code": 402,
+    "message": "Your 
+[ERR] GDT-HARD-003 | gemini-4-neon          | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-003 | gemini-4-neon          | direct_raster  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR] GDT-HARD-003 | gemini-4-neon          | agentic_raster | p3 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[OK] GDT-HARD-002 | gpt-6.2-astra          | agentic_raster | p3 | WC=[11.179, 13.021] | err=0.001 | pass=True (98.95s)
+[OK] GDT-HARD-002 | claude-opus-5-5        | agentic_raster | p3 | WC=[11.18, 13.02] | err=0.0 | pass=True (148.02s)
+[OK] GDT-HARD-002 | claude-sonnet-5-5      | agentic_raster | p3 | WC=[11.179, 13.021] | err=0.001 | pass=True (191.95s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5      | direct_raster  | p3 | WC=[12.295, 13.505] | err=0.18 | pass=False (45.45s)
+[OK] GDT-HARD-002 | gpt-6.2-sol            | agentic_raster | p3 | WC=[11.179, 13.021] | err=0.001 | pass=True (118.12s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5      | direct_vector  | p3 | WC=[12.295, 13.505] | err=0.18 | pass=False (58.13s)
+[OK] GDT-HARD-002 | gpt-5.4                | agentic_raster | p3 | WC=[11.03, 13.07] | err=0.15 | pass=False (78.04s)
+[OK] GDT-HARD-003 | gpt-6.2-astra          | direct_vector  | p3 | WC=[12.113745, 13.686255] | err=0.0013 | pass=True (37.92s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_raster  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (43.85s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | direct_vector  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (48.75s)
+[OK] GDT-HARD-003 | gpt-6.2-astra          | direct_raster  | p3 | WC=[12.1137, 13.6863] | err=0.0013 | pass=True (38.99s)
+[OK] GDT-HARD-003 | gpt-6.2-sol            | direct_raster  | p3 | WC=[12.11374, 13.68626] | err=0.0013 | pass=True (29.44s)
+[OK] GDT-HARD-003 | claude-sonnet-5-5      | agentic_raster | p3 | WC=[12.295, 13.505] | err=0.18 | pass=False (110.42s)
+[OK] GDT-HARD-003 | gpt-6.2-sol            | direct_vector  | p3 | WC=[12.113745, 13.686255] | err=0.0013 | pass=True (38.91s)
+[OK] GDT-HARD-003 | gpt-5.4                | direct_vector  | p3 | WC=[12.22, 13.78] | err=0.105 | pass=False (20.22s)
+[ERR] GDT-HARD-003 | gemini-3.5-flash       | direct_vector  | p3 | RuntimeError: Gemini API HTTP 402 for gemini-3.5-flash: {
+  "error": {
+    "code": 402,
+    "message": "Your p
+[OK] GDT-HARD-003 | gpt-5.4                | direct_raster  | p3 | WC=[11.95, 14.05] | err=0.365 | pass=False (27.37s)
+[OK] GDT-HARD-003 | gpt-6.2-astra          | agentic_raster | p3 | WC=[12.114, 13.686] | err=0.001 | pass=True (91.69s)
+[OK] GDT-HARD-003 | claude-opus-5-5        | agentic_raster | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (136.56s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | direct_raster  | p3 | WC=[12.26, 13.54] | err=0.145 | pass=False (48.33s)
+[OK] GDT-HARD-003 | gpt-6.2-sol            | agentic_raster | p3 | WC=[12.1137, 13.6863] | err=0.0013 | pass=True (91.17s)
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-003 | gemini-2.5-pro         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-003 | gpt-5.4                | agentic_raster | p3 | WC=[44.55, 45.65] | err=32.435 | pass=False (81.75s)
+[OK] GDT-HARD-003 | gemini-3.5-flash       | agentic_raster | p3 | WC=[12.03, 13.77] | err=0.085 | pass=False (96.48s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | direct_vector  | p3 | WC=[12.115, 13.685] | err=0.0 | pass=True (127.03s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | direct_raster  | p3 | WC=[44.32, 45.48] | err=32.205 | pass=False (129.29s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | direct_raster  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (89.03s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | direct_vector  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (111.03s)
+[OK] GDT-HARD-003 | gemini-3.1-pro-preview | agentic_raster | p3 | WC=[12.235, 13.565] | err=0.12 | pass=False (309.48s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | direct_raster  | p3 | WC=[44.445, 45.555] | err=32.33 | pass=False (343.75s)
+[OK] GDT-HARD-004 | gemini-4-hydrogen      | agentic_raster | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (170.52s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | direct_vector  | p3 | WC=[12.56, 13.88] | err=0.445 | pass=False (386.07s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5      | direct_raster  | p3 | WC=[12.37, 13.83] | err=0.24 | pass=False (43.3s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5      | direct_vector  | p3 | WC=[12.15, 14.05] | err=0.02 | pass=False (81.67s)
+[OK] GDT-HARD-004 | gemini-4-neon          | direct_vector  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (259.76s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_vector  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (43.79s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | direct_raster  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (57.55s)
+[OK] GDT-HARD-004 | gpt-6.2-astra          | direct_vector  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (49.28s)
+[OK] GDT-HARD-004 | claude-sonnet-5-5      | agentic_raster | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (173.42s)
+[OK] GDT-HARD-004 | gemini-4-neon          | direct_raster  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (304.42s)
+[OK] GDT-HARD-004 | gpt-6.2-astra          | direct_raster  | p3 | WC=[12.129, 14.071] | err=0.001 | pass=True (54.11s)
+[OK] GDT-HARD-004 | gpt-6.2-sol            | direct_vector  | p3 | WC=[12.1287, 14.0716] | err=0.0016 | pass=True (37.31s)
+[OK] GDT-HARD-004 | claude-opus-5-5        | agentic_raster | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (139.94s)
+[OK] GDT-HARD-004 | gpt-5.4                | direct_vector  | p3 | WC=[12.09, 13.91] | err=0.16 | pass=False (16.95s)
+[OK] GDT-HARD-004 | gpt-5.4                | direct_raster  | p3 | WC=[11.73, 14.27] | err=0.4 | pass=False (20.17s)
+[OK] GDT-HARD-004 | gpt-6.2-sol            | direct_raster  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (44.39s)
+[OK] GDT-HARD-004 | gpt-6.2-astra          | agentic_raster | p3 | WC=[12.129, 14.072] | err=0.002 | pass=True (99.69s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | direct_vector  | p3 | WC=[12.39, 13.81] | err=0.26 | pass=False (31.43s)
+[OK] GDT-HARD-004 | gpt-5.4                | agentic_raster | p3 | WC=[54.57, 55.51] | err=42.44 | pass=False (63.77s)
+[OK] GDT-HARD-004 | gpt-6.2-sol            | agentic_raster | p3 | WC=[12.12875, 14.07125] | err=0.0013 | pass=True (108.06s)
+[OK] GDT-HARD-004 | gemini-3.5-flash       | direct_raster  | p3 | WC=[12.15, 14.05] | err=0.02 | pass=False (59.22s)
+[OK] GDT-HARD-004 | gemini-4-neon          | agentic_raster | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (429.8s)
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-004 | gemini-2.5-pro         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-004 | gemini-3.5-flash       | agentic_raster | p3 | WC=[12.05, 14.15] | err=0.08 | pass=False (93.57s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | direct_vector  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (142.98s)
+[OK] GDT-HARD-003 | gemma-4-31b-it         | agentic_raster | p3 | WC=[14.575, 15.425] | err=2.46 | pass=False (507.98s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | direct_raster  | p3 | WC=[12.13, 14.07] | err=0.0 | pass=True (210.36s)
+[OK] GDT-HARD-004 | gemini-3.1-pro-preview | agentic_raster | p3 | WC=[12.05, 14.15] | err=0.08 | pass=False (251.98s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | direct_vector  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (97.03s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | direct_raster  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (94.01s)
+[OK] GDT-HARD-004 | gemma-4-31b-it         | direct_raster  | p3 | WC=[14.27, 15.73] | err=2.14 | pass=False (317.81s)
+[OK] GDT-HARD-005 | gemini-4-hydrogen      | agentic_raster | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (178.91s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5      | direct_vector  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (67.74s)
+[OK] GDT-HARD-004 | gemma-4-31b-it         | agentic_raster | p3 | WC=[54.19, 55.81] | err=42.06 | pass=False (396.37s)
+[OK] GDT-HARD-005 | gemini-4-neon          | direct_vector  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (257.99s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5      | direct_raster  | p3 | WC=[9.795, 11.005] | err=0.14 | pass=False (50.07s)
+[OK] GDT-HARD-005 | gemini-4-neon          | direct_raster  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (252.65s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_vector  | p3 | WC=[9.795, 11.005] | err=0.14 | pass=False (50.16s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | direct_raster  | p3 | WC=[9.795, 11.005] | err=0.14 | pass=False (43.72s)
+[OK] GDT-HARD-005 | gpt-6.2-astra          | direct_vector  | p3 | WC=[9.654, 11.146] | err=0.001 | pass=True (49.65s)
+[OK] GDT-HARD-005 | claude-sonnet-5-5      | agentic_raster | p3 | WC=[9.795, 11.005] | err=0.14 | pass=False (124.39s)
+[OK] GDT-HARD-005 | gpt-6.2-astra          | direct_raster  | p3 | WC=[9.654, 11.146] | err=0.001 | pass=True (61.33s)
+[OK] GDT-HARD-005 | gpt-6.2-sol            | direct_raster  | p3 | WC=[9.6539, 11.1462] | err=0.0012 | pass=True (35.91s)
+[OK] GDT-HARD-005 | gpt-6.2-sol            | direct_vector  | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (44.82s)
+[OK] GDT-HARD-005 | gpt-5.4                | direct_vector  | p3 | WC=[9.88, 11.12] | err=0.225 | pass=False (12.94s)
+[OK] GDT-HARD-005 | claude-opus-5-5        | agentic_raster | p3 | WC=[9.654, 11.146] | err=0.001 | pass=True (164.24s)
+[OK] GDT-HARD-005 | gpt-6.2-astra          | agentic_raster | p3 | WC=[9.654, 11.146] | err=0.001 | pass=True (87.07s)
+[OK] GDT-HARD-005 | gpt-5.4                | direct_raster  | p3 | WC=[9.73, 11.27] | err=0.125 | pass=False (19.65s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | direct_vector  | p3 | WC=[9.745, 11.055] | err=0.09 | pass=False (50.0s)
+[OK] GDT-HARD-005 | gemini-3.5-flash       | direct_raster  | p3 | WC=[9.665, 11.135] | err=0.01 | pass=False (54.92s)
+[OK] GDT-HARD-005 | gpt-6.2-sol            | agentic_raster | p3 | WC=[9.654, 11.146] | err=0.001 | pass=True (94.06s)
+[OK] GDT-HARD-005 | gpt-5.4                | agentic_raster | p3 | WC=[4.13, 4.97] | err=6.175 | pass=False (85.49s)
+[OK] GDT-HARD-005 | gemini-4-neon          | agentic_raster | p3 | WC=[9.655, 11.145] | err=0.0 | pass=True (478.09s)
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | direct_vector  | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | direct_raster  | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[ERR] GDT-HARD-005 | gemini-2.5-pro         | agentic_raster | p3 | RuntimeError: Gemini API HTTP 404 for gemini-2.5-pro: {
+  "error": {
+    "code": 404,
+    "message": "This mod
+[OK] GDT-HARD-005 | gemini-3.5-flash       | agentic_raster | p3 | WC=[9.575, 11.225] | err=0.08 | pass=False (82.7s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | direct_vector  | p3 | WC=[9.654, 11.146] | err=0.001 | pass=True (113.8s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | direct_raster  | p3 | WC=[9.825, 10.975] | err=0.17 | pass=False (138.01s)
+[OK] GDT-HARD-005 | gemini-3.1-pro-preview | agentic_raster | p3 | WC=[9.795, 11.005] | err=0.14 | pass=False (282.85s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | direct_vector  | p3 | WC=[33.82, 35.19] | err=24.165 | pass=False (323.76s)
+[OK] GDT-HARD-005 | gemma-4-31b-it         | direct_raster  | p3 | WC=[38.0, 38.8] | err=28.345 | pass=False (372.2s)
+[NOANS] GDT-HARD-004 | gemma-4-31b-it         | direct_vector  | p3 | timeout: TimeoutError: The read operation timed out
+[OK] GDT-HARD-005 | gemma-4-31b-it         | agentic_raster | p3 | WC=[37.905, 39.095] | err=28.25 | pass=False (359.63s)
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_results.csv
+Saved Summary -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/frontier_suite_v2/frontier_summary.md
+API errors (rerun to retry): 126

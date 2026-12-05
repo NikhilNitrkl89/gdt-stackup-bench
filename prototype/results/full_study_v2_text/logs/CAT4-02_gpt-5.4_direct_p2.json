@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 11.56,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.41,
+    "pred_max": 19.59,
+    "max_err_mm": 0.105,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 11.56
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.41,
+      "wc_max_gap": 19.59,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B (left face) to hole axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.24,
+          "rule": "Basic 55.00 to hole axis; hole position \u00d80.24(M) relative to A|B allows axis shift in-plane by up to 0.24 at MMC toward increasing gap and 0 toward decreasing gap for an internal feature with datum B at MMB"
+        },
+        {
+          "link": "Part 2 left edge to pin axis (L2)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Size dimension 36.00 \u00b10.12 contributes directly to gap as G = (B to pin axis) - (left edge to pin axis)"
+        },
+        {
+          "link": "Hole-pin clearance fit lateral offset in assembly",
+          "neg_mm": -0.47,
+          "pos_mm": 0.47,
+          "rule": "Clearance = (hole MMC 12.18 - pin MMC 11.85)/2 = 0.165 each side at MMC, plus hole bonus position 0.06/2 = 0.03 and pin size departure from MMC 0.10/2 = 0.05, giving worst-case center offset \u00b1(0.165+0.03+0.05)=\u00b10.245? No; total diametral freedom = 12.42-11.75 = 0.67, so radial offset = \u00b10.335. Combined with hole positional offset relative to B, total assembly axis shift relative to B for gap is handled by using hole actual axis range 55.00 to 55.24 and pin within hole by \u00b10.235 from hole axis, yielding net assembly contribution \u00b10.235 about hole axis"
+        }
+      ],
+      "notes": "2D first-order worst-case stack: G = (B to hole axis actual) + (pin axis relative to hole axis from clearance) - L2. Nominal G = 55.00 - 36.00 = 19.00. Hole position \u00d80.24(M) on the internal hole gives actual axis from datum B of 55.00 to 55.24 in the gap direction. With hole size 12.18 to 12.42 and pin size 11.75 to 11.85, worst-case radial play between hole and pin axes is \u00b1((hole size - pin size)/2), maximized at hole LMC and pin LMC: \u00b10.335. Therefore wc min = 55.00 - 0.335 - 36.12 = 18.545, wc max = 55.24 + 0.335 - 35.88 = 19.695. Rounded to two decimals: 18.55 and 19.70. Requirement WC min gap >= 18.20 is met."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.41,\n  \"wc_max_gap\": 19.59,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B (left face) to hole axis\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Basic 55.00 to hole axis; hole position \u00d80.24(M) relative to A|B allows axis shift in-plane by up to 0.24 at MMC toward increasing gap and 0 toward decreasing gap for an internal feature with datum B at MMB\"\n    },\n    {\n      \"link\": \"Part 2 left edge to pin axis (L2)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size dimension 36.00 \u00b10.12 contributes directly to gap as G = (B to pin axis) - (left edge to pin axis)\"\n    },\n    {\n      \"link\": \"Hole-pin clearance fit lateral offset in assembly\",\n      \"neg_mm\": -0.47,\n      \"pos_mm\": 0.47,\n      \"rule\": \"Clearance = (hole MMC 12.18 - pin MMC 11.85)/2 = 0.165 each side at MMC, plus hole bonus position 0.06/2 = 0.03 and pin size departure from MMC 0.10/2 = 0.05, giving worst-case center offset \u00b1(0.165+0.03+0.05)=\u00b10.245? No; total diametral freedom = 12.42-11.75 = 0.67, so radial offset = \u00b10.335. Combined with hole positional offset relative to B, total assembly axis shift relative to B for gap is handled by using hole actual axis range 55.00 to 55.24 and pin within hole by \u00b10.235 from hole axis, yielding net assembly contribution \u00b10.235 about hole axis\"\n    }\n  ],\n  \"notes\": \"2D first-order worst-case stack: G = (B to hole axis actual) + (pin axis relative to hole axis from clearance) - L2. Nominal G = 55.00 - 36.00 = 19.00. Hole position \u00d80.24(M) on the internal hole gives actual axis from datum B of 55.00 to 55.24 in the gap direction. With hole size 12.18 to 12.42 and pin size 11.75 to 11.85, worst-case radial play between hole and pin axes is \u00b1((hole size - pin size)/2), maximized at hole LMC and pin LMC: \u00b10.335. Therefore wc min = 55.00 - 0.335 - 36.12 = 18.545, wc max = 55.24 + 0.335 - 35.88 = 19.695. Rounded to two decimals: 18.55 and 19.70. Requirement WC min gap >= 18.20 is met.\"\n}"
+  }
+}

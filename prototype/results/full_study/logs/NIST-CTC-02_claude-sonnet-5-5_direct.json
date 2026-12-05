@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-02",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 7.66,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 50.55,
+    "gt_max": 53.15,
+    "pred_min": 50.55,
+    "pred_max": 53.15,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 52.0,
+      "wc_min_gap": 50.55,
+      "wc_max_gap": 53.15,
+      "passes_wc": true,
+      "notes": "The 2X \u00d852 \u00b10.15 bore is an internal feature of size with limits MMC = 51.85 and LMC = 52.15. The position tolerance is \u00d81 at LMC. LMC virtual condition (outer boundary) = LMC + position tolerance = 52.15 + 1.0 = 53.15. At LMC the position tolerance is \u00d81.0. At MMC the bonus is 52.15 \u2212 51.85 = 0.30, so the total tolerance is 1.30. Resultant condition at MMC (inner boundary) = MMC \u2212 (tolerance + bonus) = 51.85 \u2212 1.30 = 50.55. The drawing is valid: it has a complete size tolerance, the LMC modifier is legal on a feature of size, and the datum references A|B|C are defined. Note that the drawing states ASME Y14.5M-1994, but the same boundary calculation applies under Y14.5-2018."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 52.0,\n  \"wc_min_gap\": 50.55,\n  \"wc_max_gap\": 53.15,\n  \"passes_wc\": true,\n  \"notes\": \"The 2X \u00d852 \u00b10.15 bore is an internal feature of size with limits MMC = 51.85 and LMC = 52.15. The position tolerance is \u00d81 at LMC. LMC virtual condition (outer boundary) = LMC + position tolerance = 52.15 + 1.0 = 53.15. At LMC the position tolerance is \u00d81.0. At MMC the bonus is 52.15 \u2212 51.85 = 0.30, so the total tolerance is 1.30. Resultant condition at MMC (inner boundary) = MMC \u2212 (tolerance + bonus) = 51.85 \u2212 1.30 = 50.55. The drawing is valid: it has a complete size tolerance, the LMC modifier is legal on a feature of size, and the datum references A|B|C are defined. Note that the drawing states ASME Y14.5M-1994, but the same boundary calculation applies under Y14.5-2018.\"\n}\n```"
+  }
+}

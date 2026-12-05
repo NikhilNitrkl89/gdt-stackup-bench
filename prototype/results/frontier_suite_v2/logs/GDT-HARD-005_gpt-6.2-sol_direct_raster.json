@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 45.0,
+    "wall_s": 45.0,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.654,
+    "pred_max": 11.146,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.654,
+      "wc_max_gap": 11.146,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.25,
+          "pos_mm": 0.05,
+          "rule": "The 0.30 U 0.25 profile permits 0.25 mm into the gap on the added-material side and 0.05 mm away from the gap."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "B's MMB is 12.44 - 0.06 = 12.38 mm, including the MMC perpendicularity tolerance. A perfect 12.56 mm bore permits (12.56 - 12.38)/2 = 0.09 mm of radial datum mobility."
+        },
+        {
+          "link": "Adapter pin-to-bore assembly clearance",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "The largest bore and smallest pin permit (12.56 - 12.27)/2 = 0.145 mm of radial float. The pin and datum simulator can occupy opposite sides of the bore, so their offsets can add."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 14.00 \u00b10.10 mm dimension locates the shoulder that contacts the tower's right face. Pad width does not independently locate the tower."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 20.00 \u00b10.12 mm size limits bound the tip width from the perfect right face. The 0.08 mm perpendicularity control limits left-face variation within those size limits; it is not an additional offset."
+        },
+        {
+          "link": "Pad parallelism projected to tower tip",
+          "neg_mm": -0.1411,
+          "pos_mm": 0.1411,
+          "rule": "In the first-order flat-seating model, the 0.04 mm pad parallelism over the 19.90 mm minimum pad span gives a tip displacement of approximately 70.20 \u00d7 0.04/19.90. The shoulder has no specified positive minimum contact height, so no reduction in the worst-case lever arm is credited."
+        }
+      ],
+      "notes": "The nominal face-to-face gap is 44.50 - 14.00 - 20.00 = 10.50 mm. The first-order stack evaluates the controlled faces at the tower top. The minimum is about 0.146 mm below the 9.80 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.654,\n  \"wc_max_gap\": 11.146,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"The 0.30 U 0.25 profile permits 0.25 mm into the gap on the added-material side and 0.05 mm away from the gap.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"B's MMB is 12.44 - 0.06 = 12.38 mm, including the MMC perpendicularity tolerance. A perfect 12.56 mm bore permits (12.56 - 12.38)/2 = 0.09 mm of radial datum mobility.\"\n    },\n    {\n      \"link\": \"Adapter pin-to-bore assembly clearance\",\n      \"neg_mm\": -0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"The largest bore and smallest pin permit (12.56 - 12.27)/2 = 0.145 mm of radial float. The pin and datum simulator can occupy opposite sides of the bore, so their offsets can add.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 14.00 \u00b10.10 mm dimension locates the shoulder that contacts the tower's right face. Pad width does not independently locate the tower.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 20.00 \u00b10.12 mm size limits bound the tip width from the perfect right face. The 0.08 mm perpendicularity control limits left-face variation within those size limits; it is not an additional offset.\"\n    },\n    {\n      \"link\": \"Pad parallelism projected to tower tip\",\n      \"neg_mm\": -0.1411,\n      \"pos_mm\": 0.1411,\n      \"rule\": \"In the first-order flat-seating model, the 0.04 mm pad parallelism over the 19.90 mm minimum pad span gives a tip displacement of approximately 70.20 \u00d7 0.04/19.90. The shoulder has no specified positive minimum contact height, so no reduction in the worst-case lever arm is credited.\"\n    }\n  ],\n  \"notes\": \"The nominal face-to-face gap is 44.50 - 14.00 - 20.00 = 10.50 mm. The first-order stack evaluates the controlled faces at the tower top. The minimum is about 0.146 mm below the 9.80 mm requirement.\"\n}"
+  }
+}

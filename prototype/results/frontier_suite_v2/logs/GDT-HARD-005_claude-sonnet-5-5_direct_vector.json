@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 65.8,
+    "wall_s": 65.8,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.8,
+    "pred_max": 11.0,
+    "err_min_mm": 0.145,
+    "err_max_mm": 0.145,
+    "max_err_mm": 0.145,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.145,
+    "err_max_mm": 0.145,
+    "max_err_mm": 0.145,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.8,
+      "wc_max_gap": 11.0,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1: wall S1 inner face to hole B axis, 44.50 basic, with profile 0.30 U 0.25 to A|B(M)",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "The basic dimension carries no tolerance. The unequally disposed profile (U) puts 0.25 of the 0.30 zone outside material, toward the gap, and 0.05 inside material. The face can therefore move 0.25 toward the tower or 0.05 away from it."
+        },
+        {
+          "link": "Datum B at MMB (hole \u00d812.50 \u00b10.06 with perpendicularity \u00d80.06 at MMC)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The datum feature simulator is the MMB boundary: 12.44 \u2212 0.06 = 12.38. The hole at LMC (12.56) can float 0.18 diametrally, so the axis shifts \u00b10.09 (datum shift)."
+        },
+        {
+          "link": "Part 2: stop shoulder to hole axis, 14.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension taken at its limits. The Part 3 right face bears on the shoulder, so the shoulder position sets the tower position."
+        },
+        {
+          "link": "Part 3: width between right face and left face, 20.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size limits at the top of the tower. The right face is perfect in orientation, and the 0.08 perpendicularity on the left face to F lies within the 0.24 size zone, so it adds nothing."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.04 to C, tilting Part 3 over its height of about 70 mm",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "The tower base sits flat on the pad. A 0.04 pad tilt over about 20 mm gives a rotation of 0.002 rad, which moves the tip by 70 \u00d7 0.04 / 20 = 0.14."
+        },
+        {
+          "link": "Distractors: pad width 20.00 \u00b10.10, hole sizes \u00d812.30 and \u00d812.50, tower height 70.00 \u00b10.20 (apart from the tilt arm), shoulder height 0.50, thicknesses, overall length",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "None of these sits in the horizontal chain from wall S1 to the tower left face. The size tolerances of the holes are already captured through the datum shift."
+        }
+      ],
+      "notes": "Nominal chain: G = 44.50 \u2212 14.00 \u2212 20.00 = 10.50, which matches the reference dimension (10.50). Worst-case reduction is 0.25 + 0.09 + 0.10 + 0.12 + 0.14 = 0.70, so G min = 9.80. Worst-case increase is 0.05 + 0.09 + 0.10 + 0.12 + 0.14 = 0.50, so G max = 11.00. The requirement is G \u2265 9.80 and the worst-case minimum is exactly 9.80, so it passes with zero margin. The basic 44.50 contributes no tolerance of its own."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.80,\n  \"wc_max_gap\": 11.00,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: wall S1 inner face to hole B axis, 44.50 basic, with profile 0.30 U 0.25 to A|B(M)\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"The basic dimension carries no tolerance. The unequally disposed profile (U) puts 0.25 of the 0.30 zone outside material, toward the gap, and 0.05 inside material. The face can therefore move 0.25 toward the tower or 0.05 away from it.\"\n    },\n    {\n      \"link\": \"Datum B at MMB (hole \u00d812.50 \u00b10.06 with perpendicularity \u00d80.06 at MMC)\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"The datum feature simulator is the MMB boundary: 12.44 \u2212 0.06 = 12.38. The hole at LMC (12.56) can float 0.18 diametrally, so the axis shifts \u00b10.09 (datum shift).\"\n    },\n    {\n      \"link\": \"Part 2: stop shoulder to hole axis, 14.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Plus/minus size dimension taken at its limits. The Part 3 right face bears on the shoulder, so the shoulder position sets the tower position.\"\n    },\n    {\n      \"link\": \"Part 3: width between right face and left face, 20.00 \u00b10.12\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size limits at the top of the tower. The right face is perfect in orientation, and the 0.08 perpendicularity on the left face to F lies within the 0.24 size zone, so it adds nothing.\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism 0.04 to C, tilting Part 3 over its height of about 70 mm\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"The tower base sits flat on the pad. A 0.04 pad tilt over about 20 mm gives a rotation of 0.002 rad, which moves the tip by 70 \u00d7 0.04 / 20 = 0.14.\"\n    },\n    {\n      \"link\": \"Distractors: pad width 20.00 \u00b10.10, hole sizes \u00d812.30 and \u00d812.50, tower height 70.00 \u00b10.20 (apart from the tilt arm), shoulder height 0.50, thicknesses, overall length\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"None of these sits in the horizontal chain from wall S1 to the tower left face. The size tolerances of the holes are already captured through the datum shift.\"\n    }\n  ],\n  \"notes\": \"Nominal chain: G = 44.50 \u2212 14.00 \u2212 20.00 = 10.50, which matches the reference dimension (10.50). Worst-case reduction is 0.25 + 0.09 + 0.10 + 0.12 + 0.14 = 0.70, so G min = 9.80. Worst-case increase is 0.05 + 0.09 + 0.10 + 0.12 + 0.14 = 0.50, so G max = 11.00. The requirement is G \u2265 9.80 and the worst-case minimum is exactly 9.80, so it passes with zero margin. The basic 44.50 contributes no tolerance of its own.\"\n}\n```"
+  }
+}

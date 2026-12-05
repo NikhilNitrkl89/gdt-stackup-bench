@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-07",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 15.75,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.88,
+    "gt_max": 19.74,
+    "pred_min": 18.88,
+    "pred_max": 19.74,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 15.75
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-07. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 18.88,
+      "wc_max_gap": 19.74,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall inner face profile, 0.50 U 0.44 |A|B|, located by basic 40.50 + 13.00 from datum B",
+          "neg_mm": 0.44,
+          "pos_mm": 0.06,
+          "rule": "Unequally disposed profile (U): 0.44 of the zone lies on the material-adding side, so the face can move into the gap and reduce G by 0.44. The remaining 0.06 lies on the material-removing side and can increase G by 0.06."
+        },
+        {
+          "link": "Bore axis position, \u00d80.16 |A|B| (RFS), basic 40.50 / 13.00",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "A diametral position zone of \u00d80.16 RFS allows the bore axis to shift \u00b10.08 along the gap direction."
+        },
+        {
+          "link": "Pin flange face to pin axis, L2 = 21.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The directly toleranced linear dimension contributes \u00b10.10."
+        },
+        {
+          "link": "Bore size \u00d810.00 \u00b10.05",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The pin is a zero-clearance press fit, so the pin axis coincides with the bore axis. Bore size does not shift the axis, so it contributes nothing."
+        }
+      ],
+      "notes": "Nominal gap = 40.50 (basic, wall face to bore axis) - 21.00 (L2) = 19.50. The wall face and the bore are both related to datums A and B through the basic 13.00 and 40.50 dimensions, so their GD&T zones stack directly. The U modifier (ASME Y14.5-2018) puts 0.44 of the 0.50 profile zone on the material-adding side, which is toward the gap. WC min = 19.50 - 0.44 - 0.08 - 0.10 = 18.88. WC max = 19.50 + 0.06 + 0.08 + 0.10 = 19.74. The requirement is G >= 18.93, so the worst-case minimum of 18.88 fails by 0.05. The drawing is complete and legal, and the gap stays positive, so there is no interference."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.50,\n  \"wc_min_gap\": 18.88,\n  \"wc_max_gap\": 19.74,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall inner face profile, 0.50 U 0.44 |A|B|, located by basic 40.50 + 13.00 from datum B\", \"neg_mm\": 0.44, \"pos_mm\": 0.06, \"rule\": \"Unequally disposed profile (U): 0.44 of the zone lies on the material-adding side, so the face can move into the gap and reduce G by 0.44. The remaining 0.06 lies on the material-removing side and can increase G by 0.06.\"},\n    {\"link\": \"Bore axis position, \u00d80.16 |A|B| (RFS), basic 40.50 / 13.00\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"A diametral position zone of \u00d80.16 RFS allows the bore axis to shift \u00b10.08 along the gap direction.\"},\n    {\"link\": \"Pin flange face to pin axis, L2 = 21.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The directly toleranced linear dimension contributes \u00b10.10.\"},\n    {\"link\": \"Bore size \u00d810.00 \u00b10.05\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The pin is a zero-clearance press fit, so the pin axis coincides with the bore axis. Bore size does not shift the axis, so it contributes nothing.\"}\n  ],\n  \"notes\": \"Nominal gap = 40.50 (basic, wall face to bore axis) - 21.00 (L2) = 19.50. The wall face and the bore are both related to datums A and B through the basic 13.00 and 40.50 dimensions, so their GD&T zones stack directly. The U modifier (ASME Y14.5-2018) puts 0.44 of the 0.50 profile zone on the material-adding side, which is toward the gap. WC min = 19.50 - 0.44 - 0.08 - 0.10 = 18.88. WC max = 19.50 + 0.06 + 0.08 + 0.10 = 19.74. The requirement is G >= 18.93, so the worst-case minimum of 18.88 fails by 0.05. The drawing is complete and legal, and the gap stays positive, so there is no interference.\"\n}\n```"
+  }
+}

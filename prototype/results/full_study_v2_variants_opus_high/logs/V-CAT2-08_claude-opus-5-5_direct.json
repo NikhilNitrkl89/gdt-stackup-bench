@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-08",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 26.06,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.69,
+    "gt_max": 20.31,
+    "pred_min": 19.61,
+    "pred_max": 20.39,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 26.06,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 4543,
+      "output_tokens": 2779,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "per_call": [
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "input_tokens": 4543,
+          "output_tokens": 2779,
+          "reasoning_tokens": null,
+          "cached_input_tokens": 0,
+          "stop_reason": "end_turn"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-08. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 20.0,
+      "wc_min_gap": 19.61,
+      "wc_max_gap": 20.39,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: Part 1 left wall inner face (perfect, perpendicular to A) to stop / Part 2 right-face contact line, 45.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Bilateral size/location tolerance; adds to the gap (+ vector)"
+        },
+        {
+          "link": "L2: Part 2 width, 25.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Bilateral size tolerance; subtracts from the gap (- vector)"
+        },
+        {
+          "link": "Part 2 left face perpendicularity 0.08 to datum F, evaluated at the top of the 75 mm face",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation zone 0.08 wide, perpendicular to F; the face may lean toward or away from the wall by up to 0.08 at the top"
+        },
+        {
+          "link": "Pad parallelism 0.03 to A, tilting the rigid Part 2 and amplified to its top (0.03 x 75/25)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum F seats on the pad across the 25 mm width, so maximum slope is 0.03/25; lever arm H = 75 gives 0.09 lateral shift at the top"
+        }
+      ],
+      "notes": "Loop: G = L1 - L2 = 45.00 - 25.00 = 20.00 nominal, which matches the 20.00 REF. Part 1's left wall is perfect and perpendicular to A (note 4), so the wall adds no tolerance. Part 2's right face has no orientation control, so it is perfect relative to F and registers on the stop. The stop is at most 0.50 above the pad, so tilt shifts the contact point by only about 0.0006, which is negligible to first order. Parallelism of 0.03 over the 25 mm contact width tilts the rigid block; at H = 75 mm this moves the top by \u00b10.09. Perpendicularity 0.08 to F lets the upper-left edge lean by \u00b10.08. Treating the perpendicularity zone as additive to the size limits is the conservative assumption. Worst-case total = 0.12 + 0.10 + 0.08 + 0.09 = 0.39. The gap therefore ranges from 19.61 to 20.39. The required WC minimum is 19.54, so the design passes with 0.07 margin. Parts cannot interfere, and all callouts are legal under ASME Y14.5-2018."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 20.00,\n  \"wc_min_gap\": 19.61,\n  \"wc_max_gap\": 20.39,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: Part 1 left wall inner face (perfect, perpendicular to A) to stop / Part 2 right-face contact line, 45.00 \u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Bilateral size/location tolerance; adds to the gap (+ vector)\"},\n    {\"link\": \"L2: Part 2 width, 25.00 \u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Bilateral size tolerance; subtracts from the gap (- vector)\"},\n    {\"link\": \"Part 2 left face perpendicularity 0.08 to datum F, evaluated at the top of the 75 mm face\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Orientation zone 0.08 wide, perpendicular to F; the face may lean toward or away from the wall by up to 0.08 at the top\"},\n    {\"link\": \"Pad parallelism 0.03 to A, tilting the rigid Part 2 and amplified to its top (0.03 x 75/25)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"Datum F seats on the pad across the 25 mm width, so maximum slope is 0.03/25; lever arm H = 75 gives 0.09 lateral shift at the top\"}\n  ],\n  \"notes\": \"Loop: G = L1 - L2 = 45.00 - 25.00 = 20.00 nominal, which matches the 20.00 REF. Part 1's left wall is perfect and perpendicular to A (note 4), so the wall adds no tolerance. Part 2's right face has no orientation control, so it is perfect relative to F and registers on the stop. The stop is at most 0.50 above the pad, so tilt shifts the contact point by only about 0.0006, which is negligible to first order. Parallelism of 0.03 over the 25 mm contact width tilts the rigid block; at H = 75 mm this moves the top by \u00b10.09. Perpendicularity 0.08 to F lets the upper-left edge lean by \u00b10.08. Treating the perpendicularity zone as additive to the size limits is the conservative assumption. Worst-case total = 0.12 + 0.10 + 0.08 + 0.09 = 0.39. The gap therefore ranges from 19.61 to 20.39. The required WC minimum is 19.54, so the design passes with 0.07 margin. Parts cannot interfere, and all callouts are legal under ASME Y14.5-2018.\"\n}\n```"
+  }
+}

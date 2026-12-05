@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 11.78,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "notes": "The counterbore size is taken as \u00d8.625 \u00b1.020, as stated in the request. The View A callout is hard to read, and the counterbore may actually show \u00d8.825. The counterbore is an internal feature of size, so MMC is its smallest size: 0.625 - 0.020 = 0.605. LMC is its largest size: 0.625 + 0.020 = 0.645. The position tolerance is \u00d8.025 at MMC (\u24c2) to datums A|B|C. The virtual condition at MMC is MMC minus the position tolerance: 0.605 - 0.025 = 0.580. This is the worst-case minimum inner boundary. At LMC the bonus tolerance is the size departure from MMC, 0.645 - 0.605 = 0.040. The total position tolerance at LMC is 0.025 + 0.040 = 0.065. The resultant condition, the worst-case maximum outer boundary, is LMC plus that total: 0.645 + 0.065 = 0.710. The drawing has no defects, so the feature is valid."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.580,\n  \"wc_max_gap\": 0.710,\n  \"passes_wc\": true,\n  \"notes\": \"The counterbore size is taken as \u00d8.625 \u00b1.020, as stated in the request. The View A callout is hard to read, and the counterbore may actually show \u00d8.825. The counterbore is an internal feature of size, so MMC is its smallest size: 0.625 - 0.020 = 0.605. LMC is its largest size: 0.625 + 0.020 = 0.645. The position tolerance is \u00d8.025 at MMC (\u24c2) to datums A|B|C. The virtual condition at MMC is MMC minus the position tolerance: 0.605 - 0.025 = 0.580. This is the worst-case minimum inner boundary. At LMC the bonus tolerance is the size departure from MMC, 0.645 - 0.605 = 0.040. The total position tolerance at LMC is 0.025 + 0.040 = 0.065. The resultant condition, the worst-case maximum outer boundary, is LMC plus that total: 0.645 + 0.065 = 0.710. The drawing has no defects, so the feature is valid.\"\n}\n```"
+  }
+}

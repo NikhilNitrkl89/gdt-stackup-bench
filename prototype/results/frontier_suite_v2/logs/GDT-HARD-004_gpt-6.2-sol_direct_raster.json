@@ -1,0 +1,77 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 37.54,
+    "wall_s": 37.54,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 profile relative to A and B at MMB",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Of the 0.36 mm unequally disposed profile zone, 0.08 mm lies outside the material and closes the gap; the remaining 0.28 mm opens it."
+        },
+        {
+          "link": "Datum B mobility and adapter pin clearance",
+          "neg_mm": 0.26,
+          "pos_mm": 0.26,
+          "rule": "B's MMB is 15.92 - 0.04 = 15.88 mm. A straight 16.08 mm hole permits 0.100 mm radial datum mobility and 0.160 mm radial clearance with the 15.76 mm pin. These offsets can act in the same direction."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "The 21.00 \u00b1 0.15 mm dimension sets the stop location relative to the adapter pin axis."
+        },
+        {
+          "link": "Tower width from the stop-side face to the left face at the tip",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "The 32.00 \u00b1 0.14 mm width bounds the local tip width. The left-face perpendicularity limits its variation within the size limits; it is not an additional tip offset."
+        },
+        {
+          "link": "Pad parallelism and tower tip displacement",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "For the specified flat seating, the first-order tip displacement is approximately 96.00 \u00d7 0.08 / 32.00 = 0.24 mm in either direction. The shoulder has no specified minimum contact height that would reduce the worst-case lever arm."
+        }
+      ],
+      "notes": "Nominal gap is 66.00 - 21.00 - 32.00 = 13.00 mm. This is the drawing's 2D first-order stack to the left vertical face at the tip. The worst-case minimum exceeds the 12.10 mm requirement by 0.03 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 profile relative to A and B at MMB\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Of the 0.36 mm unequally disposed profile zone, 0.08 mm lies outside the material and closes the gap; the remaining 0.28 mm opens it.\"\n    },\n    {\n      \"link\": \"Datum B mobility and adapter pin clearance\",\n      \"neg_mm\": 0.26,\n      \"pos_mm\": 0.26,\n      \"rule\": \"B's MMB is 15.92 - 0.04 = 15.88 mm. A straight 16.08 mm hole permits 0.100 mm radial datum mobility and 0.160 mm radial clearance with the 15.76 mm pin. These offsets can act in the same direction.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The 21.00 \u00b1 0.15 mm dimension sets the stop location relative to the adapter pin axis.\"\n    },\n    {\n      \"link\": \"Tower width from the stop-side face to the left face at the tip\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"The 32.00 \u00b1 0.14 mm width bounds the local tip width. The left-face perpendicularity limits its variation within the size limits; it is not an additional tip offset.\"\n    },\n    {\n      \"link\": \"Pad parallelism and tower tip displacement\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"For the specified flat seating, the first-order tip displacement is approximately 96.00 \u00d7 0.08 / 32.00 = 0.24 mm in either direction. The shoulder has no specified minimum contact height that would reduce the worst-case lever arm.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is 66.00 - 21.00 - 32.00 = 13.00 mm. This is the drawing's 2D first-order stack to the left vertical face at the tip. The worst-case minimum exceeds the 12.10 mm requirement by 0.03 mm.\"\n}"
+  }
+}

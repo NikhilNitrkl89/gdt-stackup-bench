@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 73.48,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.575,
+    "pred_max": 11.225,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.575,
+      "wc_max_gap": 11.225,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face profile 0.30 unequal (U 0.25) to A|B(M): 0.25 toward the gap, 0.05 into material",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequally disposed profile zone. The U value is the part of the zone outside the material, which here is the gap side."
+        },
+        {
+          "link": "Datum B shift at MMB: bore LMC 12.56 vs MMB virtual condition 12.38 (12.44 - 0.06 perpendicularity)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum feature of size referenced at MMB, so shift = (12.56 - 12.38)/2"
+        },
+        {
+          "link": "Pin \u00d812.27-12.33 floating in bore \u00d812.44-12.56 (radial clearance)",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Worst-case fit: (12.56 - 12.27)/2 at the largest bore and smallest pin"
+        },
+        {
+          "link": "Pin axis to stop shoulder 14.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance; a larger value reduces the gap"
+        },
+        {
+          "link": "Tower width 17.50 \u00b10.12 (G face to left face)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance under Rule #1; a larger value reduces the gap"
+        },
+        {
+          "link": "Adapter pad parallelism 0.04 to C, over pad W = 20.00, amplified to H = 70.00 (tower tilt)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Tilt = 0.04/20 \u00d7 70 = 0.14 mm at the tip"
+        },
+        {
+          "link": "Tower left face perpendicularity 0.08 to F at the tip",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Orientation zone of 0.08 total width; face deviation at the tip is taken as \u00b10.08 from the base point"
+        }
+      ],
+      "notes": "Gap G = 42.00 (basic, wall S1 to bore axis) - 14.00 - 17.50 = 10.50 nominal. The 42.00 is basic, so it adds no tolerance; the wall's variation comes from the unequal profile, which is -0.05 to +0.25 toward the tower. Datum B at MMB gives a \u00b10.09 shift, and pin-in-bore float gives \u00b10.145. The shoulder dimension (\u00b10.10) and tower width (\u00b10.12) add arithmetically. The tower tilt from pad parallelism is 0.04/20 \u00d7 70 = \u00b10.14 at the tip. The 0.08 perpendicularity is added fully as \u00b10.08, which is a conservative reading because Rule #1 already bounds the local size. Worst-case min is 10.50 - 0.925 = 9.575 mm and max is 10.50 + 0.725 = 11.225 mm. The min is below the 9.80 mm requirement, so the design fails worst-case, and it would still fail at 9.655 mm if the perpendicularity term were dropped. Base L, Base T and the 10.50 REF are not part of the stack. The note 'pin axis and stop face \u22a5 to C' carries no value, so it is treated as zero contribution."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.575,\n  \"wc_max_gap\": 11.225,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face profile 0.30 unequal (U 0.25) to A|B(M): 0.25 toward the gap, 0.05 into material\", \"neg_mm\": 0.25, \"pos_mm\": 0.05, \"rule\": \"Unequally disposed profile zone. The U value is the part of the zone outside the material, which here is the gap side.\"},\n    {\"link\": \"Datum B shift at MMB: bore LMC 12.56 vs MMB virtual condition 12.38 (12.44 - 0.06 perpendicularity)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"Datum feature of size referenced at MMB, so shift = (12.56 - 12.38)/2\"},\n    {\"link\": \"Pin \u00d812.27-12.33 floating in bore \u00d812.44-12.56 (radial clearance)\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Worst-case fit: (12.56 - 12.27)/2 at the largest bore and smallest pin\"},\n    {\"link\": \"Pin axis to stop shoulder 14.00 \u00b10.10\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"Plus/minus size tolerance; a larger value reduces the gap\"},\n    {\"link\": \"Tower width 17.50 \u00b10.12 (G face to left face)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance under Rule #1; a larger value reduces the gap\"},\n    {\"link\": \"Adapter pad parallelism 0.04 to C, over pad W = 20.00, amplified to H = 70.00 (tower tilt)\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Tilt = 0.04/20 \u00d7 70 = 0.14 mm at the tip\"},\n    {\"link\": \"Tower left face perpendicularity 0.08 to F at the tip\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Orientation zone of 0.08 total width; face deviation at the tip is taken as \u00b10.08 from the base point\"}\n  ],\n  \"notes\": \"Gap G = 42.00 (basic, wall S1 to bore axis) - 14.00 - 17.50 = 10.50 nominal. The 42.00 is basic, so it adds no tolerance; the wall's variation comes from the unequal profile, which is -0.05 to +0.25 toward the tower. Datum B at MMB gives a \u00b10.09 shift, and pin-in-bore float gives \u00b10.145. The shoulder dimension (\u00b10.10) and tower width (\u00b10.12) add arithmetically. The tower tilt from pad parallelism is 0.04/20 \u00d7 70 = \u00b10.14 at the tip. The 0.08 perpendicularity is added fully as \u00b10.08, which is a conservative reading because Rule #1 already bounds the local size. Worst-case min is 10.50 - 0.925 = 9.575 mm and max is 10.50 + 0.725 = 11.225 mm. The min is below the 9.80 mm requirement, so the design fails worst-case, and it would still fail at 9.655 mm if the perpendicularity term were dropped. Base L, Base T and the 10.50 REF are not part of the stack. The note 'pin axis and stop face \u22a5 to C' carries no value, so it is treated as zero contribution.\"\n}\n```"
+  }
+}

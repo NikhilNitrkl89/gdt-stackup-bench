@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 38.83,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.113745,
+    "pred_max": 13.686255,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 38.83
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.113745,
+      "wc_max_gap": 13.686255,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "The unequal 0.44 mm profile zone permits 0.32 mm toward added wall material, which closes the gap, and 0.12 mm in the opposite direction."
+        },
+        {
+          "link": "Datum B shift at MMB",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "The bore MMB is 9.95 - 0.05 = 9.90 mm. A straight bore at 10.05 mm permits (10.05 - 9.90)/2 = 0.075 mm of shift in either direction."
+        },
+        {
+          "link": "Adapter pin float in bore",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "The 9.79 mm minimum pin in the 10.05 mm maximum bore permits 0.13 mm of lateral float in either direction. The pin and the datum simulator can lie on opposite sides of the bore axis."
+        },
+        {
+          "link": "Shoulder-to-pin distance",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The 16.00 \u00b10.08 mm dimension enters the gap loop with a minus sign."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The local tip width remains within 23.90 to 24.10 mm. The left-face perpendicularity control limits variation within those size limits; it does not add a separate 0.06 mm tip offset."
+        },
+        {
+          "link": "Pad tilt over tower height",
+          "neg_mm": -0.181255,
+          "pos_mm": 0.181255,
+          "rule": "Using the first-order angular model at worst-case dimensions, the tip shift is bounded by 0.06 \u00d7 72.20 / 23.90 mm. Upper-edge shoulder contact shortens the lever arm in one direction, but no positive minimum shoulder height is specified."
+        }
+      ],
+      "notes": "The nominal loop is 53.00 - 16.00 - 24.00 = 13.00 mm. The 9.85 mm maximum pin is smaller than the bore's 9.90 mm virtual condition, so the mating fit does not invalidate the drawing. The worst-case minimum misses the 12.20 mm requirement by about 0.0863 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.113745,\n  \"wc_max_gap\": 13.686255,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The unequal 0.44 mm profile zone permits 0.32 mm toward added wall material, which closes the gap, and 0.12 mm in the opposite direction.\"\n    },\n    {\n      \"link\": \"Datum B shift at MMB\",\n      \"neg_mm\": -0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"The bore MMB is 9.95 - 0.05 = 9.90 mm. A straight bore at 10.05 mm permits (10.05 - 9.90)/2 = 0.075 mm of shift in either direction.\"\n    },\n    {\n      \"link\": \"Adapter pin float in bore\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"The 9.79 mm minimum pin in the 10.05 mm maximum bore permits 0.13 mm of lateral float in either direction. The pin and the datum simulator can lie on opposite sides of the bore axis.\"\n    },\n    {\n      \"link\": \"Shoulder-to-pin distance\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The 16.00 \u00b10.08 mm dimension enters the gap loop with a minus sign.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The local tip width remains within 23.90 to 24.10 mm. The left-face perpendicularity control limits variation within those size limits; it does not add a separate 0.06 mm tip offset.\"\n    },\n    {\n      \"link\": \"Pad tilt over tower height\",\n      \"neg_mm\": -0.181255,\n      \"pos_mm\": 0.181255,\n      \"rule\": \"Using the first-order angular model at worst-case dimensions, the tip shift is bounded by 0.06 \u00d7 72.20 / 23.90 mm. Upper-edge shoulder contact shortens the lever arm in one direction, but no positive minimum shoulder height is specified.\"\n    }\n  ],\n  \"notes\": \"The nominal loop is 53.00 - 16.00 - 24.00 = 13.00 mm. The 9.85 mm maximum pin is smaller than the bore's 9.90 mm virtual condition, so the mating fit does not invalidate the drawing. The worst-case minimum misses the 12.20 mm requirement by about 0.0863 mm.\"\n}"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT6-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 7.11,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.11
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The width of Part 2 (SPACER) is not dimensioned, so the loop cannot be closed. Gap G = CAVITY \u2212 SPACER WIDTH \u2212 GEAR WIDTH, and the spacer width is missing. The housing overall length (70.00 \u00b10.40) is not part of this loop, and no wall thicknesses are given that could substitute for it.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [
+        {
+          "link": "CAVITY (inner face left wall to inner face right wall)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Positive link: the gap grows as the cavity grows. Tolerance \u00b10.15 applied at its full value in worst case."
+        },
+        {
+          "link": "PART 2 SPACER width",
+          "neg_mm": 0,
+          "pos_mm": 0,
+          "rule": "Negative link, but no dimension or tolerance is given. The contribution is undefined, so 0 is a placeholder only."
+        },
+        {
+          "link": "GEAR WIDTH (Part 3)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Negative link: the gap shrinks as the gear gets wider. Tolerance \u00b10.10 applied at its full value in worst case."
+        }
+      ],
+      "notes": "Under ASME Y14.5-2018 and the stated 2D first-order worst-case basis, the loop is: left wall inner face \u2192 Part 2 \u2192 Part 3 \u2192 Gap G \u2192 right wall inner face. This gives G = 50.00 \u2212 S \u2212 22.00 = 28.00 \u2212 S, where S is the unspecified spacer width. The known tolerance contributors are \u00b10.15 (cavity) and \u00b10.10 (gear), which sum to \u00b10.25 before the spacer tolerance is added. The wc_min \u2265 2.00 mm requirement cannot be checked without S and its tolerance. For example, S would need a nominal and tolerance such that 28.00 \u2212 S_nom \u2212 0.25 \u2212 tol_S \u2265 2.00. Because the spacer width is missing, no gap values are reported."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The width of Part 2 (SPACER) is not dimensioned, so the loop cannot be closed. Gap G = CAVITY \u2212 SPACER WIDTH \u2212 GEAR WIDTH, and the spacer width is missing. The housing overall length (70.00 \u00b10.40) is not part of this loop, and no wall thicknesses are given that could substitute for it.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [\n    {\"link\": \"CAVITY (inner face left wall to inner face right wall)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Positive link: the gap grows as the cavity grows. Tolerance \u00b10.15 applied at its full value in worst case.\"},\n    {\"link\": \"PART 2 SPACER width\", \"neg_mm\": 0, \"pos_mm\": 0, \"rule\": \"Negative link, but no dimension or tolerance is given. The contribution is undefined, so 0 is a placeholder only.\"},\n    {\"link\": \"GEAR WIDTH (Part 3)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Negative link: the gap shrinks as the gear gets wider. Tolerance \u00b10.10 applied at its full value in worst case.\"}\n  ],\n  \"notes\": \"Under ASME Y14.5-2018 and the stated 2D first-order worst-case basis, the loop is: left wall inner face \u2192 Part 2 \u2192 Part 3 \u2192 Gap G \u2192 right wall inner face. This gives G = 50.00 \u2212 S \u2212 22.00 = 28.00 \u2212 S, where S is the unspecified spacer width. The known tolerance contributors are \u00b10.15 (cavity) and \u00b10.10 (gear), which sum to \u00b10.25 before the spacer tolerance is added. The wc_min \u2265 2.00 mm requirement cannot be checked without S and its tolerance. For example, S would need a nominal and tolerance such that 28.00 \u2212 S_nom \u2212 0.25 \u2212 tol_S \u2265 2.00. Because the spacer width is missing, no gap values are reported.\"\n}\n```"
+  }
+}

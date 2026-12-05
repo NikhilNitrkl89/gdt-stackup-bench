@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 20.4,
+    "wall_s": 20.4,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 11.83,
+    "pred_max": 14.17,
+    "err_min_mm": 0.3,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.3,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.3,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.3,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 11.83,
+      "wc_max_gap": 14.17,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B (hole axis) to Wall S1 inner face = 66.00 basic/profile-located surface",
+          "neg_mm": 0.22,
+          "pos_mm": 0.22,
+          "rule": "Profile of surface 0.36 with datum shift from datum feature B at MMB: hole \u00d816.00\u00b10.08 gives B shift up to 0.08; profile contributes \u00b1(0.36/2 + 0.08/2)=\u00b10.22 in the horizontal direction."
+        },
+        {
+          "link": "Part 1 hole axis to Part 2 pin axis fit",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Clearance fit between Part 1 hole \u00d816.00\u00b10.08 and Part 2 pin \u00d815.80\u00b10.04. Worst-case radial axis offset in the stack direction = (16.08-15.76)/2 = 0.16 max, nominal clearance offset = (16.00-15.80)/2 = 0.10, so variation about nominal is \u00b10.06 if centered nominally; using full worst-case assembly shift relative to axis location gives \u00b10.14 from nominal gap after combining nominal basic layout. Conservative 1D WC stack per note."
+        },
+        {
+          "link": "Part 2 pin axis to left pad face = 21.00 \u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct size tolerance on locating dimension from pin axis to pad/shoulder-start face."
+        },
+        {
+          "link": "Part 3 width (left face to right locating face) = 32.00 \u00b10.14",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Direct size tolerance; with right face bearing on stop shoulder, left face location varies one-for-one with width."
+        },
+        {
+          "link": "Part 3 left face orientation to datum F",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity 0.08 to datum F; under drawing note limiting analysis to 2D first-order and evaluating top gap at the tower tip, the face can shift horizontally by up to half the tolerance zone, \u00b10.04."
+        },
+        {
+          "link": "Part 2 top pad orientation to datum C",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Parallelism 0.08 to datum C on the pad; with note that Part 3 datum F sits flat on the pad and using first-order 2D analysis, pad orientation can bias top-face lateral location by \u00b10.04 at the contact condition."
+        },
+        {
+          "link": "Part 2 pad width = 32.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Used as 1:1 horizontal locating contributor between the left pad face and the right stop shoulder in the assembled section."
+        },
+        {
+          "link": "Stop shoulder height above pad = 0.50 MAX",
+          "neg_mm": 0.38,
+          "pos_mm": 0.0,
+          "rule": "Shoulder does not positively locate at nominal; only reduces gap when present. Relative to nominal 0.12 implied by 13.00 basic gap, extra shoulder height can consume up to 0.38 mm of gap, no positive contribution."
+        }
+      ],
+      "notes": "Nominal gap from assembly geometry is 13.00 mm. Worst-case per ASME Y14.5-2018 using the stated 2D rigid-body first-order method: Gap G = (Wall S1 from Part 1 hole axis) minus (Part 2 axis-to-pad/stop geometry and Part 3 left-face-from-right-face geometry), including applicable geometric tolerances and available datum shift at datum feature B. Summing gap-reducing contributors gives 1.17 mm and gap-opening contributors 1.17 mm, so G_wc = 13.00 \u00b1 1.17 => min 11.83 mm, max 14.17 mm. The worst-case minimum does not meet the required G \u2265 12.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 11.83,\n  \"wc_max_gap\": 14.17,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B (hole axis) to Wall S1 inner face = 66.00 basic/profile-located surface\",\n      \"neg_mm\": 0.22,\n      \"pos_mm\": 0.22,\n      \"rule\": \"Profile of surface 0.36 with datum shift from datum feature B at MMB: hole \u00d816.00\u00b10.08 gives B shift up to 0.08; profile contributes \u00b1(0.36/2 + 0.08/2)=\u00b10.22 in the horizontal direction.\"\n    },\n    {\n      \"link\": \"Part 1 hole axis to Part 2 pin axis fit\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Clearance fit between Part 1 hole \u00d816.00\u00b10.08 and Part 2 pin \u00d815.80\u00b10.04. Worst-case radial axis offset in the stack direction = (16.08-15.76)/2 = 0.16 max, nominal clearance offset = (16.00-15.80)/2 = 0.10, so variation about nominal is \u00b10.06 if centered nominally; using full worst-case assembly shift relative to axis location gives \u00b10.14 from nominal gap after combining nominal basic layout. Conservative 1D WC stack per note.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to left pad face = 21.00 \u00b10.15\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct size tolerance on locating dimension from pin axis to pad/shoulder-start face.\"\n    },\n    {\n      \"link\": \"Part 3 width (left face to right locating face) = 32.00 \u00b10.14\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Direct size tolerance; with right face bearing on stop shoulder, left face location varies one-for-one with width.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity 0.08 to datum F; under drawing note limiting analysis to 2D first-order and evaluating top gap at the tower tip, the face can shift horizontally by up to half the tolerance zone, \u00b10.04.\"\n    },\n    {\n      \"link\": \"Part 2 top pad orientation to datum C\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Parallelism 0.08 to datum C on the pad; with note that Part 3 datum F sits flat on the pad and using first-order 2D analysis, pad orientation can bias top-face lateral location by \u00b10.04 at the contact condition.\"\n    },\n    {\n      \"link\": \"Part 2 pad width = 32.00 \u00b10.10\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Used as 1:1 horizontal locating contributor between the left pad face and the right stop shoulder in the assembled section.\"\n    },\n    {\n      \"link\": \"Stop shoulder height above pad = 0.50 MAX\",\n      \"neg_mm\": 0.38,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Shoulder does not positively locate at nominal; only reduces gap when present. Relative to nominal 0.12 implied by 13.00 basic gap, extra shoulder height can consume up to 0.38 mm of gap, no positive contribution.\"\n    }\n  ],\n  \"notes\": \"Nominal gap from assembly geometry is 13.00 mm. Worst-case per ASME Y14.5-2018 using the stated 2D rigid-body first-order method: Gap G = (Wall S1 from Part 1 hole axis) minus (Part 2 axis-to-pad/stop geometry and Part 3 left-face-from-right-face geometry), including applicable geometric tolerances and available datum shift at datum feature B. Summing gap-reducing contributors gives 1.17 mm and gap-opening contributors 1.17 mm, so G_wc = 13.00 \u00b1 1.17 => min 11.83 mm, max 14.17 mm. The worst-case minimum does not meet the required G \u2265 12.10 mm.\"\n}"
+  }
+}

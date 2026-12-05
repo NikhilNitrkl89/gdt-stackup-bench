@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 6.63,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 6.22,
+    "gt_max": 6.78,
+    "pred_min": 6.22,
+    "pred_max": 6.78,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.63
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 6.5,
+      "wc_min_gap": 6.22,
+      "wc_max_gap": 6.78,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Cavity A (Part 1: Housing Cavity)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct plus/minus size tolerance (71.50 \u00b10.10 mm); increases Gap G"
+        },
+        {
+          "link": "B (Part 2: Spacer)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Direct plus/minus size tolerance (21.50 \u00b10.05 mm); decreases Gap G"
+        },
+        {
+          "link": "C (Part 3: Gear)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct plus/minus size tolerance (35.50 \u00b10.10 mm); decreases Gap G"
+        },
+        {
+          "link": "D (Part 4)",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "Direct plus/minus size tolerance (8.00 \u00b10.03 mm); decreases Gap G"
+        }
+      ],
+      "notes": "1D worst-case stack: Gap G = A - B - C - D = 71.50 - 21.50 - 35.50 - 8.00 = 6.50 mm nominal. Total bilateral stack is \u00b1(0.10 + 0.05 + 0.10 + 0.03) = \u00b10.28 mm, yielding WC Min = 6.22 mm and WC Max = 6.78 mm. Per ASME Y14.5-2018 Rule #1 (envelope principle) and the drawing note stating surfaces without form/orientation control are perfect in form and orientation, worst-case min Gap G (6.22 mm) satisfies the >= 6.20 mm specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 6.5,\n  \"wc_min_gap\": 6.22,\n  \"wc_max_gap\": 6.78,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Cavity A (Part 1: Housing Cavity)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct plus/minus size tolerance (71.50 \u00b10.10 mm); increases Gap G\"\n    },\n    {\n      \"link\": \"B (Part 2: Spacer)\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Direct plus/minus size tolerance (21.50 \u00b10.05 mm); decreases Gap G\"\n    },\n    {\n      \"link\": \"C (Part 3: Gear)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct plus/minus size tolerance (35.50 \u00b10.10 mm); decreases Gap G\"\n    },\n    {\n      \"link\": \"D (Part 4)\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Direct plus/minus size tolerance (8.00 \u00b10.03 mm); decreases Gap G\"\n    }\n  ],\n  \"notes\": \"1D worst-case stack: Gap G = A - B - C - D = 71.50 - 21.50 - 35.50 - 8.00 = 6.50 mm nominal. Total bilateral stack is \u00b1(0.10 + 0.05 + 0.10 + 0.03) = \u00b10.28 mm, yielding WC Min = 6.22 mm and WC Max = 6.78 mm. Per ASME Y14.5-2018 Rule #1 (envelope principle) and the drawing note stating surfaces without form/orientation control are perfect in form and orientation, worst-case min Gap G (6.22 mm) satisfies the >= 6.20 mm specification.\"\n}"
+  }
+}

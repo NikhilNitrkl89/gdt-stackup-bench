@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 54.01,
+    "wall_s": 54.01,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.11374,
+    "pred_max": 13.68626,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0013,
+    "err_max_mm": 0.0013,
+    "max_err_mm": 0.0013,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.11374,
+      "wc_max_gap": 13.68626,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 profile at tip height",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "Of the 0.44 profile zone, the \u24ca value places 0.32 outside the wall material, toward the tower; the remaining 0.12 is away from the tower."
+        },
+        {
+          "link": "Bore datum B mobility",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "Relative to A, the bore MMB is 9.95 \u2212 0.05 = 9.90. A perfect 10.05 bore permits radial datum displacement of (10.05 \u2212 9.90)/2."
+        },
+        {
+          "link": "Pin float in bore",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "The 9.79 minimum pin in the 10.05 maximum bore permits 0.13 radial float. The pin and datum simulator can occupy opposite extremes in the same bore."
+        },
+        {
+          "link": "Pin axis to shoulder",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Increasing the 16.00 distance moves the shoulder toward the wall; decreasing it moves the shoulder away."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 24.00 \u00b10.10 width limits apply at the tip as well as at the base. With the right face perfect in orientation under note 6, the left-face perpendicularity is not an additional independent tip displacement."
+        },
+        {
+          "link": "Pad tilt transferred to tower",
+          "neg_mm": -0.18126,
+          "pos_mm": 0.18126,
+          "rule": "The first-order horizontal shift is bounded by the maximum height times the pad slope: 72.20 \u00d7 0.06/23.90. No positive minimum shoulder contact height is specified to shorten the worst-case lever arm."
+        }
+      ],
+      "notes": "Nominal G = 53.00 \u2212 16.00 \u2212 24.00. The pad width sets the tilt span, not the shoulder location. The worst-case minimum misses the 12.20 mm requirement by approximately 0.086 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.11374,\n  \"wc_max_gap\": 13.68626,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile at tip height\", \"neg_mm\": -0.32, \"pos_mm\": 0.12, \"rule\": \"Of the 0.44 profile zone, the \u24ca value places 0.32 outside the wall material, toward the tower; the remaining 0.12 is away from the tower.\"},\n    {\"link\": \"Bore datum B mobility\", \"neg_mm\": -0.075, \"pos_mm\": 0.075, \"rule\": \"Relative to A, the bore MMB is 9.95 \u2212 0.05 = 9.90. A perfect 10.05 bore permits radial datum displacement of (10.05 \u2212 9.90)/2.\"},\n    {\"link\": \"Pin float in bore\", \"neg_mm\": -0.13, \"pos_mm\": 0.13, \"rule\": \"The 9.79 minimum pin in the 10.05 maximum bore permits 0.13 radial float. The pin and datum simulator can occupy opposite extremes in the same bore.\"},\n    {\"link\": \"Pin axis to shoulder\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"Increasing the 16.00 distance moves the shoulder toward the wall; decreasing it moves the shoulder away.\"},\n    {\"link\": \"Tower width at the tip\", \"neg_mm\": -0.1, \"pos_mm\": 0.1, \"rule\": \"The 24.00 \u00b10.10 width limits apply at the tip as well as at the base. With the right face perfect in orientation under note 6, the left-face perpendicularity is not an additional independent tip displacement.\"},\n    {\"link\": \"Pad tilt transferred to tower\", \"neg_mm\": -0.18126, \"pos_mm\": 0.18126, \"rule\": \"The first-order horizontal shift is bounded by the maximum height times the pad slope: 72.20 \u00d7 0.06/23.90. No positive minimum shoulder contact height is specified to shorten the worst-case lever arm.\"}\n  ],\n  \"notes\": \"Nominal G = 53.00 \u2212 16.00 \u2212 24.00. The pad width sets the tilt span, not the shoulder location. The worst-case minimum misses the 12.20 mm requirement by approximately 0.086 mm.\"\n}"
+  }
+}

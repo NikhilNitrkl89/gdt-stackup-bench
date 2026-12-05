@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-19",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 33.79,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.095,
+    "gt_max": 14.905,
+    "pred_min": 14.09,
+    "pred_max": 14.91,
+    "max_err_mm": 0.005,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 33.79
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-19. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.5,
+      "wc_min_gap": 14.09,
+      "wc_max_gap": 14.91,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 \u2013 Part 1 wall-to-stop distance, 49.50 \u00b10.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance, taken in full at worst case. It enters G with a positive sign."
+        },
+        {
+          "link": "L2 \u2013 Part 2 width, 35.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size tolerance, taken in full. It enters G with a negative sign, so L2 max gives G min. Rule #1 keeps the local size within limits at every height."
+        },
+        {
+          "link": "Perpendicularity 0.06 to F on Part 2 left face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "This is a refinement of the size limits. The right face has no orientation control, so it is perfect to F, and the top width stays between 34.92 and 35.08. The 0.06 therefore adds nothing beyond L2."
+        },
+        {
+          "link": "Parallelism 0.05 to A on the pad under Part 2, magnified over the height H",
+          "neg_mm": 0.176,
+          "pos_mm": 0.176,
+          "rule": "Part 2 sits flat on the pad (datum F), so it tilts with the pad. The left wall of Part 1 is perfect to A. Tilt = 0.05 / 34.92 (L2 min). Displacement at the top = tilt \u00d7 122.70 (H max) \u2248 0.176 mm, in either direction."
+        }
+      ],
+      "notes": "Gap G = L1 \u2212 L2 = 49.50 \u2212 35.00 = 14.50 nominal. Size terms give \u00b10.23. The pad parallelism adds a tilt of Part 2, which moves the top edge by about \u00b10.176 mm at the top of the block. Worst-case G min = 14.50 \u2212 0.23 \u2212 0.176 \u2248 14.09 mm, and G max = 14.50 + 0.23 + 0.176 \u2248 14.91 mm. The drawing is complete and legal, and the parts do not interfere. The 0.50 max stop height only shifts the contact point by about 0.001 mm, so it is negligible. The requirement is G \u2265 14.15 mm, and G min of about 14.09 mm is below it, so the worst-case requirement is NOT met."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.5,\n  \"wc_min_gap\": 14.09,\n  \"wc_max_gap\": 14.91,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1 \u2013 Part 1 wall-to-stop distance, 49.50 \u00b10.15\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Plus/minus size tolerance, taken in full at worst case. It enters G with a positive sign.\"\n    },\n    {\n      \"link\": \"L2 \u2013 Part 2 width, 35.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Plus/minus size tolerance, taken in full. It enters G with a negative sign, so L2 max gives G min. Rule #1 keeps the local size within limits at every height.\"\n    },\n    {\n      \"link\": \"Perpendicularity 0.06 to F on Part 2 left face\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"This is a refinement of the size limits. The right face has no orientation control, so it is perfect to F, and the top width stays between 34.92 and 35.08. The 0.06 therefore adds nothing beyond L2.\"\n    },\n    {\n      \"link\": \"Parallelism 0.05 to A on the pad under Part 2, magnified over the height H\",\n      \"neg_mm\": 0.176,\n      \"pos_mm\": 0.176,\n      \"rule\": \"Part 2 sits flat on the pad (datum F), so it tilts with the pad. The left wall of Part 1 is perfect to A. Tilt = 0.05 / 34.92 (L2 min). Displacement at the top = tilt \u00d7 122.70 (H max) \u2248 0.176 mm, in either direction.\"\n    }\n  ],\n  \"notes\": \"Gap G = L1 \u2212 L2 = 49.50 \u2212 35.00 = 14.50 nominal. Size terms give \u00b10.23. The pad parallelism adds a tilt of Part 2, which moves the top edge by about \u00b10.176 mm at the top of the block. Worst-case G min = 14.50 \u2212 0.23 \u2212 0.176 \u2248 14.09 mm, and G max = 14.50 + 0.23 + 0.176 \u2248 14.91 mm. The drawing is complete and legal, and the parts do not interfere. The 0.50 max stop height only shifts the contact point by about 0.001 mm, so it is negligible. The requirement is G \u2265 14.15 mm, and G min of about 14.09 mm is below it, so the worst-case requirement is NOT met.\"\n}\n```"
+  }
+}

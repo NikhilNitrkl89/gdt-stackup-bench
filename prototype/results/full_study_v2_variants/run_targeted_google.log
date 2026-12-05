@@ -1,0 +1,1073 @@
+Running 360 evaluations (90 problems x 2 models x 2 modes x 1 passes)...
+[OK]    V-CAT2-02   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (143.86s)
+[OK]    V-CAT2-01   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (156.79s)
+[OK]    V-CAT2-01   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (163.48s)
+[OK]    V-CAT2-02   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (167.93s)
+[OK]    V-CAT2-01   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.05 | valid=True/True (241.83s)
+[OK]    V-CAT2-02   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.101 | valid=True/True (303.0s)
+[OK]    V-CAT2-03   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.08 | valid=True/True (191.45s)
+[OK]    V-CAT2-03   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.08 | valid=True/True (254.86s)
+[OK]    V-CAT2-04   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (193.6s)
+[OK]    V-CAT2-02   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (470.83s)
+[OK]    V-CAT2-04   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0006 | valid=True/True (158.44s)
+[OK]    V-CAT2-03   | gemini-4-neon          | direct  | p1 | pass=False | err=0.08 | valid=True/True (372.62s)
+[OK]    V-CAT2-01   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (570.37s)
+[OK]    V-CAT2-05   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.05 | valid=True/True (125.0s)
+[OK]    V-CAT2-05   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (146.6s)
+[OK]    V-CAT2-03   | gemini-4-neon          | agentic | p1 | pass=False | err=0.08 | valid=True/True (561.89s)
+[OK]    V-CAT2-04   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (315.93s)
+[OK]    V-CAT2-04   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (441.99s)
+[OK]    V-CAT2-06   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (231.13s)
+[OK]    V-CAT2-05   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (411.06s)
+[OK]    V-CAT2-06   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (196.45s)
+[OK]    V-CAT2-07   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (173.6s)
+[OK]    V-CAT2-07   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (137.13s)
+[OK]    V-CAT2-05   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (514.95s)
+[OK]    V-CAT2-08   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.04 | valid=True/True (114.61s)
+[OK]    V-CAT2-07   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (244.02s)
+[OK]    V-CAT2-06   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.055 | valid=True/True (403.85s)
+[CACHE] V-CAT2-09   | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] V-CAT2-09   | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] V-CAT2-10   | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] V-CAT2-10   | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] V-CAT2-10   | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] V-CAT2-10   | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] V-CAT2-11   | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] V-CAT2-11   | gemini-4-neon          | agentic | p1 | pass=False
+[CACHE] V-CAT2-11   | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] V-CAT2-11   | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] V-CAT2-12   | gemini-4-neon          | direct  | p1 | pass=False
+[CACHE] V-CAT2-12   | gemini-4-neon          | agentic | p1 | pass=False
+[CACHE] V-CAT2-12   | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] V-CAT2-12   | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] V-CAT2-13   | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] V-CAT2-13   | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] V-CAT2-13   | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] V-CAT2-13   | gemini-3.1-pro-preview | agentic | p1 | pass=False
+[CACHE] V-CAT2-14   | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] V-CAT2-14   | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] V-CAT2-14   | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] V-CAT2-14   | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] V-CAT2-15   | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] V-CAT2-15   | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] V-CAT2-15   | gemini-3.1-pro-preview | direct  | p1 | pass=True
+[CACHE] V-CAT2-15   | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] V-CAT2-16   | gemini-4-neon          | direct  | p1 | pass=True
+[CACHE] V-CAT2-16   | gemini-4-neon          | agentic | p1 | pass=True
+[CACHE] V-CAT2-16   | gemini-3.1-pro-preview | direct  | p1 | pass=False
+[CACHE] V-CAT2-16   | gemini-3.1-pro-preview | agentic | p1 | pass=True
+[CACHE] V-CAT2-17   | gemini-4-neon          | direct  | p1 | pass=True
+[OK]    V-CAT2-06   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (487.72s)
+[OK]    V-CAT2-08   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (259.71s)
+[OK]    V-CAT2-17   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (156.26s)
+[OK]    V-CAT2-08   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (461.76s)
+[OK]    V-CAT2-09   | gemini-4-neon          | direct  | p1 | pass=False | err=0.05 | valid=True/True (306.11s)
+[OK]    V-CAT2-07   | gemini-4-neon          | agentic | p1 | pass=False | err=0.06 | valid=True/True (744.86s)
+[OK]    V-CAT2-18   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (145.44s)
+[OK]    V-CAT2-08   | gemini-4-neon          | agentic | p1 | pass=False | err=0.08 | valid=True/True (606.24s)
+[OK]    V-CAT2-18   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (287.41s)
+[OK]    V-CAT2-17   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (417.16s)
+[OK]    V-CAT2-17   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (541.91s)
+[OK]    V-CAT2-19   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.06 | valid=True/True (125.41s)
+[OK]    V-CAT2-18   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (400.64s)
+[OK]    V-CAT2-19   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (244.07s)
+[OK]    V-CAT2-18   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.001 | valid=True/True (333.2s)
+[OK]    V-CAT2-20   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.001 | valid=True/True (137.06s)
+[OK]    V-CAT2-09   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (796.34s)
+[OK]    V-CAT2-20   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (231.84s)
+[OK]    V-CAT2-19   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.005 | valid=True/True (238.29s)
+[OK]    V-CAT3-01   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (90.37s)
+[OK]    V-CAT3-01   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.16 | valid=True/True (60.04s)
+[OK]    V-CAT3-02   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (78.52s)
+[OK]    V-CAT2-20   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.001 | valid=True/True (241.59s)
+[OK]    V-CAT2-19   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (484.18s)
+[OK]    V-CAT3-01   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.16 | valid=True/True (115.03s)
+[OK]    V-CAT3-02   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.04 | valid=True/True (65.32s)
+[OK]    V-CAT3-01   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (185.2s)
+[OK]    V-CAT3-03   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.3 | valid=True/True (44.14s)
+[OK]    V-CAT3-03   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (67.91s)
+[OK]    V-CAT3-02   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.04 | valid=True/True (99.82s)
+[OK]    V-CAT3-02   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (170.16s)
+[OK]    V-CAT3-04   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (73.56s)
+[OK]    V-CAT3-04   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.04 | valid=True/True (83.05s)
+[OK]    V-CAT3-03   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (143.49s)
+[OK]    V-CAT3-05   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (80.16s)
+[OK]    V-CAT3-05   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.28 | valid=True/True (59.22s)
+[OK]    V-CAT3-04   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.04 | valid=True/True (124.7s)
+[OK]    V-CAT2-20   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (516.77s)
+[OK]    V-CAT3-04   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (189.73s)
+[OK]    V-CAT3-06   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (92.85s)
+[OK]    V-CAT3-06   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.12 | valid=True/True (59.92s)
+[OK]    V-CAT3-05   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (160.03s)
+[OK]    V-CAT3-05   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.28 | valid=True/True (141.42s)
+[OK]    V-CAT3-03   | gemini-3.1-pro-preview | agentic | p1 | pass=True | err=0.0 | valid=True/True (277.06s)
+[OK]    V-CAT3-07   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.38 | valid=True/True (51.31s)
+[OK]    V-CAT3-07   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (83.73s)
+[OK]    V-CAT3-08   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (80.13s)
+[OK]    V-CAT3-06   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (175.59s)
+[OK]    V-CAT3-08   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.2 | valid=True/True (62.59s)
+[OK]    V-CAT3-07   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.38 | valid=True/True (122.29s)
+[OK]    V-CAT3-07   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (154.9s)
+[OK]    V-CAT3-09   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.36 | valid=True/True (49.62s)
+[OK]    V-CAT3-09   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (76.05s)
+[OK]    V-CAT3-06   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.12 | valid=True/True (231.99s)
+[OK]    V-CAT3-08   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.2 | valid=True/True (126.65s)
+[OK]    V-CAT3-08   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (176.53s)
+[OK]    V-CAT3-10   | gemini-3.1-pro-preview | direct  | p1 | pass=True | err=0.0 | valid=True/True (48.03s)
+[OK]    V-CAT3-10   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (83.02s)
+[OK]    V-CAT3-09   | gemini-3.1-pro-preview | agentic | p1 | pass=False | err=0.36 | valid=True/True (108.51s)
+[OK]    V-CAT3-11   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (80.04s)
+[OK]    V-CAT3-09   | gemini-4-neon          | agentic | p1 | pass=True | err=0.0 | valid=True/True (161.19s)
+[OK]    V-CAT3-11   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.24 | valid=True/True (48.31s)
+[ERR]   V-CAT3-10   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-13   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-13   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-13   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-13   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-14   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-14   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-14   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-11   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-15   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-15   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-15   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-15   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-16   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-16   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-16   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-16   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-17   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-17   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-17   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-17   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-18   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-18   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-18   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[OK]    V-CAT3-12   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.12 | valid=True/True (49.25s)
+[OK]    V-CAT3-12   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (78.94s)
+[ERR]   V-CAT3-19   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-12   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-19   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-20   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-20   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-20   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-20   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-01   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-01   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-01   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-01   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-02   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-02   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-02   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-02   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-03   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-03   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-03   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-03   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-04   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-04   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-04   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-04   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-05   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-05   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-05   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-05   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-06   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-06   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-06   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-06   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-12   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-07   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-07   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-07   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-07   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-08   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-08   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-08   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-08   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-09   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-09   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-09   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-09   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-10   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-10   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-10   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-10   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-11   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-11   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-11   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-11   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-12   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-12   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-12   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-13   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-12   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-13   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-13   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-13   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-14   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-14   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-14   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-15   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-14   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-15   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-15   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-15   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-16   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-16   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-16   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-17   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-17   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-17   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-17   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-18   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-18   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-18   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-18   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-19   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-19   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-19   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-19   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-20   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-20   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT4-20   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT4-20   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-01   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-01   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-01   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-01   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-02   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-14   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-02   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-02   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-02   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-03   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-03   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-03   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-03   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-04   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-04   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-04   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-04   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-05   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-05   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-05   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-05   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-06   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-06   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-06   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-06   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-07   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-07   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-07   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-07   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-08   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-08   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-08   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-08   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-09   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-09   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-09   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-09   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-10   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-10   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-10   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-10   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-11   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-11   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-11   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-11   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-12   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-12   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-12   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-12   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-13   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-13   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-13   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-13   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-14   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-14   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-14   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-14   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-15   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-15   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-15   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-15   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-16   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-16   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-16   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-16   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-17   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-17   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-17   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-17   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-18   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-18   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-18   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-18   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-19   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-19   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-19   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-19   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-20   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-20   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-20   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-20   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-21   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-21   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-21   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-21   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-22   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-22   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-22   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-22   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-23   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT3-18   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-23   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-23   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-23   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-24   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-24   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-25   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-24   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-24   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-25   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-25   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-25   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-26   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-26   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-26   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-26   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-27   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-27   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-27   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-27   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-28   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-28   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-28   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-28   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-29   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-29   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-29   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-29   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-30   | gemini-4-neon          | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-30   | gemini-4-neon          | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-4-neon: {
+  "error": {
+    "code": 402,
+    "message": "Your prep
+[ERR]   V-CAT5-30   | gemini-3.1-pro-preview | direct  | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT5-30   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[OK]    V-CAT3-19   | gemini-3.1-pro-preview | direct  | p1 | pass=False | err=0.2 | valid=True/True (66.24s)
+[ERR]   V-CAT4-16   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[OK]    V-CAT3-19   | gemini-4-neon          | direct  | p1 | pass=True | err=0.0 | valid=True/True (72.79s)
+[ERR]   V-CAT3-10   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+[ERR]   V-CAT3-11   | gemini-3.1-pro-preview | agentic | p1 | RuntimeError: Gemini API HTTP 402 for gemini-3.1-pro-preview: {
+  "error": {
+    "code": 402,
+    "message": "
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants/full_study_report.md
+API errors (rerun to retry): 236

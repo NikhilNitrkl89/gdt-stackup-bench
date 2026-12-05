@@ -1,0 +1,251 @@
+problem_id,category,model,mode,exact_pass,input_tokens,output_tokens,reasoning_tokens,calls,cost_usd,elapsed_s
+CAT1-01,Cat 1: 1D Linear Coordinate,claude-opus-5-5,agentic,True,16088,6054,0,3,0.18543,49.5
+CAT1-01,Cat 1: 1D Linear Coordinate,claude-opus-5-5,direct,True,4541,942,0,1,0.037,8.73
+CAT1-01,Cat 1: 1D Linear Coordinate,gemini-4-hydrogen,agentic,True,8205,6540,2603,3,0.06136,29.15
+CAT1-01,Cat 1: 1D Linear Coordinate,gemini-4-hydrogen,direct,True,1503,1417,850,1,0.01288,7.3
+CAT1-01,Cat 1: 1D Linear Coordinate,gemini-4-neon,agentic,True,9471,8907,4423,3,0.16202,68.41
+CAT1-01,Cat 1: 1D Linear Coordinate,gemini-4-neon,direct,True,1503,3076,2439,1,0.05065,26.35
+CAT1-01,Cat 1: 1D Linear Coordinate,gpt-6.2-astra,agentic,True,10707,1759,0,3,0.15602,27.26
+CAT1-01,Cat 1: 1D Linear Coordinate,gpt-6.2-astra,direct,True,3996,300,0,1,0.04397,6.18
+CAT1-01,Cat 1: 1D Linear Coordinate,gpt-6.2-sol,agentic,True,11072,2059,32,3,0.04273,27.04
+CAT1-01,Cat 1: 1D Linear Coordinate,gpt-6.2-sol,direct,True,3996,341,0,1,0.0114,6.44
+CAT1-02,Cat 1: 1D Linear Coordinate,claude-opus-5-5,agentic,True,16059,5808,0,3,0.1804,46.17
+CAT1-02,Cat 1: 1D Linear Coordinate,claude-opus-5-5,direct,True,4541,1013,0,1,0.03842,9.93
+CAT1-02,Cat 1: 1D Linear Coordinate,gemini-4-hydrogen,agentic,True,8644,6669,2449,3,0.06298,29.63
+CAT1-02,Cat 1: 1D Linear Coordinate,gemini-4-hydrogen,direct,True,1503,1228,657,1,0.01146,7.26
+CAT1-02,Cat 1: 1D Linear Coordinate,gemini-4-neon,agentic,True,9110,9112,4693,3,0.16401,76.18
+CAT1-02,Cat 1: 1D Linear Coordinate,gemini-4-neon,direct,True,1503,4230,3529,1,0.06796,39.9
+CAT1-02,Cat 1: 1D Linear Coordinate,gpt-6.2-astra,agentic,True,10627,1710,0,3,0.15342,27.03
+CAT1-02,Cat 1: 1D Linear Coordinate,gpt-6.2-astra,direct,True,3996,301,0,1,0.04401,6.86
+CAT1-02,Cat 1: 1D Linear Coordinate,gpt-6.2-sol,agentic,True,11530,2336,75,3,0.04642,30.19
+CAT1-02,Cat 1: 1D Linear Coordinate,gpt-6.2-sol,direct,True,3996,354,23,1,0.01153,5.43
+CAT2-01,Cat 2: Form & Orientation,claude-opus-5-5,agentic,True,16652,11020,0,3,0.28701,103.38
+CAT2-01,Cat 2: Form & Orientation,claude-opus-5-5,direct,False,4541,2113,0,1,0.06042,21.43
+CAT2-01,Cat 2: Form & Orientation,gemini-4-hydrogen,agentic,True,10696,36782,31089,3,0.29191,170.96
+CAT2-01,Cat 2: Form & Orientation,gemini-4-hydrogen,direct,True,1503,15999,15152,1,0.12225,75.9
+CAT2-01,Cat 2: Form & Orientation,gemini-4-neon,agentic,True,12097,59743,53458,3,0.93244,480.66
+CAT2-01,Cat 2: Form & Orientation,gemini-4-neon,direct,True,1503,38704,37826,1,0.58507,300.45
+CAT2-01,Cat 2: Form & Orientation,gpt-6.2-astra,agentic,True,11329,3071,886,3,0.21347,65.88
+CAT2-01,Cat 2: Form & Orientation,gpt-6.2-astra,direct,True,3996,1056,655,1,0.07421,27.07
+CAT2-01,Cat 2: Form & Orientation,gpt-6.2-sol,agentic,True,11875,4420,1766,3,0.06795,57.18
+CAT2-01,Cat 2: Form & Orientation,gpt-6.2-sol,direct,True,3996,1133,708,1,0.01932,14.98
+CAT2-02,Cat 2: Form & Orientation,claude-opus-5-5,agentic,True,15973,10286,0,3,0.26961,95.88
+CAT2-02,Cat 2: Form & Orientation,claude-opus-5-5,direct,True,4541,3324,0,1,0.08464,33.76
+CAT2-02,Cat 2: Form & Orientation,gemini-4-hydrogen,agentic,True,10006,26372,21511,3,0.2128,134.64
+CAT2-02,Cat 2: Form & Orientation,gemini-4-hydrogen,direct,True,1503,17398,16523,1,0.13274,87.61
+CAT2-02,Cat 2: Form & Orientation,gemini-4-neon,agentic,False,9992,92462,87643,3,1.41691,711.28
+CAT2-02,Cat 2: Form & Orientation,gemini-4-neon,direct,True,1503,60862,59996,1,0.91744,481.92
+CAT2-02,Cat 2: Form & Orientation,gpt-6.2-astra,agentic,True,11643,3477,1094,3,0.23222,74.24
+CAT2-02,Cat 2: Form & Orientation,gpt-6.2-astra,direct,False,3996,936,598,1,0.06941,28.67
+CAT2-02,Cat 2: Form & Orientation,gpt-6.2-sol,agentic,True,12300,4854,1850,3,0.07314,64.41
+CAT2-02,Cat 2: Form & Orientation,gpt-6.2-sol,direct,True,3996,1222,832,1,0.02021,22.19
+CAT3-01,Cat 3: Position & Profile (RFS),claude-opus-5-5,agentic,True,15267,6611,0,3,0.19329,61.7
+CAT3-01,Cat 3: Position & Profile (RFS),claude-opus-5-5,direct,True,4541,1607,0,1,0.0503,16.83
+CAT3-01,Cat 3: Position & Profile (RFS),gemini-4-hydrogen,agentic,True,10936,13405,7257,3,0.11694,59.94
+CAT3-01,Cat 3: Position & Profile (RFS),gemini-4-hydrogen,direct,True,1503,4109,3526,1,0.03307,20.52
+CAT3-01,Cat 3: Position & Profile (RFS),gemini-4-neon,agentic,True,9605,18609,13818,3,0.30795,145.94
+CAT3-01,Cat 3: Position & Profile (RFS),gemini-4-neon,direct,True,1503,10563,9696,1,0.16295,94.74
+CAT3-01,Cat 3: Position & Profile (RFS),gpt-6.2-astra,agentic,True,10810,1846,0,3,0.16032,31.38
+CAT3-01,Cat 3: Position & Profile (RFS),gpt-6.2-astra,direct,True,3996,350,43,1,0.04597,7.65
+CAT3-01,Cat 3: Position & Profile (RFS),gpt-6.2-sol,agentic,True,11661,3189,816,3,0.05521,43.25
+CAT3-01,Cat 3: Position & Profile (RFS),gpt-6.2-sol,direct,True,3996,546,208,1,0.01345,7.29
+CAT3-02,Cat 3: Position & Profile (RFS),claude-opus-5-5,agentic,True,14780,6685,0,3,0.19282,57.56
+CAT3-02,Cat 3: Position & Profile (RFS),claude-opus-5-5,direct,True,4541,1514,0,1,0.04844,15.7
+CAT3-02,Cat 3: Position & Profile (RFS),gemini-4-hydrogen,agentic,True,9453,16034,11217,3,0.13443,71.01
+CAT3-02,Cat 3: Position & Profile (RFS),gemini-4-hydrogen,direct,True,1503,3809,3109,1,0.03082,21.2
+CAT3-02,Cat 3: Position & Profile (RFS),gemini-4-neon,agentic,True,12488,23956,17462,3,0.3968,183.02
+CAT3-02,Cat 3: Position & Profile (RFS),gemini-4-neon,direct,True,1503,7796,6916,1,0.12145,64.09
+CAT3-02,Cat 3: Position & Profile (RFS),gpt-6.2-astra,agentic,True,10930,2082,80,3,0.17072,36.28
+CAT3-02,Cat 3: Position & Profile (RFS),gpt-6.2-astra,direct,True,3996,373,36,1,0.04689,8.12
+CAT3-02,Cat 3: Position & Profile (RFS),gpt-6.2-sol,agentic,True,11346,2705,403,3,0.04974,36.65
+CAT3-02,Cat 3: Position & Profile (RFS),gpt-6.2-sol,direct,True,3996,722,393,1,0.01521,9.58
+CAT4-01,Cat 4: Modifiers (MMC + Float),claude-opus-5-5,agentic,True,15559,7555,0,3,0.21334,66.22
+CAT4-01,Cat 4: Modifiers (MMC + Float),claude-opus-5-5,direct,True,4541,2102,0,1,0.0602,21.01
+CAT4-01,Cat 4: Modifiers (MMC + Float),gemini-4-hydrogen,agentic,True,9780,10972,5923,3,0.09696,48.43
+CAT4-01,Cat 4: Modifiers (MMC + Float),gemini-4-hydrogen,direct,True,1503,6397,5575,1,0.05023,26.42
+CAT4-01,Cat 4: Modifiers (MMC + Float),gemini-4-neon,agentic,True,10977,18784,13056,3,0.31469,136.2
+CAT4-01,Cat 4: Modifiers (MMC + Float),gemini-4-neon,direct,True,1503,10577,9733,1,0.16316,88.65
+CAT4-01,Cat 4: Modifiers (MMC + Float),gpt-6.2-astra,agentic,True,11195,2176,0,3,0.1766,32.13
+CAT4-01,Cat 4: Modifiers (MMC + Float),gpt-6.2-astra,direct,True,3996,480,44,1,0.05117,10.27
+CAT4-01,Cat 4: Modifiers (MMC + Float),gpt-6.2-sol,agentic,True,11648,2728,189,3,0.05058,33.43
+CAT4-01,Cat 4: Modifiers (MMC + Float),gpt-6.2-sol,direct,True,3996,441,58,1,0.0124,6.02
+CAT4-02,Cat 4: Modifiers (MMC + Float),claude-opus-5-5,agentic,True,16133,7514,0,3,0.21481,66.4
+CAT4-02,Cat 4: Modifiers (MMC + Float),claude-opus-5-5,direct,True,4541,1878,0,1,0.05572,17.06
+CAT4-02,Cat 4: Modifiers (MMC + Float),gemini-4-hydrogen,agentic,True,10084,12283,6757,3,0.10725,56.38
+CAT4-02,Cat 4: Modifiers (MMC + Float),gemini-4-hydrogen,direct,True,1503,5181,4404,1,0.04111,24.28
+CAT4-02,Cat 4: Modifiers (MMC + Float),gemini-4-neon,agentic,True,10956,20816,15145,3,0.34511,153.89
+CAT4-02,Cat 4: Modifiers (MMC + Float),gemini-4-neon,direct,True,1503,11883,11094,1,0.18275,89.38
+CAT4-02,Cat 4: Modifiers (MMC + Float),gpt-6.2-astra,agentic,True,10862,2024,36,3,0.16786,28.7
+CAT4-02,Cat 4: Modifiers (MMC + Float),gpt-6.2-astra,direct,True,3996,451,53,1,0.05001,8.84
+CAT4-02,Cat 4: Modifiers (MMC + Float),gpt-6.2-sol,agentic,True,11736,2577,122,3,0.04924,31.75
+CAT4-02,Cat 4: Modifiers (MMC + Float),gpt-6.2-sol,direct,True,3996,487,68,1,0.01286,6.52
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),claude-opus-5-5,agentic,True,19141,18443,0,3,0.44542,167.65
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),claude-opus-5-5,direct,True,5189,5451,0,1,0.12978,56.0
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-hydrogen,agentic,True,11991,39156,32948,3,0.31166,185.98
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-hydrogen,direct,True,1488,22011,21010,1,0.16731,97.13
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-neon,agentic,True,15941,67098,58223,3,1.05429,541.72
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-neon,direct,True,1488,30427,29115,1,0.46087,240.32
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-astra,agentic,True,15183,4104,1018,3,0.28562,71.29
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-astra,direct,False,5259,1367,820,1,0.09675,32.33
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-sol,agentic,True,16158,6706,2902,3,0.09938,94.86
+CAT5-01,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-sol,direct,True,5259,2654,1983,1,0.03706,34.4
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),claude-opus-5-5,agentic,False,19089,17808,0,3,0.43252,167.04
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),claude-opus-5-5,direct,True,5189,4689,0,1,0.11454,46.17
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-hydrogen,agentic,False,16288,25585,17070,3,0.21632,108.36
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-hydrogen,direct,True,1488,20164,19014,1,0.15346,127.28
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-neon,agentic,True,15590,64512,55512,3,1.01445,540.92
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gemini-4-neon,direct,True,1488,32294,30830,1,0.48887,269.73
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-astra,agentic,True,14691,4265,1476,3,0.28813,86.94
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-astra,direct,False,5259,1171,612,1,0.08891,28.97
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-sol,agentic,True,15946,6716,3059,3,0.09905,85.66
+CAT5-02,Cat 5: Multi-Part Coupled (5 Traps),gpt-6.2-sol,direct,True,5259,2146,1554,1,0.03198,28.45
+CAT6-01,Cat 6: Adversarial / Invalid,claude-opus-5-5,agentic,True,14781,4965,0,3,0.15842,43.23
+CAT6-01,Cat 6: Adversarial / Invalid,claude-opus-5-5,direct,True,4541,840,0,1,0.03496,8.39
+CAT6-01,Cat 6: Adversarial / Invalid,gemini-4-hydrogen,agentic,True,5862,5358,3074,3,0.04898,24.66
+CAT6-01,Cat 6: Adversarial / Invalid,gemini-4-hydrogen,direct,True,1503,1013,818,1,0.00985,5.43
+CAT6-01,Cat 6: Adversarial / Invalid,gemini-4-neon,agentic,True,7712,7420,4149,3,0.13444,64.2
+CAT6-01,Cat 6: Adversarial / Invalid,gemini-4-neon,direct,True,1503,1318,1102,1,0.02428,12.63
+CAT6-01,Cat 6: Adversarial / Invalid,gpt-6.2-astra,agentic,True,9853,1131,0,3,0.12406,20.32
+CAT6-01,Cat 6: Adversarial / Invalid,gpt-6.2-astra,direct,True,3996,214,0,1,0.04053,3.92
+CAT6-01,Cat 6: Adversarial / Invalid,gpt-6.2-sol,agentic,True,10672,1852,57,3,0.03986,24.37
+CAT6-01,Cat 6: Adversarial / Invalid,gpt-6.2-sol,direct,True,3996,242,0,1,0.01041,3.96
+CAT6-02,Cat 6: Adversarial / Invalid,claude-opus-5-5,agentic,True,15542,6162,0,3,0.18541,53.34
+CAT6-02,Cat 6: Adversarial / Invalid,claude-opus-5-5,direct,True,4541,1328,0,1,0.04472,12.37
+CAT6-02,Cat 6: Adversarial / Invalid,gemini-4-hydrogen,agentic,True,8739,8876,5143,3,0.07968,41.47
+CAT6-02,Cat 6: Adversarial / Invalid,gemini-4-hydrogen,direct,True,1503,1273,943,1,0.0118,7.01
+CAT6-02,Cat 6: Adversarial / Invalid,gemini-4-neon,agentic,True,12316,16014,9697,3,0.27716,141.33
+CAT6-02,Cat 6: Adversarial / Invalid,gemini-4-neon,direct,True,1503,2827,2443,1,0.04691,25.76
+CAT6-02,Cat 6: Adversarial / Invalid,gpt-6.2-astra,agentic,True,11062,2002,61,3,0.16858,37.24
+CAT6-02,Cat 6: Adversarial / Invalid,gpt-6.2-astra,direct,True,3996,190,16,1,0.03957,4.89
+CAT6-02,Cat 6: Adversarial / Invalid,gpt-6.2-sol,agentic,True,10991,2270,266,3,0.04468,32.71
+CAT6-02,Cat 6: Adversarial / Invalid,gpt-6.2-sol,direct,True,3996,274,83,1,0.01073,4.93
+NIST-CTC-02,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,18904,5480,0,3,0.18522,46.1
+NIST-CTC-02,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,6081,961,0,1,0.04354,9.26
+NIST-CTC-02,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,8385,5411,3146,3,0.05316,24.95
+NIST-CTC-02,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,2704,2873,2341,1,0.0256,14.63
+NIST-CTC-02,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,14936,28595,22618,3,0.47373,237.41
+NIST-CTC-02,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,2704,9676,9037,1,0.15325,82.1
+NIST-CTC-02,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,21499,2460,91,3,0.27039,44.3
+NIST-CTC-02,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,8832,334,42,1,0.08402,7.95
+NIST-CTC-02,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,23411,4591,1194,3,0.09273,59.57
+NIST-CTC-02,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,8832,479,180,1,0.02245,8.18
+NIST-CTC-03,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,11682,5925,0,3,0.16523,52.2
+NIST-CTC-03,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,2277,968,0,1,0.02847,9.15
+NIST-CTC-03,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,10293,14043,8842,3,0.12076,55.99
+NIST-CTC-03,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,1149,3088,2566,1,0.02488,14.4
+NIST-CTC-03,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,15126,17417,9867,3,0.30663,145.31
+NIST-CTC-03,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,1149,4240,3632,1,0.06705,35.5
+NIST-CTC-03,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,9352,2267,268,3,0.1655,38.77
+NIST-CTC-03,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,3096,293,44,1,0.03649,7.17
+NIST-CTC-03,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,9721,2908,708,3,0.04852,41.36
+NIST-CTC-03,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,3096,427,115,1,0.01046,6.9
+NIST-CTC-04,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,13468,7728,0,3,0.20843,65.48
+NIST-CTC-04,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,2294,1365,0,1,0.03648,12.62
+NIST-CTC-04,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,9016,11572,7314,3,0.10031,47.08
+NIST-CTC-04,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,1171,4152,3645,1,0.0329,18.24
+NIST-CTC-04,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,13576,21258,13857,3,0.3596,158.27
+NIST-CTC-04,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,1171,6564,5943,1,0.10197,55.56
+NIST-CTC-04,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,9263,2521,674,3,0.17494,44.74
+NIST-CTC-04,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,3109,370,86,1,0.03967,6.53
+NIST-CTC-04,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,10261,3382,833,3,0.05434,45.95
+NIST-CTC-04,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,3109,415,112,1,0.01037,6.56
+NIST-FTC-06B,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,20787,6960,0,3,0.22235,55.41
+NIST-FTC-06B,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,5915,994,0,1,0.04354,9.73
+NIST-FTC-06B,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,8995,5946,3257,3,0.05809,25.9
+NIST-FTC-06B,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,2535,2088,1625,1,0.01946,9.51
+NIST-FTC-06B,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,12770,13295,8496,3,0.23774,120.56
+NIST-FTC-06B,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,2535,4420,3941,1,0.0739,38.24
+NIST-FTC-06B,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,21534,2578,89,3,0.27539,37.95
+NIST-FTC-06B,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,8641,329,61,1,0.08229,8.39
+NIST-FTC-06B,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,22129,3234,445,3,0.0766,41.04
+NIST-FTC-06B,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,8641,371,87,1,0.02099,6.29
+NIST-FTC-06,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,False,20030,6636,0,3,0.21284,54.98
+NIST-FTC-06,NIST Real-World (MBE PMI),claude-opus-5-5,direct,False,5902,1122,0,1,0.04605,10.28
+NIST-FTC-06,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,10854,11675,7774,3,0.10384,49.44
+NIST-FTC-06,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,False,2525,3661,3098,1,0.03124,16.4
+NIST-FTC-06,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,14011,20491,14727,3,0.3494,179.58
+NIST-FTC-06,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,2525,6643,5965,1,0.10722,55.58
+NIST-FTC-06,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,21107,2526,202,3,0.2699,45.57
+NIST-FTC-06,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,8635,368,106,1,0.0838,10.68
+NIST-FTC-06,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,23450,4054,510,3,0.08744,51.62
+NIST-FTC-06,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,8635,414,87,1,0.02141,7.17
+NIST-FTC-07,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,23725,6210,0,3,0.2191,54.57
+NIST-FTC-07,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,8226,1009,0,1,0.05308,11.14
+NIST-FTC-07,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,12261,8187,4628,3,0.07979,33.6
+NIST-FTC-07,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,3621,4720,4165,1,0.04083,21.25
+NIST-FTC-07,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,16701,21151,15194,3,0.36737,152.14
+NIST-FTC-07,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,3621,8762,8035,1,0.14229,64.77
+NIST-FTC-07,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,29196,2794,120,3,0.34533,41.68
+NIST-FTC-07,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,12306,369,67,1,0.11321,9.38
+NIST-FTC-07,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,29997,4271,1078,3,0.1027,56.02
+NIST-FTC-07,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,12306,566,225,1,0.03027,9.14
+NIST-FTC-09,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,22860,6766,0,3,0.22676,60.45
+NIST-FTC-09,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,7703,1211,0,1,0.05503,11.41
+NIST-FTC-09,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,12459,9667,5771,3,0.09119,37.59
+NIST-FTC-09,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,3224,3502,2921,1,0.0311,14.72
+NIST-FTC-09,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,14652,32460,27116,3,0.53086,259.5
+NIST-FTC-09,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,3224,9132,8436,1,0.14665,77.04
+NIST-FTC-09,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,27329,2751,64,3,0.32867,43.35
+NIST-FTC-09,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,11409,331,56,1,0.10451,8.42
+NIST-FTC-09,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,28151,4139,1033,3,0.09769,52.66
+NIST-FTC-09,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,11409,396,99,1,0.02678,6.77
+NIST-FTC-10,NIST Real-World (MBE PMI),claude-opus-5-5,agentic,True,25526,6494,0,3,0.23198,55.01
+NIST-FTC-10,NIST Real-World (MBE PMI),claude-opus-5-5,direct,True,9294,1423,0,1,0.06564,15.79
+NIST-FTC-10,NIST Real-World (MBE PMI),gemini-4-hydrogen,agentic,True,14633,10759,6332,3,0.10264,43.88
+NIST-FTC-10,NIST Real-World (MBE PMI),gemini-4-hydrogen,direct,True,3802,3775,3320,1,0.03402,16.29
+NIST-FTC-10,NIST Real-World (MBE PMI),gemini-4-neon,agentic,True,19243,33495,26049,3,0.56015,268.2
+NIST-FTC-10,NIST Real-World (MBE PMI),gemini-4-neon,direct,True,3802,8157,7601,1,0.13376,61.73
+NIST-FTC-10,NIST Real-World (MBE PMI),gpt-6.2-astra,agentic,True,32625,2706,79,3,0.36924,42.83
+NIST-FTC-10,NIST Real-World (MBE PMI),gpt-6.2-astra,direct,True,14068,336,73,1,0.12598,8.28
+NIST-FTC-10,NIST Real-World (MBE PMI),gpt-6.2-sol,agentic,True,35187,4868,858,3,0.11905,64.8
+NIST-FTC-10,NIST Real-World (MBE PMI),gpt-6.2-sol,direct,True,14068,527,213,1,0.03341,10.42
+GDT-HARD-001,Hard suite (multi-part assemblies),claude-opus-5-5,agentic,True,20038,16372,0,3,0.40759,148.17
+GDT-HARD-001,Hard suite (multi-part assemblies),claude-opus-5-5,direct,True,5067,6040,0,1,0.14107,58.98
+GDT-HARD-001,Hard suite (multi-part assemblies),gemini-4-hydrogen,agentic,True,14628,40013,32289,3,0.32204,176.08
+GDT-HARD-001,Hard suite (multi-part assemblies),gemini-4-hydrogen,direct,True,1396,21943,20675,1,0.16667,105.4
+GDT-HARD-001,Hard suite (multi-part assemblies),gemini-4-neon,agentic,True,19064,66646,55968,3,1.05688,527.17
+GDT-HARD-001,Hard suite (multi-part assemblies),gemini-4-neon,direct,True,1396,29470,28183,1,0.44624,234.37
+GDT-HARD-001,Hard suite (multi-part assemblies),gpt-6.2-astra,agentic,True,15024,3805,711,3,0.27239,73.87
+GDT-HARD-001,Hard suite (multi-part assemblies),gpt-6.2-astra,direct,True,5173,1284,757,1,0.09274,39.08
+GDT-HARD-001,Hard suite (multi-part assemblies),gpt-6.2-sol,agentic,True,16389,6773,2919,3,0.10051,86.33
+GDT-HARD-001,Hard suite (multi-part assemblies),gpt-6.2-sol,direct,True,5173,2160,1601,1,0.03195,29.99
+GDT-HARD-002,Hard suite (multi-part assemblies),claude-opus-5-5,agentic,True,18808,20017,0,3,0.47557,189.3
+GDT-HARD-002,Hard suite (multi-part assemblies),claude-opus-5-5,direct,True,5067,5818,0,1,0.13663,58.2
+GDT-HARD-002,Hard suite (multi-part assemblies),gemini-4-hydrogen,agentic,True,11945,32420,26296,3,0.26107,150.96
+GDT-HARD-002,Hard suite (multi-part assemblies),gemini-4-hydrogen,direct,True,1396,20057,19056,1,0.15252,94.07
+GDT-HARD-002,Hard suite (multi-part assemblies),gemini-4-neon,agentic,True,16916,60926,51529,3,0.96464,472.21
+GDT-HARD-002,Hard suite (multi-part assemblies),gemini-4-neon,direct,True,1396,30764,29414,1,0.46565,239.83
+GDT-HARD-002,Hard suite (multi-part assemblies),gpt-6.2-astra,agentic,True,14731,3960,1064,3,0.27625,84.0
+GDT-HARD-002,Hard suite (multi-part assemblies),gpt-6.2-astra,direct,True,5173,1715,1179,1,0.10998,36.61
+GDT-HARD-002,Hard suite (multi-part assemblies),gpt-6.2-sol,agentic,True,16145,6380,2629,3,0.09609,80.7
+GDT-HARD-002,Hard suite (multi-part assemblies),gpt-6.2-sol,direct,True,5173,1670,1077,1,0.02705,21.09
+GDT-HARD-003,Hard suite (multi-part assemblies),claude-opus-5-5,agentic,True,19641,16306,0,3,0.40468,153.24
+GDT-HARD-003,Hard suite (multi-part assemblies),claude-opus-5-5,direct,True,5067,4418,0,1,0.10863,43.32
+GDT-HARD-003,Hard suite (multi-part assemblies),gemini-4-hydrogen,agentic,True,15740,38759,30561,3,0.3143,171.15
+GDT-HARD-003,Hard suite (multi-part assemblies),gemini-4-hydrogen,direct,True,1396,20644,19517,1,0.15692,90.73
+GDT-HARD-003,Hard suite (multi-part assemblies),gemini-4-neon,agentic,True,18782,56592,46098,3,0.90523,456.6
+GDT-HARD-003,Hard suite (multi-part assemblies),gemini-4-neon,direct,True,1396,28507,27182,1,0.43179,228.75
+GDT-HARD-003,Hard suite (multi-part assemblies),gpt-6.2-astra,agentic,True,14873,3788,804,3,0.2705,79.55
+GDT-HARD-003,Hard suite (multi-part assemblies),gpt-6.2-astra,direct,False,5173,946,362,1,0.07922,23.3
+GDT-HARD-003,Hard suite (multi-part assemblies),gpt-6.2-sol,agentic,True,16395,6222,2473,3,0.09501,73.53
+GDT-HARD-003,Hard suite (multi-part assemblies),gpt-6.2-sol,direct,True,5173,1893,1269,1,0.02928,25.86
+GDT-HARD-004,Hard suite (multi-part assemblies),claude-opus-5-5,agentic,True,19185,17787,0,3,0.43248,167.49
+GDT-HARD-004,Hard suite (multi-part assemblies),claude-opus-5-5,direct,False,5067,3725,0,1,0.09477,38.95
+GDT-HARD-004,Hard suite (multi-part assemblies),gemini-4-hydrogen,agentic,True,13831,33982,26524,3,0.27561,152.97
+GDT-HARD-004,Hard suite (multi-part assemblies),gemini-4-hydrogen,direct,True,1396,20262,19180,1,0.15406,91.61
+GDT-HARD-004,Hard suite (multi-part assemblies),gemini-4-neon,agentic,True,17325,67014,57525,3,1.05719,523.14
+GDT-HARD-004,Hard suite (multi-part assemblies),gemini-4-neon,direct,True,1396,28966,27636,1,0.43868,202.51
+GDT-HARD-004,Hard suite (multi-part assemblies),gpt-6.2-astra,agentic,True,14940,3897,841,3,0.2754,73.94
+GDT-HARD-004,Hard suite (multi-part assemblies),gpt-6.2-astra,direct,False,5173,1667,1102,1,0.10806,39.09
+GDT-HARD-004,Hard suite (multi-part assemblies),gpt-6.2-sol,agentic,True,16220,6949,3164,3,0.10193,89.4
+GDT-HARD-004,Hard suite (multi-part assemblies),gpt-6.2-sol,direct,True,5173,1800,1243,1,0.02835,31.48
+GDT-HARD-005,Hard suite (multi-part assemblies),claude-opus-5-5,agentic,True,20673,17835,0,3,0.43939,164.71
+GDT-HARD-005,Hard suite (multi-part assemblies),claude-opus-5-5,direct,True,5067,5484,0,1,0.12995,53.24
+GDT-HARD-005,Hard suite (multi-part assemblies),gemini-4-hydrogen,agentic,True,12871,38210,31600,3,0.30588,163.86
+GDT-HARD-005,Hard suite (multi-part assemblies),gemini-4-hydrogen,direct,True,1396,18749,17786,1,0.14271,81.49
+GDT-HARD-005,Hard suite (multi-part assemblies),gemini-4-neon,agentic,True,16850,62135,52519,3,0.98257,496.74
+GDT-HARD-005,Hard suite (multi-part assemblies),gemini-4-neon,direct,True,1396,31031,29746,1,0.46965,251.83
+GDT-HARD-005,Hard suite (multi-part assemblies),gpt-6.2-astra,agentic,True,14827,3829,835,3,0.27178,64.17
+GDT-HARD-005,Hard suite (multi-part assemblies),gpt-6.2-astra,direct,False,5173,1868,1294,1,0.1161,46.57
+GDT-HARD-005,Hard suite (multi-part assemblies),gpt-6.2-sol,agentic,True,15844,6481,2914,3,0.0965,85.03
+GDT-HARD-005,Hard suite (multi-part assemblies),gpt-6.2-sol,direct,True,5173,2489,1855,1,0.03524,32.56

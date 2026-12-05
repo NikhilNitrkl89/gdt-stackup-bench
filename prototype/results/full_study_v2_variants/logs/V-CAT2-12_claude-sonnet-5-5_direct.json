@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 36.54,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.18,
+    "gt_max": 14.82,
+    "pred_min": 14.1,
+    "pred_max": 14.8,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 36.54
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.5,
+      "wc_min_gap": 14.1,
+      "wc_max_gap": 14.8,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 = 38.50 \u00b10.10 (Part 1 left-wall inner face to stop, which is the Part 2 right-face contact)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, taken in full. A larger L1 increases G."
+        },
+        {
+          "link": "L2 = 24.00 \u00b10.12 (Part 2 width)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance, taken in full. A larger L2 reduces G, so the sign is reversed in the loop."
+        },
+        {
+          "link": "Perpendicularity 0.08 to F on the Part 2 left face",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The orientation zone is two parallel planes 0.08 apart, so the face can lean toward or away from the wall at the top. The full 0.08 is taken as a conservative worst case."
+        },
+        {
+          "link": "Parallelism 0.05 to A on the pad, which tilts Part 2 (the base sits flat on the pad)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.0,
+          "rule": "Tilt angle is about 0.05/24, converted over H max = 48.20: 0.05 \u00d7 48.20 / 24 \u2248 0.100 mm at the top. The stop prevents Part 2 from leaning away from the wall, so the tilt only reduces G. The wall is perfectly perpendicular to A (Note 4)."
+        },
+        {
+          "link": "Stop height 0.50 max and H = 48.00 \u00b10.20",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not an additional linear term in the horizontal loop. H only enters through the tilt lever arm, already taken at H max. The stop height only locates the contact point."
+        }
+      ],
+      "notes": "The loop is G = L1 - L2, measured from the perfect wall (perpendicular to A) to the top of the Part 2 left face. Nominal G = 38.50 - 24.00 = 14.50, which matches the 14.50 REF on the drawing. Worst-case minimum G = 14.50 - 0.10 - 0.12 - 0.08 - 0.100 \u2248 14.10 mm. Worst-case maximum G = 14.50 + 0.10 + 0.12 + 0.08 = 14.80 mm, with the tilt contributing nothing because the stop blocks it. The minimum of 14.10 mm is at least the 14.03 mm requirement, so the spec is met. The parts do not interfere at worst case, and every GD&T callout is legal: perpendicularity to datum F is applied to a surface, and parallelism to datum A is applied to the pad surface. The drawing gives all dimensions needed to close the loop. The 0.50 stop height and any size-limit overlap with the orientation zones are treated conservatively, and the result is a first-order, rigid-body 2D worst case."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.5,\n  \"wc_min_gap\": 14.1,\n  \"wc_max_gap\": 14.8,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1 = 38.50 \u00b10.10 (Part 1 left-wall inner face to stop, which is the Part 2 right-face contact)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Plus/minus size tolerance, taken in full. A larger L1 increases G.\"\n    },\n    {\n      \"link\": \"L2 = 24.00 \u00b10.12 (Part 2 width)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Plus/minus size tolerance, taken in full. A larger L2 reduces G, so the sign is reversed in the loop.\"\n    },\n    {\n      \"link\": \"Perpendicularity 0.08 to F on the Part 2 left face\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The orientation zone is two parallel planes 0.08 apart, so the face can lean toward or away from the wall at the top. The full 0.08 is taken as a conservative worst case.\"\n    },\n    {\n      \"link\": \"Parallelism 0.05 to A on the pad, which tilts Part 2 (the base sits flat on the pad)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Tilt angle is about 0.05/24, converted over H max = 48.20: 0.05 \u00d7 48.20 / 24 \u2248 0.100 mm at the top. The stop prevents Part 2 from leaning away from the wall, so the tilt only reduces G. The wall is perfectly perpendicular to A (Note 4).\"\n    },\n    {\n      \"link\": \"Stop height 0.50 max and H = 48.00 \u00b10.20\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Not an additional linear term in the horizontal loop. H only enters through the tilt lever arm, already taken at H max. The stop height only locates the contact point.\"\n    }\n  ],\n  \"notes\": \"The loop is G = L1 - L2, measured from the perfect wall (perpendicular to A) to the top of the Part 2 left face. Nominal G = 38.50 - 24.00 = 14.50, which matches the 14.50 REF on the drawing. Worst-case minimum G = 14.50 - 0.10 - 0.12 - 0.08 - 0.100 \u2248 14.10 mm. Worst-case maximum G = 14.50 + 0.10 + 0.12 + 0.08 = 14.80 mm, with the tilt contributing nothing because the stop blocks it. The minimum of 14.10 mm is at least the 14.03 mm requirement, so the spec is met. The parts do not interfere at worst case, and every GD&T callout is legal: perpendicularity to datum F is applied to a surface, and parallelism to datum A is applied to the pad surface. The drawing gives all dimensions needed to close the loop. The 0.50 stop height and any size-limit overlap with the orientation zones are treated conservatively, and the result is a first-order, rigid-body 2D worst case.\"\n}\n```"
+  }
+}

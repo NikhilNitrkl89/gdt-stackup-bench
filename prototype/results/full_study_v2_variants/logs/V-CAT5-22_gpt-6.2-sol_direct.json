@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-22",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 28.33,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.3,
+    "gt_max": 13.84,
+    "pred_min": 12.299,
+    "pred_max": 13.841,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 28.33
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-22. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.299,
+      "wc_max_gap": 13.841,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "S1 inner face relative to A and B at MMB",
+          "neg_mm": -0.08,
+          "pos_mm": 0.22,
+          "rule": "The 0.30 unequally disposed profile zone allows 0.08 outside the wall material, into the gap, and 0.22 into the wall material."
+        },
+        {
+          "link": "Datum B displacement at MMB",
+          "neg_mm": -0.065,
+          "pos_mm": 0.065,
+          "rule": "The secondary datum simulator is \u00d814.42 mm (14.45 \u2212 0.03). At the largest straight hole, the radial datum displacement is (14.55 \u2212 14.42)/2."
+        },
+        {
+          "link": "Adapter pin clearance in the B hole",
+          "neg_mm": -0.105,
+          "pos_mm": 0.105,
+          "rule": "The maximum radial clearance is (14.55 \u2212 14.34)/2. The pin and datum simulator can be displaced in opposite directions relative to the hole axis."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The 22.00 \u00b10.15 mm dimension locates the stop shoulder horizontally from the pin axis."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The right face locates against the stop. The tower width limits bound the tip's left-face position relative to that right face, so the left-face perpendicularity is not added again."
+        },
+        {
+          "link": "Tower lean from adapter pad parallelism",
+          "neg_mm": -0.181003,
+          "pos_mm": 0.181003,
+          "rule": "The first-order tip shift is 90.20 \u00d7 0.06 / 29.90 mm. For lean away from the wall, the shoulder contact can reduce this shift, but no positive minimum shoulder height is specified."
+        }
+      ],
+      "notes": "The nominal loop is 65.00 \u2212 22.00 \u2212 30.00 = 13.00 mm. The \u00d814.38 mm maximum pin clears the \u00d814.42 mm hole virtual condition. The worst-case minimum is 0.151 mm below the 12.45 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.299,\n  \"wc_max_gap\": 13.841,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"S1 inner face relative to A and B at MMB\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.22,\n      \"rule\": \"The 0.30 unequally disposed profile zone allows 0.08 outside the wall material, into the gap, and 0.22 into the wall material.\"\n    },\n    {\n      \"link\": \"Datum B displacement at MMB\",\n      \"neg_mm\": -0.065,\n      \"pos_mm\": 0.065,\n      \"rule\": \"The secondary datum simulator is \u00d814.42 mm (14.45 \u2212 0.03). At the largest straight hole, the radial datum displacement is (14.55 \u2212 14.42)/2.\"\n    },\n    {\n      \"link\": \"Adapter pin clearance in the B hole\",\n      \"neg_mm\": -0.105,\n      \"pos_mm\": 0.105,\n      \"rule\": \"The maximum radial clearance is (14.55 \u2212 14.34)/2. The pin and datum simulator can be displaced in opposite directions relative to the hole axis.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The 22.00 \u00b10.15 mm dimension locates the stop shoulder horizontally from the pin axis.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The right face locates against the stop. The tower width limits bound the tip's left-face position relative to that right face, so the left-face perpendicularity is not added again.\"\n    },\n    {\n      \"link\": \"Tower lean from adapter pad parallelism\",\n      \"neg_mm\": -0.181003,\n      \"pos_mm\": 0.181003,\n      \"rule\": \"The first-order tip shift is 90.20 \u00d7 0.06 / 29.90 mm. For lean away from the wall, the shoulder contact can reduce this shift, but no positive minimum shoulder height is specified.\"\n    }\n  ],\n  \"notes\": \"The nominal loop is 65.00 \u2212 22.00 \u2212 30.00 = 13.00 mm. The \u00d814.38 mm maximum pin clears the \u00d814.42 mm hole virtual condition. The worst-case minimum is 0.151 mm below the 12.45 mm requirement.\"\n}"
+  }
+}

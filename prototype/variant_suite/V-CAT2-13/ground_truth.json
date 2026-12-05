@@ -1,0 +1,47 @@
+{
+  "problem_id": "V-CAT2-13",
+  "category": "Cat 2: Form & Orientation",
+  "is_valid_drawing": true,
+  "contributors_wc": [
+    {
+      "link": "Part 1 L1 (43.50 \u00b10.10)",
+      "neg_mm": -0.1,
+      "pos_mm": 0.1
+    },
+    {
+      "link": "Part 2 L2 (24.00 \u00b10.10), actual local size at the tip",
+      "neg_mm": -0.1,
+      "pos_mm": 0.1
+    },
+    {
+      "link": "Pad parallelism tilt (0.03 / 24.00 x 60.00)",
+      "neg_mm": -0.075,
+      "pos_mm": 0.075
+    },
+    {
+      "link": "Part 2 left-face perpendicularity (0.10 | F), absorbed by L2 size limits",
+      "neg_mm": 0.0,
+      "pos_mm": 0.0
+    }
+  ],
+  "worst_case": {
+    "nominal_gap": 19.5,
+    "min_gap": 19.225,
+    "max_gap": 19.775,
+    "min_required_gap": 19.38,
+    "passes_wc": false
+  },
+  "analysis_basis": "ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.",
+  "template": "cat2",
+  "params": {
+    "L1": 43.5,
+    "tL1": 0.1,
+    "par": 0.03,
+    "H": 60.0,
+    "L2": 24.0,
+    "tL2": 0.1,
+    "perp": 0.1,
+    "req": 19.38
+  },
+  "seed": 20261204
+}

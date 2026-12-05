@@ -1,0 +1,170 @@
+[
+  {
+    "problem_id": "CAT1-01--scan",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "dir": "CAT1-01--scan",
+    "source_problem": "CAT1-01",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT1-01--poor",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "dir": "CAT1-01--poor",
+    "source_problem": "CAT1-01",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT1-02--scan",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "dir": "CAT1-02--scan",
+    "source_problem": "CAT1-02",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT1-02--poor",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "dir": "CAT1-02--poor",
+    "source_problem": "CAT1-02",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT2-01--scan",
+    "category": "Cat 2: Form & Orientation",
+    "dir": "CAT2-01--scan",
+    "source_problem": "CAT2-01",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT2-01--poor",
+    "category": "Cat 2: Form & Orientation",
+    "dir": "CAT2-01--poor",
+    "source_problem": "CAT2-01",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT2-02--scan",
+    "category": "Cat 2: Form & Orientation",
+    "dir": "CAT2-02--scan",
+    "source_problem": "CAT2-02",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT2-02--poor",
+    "category": "Cat 2: Form & Orientation",
+    "dir": "CAT2-02--poor",
+    "source_problem": "CAT2-02",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT3-01--scan",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "dir": "CAT3-01--scan",
+    "source_problem": "CAT3-01",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT3-01--poor",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "dir": "CAT3-01--poor",
+    "source_problem": "CAT3-01",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT3-02--scan",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "dir": "CAT3-02--scan",
+    "source_problem": "CAT3-02",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT3-02--poor",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "dir": "CAT3-02--poor",
+    "source_problem": "CAT3-02",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT4-01--scan",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "dir": "CAT4-01--scan",
+    "source_problem": "CAT4-01",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT4-01--poor",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "dir": "CAT4-01--poor",
+    "source_problem": "CAT4-01",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT4-02--scan",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "dir": "CAT4-02--scan",
+    "source_problem": "CAT4-02",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT4-02--poor",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "dir": "CAT4-02--poor",
+    "source_problem": "CAT4-02",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT5-01--scan",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "dir": "CAT5-01--scan",
+    "source_problem": "CAT5-01",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT5-01--poor",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "dir": "CAT5-01--poor",
+    "source_problem": "CAT5-01",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT5-02--scan",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "dir": "CAT5-02--scan",
+    "source_problem": "CAT5-02",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT5-02--poor",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "dir": "CAT5-02--poor",
+    "source_problem": "CAT5-02",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT6-01--scan",
+    "category": "Cat 6: Adversarial / Invalid",
+    "dir": "CAT6-01--scan",
+    "source_problem": "CAT6-01",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT6-01--poor",
+    "category": "Cat 6: Adversarial / Invalid",
+    "dir": "CAT6-01--poor",
+    "source_problem": "CAT6-01",
+    "level": "poor"
+  },
+  {
+    "problem_id": "CAT6-02--scan",
+    "category": "Cat 6: Adversarial / Invalid",
+    "dir": "CAT6-02--scan",
+    "source_problem": "CAT6-02",
+    "level": "scan"
+  },
+  {
+    "problem_id": "CAT6-02--poor",
+    "category": "Cat 6: Adversarial / Invalid",
+    "dir": "CAT6-02--poor",
+    "source_problem": "CAT6-02",
+    "level": "poor"
+  }
+]

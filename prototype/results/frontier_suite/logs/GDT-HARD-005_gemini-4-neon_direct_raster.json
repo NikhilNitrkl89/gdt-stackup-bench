@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 247.15,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.575,
+    "pred_max": 11.225,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.575,
+      "wc_max_gap": 11.225,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Unequally Disposed Surface Profile (0.30 U 0.25 | A | B(M))",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "ASME Y14.5-2018 Sec. 11.3.1.2: Value after (U) (0.25 mm) adds material into Gap G (-0.25 mm); remainder (0.30 - 0.25 = 0.05 mm) removes material (+0.05 mm)."
+        },
+        {
+          "link": "Part 1 Datum B (M) MMB Datum Shift (Hole \u00d812.50\u00b10.06, \u22a5 \u00d80.06(M) | A)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "ASME Y14.5-2018 MMB = VC_B = MMC_hole - perp = 12.44 - 0.06 = 12.38 mm; max radial datum shift at LMC_hole (12.56 mm) = (12.56 - 12.38) / 2 = \u00b10.09 mm."
+        },
+        {
+          "link": "Part 1 Hole to Part 2 Pin Assembly Radial Clearance (\u00d812.50\u00b10.06 / \u00d812.30\u00b10.03)",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Max radial clearance at LMC_hole (12.56 mm) and LMC_pin (12.27 mm) = (12.56 - 12.27) / 2 = \u00b10.145 mm (additive with MMB datum shift since pin and MMB gage can contact opposite sides of the LMC hole)."
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder Distance (14.00 \u00b10.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct bilateral linear size/location tolerance (\u00b10.10 mm)."
+        },
+        {
+          "link": "Part 2 Pad Parallelism Tilt Amplified to Tower Tip (// 0.04 | C over PAD W = 20.00, H = 70.00)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Angular amplification (Abbe error): max pad tilt = 0.04 / 20.00 = 0.002 rad; horizontal shift at H = 70.00 mm = \u00b1(0.04 / 20.00) * 70.00 = \u00b10.14 mm."
+        },
+        {
+          "link": "Part 3 Sensor Tower Width (17.50 \u00b10.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct bilateral feature-of-size tolerance (\u00b10.12 mm) between Datum G and left vertical face."
+        },
+        {
+          "link": "Part 3 Left Vertical Face Perpendicularity (\u22a5 0.08 | F)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 does not control orientation of width faces to adjacent Datum F; with no perpendicularity callout on Datum G, the tower can lean by up to 0.08 mm over H = 70.00 mm relative to Datum F (\u00b10.08 mm at tip)."
+        }
+      ],
+      "notes": "Nominal Gap G = 42.00 - 14.00 - 17.50 = 10.50 mm. Total worst-case reduction = 0.25 + 0.09 + 0.145 + 0.10 + 0.14 + 0.12 + 0.08 = 0.925 mm, giving WC Min Gap = 9.575 mm (FAILS functional spec G >= 9.80 mm by 0.225 mm). Total worst-case increase = 0.05 + 0.09 + 0.145 + 0.10 + 0.14 + 0.12 + 0.08 = 0.725 mm, giving WC Max Gap = 11.225 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.575,\n  \"wc_max_gap\": 11.225,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Unequally Disposed Surface Profile (0.30 U 0.25 | A | B(M))\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"ASME Y14.5-2018 Sec. 11.3.1.2: Value after (U) (0.25 mm) adds material into Gap G (-0.25 mm); remainder (0.30 - 0.25 = 0.05 mm) removes material (+0.05 mm).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (M) MMB Datum Shift (Hole \u00d812.50\u00b10.06, \u22a5 \u00d80.06(M) | A)\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"ASME Y14.5-2018 MMB = VC_B = MMC_hole - perp = 12.44 - 0.06 = 12.38 mm; max radial datum shift at LMC_hole (12.56 mm) = (12.56 - 12.38) / 2 = \u00b10.09 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Hole to Part 2 Pin Assembly Radial Clearance (\u00d812.50\u00b10.06 / \u00d812.30\u00b10.03)\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Max radial clearance at LMC_hole (12.56 mm) and LMC_pin (12.27 mm) = (12.56 - 12.27) / 2 = \u00b10.145 mm (additive with MMB datum shift since pin and MMB gage can contact opposite sides of the LMC hole).\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder Distance (14.00 \u00b10.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct bilateral linear size/location tolerance (\u00b10.10 mm).\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Tilt Amplified to Tower Tip (// 0.04 | C over PAD W = 20.00, H = 70.00)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Angular amplification (Abbe error): max pad tilt = 0.04 / 20.00 = 0.002 rad; horizontal shift at H = 70.00 mm = \u00b1(0.04 / 20.00) * 70.00 = \u00b10.14 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower Width (17.50 \u00b10.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct bilateral feature-of-size tolerance (\u00b10.12 mm) between Datum G and left vertical face.\"\n    },\n    {\n      \"link\": \"Part 3 Left Vertical Face Perpendicularity (\u22a5 0.08 | F)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 does not control orientation of width faces to adjacent Datum F; with no perpendicularity callout on Datum G, the tower can lean by up to 0.08 mm over H = 70.00 mm relative to Datum F (\u00b10.08 mm at tip).\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 42.00 - 14.00 - 17.50 = 10.50 mm. Total worst-case reduction = 0.25 + 0.09 + 0.145 + 0.10 + 0.14 + 0.12 + 0.08 = 0.925 mm, giving WC Min Gap = 9.575 mm (FAILS functional spec G >= 9.80 mm by 0.225 mm). Total worst-case increase = 0.05 + 0.09 + 0.145 + 0.10 + 0.14 + 0.12 + 0.08 = 0.725 mm, giving WC Max Gap = 11.225 mm.\"\n}"
+  }
+}

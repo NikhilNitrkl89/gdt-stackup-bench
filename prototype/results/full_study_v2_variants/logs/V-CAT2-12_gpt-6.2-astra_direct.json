@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 31.87,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.18,
+    "gt_max": 14.82,
+    "pred_min": 14.0991,
+    "pred_max": 14.9009,
+    "max_err_mm": 0.0809,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 31.87
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.5,
+      "wc_min_gap": 14.0991,
+      "wc_max_gap": 14.9009,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "G increases with L1."
+        },
+        {
+          "link": "L2: block width",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "G decreases with L2."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": -0.1009,
+          "pos_mm": 0.1009,
+          "rule": "Full-width seating transfers pad slope to the block. The first-order tip shift is bounded by 48.20 \u00d7 0.05 / 23.88 mm."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The tip can depart from the base-end face position by the full 0.08 mm zone width in either direction."
+        }
+      ],
+      "notes": "The nominal gap is 38.50 \u2212 24.00 mm. The low stop locates the block near its base; its 0.50 mm maximum height gives no guaranteed reduction in the tip lever arm. The first-order worst-case minimum exceeds the 14.03 mm requirement by 0.0691 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.50,\n  \"wc_min_gap\": 14.0991,\n  \"wc_max_gap\": 14.9009,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"G increases with L1.\"},\n    {\"link\": \"L2: block width\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"G decreases with L2.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": -0.1009, \"pos_mm\": 0.1009, \"rule\": \"Full-width seating transfers pad slope to the block. The first-order tip shift is bounded by 48.20 \u00d7 0.05 / 23.88 mm.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"The tip can depart from the base-end face position by the full 0.08 mm zone width in either direction.\"}\n  ],\n  \"notes\": \"The nominal gap is 38.50 \u2212 24.00 mm. The low stop locates the block near its base; its 0.50 mm maximum height gives no guaranteed reduction in the tip lever arm. The first-order worst-case minimum exceeds the 14.03 mm requirement by 0.0691 mm.\"\n}"
+  }
+}

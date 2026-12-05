@@ -1,0 +1,525 @@
+Running 520 evaluations (130 problems x 2 models x 2 modes x 1 passes)...
+[CACHE] V-CAT1-01   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-01   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-01   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-02   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-01   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-02   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-02   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-02   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-03   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-03   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-03   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-04   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-03   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-04   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-04   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-04   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-05   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-05   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-06   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-06   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-05   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-06   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-05   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-07   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-07   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-08   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-07   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-07   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-06   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-08   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-08   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-09   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-08   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-09   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-10   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-10   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-09   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-10   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-10   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-09   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-11   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-11   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-11   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-12   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-12   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-11   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-13   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-12   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-13   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-12   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-13   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-14   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-14   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-13   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-15   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-15   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-14   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-15   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-14   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-15   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-16   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-17   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-16   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-16   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-17   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-16   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-17   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-18   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-17   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-18   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-18   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-19   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-19   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-18   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-19   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT1-20   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT1-20   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT1-19   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT1-20   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT1-20   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-01   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-03   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-02   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-02   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-03   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-02   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-02   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT2-04   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-04   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-04   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-05   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-04   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-03   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-05   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-05   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-03   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-06   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT2-07   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-06   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-06   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-06   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-05   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-08   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-07   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-07   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-08   | claude-opus-5-5        | agentic | p1 | pass=False
+[CACHE] V-CAT2-08   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-07   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-08   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-09   | claude-opus-5-5        | agentic | p1 | pass=False
+[CACHE] V-CAT2-09   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-09   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-09   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-10   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-10   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-10   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-11   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT2-11   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-11   | claude-opus-5-5        | agentic | p1 | pass=False
+[CACHE] V-CAT2-12   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-12   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-12   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-10   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-11   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-13   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-13   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-13   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-14   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-14   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-13   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-14   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-14   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-12   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-15   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-15   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-15   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-16   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-16   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-15   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-16   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-16   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-17   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-17   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-17   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-18   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-18   | claude-opus-5-5        | direct  | p1 | pass=False
+[CACHE] V-CAT2-17   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-18   | claude-sonnet-5-5      | agentic | p1 | pass=False
+[CACHE] V-CAT2-18   | claude-sonnet-5-5      | direct  | p1 | pass=False
+[CACHE] V-CAT2-19   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-19   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT2-20   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT2-19   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT2-19   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT3-01   | claude-opus-5-5        | direct  | p1 | pass=True
+[CACHE] V-CAT2-20   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT3-01   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[CACHE] V-CAT2-20   | claude-opus-5-5        | agentic | p1 | pass=True
+[CACHE] V-CAT2-20   | claude-sonnet-5-5      | agentic | p1 | pass=True
+[CACHE] V-CAT3-02   | claude-sonnet-5-5      | direct  | p1 | pass=True
+[OK]    V-CAT3-02   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.0s)
+[OK]    V-CAT3-03   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.15s)
+[OK]    V-CAT3-03   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (25.18s)
+[OK]    V-CAT3-02   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (63.86s)
+[OK]    V-CAT3-01   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.36s)
+[OK]    V-CAT3-01   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (67.32s)
+[OK]    V-CAT3-02   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (70.05s)
+[OK]    V-CAT3-03   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (56.73s)
+[OK]    V-CAT3-04   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.07s)
+[OK]    V-CAT3-04   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.54s)
+[OK]    V-CAT3-05   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.31s)
+[OK]    V-CAT3-05   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.45s)
+[OK]    V-CAT3-03   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (69.69s)
+[OK]    V-CAT3-06   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.45s)
+[OK]    V-CAT3-04   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.51s)
+[OK]    V-CAT3-04   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (70.24s)
+[OK]    V-CAT3-05   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (62.15s)
+[OK]    V-CAT3-06   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.49s)
+[OK]    V-CAT3-07   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.75s)
+[OK]    V-CAT3-05   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (70.91s)
+[OK]    V-CAT3-07   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.31s)
+[OK]    V-CAT3-06   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.69s)
+[OK]    V-CAT3-08   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.47s)
+[OK]    V-CAT3-08   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.49s)
+[OK]    V-CAT3-07   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (59.4s)
+[OK]    V-CAT3-06   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (82.42s)
+[OK]    V-CAT3-09   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.45s)
+[OK]    V-CAT3-07   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (65.44s)
+[OK]    V-CAT3-08   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.33s)
+[OK]    V-CAT3-09   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.49s)
+[OK]    V-CAT3-10   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.62s)
+[OK]    V-CAT3-08   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (74.3s)
+[OK]    V-CAT3-10   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.45s)
+[OK]    V-CAT3-09   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.92s)
+[OK]    V-CAT3-11   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.72s)
+[OK]    V-CAT3-09   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (71.23s)
+[OK]    V-CAT3-11   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (20.13s)
+[OK]    V-CAT3-10   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (62.43s)
+[OK]    V-CAT3-10   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.15s)
+[OK]    V-CAT3-12   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.93s)
+[OK]    V-CAT3-13   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.66s)
+[OK]    V-CAT3-12   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (29.47s)
+[OK]    V-CAT3-11   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (65.43s)
+[OK]    V-CAT3-13   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.74s)
+[OK]    V-CAT3-11   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (75.29s)
+[OK]    V-CAT3-12   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.31s)
+[OK]    V-CAT3-14   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.03s)
+[OK]    V-CAT3-14   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.54s)
+[OK]    V-CAT3-12   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (70.33s)
+[OK]    V-CAT3-13   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.34s)
+[OK]    V-CAT3-15   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.37s)
+[OK]    V-CAT3-13   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (76.2s)
+[OK]    V-CAT3-15   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (23.41s)
+[OK]    V-CAT3-14   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.35s)
+[OK]    V-CAT3-16   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.93s)
+[OK]    V-CAT3-14   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (71.16s)
+[OK]    V-CAT3-15   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (59.53s)
+[OK]    V-CAT3-16   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.76s)
+[OK]    V-CAT3-17   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.72s)
+[OK]    V-CAT3-17   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.83s)
+[OK]    V-CAT3-15   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (71.17s)
+[OK]    V-CAT3-16   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.51s)
+[OK]    V-CAT3-18   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.63s)
+[OK]    V-CAT3-16   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (66.09s)
+[OK]    V-CAT3-18   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (22.26s)
+[OK]    V-CAT3-19   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.69s)
+[OK]    V-CAT3-17   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (69.94s)
+[OK]    V-CAT3-19   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (18.43s)
+[OK]    V-CAT3-18   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (63.28s)
+[OK]    V-CAT3-17   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (80.28s)
+[OK]    V-CAT3-20   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.31s)
+[OK]    V-CAT3-18   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (68.99s)
+[OK]    V-CAT3-19   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (60.73s)
+[OK]    V-CAT3-20   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (30.58s)
+[OK]    V-CAT4-01   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.59s)
+[OK]    V-CAT3-19   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (66.11s)
+[OK]    V-CAT4-01   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.82s)
+[OK]    V-CAT3-20   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (54.89s)
+[OK]    V-CAT4-02   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (18.31s)
+[OK]    V-CAT4-02   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.77s)
+[OK]    V-CAT3-20   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (70.75s)
+[OK]    V-CAT4-03   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.77s)
+[OK]    V-CAT4-01   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (53.66s)
+[OK]    V-CAT4-01   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (64.77s)
+[OK]    V-CAT4-03   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.21s)
+[OK]    V-CAT4-04   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.11s)
+[OK]    V-CAT4-02   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (60.92s)
+[OK]    V-CAT4-02   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.87s)
+[OK]    V-CAT4-04   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.62s)
+[OK]    V-CAT4-05   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.48s)
+[OK]    V-CAT4-03   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (61.65s)
+[OK]    V-CAT4-03   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (52.32s)
+[OK]    V-CAT4-05   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.11s)
+[OK]    V-CAT4-06   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.47s)
+[OK]    V-CAT4-04   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (60.36s)
+[OK]    V-CAT4-04   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (57.8s)
+[OK]    V-CAT4-06   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.41s)
+[OK]    V-CAT4-07   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.31s)
+[OK]    V-CAT4-05   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (61.05s)
+[OK]    V-CAT4-05   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (48.84s)
+[OK]    V-CAT4-07   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.01s)
+[OK]    V-CAT4-08   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.84s)
+[OK]    V-CAT4-06   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (65.94s)
+[OK]    V-CAT4-06   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (53.76s)
+[OK]    V-CAT4-08   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (18.86s)
+[OK]    V-CAT4-07   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (53.88s)
+[OK]    V-CAT4-09   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.2s)
+[OK]    V-CAT4-07   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (50.31s)
+[OK]    V-CAT4-09   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.77s)
+[OK]    V-CAT4-10   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.46s)
+[OK]    V-CAT4-08   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.34s)
+[OK]    V-CAT4-10   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (17.59s)
+[OK]    V-CAT4-08   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (56.23s)
+[OK]    V-CAT4-09   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (54.71s)
+[OK]    V-CAT4-09   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (48.51s)
+[OK]    V-CAT4-11   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.42s)
+[OK]    V-CAT4-11   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.32s)
+[OK]    V-CAT4-12   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.72s)
+[OK]    V-CAT4-10   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (57.49s)
+[OK]    V-CAT4-10   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (52.17s)
+[OK]    V-CAT4-12   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.98s)
+[OK]    V-CAT4-13   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (11.71s)
+[OK]    V-CAT4-11   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (63.48s)
+[OK]    V-CAT4-13   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (13.82s)
+[OK]    V-CAT4-11   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (58.26s)
+[OK]    V-CAT4-12   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (53.97s)
+[OK]    V-CAT4-12   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (53.37s)
+[OK]    V-CAT4-14   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (24.51s)
+[OK]    V-CAT4-14   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (16.55s)
+[OK]    V-CAT4-13   | claude-opus-5-5        | agentic | p1 | pass=True | err=0.0 | valid=True/True (60.77s)
+[OK]    V-CAT4-15   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (19.04s)
+[OK]    V-CAT4-13   | claude-sonnet-5-5      | agentic | p1 | pass=True | err=0.0 | valid=True/True (49.21s)
+[OK]    V-CAT4-15   | claude-sonnet-5-5      | direct  | p1 | pass=True | err=0.0 | valid=True/True (15.6s)
+[OK]    V-CAT4-16   | claude-opus-5-5        | direct  | p1 | pass=True | err=0.0 | valid=True/True (14.01s)
+[ERR]   V-CAT4-15   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-16   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-17   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-17   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-17   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-14   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-17   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-18   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-18   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-14   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-18   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-18   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-15   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-19   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-19   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-19   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-19   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-20   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-20   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT4-20   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-01   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-20   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-01   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-01   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-01   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-02   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-02   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-02   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-02   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-03   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-03   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-03   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-03   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-04   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-04   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-16   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-04   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-04   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-05   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-05   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-05   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-05   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-06   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-06   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT4-16   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-06   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-06   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-07   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-07   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-07   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-08   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-09   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-09   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-07   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-08   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-08   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-09   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-08   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-09   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-10   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-11   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-10   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-10   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-11   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-11   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-11   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-12   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-12   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-10   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-12   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-12   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-13   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-13   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-14   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-13   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-14   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-14   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-14   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-15   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-15   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-15   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-16   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-16   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-16   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-16   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-17   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-13   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-17   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-15   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-17   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-17   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-18   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-18   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-19   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-19   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-18   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-19   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-18   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-20   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-19   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-20   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-20   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-20   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-21   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-21   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-21   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-22   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-21   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-22   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-23   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-23   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-23   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-22   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-24   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-23   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-24   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-22   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-24   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-25   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-25   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-25   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-25   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-24   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-26   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-26   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-26   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-26   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-27   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-27   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-27   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-28   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-28   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-27   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-28   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-28   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-29   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-29   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-29   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-29   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-30   | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-30   | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-01  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-01  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-01  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT5-30   | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT5-30   | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-01  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-02  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-02  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-02  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-02  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-03  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-03  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-03  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-03  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-04  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-04  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-04  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-05  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-04  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-05  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-05  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-05  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-06  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-06  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-06  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-06  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-07  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-07  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-07  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-07  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-08  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-08  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-08  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-08  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-09  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-09  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-09  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-09  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-10  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-10  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6A-10  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6A-10  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-01  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-01  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-01  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-01  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-02  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-02  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-02  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-02  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-03  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-03  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-03  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-04  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-04  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-04  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-05  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-03  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-04  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-05  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-05  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-05  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-06  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-06  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-06  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-06  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-07  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-07  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-07  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-07  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-08  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-08  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-08  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-08  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-09  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-09  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-09  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-09  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-10  | claude-opus-5-5        | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-10  | claude-opus-5-5        | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-opus-5-5: {"type":"error","error":{"type":"invalid_request_err
+[ERR]   V-CAT6B-10  | claude-sonnet-5-5      | direct  | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+[ERR]   V-CAT6B-10  | claude-sonnet-5-5      | agentic | p1 | RuntimeError: Anthropic API HTTP 400 for claude-sonnet-5-5: {"type":"error","error":{"type":"invalid_request_e
+
+DONE! Saved CSV -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants/full_study_results.csv
+Saved Report -> /Users/nikhilkumar/Documents/Paper /Agentic AI for GD&T/prototype/results/full_study_v2_variants/full_study_report.md
+API errors (rerun to retry): 223

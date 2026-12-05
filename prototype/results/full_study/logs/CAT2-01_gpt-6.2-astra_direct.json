@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 45.78,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The stop contact height is undimensioned, and the stop is not specified perpendicular to A. Flush contact therefore does not establish the horizontal position of the block\u2019s right face at H.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Rule #1 bounds each feature of size by its MMC envelope; it does not make the stop a datum plane extending to the tip. The 0.08 perpendicularity control applies only to the block\u2019s left face relative to F. Subtracting the size limits and stacking tip displacements does not give exact gap limits."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The stop contact height is undimensioned, and the stop is not specified perpendicular to A. Flush contact therefore does not establish the horizontal position of the block\u2019s right face at H.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Rule #1 bounds each feature of size by its MMC envelope; it does not make the stop a datum plane extending to the tip. The 0.08 perpendicularity control applies only to the block\u2019s left face relative to F. Subtracting the size limits and stacking tip displacements does not give exact gap limits.\"\n}"
+  }
+}

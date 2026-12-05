@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 12.06,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 12.06
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Two defects. (1) Pin/hole interference at worst case: the pin MMC is \u00d810.15 (10.10+0.05), while the hole MMC is \u00d89.95 (10.05-0.10) and its virtual condition is \u00d89.75 (9.95-0.20 position at MMC). The pin can be larger than the hole, so the required clearance fit (Note 2) cannot be guaranteed. (2) An illegal callout: the flatness 0.05 has an MMC modifier but is applied to the planar bottom surface (Datum A), which is not a feature of size.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [
+        {
+          "link": "Hole diameter \u00d810.05 \u00b10.10 (MMC 9.95, LMC 10.15)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size tolerance; Rule #1 envelope at MMC"
+        },
+        {
+          "link": "Hole position \u00d80.20 at MMC relative to A|B (virtual condition \u00d89.75)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Position at MMC; bonus tolerance as the hole departs from MMC"
+        },
+        {
+          "link": "Integral pin \u00d810.10 \u00b10.05 (MMC 10.15, LMC 10.05)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Size tolerance; Rule #1 envelope at MMC; no location control given"
+        },
+        {
+          "link": "Pin center to head edge, L2/2 = 12.50 \u00b10.05",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Half of the L2 25.00 \u00b10.10 size"
+        },
+        {
+          "link": "Basic 40.00 from datum B to hole axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; variation is carried by the position tolerance"
+        }
+      ],
+      "notes": "Under ASME Y14.5-2018, the material condition modifiers (MMC/LMC) apply only to features of size. A flatness callout on a single planar surface cannot carry the MMC modifier; only derived median plane flatness of a feature of size can. Separately, the hole virtual condition (\u00d89.75) is smaller than the pin MMC (\u00d810.15), so the parts can interfere by up to 0.40 mm on diameter. Even with zero position error, the size limits alone allow up to 0.20 mm of interference. Because the parts may not assemble, the gap loop cannot be closed and no worst-case gap is reported. The geometry is also inconsistent: 40.00 - 25.00/2 = 27.50 does not match the 15.00 REF nominal in Note 4."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Two defects. (1) Pin/hole interference at worst case: the pin MMC is \u00d810.15 (10.10+0.05), while the hole MMC is \u00d89.95 (10.05-0.10) and its virtual condition is \u00d89.75 (9.95-0.20 position at MMC). The pin can be larger than the hole, so the required clearance fit (Note 2) cannot be guaranteed. (2) An illegal callout: the flatness 0.05 has an MMC modifier but is applied to the planar bottom surface (Datum A), which is not a feature of size.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [\n    {\"link\": \"Hole diameter \u00d810.05 \u00b10.10 (MMC 9.95, LMC 10.15)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size tolerance; Rule #1 envelope at MMC\"},\n    {\"link\": \"Hole position \u00d80.20 at MMC relative to A|B (virtual condition \u00d89.75)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Position at MMC; bonus tolerance as the hole departs from MMC\"},\n    {\"link\": \"Integral pin \u00d810.10 \u00b10.05 (MMC 10.15, LMC 10.05)\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"Size tolerance; Rule #1 envelope at MMC; no location control given\"},\n    {\"link\": \"Pin center to head edge, L2/2 = 12.50 \u00b10.05\", \"neg_mm\": 0.05, \"pos_mm\": 0.05, \"rule\": \"Half of the L2 25.00 \u00b10.10 size\"},\n    {\"link\": \"Basic 40.00 from datum B to hole axis\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; variation is carried by the position tolerance\"}\n  ],\n  \"notes\": \"Under ASME Y14.5-2018, the material condition modifiers (MMC/LMC) apply only to features of size. A flatness callout on a single planar surface cannot carry the MMC modifier; only derived median plane flatness of a feature of size can. Separately, the hole virtual condition (\u00d89.75) is smaller than the pin MMC (\u00d810.15), so the parts can interfere by up to 0.40 mm on diameter. Even with zero position error, the size limits alone allow up to 0.20 mm of interference. Because the parts may not assemble, the gap loop cannot be closed and no worst-case gap is reported. The geometry is also inconsistent: 40.00 - 25.00/2 = 27.50 does not match the 15.00 REF nominal in Note 4.\"\n}\n```"
+  }
+}

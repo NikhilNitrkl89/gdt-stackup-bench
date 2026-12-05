@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 138.01,
+    "wall_s": 138.01,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.825,
+    "pred_max": 10.975,
+    "err_min_mm": 0.17,
+    "err_max_mm": 0.17,
+    "max_err_mm": 0.17,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.17,
+    "err_max_mm": 0.17,
+    "max_err_mm": 0.17,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.825,
+      "wc_max_gap": 10.975,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Unequally disposed profile 0.30 (U) 0.25 adds 0.25 material (decreases gap) and removes 0.05 material"
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Datum B at MMC (12.44), LMC (12.56) allows +/- 0.06 shift of the tolerance zone"
+        },
+        {
+          "link": "Assembly Shift (Part 1 / Part 2)",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Clearance fit between Hole LMC (12.56) and Pin LMC (12.27) allows +/- 0.145 lateral shift"
+        },
+        {
+          "link": "Part 2 Shoulder Location",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Shoulder location dimension 14.00 +/- 0.10 directly affects Part 3 position"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Part 3 width 20.00 +/- 0.12; Rule #1 bounds extreme limits, perpendicularity is a refinement"
+        }
+      ],
+      "notes": "The worst-case minimum gap is 9.825 mm, which meets the functional specification of >= 9.80 mm. The stack includes Part 1 Wall S1 profile and datum shift, assembly clearance shift, Part 2 shoulder location, and Part 3 width. Perpendicularity tolerances on Part 3 and Part 1 hole do not expand the worst-case boundaries beyond size and location limits."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.825,\n  \"wc_max_gap\": 10.975,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": 0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Unequally disposed profile 0.30 (U) 0.25 adds 0.25 material (decreases gap) and removes 0.05 material\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Datum B at MMC (12.44), LMC (12.56) allows +/- 0.06 shift of the tolerance zone\"\n    },\n    {\n      \"link\": \"Assembly Shift (Part 1 / Part 2)\",\n      \"neg_mm\": 0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Clearance fit between Hole LMC (12.56) and Pin LMC (12.27) allows +/- 0.145 lateral shift\"\n    },\n    {\n      \"link\": \"Part 2 Shoulder Location\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Shoulder location dimension 14.00 +/- 0.10 directly affects Part 3 position\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Part 3 width 20.00 +/- 0.12; Rule #1 bounds extreme limits, perpendicularity is a refinement\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap is 9.825 mm, which meets the functional specification of >= 9.80 mm. The stack includes Part 1 Wall S1 profile and datum shift, assembly clearance shift, Part 2 shoulder location, and Part 3 width. Perpendicularity tolerances on Part 3 and Part 1 hole do not expand the worst-case boundaries beyond size and location limits.\"\n}"
+  }
+}

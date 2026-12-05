@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-10",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.08,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 2.9,
+    "gt_max": 3.7,
+    "pred_min": 2.9,
+    "pred_max": 3.7,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.08
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 5-page official NIST MBE PMI drawing (nist_ftc_10.pdf, units: mm). On View C (page 3), locate the 3X \u00d83.5 holes in the top of the oval boss. Using the size tolerance and the positional tolerance applied to these holes on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in mm. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 3.5,
+      "wc_min_gap": 2.9,
+      "wc_max_gap": 3.7,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size 3X \u00d83.5 \u00b10.2 (MMC 3.3, LMC 3.7)",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "Limits of size; for an internal feature MMC is the smallest size and LMC is the largest size"
+        },
+        {
+          "link": "Position \u00d80 at LMC relative to H|K|L",
+          "neg_mm": -0.4,
+          "pos_mm": 0.0,
+          "rule": "Zero positional tolerance at LMC (allowed by ASME Y14.5M-1994). The tolerance is 0 at LMC 3.7 and grows to 0.4 at MMC 3.3, so the inner boundary is 3.3 - 0.4 = 2.9"
+        },
+        {
+          "link": "Cylindricity 0.1",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Form refinement that lies within the size and positional boundaries; it does not change either boundary"
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994, a hole toleranced with position at LMC has two boundaries. The outer boundary (virtual condition) is LMC size plus the stated positional tolerance: 3.7 + 0 = 3.7 mm. The inner boundary (resultant condition) is MMC size minus the positional tolerance at MMC, where that tolerance is the stated value plus the bonus: 0 + (3.7 - 3.3) = 0.4, so 3.3 - 0.4 = 2.9 mm. Zero tolerancing at LMC is a legal callout. The datum references H, K and L are acceptable. Cylindricity 0.1 is smaller than the 0.4 size tolerance, so it is a valid refinement."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 3.5,\n  \"wc_min_gap\": 2.9,\n  \"wc_max_gap\": 3.7,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole size 3X \u00d83.5 \u00b10.2 (MMC 3.3, LMC 3.7)\", \"neg_mm\": -0.2, \"pos_mm\": 0.2, \"rule\": \"Limits of size; for an internal feature MMC is the smallest size and LMC is the largest size\"},\n    {\"link\": \"Position \u00d80 at LMC relative to H|K|L\", \"neg_mm\": -0.4, \"pos_mm\": 0.0, \"rule\": \"Zero positional tolerance at LMC (allowed by ASME Y14.5M-1994). The tolerance is 0 at LMC 3.7 and grows to 0.4 at MMC 3.3, so the inner boundary is 3.3 - 0.4 = 2.9\"},\n    {\"link\": \"Cylindricity 0.1\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Form refinement that lies within the size and positional boundaries; it does not change either boundary\"}\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994, a hole toleranced with position at LMC has two boundaries. The outer boundary (virtual condition) is LMC size plus the stated positional tolerance: 3.7 + 0 = 3.7 mm. The inner boundary (resultant condition) is MMC size minus the positional tolerance at MMC, where that tolerance is the stated value plus the bonus: 0 + (3.7 - 3.3) = 0.4, so 3.3 - 0.4 = 2.9 mm. Zero tolerancing at LMC is a legal callout. The datum references H, K and L are acceptable. Cylindricity 0.1 is smaller than the 0.4 size tolerance, so it is a valid refinement.\"\n}\n```"
+  }
+}

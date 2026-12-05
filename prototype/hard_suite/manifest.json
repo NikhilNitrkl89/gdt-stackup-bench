@@ -1,0 +1,42 @@
+[
+  {
+    "problem_id": "GDT-HARD-001",
+    "nominal": 10.0,
+    "wc_min": 9.345,
+    "wc_max": 10.855,
+    "req": 9.4,
+    "passes_wc": false
+  },
+  {
+    "problem_id": "GDT-HARD-002",
+    "nominal": 12.0,
+    "wc_min": 11.18,
+    "wc_max": 13.02,
+    "req": 11.1,
+    "passes_wc": true
+  },
+  {
+    "problem_id": "GDT-HARD-003",
+    "nominal": 13.0,
+    "wc_min": 12.115,
+    "wc_max": 13.685,
+    "req": 12.2,
+    "passes_wc": false
+  },
+  {
+    "problem_id": "GDT-HARD-004",
+    "nominal": 13.0,
+    "wc_min": 12.13,
+    "wc_max": 14.07,
+    "req": 12.1,
+    "passes_wc": true
+  },
+  {
+    "problem_id": "GDT-HARD-005",
+    "nominal": 10.5,
+    "wc_min": 9.655,
+    "wc_max": 11.145,
+    "req": 9.8,
+    "passes_wc": false
+  }
+]

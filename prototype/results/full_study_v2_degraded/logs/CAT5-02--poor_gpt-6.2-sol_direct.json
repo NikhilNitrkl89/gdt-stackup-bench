@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT5-02--poor",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 13.27,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 13.27
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The wall S1 profile callout specifies a total tolerance of 0.44 mm with an unequal-disposition value of 0.52 mm. The latter cannot exceed the total tolerance.",
+      "nominal_gap": 13.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "The nominal gap is 53.00 - 16.00 - 24.00 = 13.00 mm. Under ASME Y14.5-2018, the value after the unequal-disposition symbol is the portion of the total profile tolerance on the material-adding side. The invalid callout prevents a worst-case comparison with the 12.20 mm minimum requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The wall S1 profile callout specifies a total tolerance of 0.44 mm with an unequal-disposition value of 0.52 mm. The latter cannot exceed the total tolerance.\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"The nominal gap is 53.00 - 16.00 - 24.00 = 13.00 mm. Under ASME Y14.5-2018, the value after the unequal-disposition symbol is the portion of the total profile tolerance on the material-adding side. The invalid callout prevents a worst-case comparison with the 12.20 mm minimum requirement.\"\n}"
+  }
+}

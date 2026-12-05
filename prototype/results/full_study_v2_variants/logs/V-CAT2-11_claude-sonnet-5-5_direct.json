@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-11",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 32.35,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.58,
+    "gt_max": 17.42,
+    "pred_min": 16.5,
+    "pred_max": 17.5,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 32.35
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-11. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.5,
+      "wc_max_gap": 17.5,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 = 42.00 \u00b10.15 (Part 1 wall inner face to stop)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance. Positive direction (adds to G)."
+        },
+        {
+          "link": "L2 = 25.00 \u00b10.12 (Part 2 width)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance. Negative direction (subtracts from G); a wider block reduces G."
+        },
+        {
+          "link": "Parallelism 0.05 to A on the pad under Part 2 (tilt of Part 2 over its 25 mm seat, projected to the 75 mm height)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Part 2 seats flat on the pad, so a 0.05 pad error over 25 mm gives a slope of 0.002. At the 75 mm height this shifts the top by 0.05 \u00d7 75 / 25 = 0.15 in either direction."
+        },
+        {
+          "link": "Perpendicularity 0.08 to F on the Part 2 left face",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The zone is 0.08 wide. Taken as a full 0.08 shift of the left face at the top in either direction, so it is added in full."
+        },
+        {
+          "link": "H = 75.00 \u00b10.20 and stop height 0.50 max",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the horizontal loop. H only sets the tilt lever arm (nominal 75 used), and the stop height does not change the horizontal dimension."
+        }
+      ],
+      "notes": "Loop: G = L1 \u2212 L2, because L1 runs from the wall inner face to the stop and Part 2's right face bears on the stop. Nominal G = 42.00 \u2212 25.00 = 17.00. The wall is perfectly perpendicular to A, so it adds no error. Worst-case minimum = 17.00 \u2212 0.15 \u2212 0.12 \u2212 0.15 \u2212 0.08 = 16.50. Worst-case maximum = 17.00 + 0.15 + 0.12 + 0.15 + 0.08 = 17.50. The requirement is G \u2265 16.43, and 16.50 \u2265 16.43, so it passes with 0.07 mm margin. The GD&T callouts are legal and the loop is fully dimensioned. G stays positive at worst case, so the parts do not interfere."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.5,\n  \"wc_max_gap\": 17.5,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1 = 42.00 \u00b10.15 (Part 1 wall inner face to stop)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance. Positive direction (adds to G).\"},\n    {\"link\": \"L2 = 25.00 \u00b10.12 (Part 2 width)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance. Negative direction (subtracts from G); a wider block reduces G.\"},\n    {\"link\": \"Parallelism 0.05 to A on the pad under Part 2 (tilt of Part 2 over its 25 mm seat, projected to the 75 mm height)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Part 2 seats flat on the pad, so a 0.05 pad error over 25 mm gives a slope of 0.002. At the 75 mm height this shifts the top by 0.05 \u00d7 75 / 25 = 0.15 in either direction.\"},\n    {\"link\": \"Perpendicularity 0.08 to F on the Part 2 left face\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The zone is 0.08 wide. Taken as a full 0.08 shift of the left face at the top in either direction, so it is added in full.\"},\n    {\"link\": \"H = 75.00 \u00b10.20 and stop height 0.50 max\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the horizontal loop. H only sets the tilt lever arm (nominal 75 used), and the stop height does not change the horizontal dimension.\"}\n  ],\n  \"notes\": \"Loop: G = L1 \u2212 L2, because L1 runs from the wall inner face to the stop and Part 2's right face bears on the stop. Nominal G = 42.00 \u2212 25.00 = 17.00. The wall is perfectly perpendicular to A, so it adds no error. Worst-case minimum = 17.00 \u2212 0.15 \u2212 0.12 \u2212 0.15 \u2212 0.08 = 16.50. Worst-case maximum = 17.00 + 0.15 + 0.12 + 0.15 + 0.08 = 17.50. The requirement is G \u2265 16.43, and 16.50 \u2265 16.43, so it passes with 0.07 mm margin. The GD&T callouts are legal and the loop is fully dimensioned. G stays positive at worst case, so the parts do not interfere.\"\n}\n```"
+  }
+}

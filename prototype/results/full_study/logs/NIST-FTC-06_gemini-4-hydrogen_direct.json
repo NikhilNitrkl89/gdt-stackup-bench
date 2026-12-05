@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "mode": "direct",
+    "elapsed_s": 6.29,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "notes": "For the \u00d8.625 \u00b1.020 internal counterbore controlled by position \u00d8.025 at MMC: MMC = 0.625 - 0.020 = 0.605 in and LMC = 0.625 + 0.020 = 0.645 in. The MMC Virtual Condition (Inner Boundary) = MMC - 0.025 = 0.605 - 0.025 = 0.580 in. At LMC, bonus tolerance = 0.645 - 0.605 = 0.040 in, so total positional tolerance = 0.025 + 0.040 = 0.065 in, giving the LMC Resultant Condition (Outer Boundary) = LMC + 0.065 = 0.645 + 0.065 = 0.710 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.58,\n  \"wc_max_gap\": 0.71,\n  \"passes_wc\": true,\n  \"notes\": \"For the \u00d8.625 \u00b1.020 internal counterbore controlled by position \u00d8.025 at MMC: MMC = 0.625 - 0.020 = 0.605 in and LMC = 0.625 + 0.020 = 0.645 in. The MMC Virtual Condition (Inner Boundary) = MMC - 0.025 = 0.605 - 0.025 = 0.580 in. At LMC, bonus tolerance = 0.645 - 0.605 = 0.040 in, so total positional tolerance = 0.025 + 0.040 = 0.065 in, giving the LMC Resultant Condition (Outer Boundary) = LMC + 0.065 = 0.645 + 0.065 = 0.710 in.\"\n}"
+  }
+}

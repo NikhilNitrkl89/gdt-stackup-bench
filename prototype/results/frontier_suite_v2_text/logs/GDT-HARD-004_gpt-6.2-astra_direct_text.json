@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 53.09,
+    "wall_s": 53.09,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.129,
+    "pred_max": 14.072,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.002,
+    "max_err_mm": 0.002,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.002,
+    "max_err_mm": 0.002,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.129,
+      "wc_max_gap": 14.072,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 profile",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "The 0.08 added-material portion projects into the gap; the remaining 0.28 increases the gap."
+        },
+        {
+          "link": "Datum B mobility",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The bore MMB is 15.92 - 0.04 = 15.88. A perfect 16.08 bore permits radial datum displacement of (16.08 - 15.88)/2."
+        },
+        {
+          "link": "Pin-to-bore float",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "The pin can move radially by (16.08 - 15.76)/2 relative to the bore, independently of the datum placement used to accept the wall."
+        },
+        {
+          "link": "Pin center to shoulder",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "The 21.00 distance is subtracted from the wall-to-pin distance."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "The 32.00 \u00b10.14 width limits local size at the tip. With the right face perfect relative to F, left-face perpendicularity is not an additional width excursion."
+        },
+        {
+          "link": "Pad-induced tower tilt",
+          "neg_mm": 0.241,
+          "pos_mm": 0.242,
+          "rule": "First-order tip travel is seating slope times lever arm. For minimum gap the wide tower seats across at least 31.90 of pad; for maximum gap the narrow tower can seat across 31.86. Use 0.08 rise and a worst-case lever arm of 96.20; shoulder height has no specified positive minimum."
+        }
+      ],
+      "notes": "Values are in mm; neg_mm and pos_mm are excursion magnitudes. The basic nominal stack is 66.00 - 21.00 - 32.00 = 13.00. The minimum exceeds the 12.10 requirement by approximately 0.029 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.129,\n  \"wc_max_gap\": 14.072,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"The 0.08 added-material portion projects into the gap; the remaining 0.28 increases the gap.\"},\n    {\"link\": \"Datum B mobility\", \"neg_mm\": 0.1, \"pos_mm\": 0.1, \"rule\": \"The bore MMB is 15.92 - 0.04 = 15.88. A perfect 16.08 bore permits radial datum displacement of (16.08 - 15.88)/2.\"},\n    {\"link\": \"Pin-to-bore float\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"The pin can move radially by (16.08 - 15.76)/2 relative to the bore, independently of the datum placement used to accept the wall.\"},\n    {\"link\": \"Pin center to shoulder\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"The 21.00 distance is subtracted from the wall-to-pin distance.\"},\n    {\"link\": \"Tower width at the tip\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"The 32.00 \u00b10.14 width limits local size at the tip. With the right face perfect relative to F, left-face perpendicularity is not an additional width excursion.\"},\n    {\"link\": \"Pad-induced tower tilt\", \"neg_mm\": 0.241, \"pos_mm\": 0.242, \"rule\": \"First-order tip travel is seating slope times lever arm. For minimum gap the wide tower seats across at least 31.90 of pad; for maximum gap the narrow tower can seat across 31.86. Use 0.08 rise and a worst-case lever arm of 96.20; shoulder height has no specified positive minimum.\"}\n  ],\n  \"notes\": \"Values are in mm; neg_mm and pos_mm are excursion magnitudes. The basic nominal stack is 66.00 - 21.00 - 32.00 = 13.00. The minimum exceeds the 12.10 requirement by approximately 0.029 mm.\"\n}"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 14.27,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 14.27
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Counterbore MMC Size",
+          "neg_mm": 0.02,
+          "pos_mm": 0.0,
+          "rule": "MMC size = 0.625 - 0.020 = 0.605 in"
+        },
+        {
+          "link": "Position Tolerance at MMC",
+          "neg_mm": 0.025,
+          "pos_mm": 0.0,
+          "rule": "Inner Boundary = MMC - Geometric Tolerance at MMC = 0.605 - 0.025 = 0.580 in"
+        },
+        {
+          "link": "Counterbore LMC Size",
+          "neg_mm": 0.0,
+          "pos_mm": 0.02,
+          "rule": "LMC size = 0.625 + 0.020 = 0.645 in"
+        },
+        {
+          "link": "Position Tolerance at LMC",
+          "neg_mm": 0.0,
+          "pos_mm": 0.065,
+          "rule": "Outer Boundary = LMC + (Tol_MMC + Bonus) = 0.645 + (0.025 + 0.040) = 0.710 in"
+        }
+      ],
+      "notes": "For the counterbore feature (\u00d8.625 \u00b1.020 with position tolerance \u2300.025(M) relative to A|B|C), per ASME Y14.5M-1994:\n- MMC = 0.605 in, LMC = 0.645 in.\n- Inner Boundary (wc_min_gap) = MMC - Tol@MMC = 0.605 - 0.025 = 0.580 in.\n- Outer Boundary (wc_max_gap) = LMC + Tol@LMC = 0.645 + (0.025 + 0.040) = 0.710 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.58,\n  \"wc_max_gap\": 0.71,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Counterbore MMC Size\",\n      \"neg_mm\": 0.02,\n      \"pos_mm\": 0.0,\n      \"rule\": \"MMC size = 0.625 - 0.020 = 0.605 in\"\n    },\n    {\n      \"link\": \"Position Tolerance at MMC\",\n      \"neg_mm\": 0.025,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Inner Boundary = MMC - Geometric Tolerance at MMC = 0.605 - 0.025 = 0.580 in\"\n    },\n    {\n      \"link\": \"Counterbore LMC Size\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.02,\n      \"rule\": \"LMC size = 0.625 + 0.020 = 0.645 in\"\n    },\n    {\n      \"link\": \"Position Tolerance at LMC\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.065,\n      \"rule\": \"Outer Boundary = LMC + (Tol_MMC + Bonus) = 0.645 + (0.025 + 0.040) = 0.710 in\"\n    }\n  ],\n  \"notes\": \"For the counterbore feature (\u00d8.625 \u00b1.020 with position tolerance \u2300.025(M) relative to A|B|C), per ASME Y14.5M-1994:\\n- MMC = 0.605 in, LMC = 0.645 in.\\n- Inner Boundary (wc_min_gap) = MMC - Tol@MMC = 0.605 - 0.025 = 0.580 in.\\n- Outer Boundary (wc_max_gap) = LMC + Tol@LMC = 0.645 + (0.025 + 0.040) = 0.710 in.\"\n}"
+  }
+}

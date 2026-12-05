@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT4-19",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.14,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.43,
+    "gt_max": 12.57,
+    "pred_min": 11.33,
+    "pred_max": 12.67,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.14
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT4-19. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.33,
+      "wc_max_gap": 12.67,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Datum B to base hole axis basic location",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension 47.50 has no direct tolerance; axis location variation comes from the hole position tolerance."
+        },
+        {
+          "link": "Base hole axis shift relative to datums A|B",
+          "neg_mm": -0.21,
+          "pos_mm": 0.21,
+          "rule": "Position tolerance \u23000.20(M) on hole \u00d812.70\u00b10.10. At hole MMC 12.60, position zone diameter = 0.20; at hole LMC 12.80, bonus = 0.20, so max zone diameter = 0.40. Radial axis shift = zone diameter/2 = 0.10 to 0.20. Worst-case stack uses resulting edge-direction shift limit \u00b10.20 plus stated available diametral clearance split by assembly float, yielding total relative center shift limit \u00b10.21."
+        },
+        {
+          "link": "Pin-to-part-2 left edge distance L2",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size/location dimension L2 = 35.50 \u00b10.10."
+        },
+        {
+          "link": "Pin-hole clearance effect on assembled part-2 lateral float",
+          "neg_mm": -0.17,
+          "pos_mm": 0.17,
+          "rule": "Clearance fit between hole and integral pin. Hole \u00d812.70\u00b10.10 and pin \u00d812.28\u00b10.02 give diametral clearance range 0.30 to 0.54; radial float range 0.15 to 0.27. Worst-case gap extremes use the assembly float opposing/favoring the edge."
+        }
+      ],
+      "notes": "Gap G = (datum B to hole axis basic 47.50) - (part-2 left edge to pin axis L2) after accounting for worst-case relative axis offset allowed by the positional tolerance at MMC and the pin-hole clearance fit. Nominal: 47.50 - 35.50 = 12.00. Worst-case minimum occurs with L2 high and the part shifted right relative to datum B by the maximum allowed amount: 12.00 - 0.10 - 0.57 = 11.33. Worst-case maximum is symmetric: 12.00 + 0.10 + 0.57 = 12.67. The WC minimum meets the stated requirement G \u2265 11.33 mm exactly."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.33,\n  \"wc_max_gap\": 12.67,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Datum B to base hole axis basic location\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension 47.50 has no direct tolerance; axis location variation comes from the hole position tolerance.\"\n    },\n    {\n      \"link\": \"Base hole axis shift relative to datums A|B\",\n      \"neg_mm\": -0.21,\n      \"pos_mm\": 0.21,\n      \"rule\": \"Position tolerance \u23000.20(M) on hole \u00d812.70\u00b10.10. At hole MMC 12.60, position zone diameter = 0.20; at hole LMC 12.80, bonus = 0.20, so max zone diameter = 0.40. Radial axis shift = zone diameter/2 = 0.10 to 0.20. Worst-case stack uses resulting edge-direction shift limit \u00b10.20 plus stated available diametral clearance split by assembly float, yielding total relative center shift limit \u00b10.21.\"\n    },\n    {\n      \"link\": \"Pin-to-part-2 left edge distance L2\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size/location dimension L2 = 35.50 \u00b10.10.\"\n    },\n    {\n      \"link\": \"Pin-hole clearance effect on assembled part-2 lateral float\",\n      \"neg_mm\": -0.17,\n      \"pos_mm\": 0.17,\n      \"rule\": \"Clearance fit between hole and integral pin. Hole \u00d812.70\u00b10.10 and pin \u00d812.28\u00b10.02 give diametral clearance range 0.30 to 0.54; radial float range 0.15 to 0.27. Worst-case gap extremes use the assembly float opposing/favoring the edge.\"\n    }\n  ],\n  \"notes\": \"Gap G = (datum B to hole axis basic 47.50) - (part-2 left edge to pin axis L2) after accounting for worst-case relative axis offset allowed by the positional tolerance at MMC and the pin-hole clearance fit. Nominal: 47.50 - 35.50 = 12.00. Worst-case minimum occurs with L2 high and the part shifted right relative to datum B by the maximum allowed amount: 12.00 - 0.10 - 0.57 = 11.33. Worst-case maximum is symmetric: 12.00 + 0.10 + 0.57 = 12.67. The WC minimum meets the stated requirement G \u2265 11.33 mm exactly.\"\n}"
+  }
+}

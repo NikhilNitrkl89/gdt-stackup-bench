@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 51.36,
+    "wall_s": 51.36,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face: profile 0.36 U 0.08 |A|B(M)| (BASIC 66.00 to bore)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Unequally disposed profile (Y14.5-2018 11.3.1.2): 0.08 of the zone is outside the material, toward the gap, so the gap can shrink by 0.08. The other 0.28 is into the wall material, so the gap can grow by 0.28."
+        },
+        {
+          "link": "Datum B (bore) at MMB vs. pin: datum shift plus pin float",
+          "neg_mm": 0.26,
+          "pos_mm": 0.26,
+          "rule": "MMB of B = 15.92 - 0.04 = 15.88. Datum shift = (16.08 - 15.88)/2 = 0.10. Pin float = (16.08 bore LMC - 15.76 pin LMC)/2 = 0.16. Total is +/-0.26."
+        },
+        {
+          "link": "Part 2: shoulder step face to pin centre line 21.00 +/-0.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Directly toleranced linear dimension."
+        },
+        {
+          "link": "Part 3 width 32.00 +/-0.14 (right face bears on the shoulder)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Local size limits apply at the top of the tower. A wider tower reduces the gap."
+        },
+        {
+          "link": "Part 2 pad parallelism 0.08 to C: tower tilt carried to the tip",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Datum F sits flat on the pad. A pad tilt of 0.08 over 32 gives an angle; at H = 96 this moves the tip 0.08 x 96/32 = 0.24 either way."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.08 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "A refinement within the size limits. The right face (datum G) has no orientation control, so per Note 6 it is perfect. The left-face position at the top is therefore bounded by the local width 31.86-32.14, and the perpendicularity adds nothing."
+        }
+      ],
+      "notes": "Loop: wall inner face = 0. Bore centre at BASIC 66.00. Shoulder step at 66 - 21 = 45 (Part 3 right face bears here). Part 3 left face at 45 - 32 = 13.00 nominal, which matches the reference (13.00). Worst-case negative = 0.08 + 0.26 + 0.15 + 0.14 + 0.24 = 0.87, so the minimum gap is 12.13. Worst-case positive = 0.28 + 0.26 + 0.15 + 0.14 + 0.24 = 1.07, so the maximum gap is 14.07. Not in the loop: pad W 32 +/-0.10, the vertical thicknesses, the 96 +/-0.20 height (second order) and the overall length. Treated as perfect per Note 6: the Part 1 top face and the pin orientation. The shoulder height of 0.50 max has a negligible effect on the tilt pivot. Adding the perpendicularity as a separate contributor would double-count it and give 12.05 (fail). Result: worst-case minimum 12.13 >= 12.10, so the design passes."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face: profile 0.36 U 0.08 |A|B(M)| (BASIC 66.00 to bore)\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Unequally disposed profile (Y14.5-2018 11.3.1.2): 0.08 of the zone is outside the material, toward the gap, so the gap can shrink by 0.08. The other 0.28 is into the wall material, so the gap can grow by 0.28.\"},\n    {\"link\": \"Datum B (bore) at MMB vs. pin: datum shift plus pin float\", \"neg_mm\": 0.26, \"pos_mm\": 0.26, \"rule\": \"MMB of B = 15.92 - 0.04 = 15.88. Datum shift = (16.08 - 15.88)/2 = 0.10. Pin float = (16.08 bore LMC - 15.76 pin LMC)/2 = 0.16. Total is +/-0.26.\"},\n    {\"link\": \"Part 2: shoulder step face to pin centre line 21.00 +/-0.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Directly toleranced linear dimension.\"},\n    {\"link\": \"Part 3 width 32.00 +/-0.14 (right face bears on the shoulder)\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"Local size limits apply at the top of the tower. A wider tower reduces the gap.\"},\n    {\"link\": \"Part 2 pad parallelism 0.08 to C: tower tilt carried to the tip\", \"neg_mm\": 0.24, \"pos_mm\": 0.24, \"rule\": \"Datum F sits flat on the pad. A pad tilt of 0.08 over 32 gives an angle; at H = 96 this moves the tip 0.08 x 96/32 = 0.24 either way.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.08 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"A refinement within the size limits. The right face (datum G) has no orientation control, so per Note 6 it is perfect. The left-face position at the top is therefore bounded by the local width 31.86-32.14, and the perpendicularity adds nothing.\"}\n  ],\n  \"notes\": \"Loop: wall inner face = 0. Bore centre at BASIC 66.00. Shoulder step at 66 - 21 = 45 (Part 3 right face bears here). Part 3 left face at 45 - 32 = 13.00 nominal, which matches the reference (13.00). Worst-case negative = 0.08 + 0.26 + 0.15 + 0.14 + 0.24 = 0.87, so the minimum gap is 12.13. Worst-case positive = 0.28 + 0.26 + 0.15 + 0.14 + 0.24 = 1.07, so the maximum gap is 14.07. Not in the loop: pad W 32 +/-0.10, the vertical thicknesses, the 96 +/-0.20 height (second order) and the overall length. Treated as perfect per Note 6: the Part 1 top face and the pin orientation. The shoulder height of 0.50 max has a negligible effect on the tilt pivot. Adding the perpendicularity as a separate contributor would double-count it and give 12.05 (fail). Result: worst-case minimum 12.13 >= 12.10, so the design passes.\"\n}\n```"
+  }
+}

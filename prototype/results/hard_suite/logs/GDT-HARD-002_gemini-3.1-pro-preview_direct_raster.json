@@ -1,0 +1,84 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 218.11,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.08,
+    "pred_max": 13.12,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.08,
+      "wc_max_gap": 13.12,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": -0.15,
+          "pos_mm": 0.35,
+          "rule": "0.50 (U) 0.15 adds 0.15 material (moves wall right, decreasing gap) and removes 0.35 material (moves wall left, increasing gap)."
+        },
+        {
+          "link": "Part 1 Datum B Shift",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "Max shift = (LMC 14.06 - MMB 13.88) / 2 = 0.09. MMB = MMC 13.94 - Perp 0.06 per ASME Y14.5-2018 for secondary datum with orientation."
+        },
+        {
+          "link": "Assembly Shift (Part 1 to 2)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Max radial clearance = (Hole LMC 14.06 - Pin LMC 13.76) / 2 = 0.15."
+        },
+        {
+          "link": "Part 2 Stop Shoulder Loc",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Location tolerance 18.00 \u00b10.12 directly affects the horizontal position of Part 3."
+        },
+        {
+          "link": "Part 2 Pad Tilt",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Parallelism 0.05 over 25.00 width causes a \u00b10.16 horizontal shift at H=80.00 mm (80 * 0.05 / 25)."
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Size tolerance 22.00 \u00b10.15 directly affects the gap."
+        },
+        {
+          "link": "Part 3 Right Face Perp",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Perpendicularity 0.10 allows the top of the face to shift \u00b10.10 horizontally relative to the contact point at the stop shoulder."
+        }
+      ],
+      "notes": "Worst-case stack-up includes the unequally disposed profile zone, datum shift at MMB (accounting for the perpendicularity refinement of Datum B), assembly clearance, linear tolerances, and trigonometric effects of orientation tolerances at H=80.00 mm. The minimum gap of 11.08 mm is less than the functional spec of 11.10 mm, so it fails."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.08,\n  \"wc_max_gap\": 13.12,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"0.50 (U) 0.15 adds 0.15 material (moves wall right, decreasing gap) and removes 0.35 material (moves wall left, increasing gap).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Max shift = (LMC 14.06 - MMB 13.88) / 2 = 0.09. MMB = MMC 13.94 - Perp 0.06 per ASME Y14.5-2018 for secondary datum with orientation.\"\n    },\n    {\n      \"link\": \"Assembly Shift (Part 1 to 2)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Max radial clearance = (Hole LMC 14.06 - Pin LMC 13.76) / 2 = 0.15.\"\n    },\n    {\n      \"link\": \"Part 2 Stop Shoulder Loc\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Location tolerance 18.00 \u00b10.12 directly affects the horizontal position of Part 3.\"\n    },\n    {\n      \"link\": \"Part 2 Pad Tilt\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Parallelism 0.05 over 25.00 width causes a \u00b10.16 horizontal shift at H=80.00 mm (80 * 0.05 / 25).\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Size tolerance 22.00 \u00b10.15 directly affects the gap.\"\n    },\n    {\n      \"link\": \"Part 3 Right Face Perp\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Perpendicularity 0.10 allows the top of the face to shift \u00b10.10 horizontally relative to the contact point at the stop shoulder.\"\n    }\n  ],\n  \"notes\": \"Worst-case stack-up includes the unequally disposed profile zone, datum shift at MMB (accounting for the perpendicularity refinement of Datum B), assembly clearance, linear tolerances, and trigonometric effects of orientation tolerances at H=80.00 mm. The minimum gap of 11.08 mm is less than the functional spec of 11.10 mm, so it fails.\"\n}"
+  }
+}

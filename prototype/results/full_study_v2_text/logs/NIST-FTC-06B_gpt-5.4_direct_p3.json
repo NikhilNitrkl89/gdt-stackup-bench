@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06B",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 6.91,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.539,
+    "gt_max": 0.585,
+    "pred_min": 0.539,
+    "pred_max": 0.585,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.91
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 2X \u00d8.562 thru holes that have \u00d8.812 counterbores. For the thru hole (not the counterbore), using its size tolerance and the geometric tolerance applied to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal thru-hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.562,
+      "wc_min_gap": 0.539,
+      "wc_max_gap": 0.585,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "thru hole size \u00d8.562 \u00b1.008",
+          "neg_mm": -0.381,
+          "pos_mm": 0.381,
+          "rule": "ASME Y14.5M-1994 Rule #1: hole MMC = 0.554 in, LMC = 0.570 in"
+        },
+        {
+          "link": "position [\u00d8.015 | C | A | B] on thru hole",
+          "neg_mm": -0.191,
+          "pos_mm": 0.191,
+          "rule": "At MMC by default per ASME Y14.5M-1994; inner boundary for an internal feature = MMC minus positional tolerance, giving virtual condition 0.554 - 0.015 = 0.539 in"
+        },
+        {
+          "link": "bonus tolerance from hole growth beyond MMC",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "At LMC, available position = 0.015 + (0.570 - 0.554) = 0.031 in, so outer boundary for internal feature = LMC + total position = 0.570 + 0.015 = 0.585 in"
+        }
+      ],
+      "notes": "For the \u00d8.562 \u00b1.008 thru hole, MMC = 0.554 and LMC = 0.570 in. The position tolerance \u00d8.015 has no MMC modifier, so under ASME Y14.5M-1994 it applies RFS. The worst-case inner boundary of an internal feature is the minimum internal envelope, equal here to MMC minus the positional tolerance: 0.539 in. The worst-case outer boundary is the maximum internal envelope, equal to LMC plus the positional tolerance: 0.585 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.562,\n  \"wc_min_gap\": 0.539,\n  \"wc_max_gap\": 0.585,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"thru hole size \u00d8.562 \u00b1.008\",\n      \"neg_mm\": -0.381,\n      \"pos_mm\": 0.381,\n      \"rule\": \"ASME Y14.5M-1994 Rule #1: hole MMC = 0.554 in, LMC = 0.570 in\"\n    },\n    {\n      \"link\": \"position [\u00d8.015 | C | A | B] on thru hole\",\n      \"neg_mm\": -0.191,\n      \"pos_mm\": 0.191,\n      \"rule\": \"At MMC by default per ASME Y14.5M-1994; inner boundary for an internal feature = MMC minus positional tolerance, giving virtual condition 0.554 - 0.015 = 0.539 in\"\n    },\n    {\n      \"link\": \"bonus tolerance from hole growth beyond MMC\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"At LMC, available position = 0.015 + (0.570 - 0.554) = 0.031 in, so outer boundary for internal feature = LMC + total position = 0.570 + 0.015 = 0.585 in\"\n    }\n  ],\n  \"notes\": \"For the \u00d8.562 \u00b1.008 thru hole, MMC = 0.554 and LMC = 0.570 in. The position tolerance \u00d8.015 has no MMC modifier, so under ASME Y14.5M-1994 it applies RFS. The worst-case inner boundary of an internal feature is the minimum internal envelope, equal here to MMC minus the positional tolerance: 0.539 in. The worst-case outer boundary is the maximum internal envelope, equal to LMC plus the positional tolerance: 0.585 in.\"\n}"
+  }
+}

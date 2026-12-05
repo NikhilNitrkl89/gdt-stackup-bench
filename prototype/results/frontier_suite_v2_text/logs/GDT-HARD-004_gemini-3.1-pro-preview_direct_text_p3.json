@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 156.67,
+    "wall_s": 156.67,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.129,
+    "pred_max": 14.151,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.081,
+    "max_err_mm": 0.081,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.081,
+    "max_err_mm": 0.081,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.129,
+      "wc_max_gap": 14.151,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 Profile",
+          "neg_mm": -0.08,
+          "pos_mm": 0.28,
+          "rule": "Profile 0.36 (U) 0.08 adds 0.08 towards the gap (material added) and 0.28 away from the gap"
+        },
+        {
+          "link": "Datum B Shift",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Datum B at MMB: (LMC bore 16.08 - MMB bore 15.88) / 2 = 0.10 max shift"
+        },
+        {
+          "link": "Pin/Bore Clearance",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Floating fastener shift: (LMC bore 16.08 - LMC pin 15.76) / 2 = 0.16 max shift"
+        },
+        {
+          "link": "Shoulder Position",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Linear tolerance of 21.00 \u00b10.15"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "Linear tolerance of 32.00 \u00b10.14 (Rule #1 limits max effective width to MMC 32.14)"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity",
+          "neg_mm": 0.0,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity 0.08 allows the top to lean away from the gap; Rule #1 boundary prevents it from reducing the min gap"
+        },
+        {
+          "link": "Pad Parallelism (Tilt)",
+          "neg_mm": -0.241,
+          "pos_mm": 0.241,
+          "rule": "First-order tilt projection: Height 96.00 * (Parallelism 0.08 / Min Pad Width 31.90) = 0.241"
+        }
+      ],
+      "notes": "The worst-case stack accounts for the unequal profile disposition on Wall S1, datum shift from Datum B(M), pin-to-bore clearance at LMC, and the amplified tilt of Part 3 caused by the parallelism tolerance of the Part 2 pad over the 96mm tower height."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.129,\n  \"wc_max_gap\": 14.151,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 Profile\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"Profile 0.36 (U) 0.08 adds 0.08 towards the gap (material added) and 0.28 away from the gap\"\n    },\n    {\n      \"link\": \"Datum B Shift\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Datum B at MMB: (LMC bore 16.08 - MMB bore 15.88) / 2 = 0.10 max shift\"\n    },\n    {\n      \"link\": \"Pin/Bore Clearance\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Floating fastener shift: (LMC bore 16.08 - LMC pin 15.76) / 2 = 0.16 max shift\"\n    },\n    {\n      \"link\": \"Shoulder Position\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Linear tolerance of 21.00 \u00b10.15\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Linear tolerance of 32.00 \u00b10.14 (Rule #1 limits max effective width to MMC 32.14)\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity 0.08 allows the top to lean away from the gap; Rule #1 boundary prevents it from reducing the min gap\"\n    },\n    {\n      \"link\": \"Pad Parallelism (Tilt)\",\n      \"neg_mm\": -0.241,\n      \"pos_mm\": 0.241,\n      \"rule\": \"First-order tilt projection: Height 96.00 * (Parallelism 0.08 / Min Pad Width 31.90) = 0.241\"\n    }\n  ],\n  \"notes\": \"The worst-case stack accounts for the unequal profile disposition on Wall S1, datum shift from Datum B(M), pin-to-bore clearance at LMC, and the amplified tilt of Part 3 caused by the parallelism tolerance of the Part 2 pad over the 96mm tower height.\"\n}"
+  }
+}

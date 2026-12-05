@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 7.08,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.75,
+    "pred_max": 15.25,
+    "max_err_mm": 0.12,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.75,
+      "wc_max_gap": 15.25,
+      "passes_wc": true,
+      "notes": "Nominal gap G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Part 2 is clamped flat on datum feature F and right face is butted to the stop, so at the mounting plane the left face location is set by size only. The left face of Part 2 has perpendicularity 0.08 to datum F, giving an orientation-induced horizontal shift at height H of H*(t/W) = 75.00*(0.08/25.00) = 0.24 mm worst-case, with W = 25.00 mm pad width. Part 1 pad is parallel to datum A within 0.05 over the same width, but the left wall of Part 1 is stated perfectly perpendicular to datum A, so pad tilt does not change the wall-to-tip horizontal gap. Therefore WC minimum gap occurs with L1 at MMC low (44.90), L2 at MMC high (30.12), and Part 2 leaning toward the wall by 0.24: Gmin = 44.90 - 30.12 - 0.24 = 14.54 mm. WC maximum gap occurs with L1 high (45.10), L2 low (29.88), and lean away by 0.24: Gmax = 45.10 - 29.88 + 0.24 = 15.46 mm. Since 14.54 < 14.65, it fails the WC requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.75,\n  \"wc_max_gap\": 15.25,\n  \"passes_wc\": true,\n  \"notes\": \"Nominal gap G = L1 - L2 = 45.00 - 30.00 = 15.00 mm. Part 2 is clamped flat on datum feature F and right face is butted to the stop, so at the mounting plane the left face location is set by size only. The left face of Part 2 has perpendicularity 0.08 to datum F, giving an orientation-induced horizontal shift at height H of H*(t/W) = 75.00*(0.08/25.00) = 0.24 mm worst-case, with W = 25.00 mm pad width. Part 1 pad is parallel to datum A within 0.05 over the same width, but the left wall of Part 1 is stated perfectly perpendicular to datum A, so pad tilt does not change the wall-to-tip horizontal gap. Therefore WC minimum gap occurs with L1 at MMC low (44.90), L2 at MMC high (30.12), and Part 2 leaning toward the wall by 0.24: Gmin = 44.90 - 30.12 - 0.24 = 14.54 mm. WC maximum gap occurs with L1 high (45.10), L2 low (29.88), and lean away by 0.24: Gmax = 45.10 - 29.88 + 0.24 = 15.46 mm. Since 14.54 < 14.65, it fails the WC requirement.\"\n}"
+  }
+}

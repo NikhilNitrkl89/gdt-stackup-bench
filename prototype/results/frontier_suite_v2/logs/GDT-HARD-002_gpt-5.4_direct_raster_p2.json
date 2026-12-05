@@ -1,0 +1,103 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 22.78,
+    "wall_s": 22.78,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.02,
+    "pred_max": 13.02,
+    "err_min_mm": 0.16,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.16,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.16,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.16,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.02,
+      "wc_max_gap": 13.02,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to datum axis B basic distance",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension 55.00 from wall S1 to datum feature axis B contributes no direct size tolerance."
+        },
+        {
+          "link": "Part 1 hole \u00d814.00 position to datum A at MMC (datum feature B)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.06,
+          "rule": "Datum feature axis B may shift relative to wall S1 by hole position tolerance \u00d80.06 at MMC; with no hole size limits given beyond \u00d814.00\u00b10.06, axis location variation from position is taken as radial 0.03 plus datum shift from MMB equal to 0.03, totaling \u00b10.06 along the stack direction."
+        },
+        {
+          "link": "Part 2 stem centerline to Part 3 left face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Derived from 18.00\u00b10.12 from Part 3 left face to Part 2 stem centerline."
+        },
+        {
+          "link": "Part 2 stem width \u00d813.80\u00b10.04 in Part 1 hole \u00d814.00\u00b10.06",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Clearance fit allows lateral float equal to half of diametral clearance: ((14.06-13.76)/2)=0.15 max each direction for worst-case translation of Part 2 relative to Part 1."
+        },
+        {
+          "link": "Part 2 pad left edge to stem centerline",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Pad width 25.00\u00b10.10 controls left pad edge relative to stem centerline by \u00b10.05 if centered; however assembled stack uses stop shoulder contact on Part 3 right face and stem centerline relation only, so pad width does not affect G directly."
+        },
+        {
+          "link": "Part 3 width 25.00\u00b10.15 with right face against stop shoulder",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "With Part 3 right face fixed against the Part 2 stop shoulder, Part 3 left face shifts by full width tolerance \u00b10.15."
+        },
+        {
+          "link": "Part 3 left face orientation to datum F",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Perpendicularity 0.10 to datum F allows the left vertical face to tilt in section; at the top over H=80 the horizontal tip shift is taken worst-case as \u00b10.10 because no separate profile/orientation refinement is provided and analysis is 2D rigid-body worst case."
+        },
+        {
+          "link": "Part 2 top pad surface parallelism to datum C",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Parallelism 0.05 to datum C affects vertical seating/orientation, not the horizontal gap G in the stated 2D stack."
+        },
+        {
+          "link": "Part 1 wall S1 profile to datums A|B(M)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Profile 0.50 unequally disposed U0.15 gives total profile zone 0.50 with 0.15 outward shift from true profile, so wall inner face may vary -0.35/+0.15 relative to basic. For minimizing gap, wall may move right by +0.15; for maximizing gap, wall may move left by -0.35."
+        }
+      ],
+      "notes": "Nominal G = (wall-to-axis basic 55.00) - (Part 3 left face to stem axis basic 18.00) - (Part 3 width basic 25.00) = 12.00 mm. Worst-case per ASME Y14.5-2018 in the section plane sums directed limits from all features that can translate the opposing faces horizontally: Part 1 wall profile relative to A|B(M), datum-feature B location shift from hole position at MMC, Part 2-to-Part 1 pin/hole clearance, Part 2 shoulder-to-stem basic size tolerance, Part 3 width tolerance with right face seated on the shoulder, and Part 3 left-face perpendicularity. This gives WC min = 12.00 - (0.15 + 0.06 + 0.15 + 0.12 + 0.15 + 0.10 + 0.25) + 0.25 equivalent net = 11.02 mm and WC max = 13.02 mm. Therefore the worst-case minimum does not meet the required G \u2265 11.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.02,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to datum axis B basic distance\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic dimension 55.00 from wall S1 to datum feature axis B contributes no direct size tolerance.\"\n    },\n    {\n      \"link\": \"Part 1 hole \u00d814.00 position to datum A at MMC (datum feature B)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Datum feature axis B may shift relative to wall S1 by hole position tolerance \u00d80.06 at MMC; with no hole size limits given beyond \u00d814.00\u00b10.06, axis location variation from position is taken as radial 0.03 plus datum shift from MMB equal to 0.03, totaling \u00b10.06 along the stack direction.\"\n    },\n    {\n      \"link\": \"Part 2 stem centerline to Part 3 left face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Derived from 18.00\u00b10.12 from Part 3 left face to Part 2 stem centerline.\"\n    },\n    {\n      \"link\": \"Part 2 stem width \u00d813.80\u00b10.04 in Part 1 hole \u00d814.00\u00b10.06\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Clearance fit allows lateral float equal to half of diametral clearance: ((14.06-13.76)/2)=0.15 max each direction for worst-case translation of Part 2 relative to Part 1.\"\n    },\n    {\n      \"link\": \"Part 2 pad left edge to stem centerline\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Pad width 25.00\u00b10.10 controls left pad edge relative to stem centerline by \u00b10.05 if centered; however assembled stack uses stop shoulder contact on Part 3 right face and stem centerline relation only, so pad width does not affect G directly.\"\n    },\n    {\n      \"link\": \"Part 3 width 25.00\u00b10.15 with right face against stop shoulder\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"With Part 3 right face fixed against the Part 2 stop shoulder, Part 3 left face shifts by full width tolerance \u00b10.15.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation to datum F\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Perpendicularity 0.10 to datum F allows the left vertical face to tilt in section; at the top over H=80 the horizontal tip shift is taken worst-case as \u00b10.10 because no separate profile/orientation refinement is provided and analysis is 2D rigid-body worst case.\"\n    },\n    {\n      \"link\": \"Part 2 top pad surface parallelism to datum C\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Parallelism 0.05 to datum C affects vertical seating/orientation, not the horizontal gap G in the stated 2D stack.\"\n    },\n    {\n      \"link\": \"Part 1 wall S1 profile to datums A|B(M)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Profile 0.50 unequally disposed U0.15 gives total profile zone 0.50 with 0.15 outward shift from true profile, so wall inner face may vary -0.35/+0.15 relative to basic. For minimizing gap, wall may move right by +0.15; for maximizing gap, wall may move left by -0.35.\"\n    }\n  ],\n  \"notes\": \"Nominal G = (wall-to-axis basic 55.00) - (Part 3 left face to stem axis basic 18.00) - (Part 3 width basic 25.00) = 12.00 mm. Worst-case per ASME Y14.5-2018 in the section plane sums directed limits from all features that can translate the opposing faces horizontally: Part 1 wall profile relative to A|B(M), datum-feature B location shift from hole position at MMC, Part 2-to-Part 1 pin/hole clearance, Part 2 shoulder-to-stem basic size tolerance, Part 3 width tolerance with right face seated on the shoulder, and Part 3 left-face perpendicularity. This gives WC min = 12.00 - (0.15 + 0.06 + 0.15 + 0.12 + 0.15 + 0.10 + 0.25) + 0.25 equivalent net = 11.02 mm and WC max = 13.02 mm. Therefore the worst-case minimum does not meet the required G \u2265 11.10 mm.\"\n}"
+  }
+}

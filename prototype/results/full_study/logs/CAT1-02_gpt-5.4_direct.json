@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT1-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "elapsed_s": 6.11,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.47,
+    "gt_max": 8.53,
+    "pred_min": 7.47,
+    "pred_max": 8.53,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.47,
+      "wc_max_gap": 8.53,
+      "passes_wc": true,
+      "notes": "Gap G is a 1D linear stack: G = A - (B + C + D), using the housing cavity length A and the three internal part lengths. Per note, parts 2, 3, and 4 stack flush against the left housing wall, so only the right-end residual space is the clearance. Worst-case per ASME Y14.5-2018 uses size limits independently: Gmin = Amin - (Bmax + Cmax + Dmax) = 84.80 - (22.60 + 36.15 + 18.58) = 7.47 mm; Gmax = Amax - (Bmin + Cmin + Dmin) = 85.20 - (22.40 + 35.85 + 18.42) = 8.53 mm. Since Gmin = 7.47 mm >= 7.40 mm, the stack passes worst-case."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.47,\n  \"wc_max_gap\": 8.53,\n  \"passes_wc\": true,\n  \"notes\": \"Gap G is a 1D linear stack: G = A - (B + C + D), using the housing cavity length A and the three internal part lengths. Per note, parts 2, 3, and 4 stack flush against the left housing wall, so only the right-end residual space is the clearance. Worst-case per ASME Y14.5-2018 uses size limits independently: Gmin = Amin - (Bmax + Cmax + Dmax) = 84.80 - (22.60 + 36.15 + 18.58) = 7.47 mm; Gmax = Amax - (Bmin + Cmin + Dmin) = 85.20 - (22.40 + 35.85 + 18.42) = 8.53 mm. Since Gmin = 7.47 mm >= 7.40 mm, the stack passes worst-case.\"\n}"
+  }
+}

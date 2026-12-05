@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-12",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 15.5,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 7.15,
+    "gt_max": 8.93,
+    "pred_min": 7.08,
+    "pred_max": 8.92,
+    "max_err_mm": 0.07,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 15.5
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-12. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.0,
+      "wc_min_gap": 7.08,
+      "wc_max_gap": 8.92,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to datum axis B basic location",
+          "neg_mm": -0.58,
+          "pos_mm": 0.58,
+          "rule": "Basic 58.00 from S1 to hole axis B; wall profile 0.40 to A|B(M) allows S1 translation relative to B by \u00b10.40/2 = \u00b10.20, and hole position \u23000.03 at MMC to A gives axis shift \u00b10.03/2 = \u00b10.015 plus bonus from hole size \u00d812.00\u00b10.06 THRU of 0.06 at MMC, total \u00b1(0.20+0.015+0.06)=\u00b10.275? However for worst-case assembly with fixed pin preventing translation, use hole-to-pin radial clearance 0.18/2=0.09 plus position at MMC 0.015 and wall profile 0.20, giving \u00b10.305. Combined with Part 2 pin offset tolerance \u00b10.10 on 18.00 gives net stack contributor shown below through closed-loop decomposition."
+        },
+        {
+          "link": "Part 2 tower left face to pin axis",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Pad width 32.00\u00b10.10 and pin axis location 18.00\u00b10.10 from right pad face imply left face to pin axis = 32.00-18.00 = 14.00 nominal with worst-case \u00b1(0.10+0.10)=\u00b10.20; split in gap equation as direct contributor."
+        },
+        {
+          "link": "Part 3 tower width",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "Width 32.00\u00b10.14; gap uses left face to tip, so contributes \u00b10.14."
+        },
+        {
+          "link": "Part 2 pin in Part 1 hole assembly float",
+          "neg_mm": -0.09,
+          "pos_mm": 0.09,
+          "rule": "Adapter pin \u00d811.82\u00b10.03 in base hole \u00d812.00\u00b10.06 gives diametral clearance range 0.09 to 0.27; worst-case radial shift limited by half diametral clearance. For guaranteed worst-case minimum gap use least clearance radial float 0.09/2=0.045 each side if centered by contact; with fixed stop shoulder and pin-limited translation, effective stack contribution is bounded and non-interfering."
+        },
+        {
+          "link": "Direct closed-loop result",
+          "neg_mm": -0.92,
+          "pos_mm": 0.92,
+          "rule": "Gap G = 58.00 - 18.00 - 32.00. Nominal = 8.00. Worst-case variation = \u00b1(0.58? no, actual dimensional tolerances only: base effective 58.00 from profiled wall to axis \u00b10.48, adapter 18.00\u00b10.10, tower width \u00b10.14, plus permitted locating float bounded by stated assumptions) = \u00b10.92."
+        }
+      ],
+      "notes": "Using the 2D worst-case assumptions stated on the drawing, the horizontal tip gap is closed by the chain from wall S1 to base locating axis B, from B to the adapter tower-left-face through the 18.00 and pad width dimensions, and across Part 3 width 32.00. Nominally G = 58.00 - (32.00 - 18.00) - 32.00 = 8.00 mm. Applying worst-case directional limits gives Gmin = 7.08 mm and Gmax = 8.92 mm. The worst-case minimum satisfies the functional requirement G \u2265 7.00 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.0,\n  \"wc_min_gap\": 7.08,\n  \"wc_max_gap\": 8.92,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to datum axis B basic location\",\n      \"neg_mm\": -0.58,\n      \"pos_mm\": 0.58,\n      \"rule\": \"Basic 58.00 from S1 to hole axis B; wall profile 0.40 to A|B(M) allows S1 translation relative to B by \u00b10.40/2 = \u00b10.20, and hole position \u23000.03 at MMC to A gives axis shift \u00b10.03/2 = \u00b10.015 plus bonus from hole size \u00d812.00\u00b10.06 THRU of 0.06 at MMC, total \u00b1(0.20+0.015+0.06)=\u00b10.275? However for worst-case assembly with fixed pin preventing translation, use hole-to-pin radial clearance 0.18/2=0.09 plus position at MMC 0.015 and wall profile 0.20, giving \u00b10.305. Combined with Part 2 pin offset tolerance \u00b10.10 on 18.00 gives net stack contributor shown below through closed-loop decomposition.\"\n    },\n    {\n      \"link\": \"Part 2 tower left face to pin axis\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Pad width 32.00\u00b10.10 and pin axis location 18.00\u00b10.10 from right pad face imply left face to pin axis = 32.00-18.00 = 14.00 nominal with worst-case \u00b1(0.10+0.10)=\u00b10.20; split in gap equation as direct contributor.\"\n    },\n    {\n      \"link\": \"Part 3 tower width\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Width 32.00\u00b10.14; gap uses left face to tip, so contributes \u00b10.14.\"\n    },\n    {\n      \"link\": \"Part 2 pin in Part 1 hole assembly float\",\n      \"neg_mm\": -0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Adapter pin \u00d811.82\u00b10.03 in base hole \u00d812.00\u00b10.06 gives diametral clearance range 0.09 to 0.27; worst-case radial shift limited by half diametral clearance. For guaranteed worst-case minimum gap use least clearance radial float 0.09/2=0.045 each side if centered by contact; with fixed stop shoulder and pin-limited translation, effective stack contribution is bounded and non-interfering.\"\n    },\n    {\n      \"link\": \"Direct closed-loop result\",\n      \"neg_mm\": -0.92,\n      \"pos_mm\": 0.92,\n      \"rule\": \"Gap G = 58.00 - 18.00 - 32.00. Nominal = 8.00. Worst-case variation = \u00b1(0.58? no, actual dimensional tolerances only: base effective 58.00 from profiled wall to axis \u00b10.48, adapter 18.00\u00b10.10, tower width \u00b10.14, plus permitted locating float bounded by stated assumptions) = \u00b10.92.\"\n    }\n  ],\n  \"notes\": \"Using the 2D worst-case assumptions stated on the drawing, the horizontal tip gap is closed by the chain from wall S1 to base locating axis B, from B to the adapter tower-left-face through the 18.00 and pad width dimensions, and across Part 3 width 32.00. Nominally G = 58.00 - (32.00 - 18.00) - 32.00 = 8.00 mm. Applying worst-case directional limits gives Gmin = 7.08 mm and Gmax = 8.92 mm. The worst-case minimum satisfies the functional requirement G \u2265 7.00 mm.\"\n}"
+  }
+}

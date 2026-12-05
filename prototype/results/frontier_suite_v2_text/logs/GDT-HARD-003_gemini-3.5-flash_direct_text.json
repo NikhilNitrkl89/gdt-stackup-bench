@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 77.05,
+    "wall_s": 77.05,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.055,
+    "pred_max": 13.745,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.055,
+      "wc_max_gap": 13.745,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile (0.44 U 0.32)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequal profile disposition U 0.32 adds up to 0.32 mm material toward bore (reducing gap) and 0.12 mm away (increasing gap)."
+        },
+        {
+          "link": "Part 1 Datum B Shift (MMB)",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Bore MMB boundary = 9.95 MMC - 0.05 Perp = 9.90 mm. At LMC 10.05 mm, max radial datum shift is (10.05 - 9.90)/2 = 0.075 mm."
+        },
+        {
+          "link": "Part 1 Bore to Part 2 Pin Mechanical Clearance",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Max radial clearance between Bore LMC (10.05 mm) and Pin LMC (9.79 mm) is (10.05 - 9.79)/2 = 0.13 mm."
+        },
+        {
+          "link": "Part 2 Pin Centerline to Shoulder Step Face",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct linear tolerance 16.00 +/- 0.08 mm."
+        },
+        {
+          "link": "Part 2 Pad Parallelism Tilt",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "First-order angular tilt: (0.06 mm parallelism / 24.00 mm pad width) * 72.00 mm tower height = 0.18 mm horizontal displacement at tip."
+        },
+        {
+          "link": "Part 3 Tower Width (24.00 +/- 0.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear size tolerance 24.00 +/- 0.10 mm."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Perpendicularity tolerance zone of 0.06 mm bounds horizontal deviation of the vertical surface."
+        }
+      ],
+      "notes": "Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Accounting for profile disposition (U 0.32), Datum B shift at MMB (0.075 mm), max pin clearance (0.13 mm), shoulder position (+/-0.08 mm), pad parallelism tilt amplified over 72 mm height (0.18 mm), tower width (+/-0.10 mm), and tower left face perpendicularity (0.06 mm), the worst-case minimum gap is 12.055 mm. This fails the functional specification requirement of G >= 12.20 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.055,\n  \"wc_max_gap\": 13.745,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile (0.44 U 0.32)\",\n      \"neg_mm\": 0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Unequal profile disposition U 0.32 adds up to 0.32 mm material toward bore (reducing gap) and 0.12 mm away (increasing gap).\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Shift (MMB)\",\n      \"neg_mm\": 0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Bore MMB boundary = 9.95 MMC - 0.05 Perp = 9.90 mm. At LMC 10.05 mm, max radial datum shift is (10.05 - 9.90)/2 = 0.075 mm.\"\n    },\n    {\n      \"link\": \"Part 1 Bore to Part 2 Pin Mechanical Clearance\",\n      \"neg_mm\": 0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Max radial clearance between Bore LMC (10.05 mm) and Pin LMC (9.79 mm) is (10.05 - 9.79)/2 = 0.13 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Centerline to Shoulder Step Face\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct linear tolerance 16.00 +/- 0.08 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Tilt\",\n      \"neg_mm\": 0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"First-order angular tilt: (0.06 mm parallelism / 24.00 mm pad width) * 72.00 mm tower height = 0.18 mm horizontal displacement at tip.\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (24.00 +/- 0.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct linear size tolerance 24.00 +/- 0.10 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Perpendicularity tolerance zone of 0.06 mm bounds horizontal deviation of the vertical surface.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Accounting for profile disposition (U 0.32), Datum B shift at MMB (0.075 mm), max pin clearance (0.13 mm), shoulder position (+/-0.08 mm), pad parallelism tilt amplified over 72 mm height (0.18 mm), tower width (+/-0.10 mm), and tower left face perpendicularity (0.06 mm), the worst-case minimum gap is 12.055 mm. This fails the functional specification requirement of G >= 12.20 mm.\"\n}"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "checklist": false,
+    "elapsed_s": 34.3,
+    "wall_s": 34.3,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.654,
+    "pred_max": 11.146,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.654,
+      "wc_max_gap": 11.146,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 profile",
+          "neg_mm": 0.25,
+          "pos_mm": 0.05,
+          "rule": "Of the 0.30 profile zone, 0.25 lies outside the base material, toward the tower, and 0.05 lies inside."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The hole MMB is 12.44 - 0.06 = 12.38. A perfect 12.56 hole permits radial datum displacement of (12.56 - 12.38)/2."
+        },
+        {
+          "link": "Adapter pin clearance in hole B",
+          "neg_mm": 0.145,
+          "pos_mm": 0.145,
+          "rule": "Maximum one-sided assembly travel is (12.56 - 12.27)/2 and can align with the datum displacement."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Increasing the 14.00 offset moves the stop toward S1; decreasing it moves the stop away."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "The 20.00 \u00b10.12 size limits apply at the tip. With the right face perfect in form and orientation per note 6, the left-face perpendicularity is not an additional 0.08 of width."
+        },
+        {
+          "link": "Pad tilt at tower tip",
+          "neg_mm": 0.141,
+          "pos_mm": 0.141,
+          "rule": "The 0.04 parallelism zone across a seating span of about 19.9 gives a first-order tip displacement of 70.20 \u00d7 0.04 / 19.9. The shoulder has no specified minimum height, so no lever-arm reduction is credited."
+        }
+      ],
+      "notes": "All values are in mm. Nominal G = 44.50 - 14.00 - 20.00. The first-order worst-case minimum is 0.146 mm below the 9.80 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.654,\n  \"wc_max_gap\": 11.146,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile\", \"neg_mm\": 0.250, \"pos_mm\": 0.050, \"rule\": \"Of the 0.30 profile zone, 0.25 lies outside the base material, toward the tower, and 0.05 lies inside.\"},\n    {\"link\": \"Datum B mobility at MMB\", \"neg_mm\": 0.090, \"pos_mm\": 0.090, \"rule\": \"The hole MMB is 12.44 - 0.06 = 12.38. A perfect 12.56 hole permits radial datum displacement of (12.56 - 12.38)/2.\"},\n    {\"link\": \"Adapter pin clearance in hole B\", \"neg_mm\": 0.145, \"pos_mm\": 0.145, \"rule\": \"Maximum one-sided assembly travel is (12.56 - 12.27)/2 and can align with the datum displacement.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.100, \"pos_mm\": 0.100, \"rule\": \"Increasing the 14.00 offset moves the stop toward S1; decreasing it moves the stop away.\"},\n    {\"link\": \"Tower width at the tip\", \"neg_mm\": 0.120, \"pos_mm\": 0.120, \"rule\": \"The 20.00 \u00b10.12 size limits apply at the tip. With the right face perfect in form and orientation per note 6, the left-face perpendicularity is not an additional 0.08 of width.\"},\n    {\"link\": \"Pad tilt at tower tip\", \"neg_mm\": 0.141, \"pos_mm\": 0.141, \"rule\": \"The 0.04 parallelism zone across a seating span of about 19.9 gives a first-order tip displacement of 70.20 \u00d7 0.04 / 19.9. The shoulder has no specified minimum height, so no lever-arm reduction is credited.\"}\n  ],\n  \"notes\": \"All values are in mm. Nominal G = 44.50 - 14.00 - 20.00. The first-order worst-case minimum is 0.146 mm below the 9.80 mm requirement.\"\n}"
+  }
+}

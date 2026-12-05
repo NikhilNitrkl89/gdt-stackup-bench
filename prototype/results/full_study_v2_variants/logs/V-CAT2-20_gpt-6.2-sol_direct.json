@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-20",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 20.95,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.13,
+    "gt_max": 13.87,
+    "pred_min": 13.1296,
+    "pred_max": 13.871,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 20.95
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-20. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.5,
+      "wc_min_gap": 13.1296,
+      "wc_max_gap": 13.871,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The horizontal wall-to-stop dimension enters the gap directly."
+        },
+        {
+          "link": "L2: Part 2 local width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Subtract the tip width. The ASME Y14.5 size limits bound the local width at the tip to 19.90\u201320.10 mm."
+        },
+        {
+          "link": "Part 2 left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.10 mm zone bounds the difference between base and tip widths; it is not an independent allowance beyond the tip-size limits."
+        },
+        {
+          "link": "Pad parallelism to A, transferred through datum F",
+          "neg_mm": -0.1204,
+          "pos_mm": 0.121,
+          "rule": "Use a first-order tip shift of 60.20 \u00d7 0.04 divided by the seated base width. The smallest compatible base widths are 20.00 mm for the 20.10 mm tip and 19.90 mm for the 19.90 mm tip."
+        }
+      ],
+      "notes": "When the block leans toward the wall, its right face contacts the stop at the pad. When it leans away, contact above the pad reduces the effective lever arm. The drawing specifies only a maximum stop height, so no positive contact-height credit is taken for the upper bound. The minimum gap is 0.1504 mm below the 13.28 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.50,\n  \"wc_min_gap\": 13.1296,\n  \"wc_max_gap\": 13.8710,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The horizontal wall-to-stop dimension enters the gap directly.\"\n    },\n    {\n      \"link\": \"L2: Part 2 local width at the tip\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Subtract the tip width. The ASME Y14.5 size limits bound the local width at the tip to 19.90\u201320.10 mm.\"\n    },\n    {\n      \"link\": \"Part 2 left-face perpendicularity to F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 0.10 mm zone bounds the difference between base and tip widths; it is not an independent allowance beyond the tip-size limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism to A, transferred through datum F\",\n      \"neg_mm\": -0.1204,\n      \"pos_mm\": 0.1210,\n      \"rule\": \"Use a first-order tip shift of 60.20 \u00d7 0.04 divided by the seated base width. The smallest compatible base widths are 20.00 mm for the 20.10 mm tip and 19.90 mm for the 19.90 mm tip.\"\n    }\n  ],\n  \"notes\": \"When the block leans toward the wall, its right face contacts the stop at the pad. When it leans away, contact above the pad reduces the effective lever arm. The drawing specifies only a maximum stop height, so no positive contact-height credit is taken for the upper bound. The minimum gap is 0.1504 mm below the 13.28 mm requirement.\"\n}"
+  }
+}

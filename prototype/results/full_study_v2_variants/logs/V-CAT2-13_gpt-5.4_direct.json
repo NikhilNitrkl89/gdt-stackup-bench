@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-13",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 7.98,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 19.225,
+    "gt_max": 19.775,
+    "pred_min": 19.27,
+    "pred_max": 19.73,
+    "max_err_mm": 0.045,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.98
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-13. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.5,
+      "wc_min_gap": 19.27,
+      "wc_max_gap": 19.73,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 pad length L1 from left wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size tolerance on L1 = 43.50 \u00b10.10; left wall is perfect and stop location varies with L1."
+        },
+        {
+          "link": "Part 2 width L2 from left face to right bearing face",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size tolerance on L2 = 24.00 \u00b10.10; right face bears on stop, so left face shifts by opposite amount."
+        },
+        {
+          "link": "Pad under Part 2 orientation to datum A",
+          "neg_mm": -0.03,
+          "pos_mm": 0.03,
+          "rule": "Parallelism 0.03 to datum A allows the contacting top pad plane to translate within a 0.03 zone relative to A; with full-surface seating and first-order worst-case, this shifts the seated Part 2 laterally by \u00b10.03 at the top gap section."
+        }
+      ],
+      "notes": "Gap G = L1 - L2, with Part 2 seated on the pad and its right face contacting the stop. Nominal G = 43.50 - 24.00 = 19.50 mm. Worst-case minimum uses L1 min, L2 max, and pad orientation consuming negative direction: 43.40 - 24.10 - 0.03 = 19.27 mm. Worst-case maximum uses L1 max, L2 min, and pad orientation positive: 43.60 - 23.90 + 0.03 = 19.73 mm. The Part 2 left-face perpendicularity to datum F controls only orientation; with top and bottom faces perfect and the gap evaluated at the top, it does not change the left-face x-location there. The worst-case minimum 19.27 mm is below the required 19.38 mm minimum, so it does not pass."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.5,\n  \"wc_min_gap\": 19.27,\n  \"wc_max_gap\": 19.73,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 pad length L1 from left wall to stop\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size tolerance on L1 = 43.50 \u00b10.10; left wall is perfect and stop location varies with L1.\"\n    },\n    {\n      \"link\": \"Part 2 width L2 from left face to right bearing face\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size tolerance on L2 = 24.00 \u00b10.10; right face bears on stop, so left face shifts by opposite amount.\"\n    },\n    {\n      \"link\": \"Pad under Part 2 orientation to datum A\",\n      \"neg_mm\": -0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Parallelism 0.03 to datum A allows the contacting top pad plane to translate within a 0.03 zone relative to A; with full-surface seating and first-order worst-case, this shifts the seated Part 2 laterally by \u00b10.03 at the top gap section.\"\n    }\n  ],\n  \"notes\": \"Gap G = L1 - L2, with Part 2 seated on the pad and its right face contacting the stop. Nominal G = 43.50 - 24.00 = 19.50 mm. Worst-case minimum uses L1 min, L2 max, and pad orientation consuming negative direction: 43.40 - 24.10 - 0.03 = 19.27 mm. Worst-case maximum uses L1 max, L2 min, and pad orientation positive: 43.60 - 23.90 + 0.03 = 19.73 mm. The Part 2 left-face perpendicularity to datum F controls only orientation; with top and bottom faces perfect and the gap evaluated at the top, it does not change the left-face x-location there. The worst-case minimum 19.27 mm is below the required 19.38 mm minimum, so it does not pass.\"\n}"
+  }
+}

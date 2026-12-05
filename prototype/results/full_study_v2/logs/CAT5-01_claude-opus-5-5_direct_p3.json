@@ -1,0 +1,88 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 58.38,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 58.38
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face: profile of a line 0.40 U 0.10 |A|B(M)|",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequally disposed profile (Y14.5-2018 11.3.1.2). 0.10 of the zone lies outside the material, into the gap, and 0.30 lies inside the material, which opens the gap."
+        },
+        {
+          "link": "Part 1 datum feature B shift (hole \u00d812.00\u00b10.05 at MMB)",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "MMB = MMC 11.95 - perpendicularity 0.04 = 11.91. Hole at LMC 12.05 gives a shift of (12.05-11.91)/2 = \u00b10.07 relative to the profile DRF."
+        },
+        {
+          "link": "Part 2 pin \u00d811.85\u00b10.03 floating in the Part 1 hole",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance at LMC/LMC: (12.05-11.82)/2 = \u00b10.115."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder 15.00\u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Directly toleranced linear dimension."
+        },
+        {
+          "link": "Part 3 width 30.00\u00b10.12 (right face on shoulder to left face)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size limits under Rule #1 bound every local size. The bearing right face has no orientation control, so per Note 6 it is perfect."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.08 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Refinement within the Rule #1 size envelope (0.08 < 0.24 size tolerance). It adds nothing to the stack."
+        },
+        {
+          "link": "Part 2 pad top parallelism 0.06 to C, causing tower lean at H=75",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "First-order tilt of the rigid tower about its shoulder contact: 0.06 x 75/30 = \u00b10.15 at the tower tip."
+        },
+        {
+          "link": "Basic 55.00 (wall S1 to datum B axis)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension. Its variation is carried by the profile tolerance."
+        }
+      ],
+      "notes": "Nominal loop: G = 55.00 (basic, wall to hole/pin axis) - 15.00 (pin to shoulder) - 30.00 (tower width) = 10.00. The tolerance on 75.00 acts vertically and the pad width of 30.00 is not in the horizontal loop, so neither enters the stack. Worst-case minimum: 10.00 - (0.10 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15) = 9.345 mm. Worst-case maximum: 10.00 + (0.30 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15) = 10.855 mm. The callouts are legal: unequally disposed profile with datum B at MMB, perpendicularity at MMC, and parallelism. The minimum gap stays positive, so the parts cannot interfere. However, the worst-case minimum of 9.345 mm is below the required G >= 9.40 mm, so the design fails Note 4. Without the parallelism-induced lean the minimum would be 9.495 mm, so that lean (an interpretation choice) is what decides the result."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 wall S1 inner face: profile of a line 0.40 U 0.10 |A|B(M)|\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Unequally disposed profile (Y14.5-2018 11.3.1.2). 0.10 of the zone lies outside the material, into the gap, and 0.30 lies inside the material, which opens the gap.\"},\n    {\"link\": \"Part 1 datum feature B shift (hole \u00d812.00\u00b10.05 at MMB)\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"MMB = MMC 11.95 - perpendicularity 0.04 = 11.91. Hole at LMC 12.05 gives a shift of (12.05-11.91)/2 = \u00b10.07 relative to the profile DRF.\"},\n    {\"link\": \"Part 2 pin \u00d811.85\u00b10.03 floating in the Part 1 hole\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance at LMC/LMC: (12.05-11.82)/2 = \u00b10.115.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder 15.00\u00b10.10\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Directly toleranced linear dimension.\"},\n    {\"link\": \"Part 3 width 30.00\u00b10.12 (right face on shoulder to left face)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size limits under Rule #1 bound every local size. The bearing right face has no orientation control, so per Note 6 it is perfect.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.08 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Refinement within the Rule #1 size envelope (0.08 < 0.24 size tolerance). It adds nothing to the stack.\"},\n    {\"link\": \"Part 2 pad top parallelism 0.06 to C, causing tower lean at H=75\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"First-order tilt of the rigid tower about its shoulder contact: 0.06 x 75/30 = \u00b10.15 at the tower tip.\"},\n    {\"link\": \"Basic 55.00 (wall S1 to datum B axis)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension. Its variation is carried by the profile tolerance.\"}\n  ],\n  \"notes\": \"Nominal loop: G = 55.00 (basic, wall to hole/pin axis) - 15.00 (pin to shoulder) - 30.00 (tower width) = 10.00. The tolerance on 75.00 acts vertically and the pad width of 30.00 is not in the horizontal loop, so neither enters the stack. Worst-case minimum: 10.00 - (0.10 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15) = 9.345 mm. Worst-case maximum: 10.00 + (0.30 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15) = 10.855 mm. The callouts are legal: unequally disposed profile with datum B at MMB, perpendicularity at MMC, and parallelism. The minimum gap stays positive, so the parts cannot interfere. However, the worst-case minimum of 9.345 mm is below the required G >= 9.40 mm, so the design fails Note 4. Without the parallelism-induced lean the minimum would be 9.495 mm, so that lean (an interpretation choice) is what decides the result.\"\n}\n```"
+  }
+}

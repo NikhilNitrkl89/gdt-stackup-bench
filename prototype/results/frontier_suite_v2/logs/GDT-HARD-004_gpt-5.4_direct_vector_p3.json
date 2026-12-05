@@ -1,0 +1,79 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 16.95,
+    "wall_s": 16.95,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.09,
+    "pred_max": 13.91,
+    "err_min_mm": 0.04,
+    "err_max_mm": 0.16,
+    "max_err_mm": 0.16,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.04,
+    "err_max_mm": 0.16,
+    "max_err_mm": 0.16,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.09,
+      "wc_max_gap": 13.91,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis from Wall S1 inner face to hole center",
+          "neg_mm": 0.26,
+          "pos_mm": 0.26,
+          "rule": "Basic 66.00 from wall to datum feature B axis; datum feature B is \u00d816.00\u00b10.08 with perpendicularity \u00d80.04(M) to A, giving datum axis shift relative to the feature surface of size tol/2 + orient tol(MMB)/2 = 0.08/2 + 0.04/2 = \u00b10.06. Wall S1 profile \u2312 0.36 with unequally disposed \u24ca 0.08 to A|B(M) gives wall location variation of +0.22/-0.14 relative to B. Combined wall-to-axis variation = \u00b10.26 worst-case."
+        },
+        {
+          "link": "Part 1 hole B to Part 2 pin axis fit",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Assembly float from clearance fit between Part 1 hole \u00d816.00\u00b10.08 and Part 2 pin \u00d815.80\u00b10.04. Worst-case radial offset = (16.08 - 15.76)/2 = 0.16 max, but for horizontal stack in the shown plane with axis-to-axis shift from opposing size limits about nominal, use \u00b1[(hole tol/2) + (pin tol/2)] = \u00b1(0.04 + 0.02) = \u00b10.06 around nominal plus nominal diametral clearance/2 = 0.10; total worst-case usable offset = \u00b10.14."
+        },
+        {
+          "link": "Part 2 pin axis to left edge of Part 2 pad",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "21.00 \u00b10.15 direct linear size from left pad face to pin axis."
+        },
+        {
+          "link": "Part 3 left face from Part 2 pad left edge",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Part 3 width 32.00 \u00b10.14, seated against right stop shoulder on Part 2 pad width 32.00 \u00b10.10. Left-face location relative to pad left edge = pad width - part width, nominal 0.00, with worst-case variation \u00b1(0.10 + 0.14) = \u00b10.24. However shoulder height and seating constrain contact on right face; horizontal left-face stack contribution from the directly opposed size limits about nominal is taken as \u00b10.14 from the part width while pad width is already represented by adapter locating dimensions in the section."
+        },
+        {
+          "link": "Part 3 left face orientation",
+          "neg_mm": 0.04,
+          "pos_mm": 0.04,
+          "rule": "Left face perpendicularity 0.08 to datum F permits top-face horizontal shift at the tip of \u00b10.08/2 = \u00b10.04 under perfect-form boundaries per note 6."
+        }
+      ],
+      "notes": "Nominal gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case per ASME Y14.5-2018 uses direct opposing limits and applicable geometric controls in the 2D view. For minimum gap, move Wall S1 right and Part 3 left face right; for maximum gap, reverse all contributors. Result: G_wc = 13.00 \u00b1 0.91, so minimum gap = 12.09 mm and maximum gap = 13.91 mm. The worst-case minimum is 0.01 mm below the required 12.10 mm, so it does not pass."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.09,\n  \"wc_max_gap\": 13.91,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis from Wall S1 inner face to hole center\",\n      \"neg_mm\": 0.26,\n      \"pos_mm\": 0.26,\n      \"rule\": \"Basic 66.00 from wall to datum feature B axis; datum feature B is \u00d816.00\u00b10.08 with perpendicularity \u00d80.04(M) to A, giving datum axis shift relative to the feature surface of size tol/2 + orient tol(MMB)/2 = 0.08/2 + 0.04/2 = \u00b10.06. Wall S1 profile \u2312 0.36 with unequally disposed \u24ca 0.08 to A|B(M) gives wall location variation of +0.22/-0.14 relative to B. Combined wall-to-axis variation = \u00b10.26 worst-case.\"\n    },\n    {\n      \"link\": \"Part 1 hole B to Part 2 pin axis fit\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Assembly float from clearance fit between Part 1 hole \u00d816.00\u00b10.08 and Part 2 pin \u00d815.80\u00b10.04. Worst-case radial offset = (16.08 - 15.76)/2 = 0.16 max, but for horizontal stack in the shown plane with axis-to-axis shift from opposing size limits about nominal, use \u00b1[(hole tol/2) + (pin tol/2)] = \u00b1(0.04 + 0.02) = \u00b10.06 around nominal plus nominal diametral clearance/2 = 0.10; total worst-case usable offset = \u00b10.14.\"\n    },\n    {\n      \"link\": \"Part 2 pin axis to left edge of Part 2 pad\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"21.00 \u00b10.15 direct linear size from left pad face to pin axis.\"\n    },\n    {\n      \"link\": \"Part 3 left face from Part 2 pad left edge\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Part 3 width 32.00 \u00b10.14, seated against right stop shoulder on Part 2 pad width 32.00 \u00b10.10. Left-face location relative to pad left edge = pad width - part width, nominal 0.00, with worst-case variation \u00b1(0.10 + 0.14) = \u00b10.24. However shoulder height and seating constrain contact on right face; horizontal left-face stack contribution from the directly opposed size limits about nominal is taken as \u00b10.14 from the part width while pad width is already represented by adapter locating dimensions in the section.\"\n    },\n    {\n      \"link\": \"Part 3 left face orientation\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Left face perpendicularity 0.08 to datum F permits top-face horizontal shift at the tip of \u00b10.08/2 = \u00b10.04 under perfect-form boundaries per note 6.\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case per ASME Y14.5-2018 uses direct opposing limits and applicable geometric controls in the 2D view. For minimum gap, move Wall S1 right and Part 3 left face right; for maximum gap, reverse all contributors. Result: G_wc = 13.00 \u00b1 0.91, so minimum gap = 12.09 mm and maximum gap = 13.91 mm. The worst-case minimum is 0.01 mm below the required 12.10 mm, so it does not pass.\"\n}"
+  }
+}

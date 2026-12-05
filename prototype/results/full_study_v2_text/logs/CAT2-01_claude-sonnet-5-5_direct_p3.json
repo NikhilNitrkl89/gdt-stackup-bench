@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 28.5,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.55,
+    "pred_max": 15.45,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 28.5
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.55,
+      "wc_max_gap": 15.45,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 wall inner face to stop face, 45.00 \u00b10.10 (positive: increases gap)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, worst case. The wall is perfect and perpendicular to A."
+        },
+        {
+          "link": "L2 width of Part 2, 30.00 \u00b10.12 (negative: a wider block reduces gap)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance, worst case. The right face is perfect and bears on the stop."
+        },
+        {
+          "link": "Perpendicularity 0.08 to F on the left face of Part 2, lean at the top",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The orientation zone is a total width of 0.08. At the top of the face, the face can lean 0.08 toward or away from the wall relative to its base."
+        },
+        {
+          "link": "Pad parallelism 0.06 to A, tilting Part 2 over its 30 mm seat, amplified over the 75 mm height",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Part 2 sits flat on the pad across its full 30 mm width (Note 2), so it tilts with the pad. Tilt is 0.06/30 rad. The top lateral shift is 75 \u00d7 0.06/30 = 0.15. The 0.5 mm stop height has a negligible effect (about 0.001)."
+        }
+      ],
+      "notes": "Loop: G = L1 \u2212 L2, plus the lean of Part 2's left face at the top. Nominal G = 45 \u2212 30 = 15.00. Worst-case minimum = 15.00 \u2212 (0.10 + 0.12 + 0.08 + 0.15) = 14.55. Worst-case maximum = 15.00 + 0.45 = 15.45. The requirement is G \u2265 14.65, so the worst-case minimum of 14.55 fails by 0.10 mm. The parts do not interfere, since the gap stays positive. The drawing has enough information and no illegal callouts, so it is valid; the failure is a functional one, reported through passes_wc. Without the pad-parallelism tilt the minimum would be 14.70, which would pass. That tilt is what causes the failure. The Rule #1 envelope on L2 could overlap with the perpendicularity contribution, so this stack is the conservative first-order result."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.55,\n  \"wc_max_gap\": 15.45,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1 wall inner face to stop face, 45.00 \u00b10.10 (positive: increases gap)\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, worst case. The wall is perfect and perpendicular to A.\"},\n    {\"link\": \"L2 width of Part 2, 30.00 \u00b10.12 (negative: a wider block reduces gap)\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance, worst case. The right face is perfect and bears on the stop.\"},\n    {\"link\": \"Perpendicularity 0.08 to F on the left face of Part 2, lean at the top\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"The orientation zone is a total width of 0.08. At the top of the face, the face can lean 0.08 toward or away from the wall relative to its base.\"},\n    {\"link\": \"Pad parallelism 0.06 to A, tilting Part 2 over its 30 mm seat, amplified over the 75 mm height\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Part 2 sits flat on the pad across its full 30 mm width (Note 2), so it tilts with the pad. Tilt is 0.06/30 rad. The top lateral shift is 75 \u00d7 0.06/30 = 0.15. The 0.5 mm stop height has a negligible effect (about 0.001).\"}\n  ],\n  \"notes\": \"Loop: G = L1 \u2212 L2, plus the lean of Part 2's left face at the top. Nominal G = 45 \u2212 30 = 15.00. Worst-case minimum = 15.00 \u2212 (0.10 + 0.12 + 0.08 + 0.15) = 14.55. Worst-case maximum = 15.00 + 0.45 = 15.45. The requirement is G \u2265 14.65, so the worst-case minimum of 14.55 fails by 0.10 mm. The parts do not interfere, since the gap stays positive. The drawing has enough information and no illegal callouts, so it is valid; the failure is a functional one, reported through passes_wc. Without the pad-parallelism tilt the minimum would be 14.70, which would pass. That tilt is what causes the failure. The Rule #1 envelope on L2 could overlap with the perpendicularity contribution, so this stack is the conservative first-order result.\"\n}\n```"
+  }
+}

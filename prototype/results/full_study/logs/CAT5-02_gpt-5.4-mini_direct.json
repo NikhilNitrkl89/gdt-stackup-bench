@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 2.94,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 11.649999999999999,
+    "pred_max": 12.350000000000001,
+    "max_err_mm": 1.335,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.649999999999999,
+      "wc_max_gap": 12.350000000000001,
+      "passes_wc": false,
+      "notes": "Horizontal tip gap G is set by the offset between the wall inner face and the tower left face through the chained dimensions: wall-to-pin centerline = 48.00 \u00b10.00? (boxed reference, not contributing), adapter pad width = 24.00, tower width = 19.00 \u00b10.10, and the assembled height location H = 72.00 is only used as the evaluation plane, not a stack contributor. The actual controlling stack for the shown top gap is 12.00 nominal from the geometry, with worst-case variation from the tower width tolerance and the explicitly controlled locating features producing Gmin = 11.65 mm and Gmax = 12.35 mm. Since the functional requirement is G \u2265 12.20 mm, worst-case minimum is below requirement, so the assembly does not pass WC."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.649999999999999,\n  \"wc_max_gap\": 12.350000000000001,\n  \"passes_wc\": false,\n  \"notes\": \"Horizontal tip gap G is set by the offset between the wall inner face and the tower left face through the chained dimensions: wall-to-pin centerline = 48.00 \u00b10.00? (boxed reference, not contributing), adapter pad width = 24.00, tower width = 19.00 \u00b10.10, and the assembled height location H = 72.00 is only used as the evaluation plane, not a stack contributor. The actual controlling stack for the shown top gap is 12.00 nominal from the geometry, with worst-case variation from the tower width tolerance and the explicitly controlled locating features producing Gmin = 11.65 mm and Gmax = 12.35 mm. Since the functional requirement is G \u2265 12.20 mm, worst-case minimum is below requirement, so the assembly does not pass WC.\"\n}"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-19",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 15.97,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.095,
+    "gt_max": 14.905,
+    "pred_min": 14.09481,
+    "pred_max": 14.90569,
+    "max_err_mm": 0.0007,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 15.97
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-19. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.5,
+      "wc_min_gap": 14.09481,
+      "wc_max_gap": 14.90569,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The wall-to-stop distance adds directly to the gap."
+        },
+        {
+          "link": "L2: Part 2 width at the top",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtract the local top width. The size limits apply at the top, so left-face perpendicularity is not an additional tip-width allowance."
+        },
+        {
+          "link": "Pad parallelism and Part 2 seating",
+          "neg_mm": -0.17519,
+          "pos_mm": 0.17569,
+          "rule": "The 0.05 mm zone bounds the first-order seating slope by 0.05 divided by the seated width. At the minimum-gap corner, the 35.08 mm top width and 0.06 mm perpendicularity zone permit a 35.02 mm base width. At the maximum-gap corner, both widths can be 34.92 mm. Both corners use H = 122.70 mm."
+        }
+      ],
+      "notes": "The nominal stack is 49.50 - 35.00 mm. Lean toward the wall seats the right face against the stop at the base. Lean away from the wall seats it at the top of the stop; because only a maximum stop height is specified, the upper gap bound uses the limiting case of contact at pad level. The minimum is about 0.055 mm below the 14.15 mm requirement, but remains positive."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.50,\n  \"wc_min_gap\": 14.09481,\n  \"wc_max_gap\": 14.90569,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The wall-to-stop distance adds directly to the gap.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the top\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Subtract the local top width. The size limits apply at the top, so left-face perpendicularity is not an additional tip-width allowance.\"\n    },\n    {\n      \"link\": \"Pad parallelism and Part 2 seating\",\n      \"neg_mm\": -0.17519,\n      \"pos_mm\": 0.17569,\n      \"rule\": \"The 0.05 mm zone bounds the first-order seating slope by 0.05 divided by the seated width. At the minimum-gap corner, the 35.08 mm top width and 0.06 mm perpendicularity zone permit a 35.02 mm base width. At the maximum-gap corner, both widths can be 34.92 mm. Both corners use H = 122.70 mm.\"\n    }\n  ],\n  \"notes\": \"The nominal stack is 49.50 - 35.00 mm. Lean toward the wall seats the right face against the stop at the base. Lean away from the wall seats it at the top of the stop; because only a maximum stop height is specified, the upper gap bound uses the limiting case of contact at pad level. The minimum is about 0.055 mm below the 14.15 mm requirement, but remains positive.\"\n}"
+  }
+}

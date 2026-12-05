@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 54.74,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.265,
+    "pred_max": 10.935,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 54.74
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.265,
+      "wc_max_gap": 10.935,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Surface Profile",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Profile 0.40 \u24ca 0.10 allows 0.10 mm material addition (decreases gap) and 0.30 mm material removal (increases gap)"
+        },
+        {
+          "link": "Part 1 Datum B (Bore) MMB Datum Shift",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum shift = (LMC - MMB)/2 = (12.05 - 11.91)/2 = 0.07 mm"
+        },
+        {
+          "link": "Part 1 Bore to Part 2 Pin Radial Clearance",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Max radial clearance = (Bore_max - Pin_min)/2 = (12.05 - 11.82)/2 = 0.115 mm"
+        },
+        {
+          "link": "Part 2 Step-to-Pin Location",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Dimension 15.00 \u00b10.10 mm"
+        },
+        {
+          "link": "Part 2 Pad Parallelism Tilt Effect",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Pad parallelism 0.06 mm over 30 mm width multiplied by Part 3 height (75 mm / 30 mm = 2.5x): 0.06 * 2.5 = 0.15 mm"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Dimension 30.00 \u00b10.12 mm"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Perpendicularity 0.08 mm relative to Datum F"
+        }
+      ],
+      "notes": "Nominal Gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. The worst-case minimum gap is 9.265 mm, which falls below the functional requirement of G \u2265 9.40 mm, so the assembly fails the worst-case specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.265,\n  \"wc_max_gap\": 10.935,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Surface Profile\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.30,\n      \"rule\": \"Profile 0.40 \u24ca 0.10 allows 0.10 mm material addition (decreases gap) and 0.30 mm material removal (increases gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (Bore) MMB Datum Shift\",\n      \"neg_mm\": 0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"Datum shift = (LMC - MMB)/2 = (12.05 - 11.91)/2 = 0.07 mm\"\n    },\n    {\n      \"link\": \"Part 1 Bore to Part 2 Pin Radial Clearance\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Max radial clearance = (Bore_max - Pin_min)/2 = (12.05 - 11.82)/2 = 0.115 mm\"\n    },\n    {\n      \"link\": \"Part 2 Step-to-Pin Location\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Dimension 15.00 \u00b10.10 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism Tilt Effect\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Pad parallelism 0.06 mm over 30 mm width multiplied by Part 3 height (75 mm / 30 mm = 2.5x): 0.06 * 2.5 = 0.15 mm\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Dimension 30.00 \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Perpendicularity 0.08 mm relative to Datum F\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. The worst-case minimum gap is 9.265 mm, which falls below the functional requirement of G \u2265 9.40 mm, so the assembly fails the worst-case specification.\"\n}"
+  }
+}

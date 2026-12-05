@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 16.06,
+    "wall_s": 16.06,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.41,
+    "pred_max": 11.59,
+    "err_min_mm": 0.245,
+    "err_max_mm": 0.445,
+    "max_err_mm": 0.445,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.245,
+    "err_max_mm": 0.445,
+    "max_err_mm": 0.445,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.41,
+      "wc_max_gap": 11.59,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 datum feature B axis to Wall S1 inner face = 44.50",
+          "neg_mm": -0.275,
+          "pos_mm": 0.275,
+          "rule": "Surface profile 0.30 with unequal disposition U 0.25 relative to A|B(M) gives wall location variation of -0.275/+0.025 from true profile; B at MMC adds datum shift from hole size 12.50\u00b10.06 of +0.06, so total wall contribution to gap is \u00b10.275 worst-case."
+        },
+        {
+          "link": "Part 1 hole axis to Part 2 hole axis fit shift",
+          "neg_mm": -0.145,
+          "pos_mm": 0.145,
+          "rule": "Base hole position tolerance \u22a5 \u23000.06(M) to A with actual datum B established from the same hole pattern contributes feature shift; with Part 1 hole 12.44\u201312.56 and Part 2 pin/hole feature 12.27\u201312.33, worst-case planar lateral assembly shift from clearance is (12.56-12.27)/2 = 0.145."
+        },
+        {
+          "link": "Part 2 hole axis to right stop shoulder = 14.00 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size/location tolerance."
+        },
+        {
+          "link": "Part 3 width from left face to right locating face = 20.00 \u00b10.12",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct size tolerance; left face location from right stop varies with overall width because right face is the contacting assembly locator."
+        },
+        {
+          "link": "Part 3 left face perpendicularity to datum F",
+          "neg_mm": -0.04,
+          "pos_mm": 0.04,
+          "rule": "Perpendicularity 0.08 to F allows the controlled left face to translate in the horizontal section by \u00b10.04 under the stated rigid 2D worst-case assumption."
+        },
+        {
+          "link": "Part 2 pad width / tower seating at top interface",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Tower sits flat on the Part 2 pad and bears on the right stop shoulder; shoulder height 0.50 max and pad top surface parallelism 0.04 to C permit a worst-case in-plane effective horizontal offset at the top interface of \u00b10.15 under first-order rigid-body assembly."
+        }
+      ],
+      "notes": "Nominal gap is the chain 44.50 - 14.00 - 20.00 = 10.50 mm, matching the reference. Worst-case per ASME Y14.5-2018 uses fixed-size limits plus applicable geometric tolerances and assembly datum-feature mobility at MMC/RFS. Summing signed worst-case contributors gives total variation \u00b11.09 mm, so Gap G ranges 9.41 to 11.59 mm. The worst-case minimum 9.41 mm is below the required 9.80 mm, so it does not pass."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.41,\n  \"wc_max_gap\": 11.59,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum feature B axis to Wall S1 inner face = 44.50\",\n      \"neg_mm\": -0.275,\n      \"pos_mm\": 0.275,\n      \"rule\": \"Surface profile 0.30 with unequal disposition U 0.25 relative to A|B(M) gives wall location variation of -0.275/+0.025 from true profile; B at MMC adds datum shift from hole size 12.50\u00b10.06 of +0.06, so total wall contribution to gap is \u00b10.275 worst-case.\"\n    },\n    {\n      \"link\": \"Part 1 hole axis to Part 2 hole axis fit shift\",\n      \"neg_mm\": -0.145,\n      \"pos_mm\": 0.145,\n      \"rule\": \"Base hole position tolerance \u22a5 \u23000.06(M) to A with actual datum B established from the same hole pattern contributes feature shift; with Part 1 hole 12.44\u201312.56 and Part 2 pin/hole feature 12.27\u201312.33, worst-case planar lateral assembly shift from clearance is (12.56-12.27)/2 = 0.145.\"\n    },\n    {\n      \"link\": \"Part 2 hole axis to right stop shoulder = 14.00 \u00b10.10\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size/location tolerance.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right locating face = 20.00 \u00b10.12\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct size tolerance; left face location from right stop varies with overall width because right face is the contacting assembly locator.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity to datum F\",\n      \"neg_mm\": -0.04,\n      \"pos_mm\": 0.04,\n      \"rule\": \"Perpendicularity 0.08 to F allows the controlled left face to translate in the horizontal section by \u00b10.04 under the stated rigid 2D worst-case assumption.\"\n    },\n    {\n      \"link\": \"Part 2 pad width / tower seating at top interface\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Tower sits flat on the Part 2 pad and bears on the right stop shoulder; shoulder height 0.50 max and pad top surface parallelism 0.04 to C permit a worst-case in-plane effective horizontal offset at the top interface of \u00b10.15 under first-order rigid-body assembly.\"\n    }\n  ],\n  \"notes\": \"Nominal gap is the chain 44.50 - 14.00 - 20.00 = 10.50 mm, matching the reference. Worst-case per ASME Y14.5-2018 uses fixed-size limits plus applicable geometric tolerances and assembly datum-feature mobility at MMC/RFS. Summing signed worst-case contributors gives total variation \u00b11.09 mm, so Gap G ranges 9.41 to 11.59 mm. The worst-case minimum 9.41 mm is below the required 9.80 mm, so it does not pass.\"\n}"
+  }
+}

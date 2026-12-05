@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 189.49,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 39.345,
+    "pred_max": 40.855,
+    "max_err_mm": 30.0,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 189.49
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 40.0,
+      "wc_min_gap": 39.345,
+      "wc_max_gap": 40.855,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 2 stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct tolerance \u00b10.10 on the 15.00 locating dimension."
+        },
+        {
+          "link": "Part 3 width",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Rule #1 size limits (30.00 \u00b10.12) establish the worst-case boundaries for the left face relative to the right face."
+        },
+        {
+          "link": "Part 2 pad tilt",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Parallelism tolerance of 0.06 over the 30.00 pad width allows Part 3 to tilt, causing a horizontal shift at its maximum height (75.20 * 0.06 / 30.00 = 0.150)."
+        },
+        {
+          "link": "Part 1 Wall S1 profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequally disposed profile 0.40 (U) 0.10 allows the surface to vary +0.10 (adding material, decreasing gap) and -0.30 (removing material, increasing gap) from true profile."
+        },
+        {
+          "link": "Assembly shift",
+          "neg_mm": -0.185,
+          "pos_mm": 0.185,
+          "rule": "Clearance between Part 1 Hole B (LMC 12.05, MMB 11.91) and Part 2 Pin (LMC 11.82) allows a maximum relative shift of (12.05 - 11.91)/2 + (12.05 - 11.82)/2 = 0.185."
+        }
+      ],
+      "notes": "The nominal gap is calculated as 55.00 (Wall S1 to Hole) - 15.00 (Pin to Shoulder) - 30.00 (Part 3 Width) = 40.00 mm. Per general notes, surfaces without form/orientation control (like the top of Part 1's base) are assumed perfect, preventing additional tilt stack-up."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 40.0,\n  \"wc_min_gap\": 39.345,\n  \"wc_max_gap\": 40.855,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 2 stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct tolerance \u00b10.10 on the 15.00 locating dimension.\"\n    },\n    {\n      \"link\": \"Part 3 width\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Rule #1 size limits (30.00 \u00b10.12) establish the worst-case boundaries for the left face relative to the right face.\"\n    },\n    {\n      \"link\": \"Part 2 pad tilt\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Parallelism tolerance of 0.06 over the 30.00 pad width allows Part 3 to tilt, causing a horizontal shift at its maximum height (75.20 * 0.06 / 30.00 = 0.150).\"\n    },\n    {\n      \"link\": \"Part 1 Wall S1 profile\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"Unequally disposed profile 0.40 (U) 0.10 allows the surface to vary +0.10 (adding material, decreasing gap) and -0.30 (removing material, increasing gap) from true profile.\"\n    },\n    {\n      \"link\": \"Assembly shift\",\n      \"neg_mm\": -0.185,\n      \"pos_mm\": 0.185,\n      \"rule\": \"Clearance between Part 1 Hole B (LMC 12.05, MMB 11.91) and Part 2 Pin (LMC 11.82) allows a maximum relative shift of (12.05 - 11.91)/2 + (12.05 - 11.82)/2 = 0.185.\"\n    }\n  ],\n  \"notes\": \"The nominal gap is calculated as 55.00 (Wall S1 to Hole) - 15.00 (Pin to Shoulder) - 30.00 (Part 3 Width) = 40.00 mm. Per general notes, surfaces without form/orientation control (like the top of Part 1's base) are assumed perfect, preventing additional tilt stack-up.\"\n}"
+  }
+}

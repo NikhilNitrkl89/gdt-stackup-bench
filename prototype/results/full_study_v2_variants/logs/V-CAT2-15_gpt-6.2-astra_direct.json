@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 44.37,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.07,
+    "gt_max": 12.93,
+    "pred_min": 12.07,
+    "pred_max": 12.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 44.37
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 12.07,
+      "wc_max_gap": 12.93,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "A larger wall-to-stop distance opens G."
+        },
+        {
+          "link": "L2: block width at the tip",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The local width, including at the tip, must remain within 23.85 to 24.15 mm. A larger width closes G."
+        },
+        {
+          "link": "Pad parallelism relative to A",
+          "neg_mm": -0.20025,
+          "pos_mm": 0.20193,
+          "rule": "First-order tip shift is H times pad slope. At H = 60.20 mm, the closing shift is 60.20 \u00d7 0.08 / 24.05; the opening shift is bounded by 60.20 \u00d7 0.08 / 23.85."
+        },
+        {
+          "link": "Left-face perpendicularity relative to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not an independent tip-width allowance. With the right face perfect, the 0.10 mm zone permits a base width as small as 24.05 mm when the tip width is 24.15 mm."
+        }
+      ],
+      "notes": "The size limits apply to the opposed block faces, so adding another \u00b10.10 mm to the limiting tip widths would double-count left-face variation. The stop has no specified minimum contact height; use the full height for the worst-case opening bound. The minimum gap falls 0.10 mm short of the 12.17 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.50,\n  \"wc_min_gap\": 12.07,\n  \"wc_max_gap\": 12.93,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": -0.08, \"pos_mm\": 0.08, \"rule\": \"A larger wall-to-stop distance opens G.\"},\n    {\"link\": \"L2: block width at the tip\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"The local width, including at the tip, must remain within 23.85 to 24.15 mm. A larger width closes G.\"},\n    {\"link\": \"Pad parallelism relative to A\", \"neg_mm\": -0.20025, \"pos_mm\": 0.20193, \"rule\": \"First-order tip shift is H times pad slope. At H = 60.20 mm, the closing shift is 60.20 \u00d7 0.08 / 24.05; the opening shift is bounded by 60.20 \u00d7 0.08 / 23.85.\"},\n    {\"link\": \"Left-face perpendicularity relative to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not an independent tip-width allowance. With the right face perfect, the 0.10 mm zone permits a base width as small as 24.05 mm when the tip width is 24.15 mm.\"}\n  ],\n  \"notes\": \"The size limits apply to the opposed block faces, so adding another \u00b10.10 mm to the limiting tip widths would double-count left-face variation. The stop has no specified minimum contact height; use the full height for the worst-case opening bound. The minimum gap falls 0.10 mm short of the 12.17 mm requirement.\"\n}"
+  }
+}

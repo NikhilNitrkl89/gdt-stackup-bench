@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 24.59,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.07,
+    "gt_max": 8.93,
+    "pred_min": 8.07,
+    "pred_max": 8.93,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 24.59
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.07,
+      "wc_max_gap": 8.93,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1: Housing Cavity A (52.00 +/- 0.15 mm, +sensitivity)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        },
+        {
+          "link": "Part 2: Spacer B (11.00 +/- 0.10 mm, -sensitivity)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        },
+        {
+          "link": "Part 3: Gear C (20.50 +/- 0.10 mm, -sensitivity)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        },
+        {
+          "link": "Part 4: D (12.00 +/- 0.08 mm, -sensitivity)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "ASME Y14.5-2018 Rule #1 (Limits of Size)"
+        }
+      ],
+      "notes": "Loop equation is G = A - B - C - D with Parts 2, 3, and 4 stacked flush against the left housing wall. Overall housing width (72.00 +/- 0.50 mm) and reference housing height are outside the axial loop. Nominal G = 52.00 - (11.00 + 20.50 + 12.00) = 8.50 mm. Under ASME Y14.5-2018 Rule #1 (and the drawing's rigid-part/perfect-orientation analysis basis), the worst-case total bilateral stack tolerance is +/-(0.15 + 0.10 + 0.10 + 0.08) = +/-0.43 mm, giving WC Min G = 8.07 mm and WC Max G = 8.93 mm. Because 8.07 mm >= 8.05 mm, the design meets the minimum clearance specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.07,\n  \"wc_max_gap\": 8.93,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: Housing Cavity A (52.00 +/- 0.15 mm, +sensitivity)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    },\n    {\n      \"link\": \"Part 2: Spacer B (11.00 +/- 0.10 mm, -sensitivity)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    },\n    {\n      \"link\": \"Part 3: Gear C (20.50 +/- 0.10 mm, -sensitivity)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    },\n    {\n      \"link\": \"Part 4: D (12.00 +/- 0.08 mm, -sensitivity)\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Limits of Size)\"\n    }\n  ],\n  \"notes\": \"Loop equation is G = A - B - C - D with Parts 2, 3, and 4 stacked flush against the left housing wall. Overall housing width (72.00 +/- 0.50 mm) and reference housing height are outside the axial loop. Nominal G = 52.00 - (11.00 + 20.50 + 12.00) = 8.50 mm. Under ASME Y14.5-2018 Rule #1 (and the drawing's rigid-part/perfect-orientation analysis basis), the worst-case total bilateral stack tolerance is +/-(0.15 + 0.10 + 0.10 + 0.08) = +/-0.43 mm, giving WC Min G = 8.07 mm and WC Max G = 8.93 mm. Because 8.07 mm >= 8.05 mm, the design meets the minimum clearance specification.\"\n}"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "record": {
+    "problem_id": "V-CAT5-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 66.09,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 11.25,
+    "gt_max": 12.87,
+    "pred_min": 11.25,
+    "pred_max": 12.87,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 66.09
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT5-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.25,
+      "wc_max_gap": 12.87,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1: Wall S1 inner face to datum B hole axis, 56.50 basic",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; its variation is carried entirely by the profile tolerance."
+        },
+        {
+          "link": "Part 1: Wall S1 profile of a line 0.40 U 0.14 |A|B(M)|",
+          "neg_mm": 0.14,
+          "pos_mm": 0.26,
+          "rule": "Unequal-bilateral profile zone. The 0.14 is on the material-adding side, so the wall can move 0.14 into the gap. The remaining 0.26 is on the material-removing side and opens the gap."
+        },
+        {
+          "link": "Datum B shift plus Part 2 pin float in the Part 1 hole",
+          "neg_mm": 0.19,
+          "pos_mm": 0.19,
+          "rule": "B is referenced at MMB = 14.45 - 0.05 (perpendicularity at MMC) = 14.40. Datum shift = (14.55 LMC - 14.40)/2 = 0.075. Pin float = (14.55 - 14.32)/2 = 0.115. Total = 0.19."
+        },
+        {
+          "link": "Part 2: shoulder to pin axis 14.50 +/-0.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Directly toleranced linear dimension."
+        },
+        {
+          "link": "Part 3: tower width 30.00 +/-0.12 (G face on shoulder, left face toward wall)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size limits under Rule #1; the left face is perfect in orientation per Note 6."
+        },
+        {
+          "link": "Part 2: pad top parallelism 0.05 to C, tilting the 90 mm tower",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "The tower base (datum F) sits flat on the pad. A 0.05 tilt across the 30 mm pad, amplified over the 90 mm height to the gap point: 0.05 x 90/30 = 0.15."
+        },
+        {
+          "link": "Part 3: G face perpendicularity 0.10 to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Contact with the shoulder is within 0.50 of the base, and the left face is perfect in orientation. The lean of G above the shoulder does not move the left face (about 0.0006, negligible to first order)."
+        },
+        {
+          "link": "Part 2: pad W 30.00 +/-0.10 and thickness 14.0 +/-0.15",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the horizontal loop; only a second-order effect on the tilt lever arm."
+        }
+      ],
+      "notes": "Loop: G = 56.50 - 14.50 - 30.00 = 12.00 nominal, matching the reference (12.00). Total variation is -0.75 / +0.87, giving a worst-case range of 11.25 to 12.87. The profile of a line with U and datum feature B at MMB are legal under Y14.5-2018. Datum shift is taken against the 14.40 MMB, which is the virtual condition because perpendicularity to A has precedence. The gap is measured at the top of Part 3, so the pad parallelism to C tilts the tower and is amplified by 90/30. The worst-case minimum of 11.25 is below the required G >= 11.30, so the design fails the functional requirement. The drawing itself is complete and has no interference."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.25,\n  \"wc_max_gap\": 12.87,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1: Wall S1 inner face to datum B hole axis, 56.50 basic\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; its variation is carried entirely by the profile tolerance.\"},\n    {\"link\": \"Part 1: Wall S1 profile of a line 0.40 U 0.14 |A|B(M)|\", \"neg_mm\": 0.14, \"pos_mm\": 0.26, \"rule\": \"Unequal-bilateral profile zone. The 0.14 is on the material-adding side, so the wall can move 0.14 into the gap. The remaining 0.26 is on the material-removing side and opens the gap.\"},\n    {\"link\": \"Datum B shift plus Part 2 pin float in the Part 1 hole\", \"neg_mm\": 0.19, \"pos_mm\": 0.19, \"rule\": \"B is referenced at MMB = 14.45 - 0.05 (perpendicularity at MMC) = 14.40. Datum shift = (14.55 LMC - 14.40)/2 = 0.075. Pin float = (14.55 - 14.32)/2 = 0.115. Total = 0.19.\"},\n    {\"link\": \"Part 2: shoulder to pin axis 14.50 +/-0.15\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Directly toleranced linear dimension.\"},\n    {\"link\": \"Part 3: tower width 30.00 +/-0.12 (G face on shoulder, left face toward wall)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Size limits under Rule #1; the left face is perfect in orientation per Note 6.\"},\n    {\"link\": \"Part 2: pad top parallelism 0.05 to C, tilting the 90 mm tower\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"The tower base (datum F) sits flat on the pad. A 0.05 tilt across the 30 mm pad, amplified over the 90 mm height to the gap point: 0.05 x 90/30 = 0.15.\"},\n    {\"link\": \"Part 3: G face perpendicularity 0.10 to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Contact with the shoulder is within 0.50 of the base, and the left face is perfect in orientation. The lean of G above the shoulder does not move the left face (about 0.0006, negligible to first order).\"},\n    {\"link\": \"Part 2: pad W 30.00 +/-0.10 and thickness 14.0 +/-0.15\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the horizontal loop; only a second-order effect on the tilt lever arm.\"}\n  ],\n  \"notes\": \"Loop: G = 56.50 - 14.50 - 30.00 = 12.00 nominal, matching the reference (12.00). Total variation is -0.75 / +0.87, giving a worst-case range of 11.25 to 12.87. The profile of a line with U and datum feature B at MMB are legal under Y14.5-2018. Datum shift is taken against the 14.40 MMB, which is the virtual condition because perpendicularity to A has precedence. The gap is measured at the top of Part 3, so the pad parallelism to C tilts the tower and is amplified by 90/30. The worst-case minimum of 11.25 is below the required G >= 11.30, so the design fails the functional requirement. The drawing itself is complete and has no interference.\"\n}\n```"
+  }
+}

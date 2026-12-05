@@ -1,0 +1,100 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-005",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 32.56,
+    "wall_s": 32.56,
+    "attempts": 1,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "pred_min": 9.654,
+    "pred_max": 11.146,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5173,
+      "output_tokens": 2489,
+      "reasoning_tokens": 1855,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "input_tokens": 5173,
+          "output_tokens": 2489,
+          "reasoning_tokens": 1855,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.655,
+    "gt_max": 11.145,
+    "err_min_mm": 0.001,
+    "err_max_mm": 0.001,
+    "max_err_mm": 0.001,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.654,
+      "wc_max_gap": 11.146,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile relative to A and B(M)",
+          "neg_mm": -0.25,
+          "pos_mm": 0.05,
+          "rule": "The 0.30 U 0.25 profile zone allows 0.25 mm toward added material, closing the gap, and 0.05 mm toward removed material, opening it."
+        },
+        {
+          "link": "Adapter pin float relative to the datum B simulator",
+          "neg_mm": -0.235,
+          "pos_mm": 0.235,
+          "rule": "Datum B MMB is 12.44 \u2212 0.06 = 12.38 mm. In a perfect 12.56 mm hole, the 12.38 mm simulator and the 12.27 mm pin can occupy opposite clearance extremes: (12.56 \u2212 12.38)/2 + (12.56 \u2212 12.27)/2 = 0.235 mm. Hole perpendicularity is not added again."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 14.00 \u00b10.10 mm offset locates the shoulder to the left of the pin axis. A larger offset closes the gap."
+        },
+        {
+          "link": "Tower width from the shoulder-seated right face to the left face",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The 20.00 \u00b10.12 mm local width bounds the left-face position at the tip relative to the perfect right face. The 0.08 mm perpendicularity control limits variation of that face; it is not an additional allowance beyond the width limits."
+        },
+        {
+          "link": "Pad parallelism transferred to tower tip",
+          "neg_mm": -0.141106,
+          "pos_mm": 0.141247,
+          "rule": "With datum F seated flat, the first-order tip shift is the 70.20 mm maximum height times the 0.04 mm parallelism zone divided by the seated span. The limiting spans are 19.90 mm for the wide tower and 19.88 mm for the narrow tower. The shoulder has no specified minimum bearing height."
+        }
+      ],
+      "notes": "The nominal face-to-face gap is 44.50 \u2212 14.00 \u2212 20.00 = 10.50 mm. The pad width affects the seating span, not the nominal gap, because the shoulder locates the tower. The first-order worst-case minimum is 0.146 mm below the 9.80 mm requirement."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.654,\n  \"wc_max_gap\": 11.146,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile relative to A and B(M)\",\n      \"neg_mm\": -0.25,\n      \"pos_mm\": 0.05,\n      \"rule\": \"The 0.30 U 0.25 profile zone allows 0.25 mm toward added material, closing the gap, and 0.05 mm toward removed material, opening it.\"\n    },\n    {\n      \"link\": \"Adapter pin float relative to the datum B simulator\",\n      \"neg_mm\": -0.235,\n      \"pos_mm\": 0.235,\n      \"rule\": \"Datum B MMB is 12.44 \u2212 0.06 = 12.38 mm. In a perfect 12.56 mm hole, the 12.38 mm simulator and the 12.27 mm pin can occupy opposite clearance extremes: (12.56 \u2212 12.38)/2 + (12.56 \u2212 12.27)/2 = 0.235 mm. Hole perpendicularity is not added again.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 14.00 \u00b10.10 mm offset locates the shoulder to the left of the pin axis. A larger offset closes the gap.\"\n    },\n    {\n      \"link\": \"Tower width from the shoulder-seated right face to the left face\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 20.00 \u00b10.12 mm local width bounds the left-face position at the tip relative to the perfect right face. The 0.08 mm perpendicularity control limits variation of that face; it is not an additional allowance beyond the width limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism transferred to tower tip\",\n      \"neg_mm\": -0.141106,\n      \"pos_mm\": 0.141247,\n      \"rule\": \"With datum F seated flat, the first-order tip shift is the 70.20 mm maximum height times the 0.04 mm parallelism zone divided by the seated span. The limiting spans are 19.90 mm for the wide tower and 19.88 mm for the narrow tower. The shoulder has no specified minimum bearing height.\"\n    }\n  ],\n  \"notes\": \"The nominal face-to-face gap is 44.50 \u2212 14.00 \u2212 20.00 = 10.50 mm. The pad width affects the seating span, not the nominal gap, because the shoulder locates the tower. The first-order worst-case minimum is 0.146 mm below the 9.80 mm requirement.\"\n}"
+  }
+}

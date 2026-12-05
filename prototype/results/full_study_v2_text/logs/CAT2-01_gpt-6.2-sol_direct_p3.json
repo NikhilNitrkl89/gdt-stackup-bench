@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 19.33,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.63,
+    "pred_max": 15.37,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 19.33
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.63,
+      "wc_max_gap": 15.37,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: wall-to-stop distance",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The gap increases directly with L1."
+        },
+        {
+          "link": "L2: block width at the top",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The gap decreases with block width. The local width at the top must stay within the L2 size limits."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Full-width seating transfers the pad slope to the block. The first-order tip shift is 75.00 \u00d7 (0.06 / 30.00) = 0.15 mm in either direction."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 mm orientation tolerance does not authorize a local width outside the L2 size limits, so it is not an independent gap contribution."
+        }
+      ],
+      "notes": "For the gap-closing tilt, the right face contacts the stop at the block's bottom edge. For the gap-opening tilt, contact above the pad reduces the effective lever arm; the 0.50 mm maximum stop height supplies no positive lower bound, so the worst-case upper gap uses the full lever arm. The minimum gap remains positive but misses the 14.65 mm requirement by 0.02 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 14.63,\n  \"wc_max_gap\": 15.37,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: wall-to-stop distance\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"The gap increases directly with L1.\"\n    },\n    {\n      \"link\": \"L2: block width at the top\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The gap decreases with block width. The local width at the top must stay within the L2 size limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism to A\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Full-width seating transfers the pad slope to the block. The first-order tip shift is 75.00 \u00d7 (0.06 / 30.00) = 0.15 mm in either direction.\"\n    },\n    {\n      \"link\": \"Left-face perpendicularity to F\",\n      \"neg_mm\": 0.00,\n      \"pos_mm\": 0.00,\n      \"rule\": \"The 0.08 mm orientation tolerance does not authorize a local width outside the L2 size limits, so it is not an independent gap contribution.\"\n    }\n  ],\n  \"notes\": \"For the gap-closing tilt, the right face contacts the stop at the block's bottom edge. For the gap-opening tilt, contact above the pad reduces the effective lever arm; the 0.50 mm maximum stop height supplies no positive lower bound, so the worst-case upper gap uses the full lever arm. The minimum gap remains positive but misses the 14.65 mm requirement by 0.02 mm.\"\n}"
+  }
+}

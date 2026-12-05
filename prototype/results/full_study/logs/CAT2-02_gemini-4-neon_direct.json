@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 511.18,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "notes": "Nominal Gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. Size tolerance contributions: L1 = \u00b10.12 mm and L2 = \u00b10.15 mm. Lever-arm amplification from Part 1 pad parallelism (0.06 mm to Datum A over pad width W = 30.00 mm) tilts Part 2 by \u00b1(0.06 / 30.00) = \u00b10.002 rad, shifting the tip at H = 90.00 mm by \u00b1(0.06 * 90.00 / 30.00) = \u00b10.18 mm. Under ASME Y14.5-2018 Rule #1 (Envelope Principle), Part 2's width L2 = 38.00 \u00b10.15 mm establishes a perfect-form MMC boundary of 38.15 mm and a minimum local size limit of 37.85 mm; with the right face flush to the stop, the \u22a5 0.10 | F tolerance on the left face is contained within the L2 size limits (0.10 < 0.30 mm) and adds 0.00 mm to the worst-case extremes. Thus WC Min Gap = 54.88 - 38.15 - 0.18 = 16.55 mm (passes \u2265 16.50 mm spec) and WC Max Gap = 55.12 - 37.85 + 0.18 = 17.45 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.0,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"notes\": \"Nominal Gap G = L1 - L2 = 55.00 - 38.00 = 17.00 mm. Size tolerance contributions: L1 = \u00b10.12 mm and L2 = \u00b10.15 mm. Lever-arm amplification from Part 1 pad parallelism (0.06 mm to Datum A over pad width W = 30.00 mm) tilts Part 2 by \u00b1(0.06 / 30.00) = \u00b10.002 rad, shifting the tip at H = 90.00 mm by \u00b1(0.06 * 90.00 / 30.00) = \u00b10.18 mm. Under ASME Y14.5-2018 Rule #1 (Envelope Principle), Part 2's width L2 = 38.00 \u00b10.15 mm establishes a perfect-form MMC boundary of 38.15 mm and a minimum local size limit of 37.85 mm; with the right face flush to the stop, the \u22a5 0.10 | F tolerance on the left face is contained within the L2 size limits (0.10 < 0.30 mm) and adds 0.00 mm to the worst-case extremes. Thus WC Min Gap = 54.88 - 38.15 - 0.18 = 16.55 mm (passes \u2265 16.50 mm spec) and WC Max Gap = 55.12 - 37.85 + 0.18 = 17.45 mm.\"\n}"
+  }
+}

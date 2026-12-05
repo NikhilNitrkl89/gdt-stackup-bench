@@ -1,0 +1,84 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 78.1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 47.11,
+    "pred_max": 49.09,
+    "err_min_mm": 35.93,
+    "err_max_mm": 36.07,
+    "max_err_mm": 36.07,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 35.93,
+    "err_max_mm": 36.07,
+    "max_err_mm": 36.07,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 48.0,
+      "wc_min_gap": 47.11,
+      "wc_max_gap": 49.09,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Unequally Disposed Profile 0.50 (U) 0.15",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "ASME Y14.5-2018 (U) modifier: 0.15 mm adds material (towards gap), 0.35 mm removes material (away from gap)"
+        },
+        {
+          "link": "Part 1 Datum B Hole MMB Datum Shift",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "Datum B referenced at MMB allows (LMC - MMB)/2 = (14.06 - 13.94)/2 = 0.06 mm datum shift"
+        },
+        {
+          "link": "Part 1 Hole to Part 2 Pin Radial Clearance Fit Shift",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Max radial clearance = (Hole LMC 14.06 - Pin LMC 13.76)/2 = 0.15 mm shift"
+        },
+        {
+          "link": "Part 2 Pin Axis to Stop Shoulder Dimension (18.00 \u00b1 0.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct bilateral tolerance \u00b10.12 mm on shoulder location"
+        },
+        {
+          "link": "Part 3 Tower Width (22.00 \u00b1 0.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct bilateral tolerance \u00b10.15 mm on tower width"
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity (0.10 to Datum F)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Perpendicularity tolerance zone of 0.10 mm allows max surface departure of 0.10 mm"
+        },
+        {
+          "link": "Part 2 Pad Parallelism (0.05 to Datum C) Angular Tilt at H = 80.00 mm",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Pad parallelism 0.05 over width 25.00 mm creates tilt shift at height H = 80.00 mm of 80 * (0.05 / 25) = 0.16 mm"
+        }
+      ],
+      "notes": "1D ASME Y14.5-2018 Worst-Case tolerance stack-up from Part 1 Wall S1 to Part 3 top tip at H = 80.00 mm. Nominal gap G = 52.00 + 18.00 - 22.00 = 48.00 mm. Worst-case minimum gap G = 47.11 mm, which satisfies the functional specification G \u2265 11.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 48.0,\n  \"wc_min_gap\": 47.11,\n  \"wc_max_gap\": 49.09,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Unequally Disposed Profile 0.50 (U) 0.15\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"ASME Y14.5-2018 (U) modifier: 0.15 mm adds material (towards gap), 0.35 mm removes material (away from gap)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B Hole MMB Datum Shift\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Datum B referenced at MMB allows (LMC - MMB)/2 = (14.06 - 13.94)/2 = 0.06 mm datum shift\"\n    },\n    {\n      \"link\": \"Part 1 Hole to Part 2 Pin Radial Clearance Fit Shift\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Max radial clearance = (Hole LMC 14.06 - Pin LMC 13.76)/2 = 0.15 mm shift\"\n    },\n    {\n      \"link\": \"Part 2 Pin Axis to Stop Shoulder Dimension (18.00 \u00b1 0.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct bilateral tolerance \u00b10.12 mm on shoulder location\"\n    },\n    {\n      \"link\": \"Part 3 Tower Width (22.00 \u00b1 0.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct bilateral tolerance \u00b10.15 mm on tower width\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity (0.10 to Datum F)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Perpendicularity tolerance zone of 0.10 mm allows max surface departure of 0.10 mm\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism (0.05 to Datum C) Angular Tilt at H = 80.00 mm\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Pad parallelism 0.05 over width 25.00 mm creates tilt shift at height H = 80.00 mm of 80 * (0.05 / 25) = 0.16 mm\"\n    }\n  ],\n  \"notes\": \"1D ASME Y14.5-2018 Worst-Case tolerance stack-up from Part 1 Wall S1 to Part 3 top tip at H = 80.00 mm. Nominal gap G = 52.00 + 18.00 - 22.00 = 48.00 mm. Worst-case minimum gap G = 47.11 mm, which satisfies the functional specification G \u2265 11.10 mm.\"\n}"
+  }
+}

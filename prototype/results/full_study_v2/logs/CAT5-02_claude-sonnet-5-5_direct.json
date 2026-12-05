@@ -1,0 +1,68 @@
+{
+  "record": {
+    "problem_id": "CAT5-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 73.24,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.295,
+    "pred_max": 13.505,
+    "max_err_mm": 0.18,
+    "exact_pass": false,
+    "error": "",
+    "wall_s": 73.24
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.295,
+      "wc_max_gap": 13.505,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to Datum B hole axis: 53.00 BASIC, profile 0.44 with \u24ca 0.32 (0.32 outside material, 0.12 inside), refs A | B(M)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequal-disposition profile zone. The wall is the material side, so 0.32 outward shrinks the gap and 0.12 inward grows it. The basic dimension adds no tolerance."
+        },
+        {
+          "link": "Datum B shift at MMB. Hole \u00d810.00\u00b10.05, perpendicular \u00d80.05 \u24c2 to A, so MMB = virtual condition = 9.95 \u2212 0.05 = 9.90. Shift = (10.05 \u2212 9.90)/2",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum feature shift (Y14.5-2018 \u00a77.11.9, MMB). The simulator can float inside the hole at LMC."
+        },
+        {
+          "link": "Pin \u00d89.82\u00b10.03 float in hole \u00d810.00\u00b10.05. Float = (10.05 \u2212 9.79)/2",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial clearance between hole at LMC and pin at LMC. The pin can sit at the opposite extreme from the datum simulator, so this adds to the datum shift. Pin tilt is excluded by note 6."
+        },
+        {
+          "link": "Pin axis to stop shoulder: 16.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size dimension, taken at its full limits."
+        },
+        {
+          "link": "Tower width: 24.00\u00b10.10 (right face on shoulder, left face forms the gap)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Limits of size, with Rule #1 controlling form. The \u22a50.06 F on the left face is a refinement inside the size limits, so it adds nothing at the tip. A wider tower reduces the gap."
+        }
+      ],
+      "notes": "Loop: Gap G = 53.00 (wall to hole axis, basic) \u2212 16.00 (pin axis to shoulder) \u2212 24.00 (tower width) = 13.00 mm. This matches the reference dimension (13.00). Worst-case reduction = 0.32 + 0.075 + 0.13 + 0.08 + 0.10 = 0.705, so min G = 12.295 mm. Worst-case increase = 0.12 + 0.075 + 0.13 + 0.08 + 0.10 = 0.505, so max G = 13.505 mm. The requirement is G \u2265 12.20 mm, and 12.295 \u2265 12.20, so it passes with 0.095 mm margin. The pad width 24.00\u00b10.10 and the pad parallelism are not in the loop. There is no interference: the pin at its maximum 9.85 is below the hole virtual condition of 9.90, and the minimum gap stays positive. The \u2312 symbol in the wall callout is read as the profile symbol, so the callout is treated as legal. All loop dimensions are present."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.295,\n  \"wc_max_gap\": 13.505,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to Datum B hole axis: 53.00 BASIC, profile 0.44 with \u24ca 0.32 (0.32 outside material, 0.12 inside), refs A | B(M)\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequal-disposition profile zone. The wall is the material side, so 0.32 outward shrinks the gap and 0.12 inward grows it. The basic dimension adds no tolerance.\"},\n    {\"link\": \"Datum B shift at MMB. Hole \u00d810.00\u00b10.05, perpendicular \u00d80.05 \u24c2 to A, so MMB = virtual condition = 9.95 \u2212 0.05 = 9.90. Shift = (10.05 \u2212 9.90)/2\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"Datum feature shift (Y14.5-2018 \u00a77.11.9, MMB). The simulator can float inside the hole at LMC.\"},\n    {\"link\": \"Pin \u00d89.82\u00b10.03 float in hole \u00d810.00\u00b10.05. Float = (10.05 \u2212 9.79)/2\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Worst-case radial clearance between hole at LMC and pin at LMC. The pin can sit at the opposite extreme from the datum simulator, so this adds to the datum shift. Pin tilt is excluded by note 6.\"},\n    {\"link\": \"Pin axis to stop shoulder: 16.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size dimension, taken at its full limits.\"},\n    {\"link\": \"Tower width: 24.00\u00b10.10 (right face on shoulder, left face forms the gap)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Limits of size, with Rule #1 controlling form. The \u22a50.06 F on the left face is a refinement inside the size limits, so it adds nothing at the tip. A wider tower reduces the gap.\"}\n  ],\n  \"notes\": \"Loop: Gap G = 53.00 (wall to hole axis, basic) \u2212 16.00 (pin axis to shoulder) \u2212 24.00 (tower width) = 13.00 mm. This matches the reference dimension (13.00). Worst-case reduction = 0.32 + 0.075 + 0.13 + 0.08 + 0.10 = 0.705, so min G = 12.295 mm. Worst-case increase = 0.12 + 0.075 + 0.13 + 0.08 + 0.10 = 0.505, so max G = 13.505 mm. The requirement is G \u2265 12.20 mm, and 12.295 \u2265 12.20, so it passes with 0.095 mm margin. The pad width 24.00\u00b10.10 and the pad parallelism are not in the loop. There is no interference: the pin at its maximum 9.85 is below the hole virtual condition of 9.90, and the minimum gap stays positive. The \u2312 symbol in the wall callout is read as the profile symbol, so the callout is treated as legal. All loop dimensions are present.\"\n}\n```"
+  }
+}

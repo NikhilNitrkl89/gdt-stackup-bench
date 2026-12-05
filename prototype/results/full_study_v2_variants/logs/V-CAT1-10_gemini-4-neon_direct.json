@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-10",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 26.16,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.1,
+    "gt_max": 8.9,
+    "pred_min": 8.1,
+    "pred_max": 8.9,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 26.16
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-10. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.1,
+      "wc_max_gap": 8.9,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1: Housing Cavity A (70.00 \u00b10.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "ASME Y14.5-2018 Rule #1 (size limits); positive loop vector (+A)"
+        },
+        {
+          "link": "Part 2: Spacer B (16.50 \u00b10.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "ASME Y14.5-2018 Rule #1 (size limits); negative loop vector (-B)"
+        },
+        {
+          "link": "Part 3: Gear C (28.50 \u00b10.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "ASME Y14.5-2018 Rule #1 (size limits); negative loop vector (-C)"
+        },
+        {
+          "link": "Part 4: D (16.50 \u00b10.03)",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "ASME Y14.5-2018 Rule #1 (size limits); negative loop vector (-D)"
+        }
+      ],
+      "notes": "Loop equation: G = A - B - C - D. Nominal Gap G = 70.00 - (16.50 + 28.50 + 16.50) = 8.50 mm (matches Note 4 reference). Total bilateral worst-case tolerance = \u00b1(0.15 + 0.10 + 0.12 + 0.03) = \u00b10.40 mm. Worst-case minimum Gap G = 8.50 - 0.40 = 8.10 mm, and worst-case maximum Gap G = 8.50 + 0.40 = 8.90 mm. Because 8.10 mm >= 8.05 mm (Note 3), the assembly passes the worst-case minimum gap requirement. Overall housing length (90.00 \u00b10.50) and housing height (42.0 \u00b10.3 REF) are outside the axial gap loop. Per ASME Y14.5-2018 Rule #1 and the stated analysis basis, size limits govern each part without additional form/orientation stack-up."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.1,\n  \"wc_max_gap\": 8.9,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1: Housing Cavity A (70.00 \u00b10.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (size limits); positive loop vector (+A)\"\n    },\n    {\n      \"link\": \"Part 2: Spacer B (16.50 \u00b10.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (size limits); negative loop vector (-B)\"\n    },\n    {\n      \"link\": \"Part 3: Gear C (28.50 \u00b10.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (size limits); negative loop vector (-C)\"\n    },\n    {\n      \"link\": \"Part 4: D (16.50 \u00b10.03)\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (size limits); negative loop vector (-D)\"\n    }\n  ],\n  \"notes\": \"Loop equation: G = A - B - C - D. Nominal Gap G = 70.00 - (16.50 + 28.50 + 16.50) = 8.50 mm (matches Note 4 reference). Total bilateral worst-case tolerance = \u00b1(0.15 + 0.10 + 0.12 + 0.03) = \u00b10.40 mm. Worst-case minimum Gap G = 8.50 - 0.40 = 8.10 mm, and worst-case maximum Gap G = 8.50 + 0.40 = 8.90 mm. Because 8.10 mm >= 8.05 mm (Note 3), the assembly passes the worst-case minimum gap requirement. Overall housing length (90.00 \u00b10.50) and housing height (42.0 \u00b10.3 REF) are outside the axial gap loop. Per ASME Y14.5-2018 Rule #1 and the stated analysis basis, size limits govern each part without additional form/orientation stack-up.\"\n}"
+  }
+}

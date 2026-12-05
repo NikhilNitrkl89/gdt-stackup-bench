@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 156.79,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 15.16,
+    "gt_max": 15.84,
+    "pred_min": 15.16,
+    "pred_max": 15.84,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 156.79
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.5,
+      "wc_min_gap": 15.16,
+      "wc_max_gap": 15.84,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 step-to-wall distance L1 (43.50 \u00b1 0.10 mm)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct \u00b1 size tolerance"
+        },
+        {
+          "link": "Part 2 block width L2 (28.00 \u00b1 0.12 mm)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct \u00b1 size tolerance (Rule #1 MMC envelope and local size limits)"
+        },
+        {
+          "link": "Part 1 pad parallelism (// 0.04 A under Part 2)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "First-order angular amplification: \u00b1(0.04 / 28.00) * 84.00 = \u00b10.12 mm"
+        },
+        {
+          "link": "Part 2 left face perpendicularity (\u22a5 0.05 F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 / size containment: refines orientation within L2 size limits (0.05 < 0.24) with perfect right face"
+        }
+      ],
+      "notes": "Nominal Gap G = L1 - L2 = 43.50 - 28.00 = 15.50 mm. Because Part 2 sits flat across its full 28.00 mm base on the Part 1 pad, the 0.04 mm parallelism tolerance relative to Datum A allows a worst-case tilt of \u00b10.04/28.00 rad, which amplifies over H = 84.00 mm (ratio H/L2 = 3.0) to \u00b10.12 mm at the top of Part 2 (stop height \u2264 0.50 mm allows clockwise tilt with lever arm \u2248 H at worst-case max, while counterclockwise tilt pivots at the bottom corner). Part 2's right face has no orientation control and is perfect relative to Datum F, so the \u22a5 0.05 F callout on the left face is fully contained within the L2 = 28.00 \u00b1 0.12 mm feature-of-size limits per ASME Y14.5-2018 Rule #1 and local size limits, contributing 0 mm. Height tolerance (\u00b10.20 mm) is second-order and negligible in a first-order stack. Worst-case minimum gap is 15.16 mm, which fails the \u2265 15.26 mm specification."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.5,\n  \"wc_min_gap\": 15.16,\n  \"wc_max_gap\": 15.84,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 step-to-wall distance L1 (43.50 \u00b1 0.10 mm)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct \u00b1 size tolerance\"\n    },\n    {\n      \"link\": \"Part 2 block width L2 (28.00 \u00b1 0.12 mm)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct \u00b1 size tolerance (Rule #1 MMC envelope and local size limits)\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism (// 0.04 A under Part 2)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"First-order angular amplification: \u00b1(0.04 / 28.00) * 84.00 = \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity (\u22a5 0.05 F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 / size containment: refines orientation within L2 size limits (0.05 < 0.24) with perfect right face\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = L1 - L2 = 43.50 - 28.00 = 15.50 mm. Because Part 2 sits flat across its full 28.00 mm base on the Part 1 pad, the 0.04 mm parallelism tolerance relative to Datum A allows a worst-case tilt of \u00b10.04/28.00 rad, which amplifies over H = 84.00 mm (ratio H/L2 = 3.0) to \u00b10.12 mm at the top of Part 2 (stop height \u2264 0.50 mm allows clockwise tilt with lever arm \u2248 H at worst-case max, while counterclockwise tilt pivots at the bottom corner). Part 2's right face has no orientation control and is perfect relative to Datum F, so the \u22a5 0.05 F callout on the left face is fully contained within the L2 = 28.00 \u00b1 0.12 mm feature-of-size limits per ASME Y14.5-2018 Rule #1 and local size limits, contributing 0 mm. Height tolerance (\u00b10.20 mm) is second-order and negligible in a first-order stack. Worst-case minimum gap is 15.16 mm, which fails the \u2265 15.26 mm specification.\"\n}"
+  }
+}

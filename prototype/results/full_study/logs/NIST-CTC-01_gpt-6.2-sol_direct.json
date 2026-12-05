@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 8.3,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The 0.75 position callout applies to the notch width, not to the \u00d834.8\u2013\u00d835.2 bore.",
+      "nominal_gap": 35.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Under ASME Y14.5-2018, a position tolerance applies only to the feature it is attached to. The bore's size limits alone do not establish worst-case boundaries relative to datums A, B, and C."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The 0.75 position callout applies to the notch width, not to the \u00d834.8\u2013\u00d835.2 bore.\",\n  \"nominal_gap\": 35.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Under ASME Y14.5-2018, a position tolerance applies only to the feature it is attached to. The bore's size limits alone do not establish worst-case boundaries relative to datums A, B, and C.\"\n}"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "elapsed_s": 13.66,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "notes": "G = (pin-axis location from datum B) - L2, where L2 is measured from the Part 2 left edge to the pin axis. Nominal: 45.00 - 30.00 = 15.00. Hole \u00d810.20\u00b10.10 gives MMC 10.10 and LMC 10.30. Position is \u00d80.20 at MMC, so the bonus at LMC is 0.20 and the total position tolerance is \u00d80.40, a radial hole-axis shift of \u00b10.20. The resultant condition is 10.30 + 0.40 = 10.70. The pin at LMC is \u00d89.71 (radius 4.855). Pin-in-hole float at the hole and pin LMC sizes is (10.30 - 9.71)/2 = \u00b10.295. The pin-axis excursion from true position 45.00 is therefore 0.20 + 0.295 = \u00b10.495, which matches 10.70/2 - 9.71/2. L2 contributes \u00b10.15. The worst-case stack is \u00b1(0.495 + 0.15) = \u00b10.645, so G ranges from 14.355 to 15.645. Worst-case min 14.355 < 14.40, so the spec FAILS by 0.045 mm."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.00,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"notes\": \"G = (pin-axis location from datum B) - L2, where L2 is measured from the Part 2 left edge to the pin axis. Nominal: 45.00 - 30.00 = 15.00. Hole \u00d810.20\u00b10.10 gives MMC 10.10 and LMC 10.30. Position is \u00d80.20 at MMC, so the bonus at LMC is 0.20 and the total position tolerance is \u00d80.40, a radial hole-axis shift of \u00b10.20. The resultant condition is 10.30 + 0.40 = 10.70. The pin at LMC is \u00d89.71 (radius 4.855). Pin-in-hole float at the hole and pin LMC sizes is (10.30 - 9.71)/2 = \u00b10.295. The pin-axis excursion from true position 45.00 is therefore 0.20 + 0.295 = \u00b10.495, which matches 10.70/2 - 9.71/2. L2 contributes \u00b10.15. The worst-case stack is \u00b1(0.495 + 0.15) = \u00b10.645, so G ranges from 14.355 to 15.645. Worst-case min 14.355 < 14.40, so the spec FAILS by 0.045 mm.\"\n}\n```"
+  }
+}

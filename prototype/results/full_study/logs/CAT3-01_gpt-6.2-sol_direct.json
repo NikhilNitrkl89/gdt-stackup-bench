@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 9.63,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 13.68,
+    "gt_max": 14.52,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The position and profile callouts reference datums A and B, but neither datum feature is identified in the supplied drawing.",
+      "nominal_gap": 14.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "The nominal gap is 40.00 - 26.00 = 14.00 mm. If a common datum reference frame is assumed, the intended 1D stack gives 13.68 to 14.52 mm, which would fail the 13.70 mm minimum. That range is conditional, not an ASME-verified result for the drawing as supplied."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The position and profile callouts reference datums A and B, but neither datum feature is identified in the supplied drawing.\",\n  \"nominal_gap\": 14.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"The nominal gap is 40.00 - 26.00 = 14.00 mm. If a common datum reference frame is assumed, the intended 1D stack gives 13.68 to 14.52 mm, which would fail the 13.70 mm minimum. That range is conditional, not an ASME-verified result for the drawing as supplied.\"\n}"
+  }
+}

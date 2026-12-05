@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "elapsed_s": 52.22,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "notes": "Hole MMC = 12.18 mm, LMC = 12.42 mm; pin MMC = 11.85 mm, LMC = 11.75 mm (minimum clearance 0.33 mm, no interference). Worst-case shift occurs at hole LMC (12.42 mm) and pin LMC (11.75 mm): hole position tolerance with MMC bonus is 0.24 + (12.42 - 12.18) = 0.48 mm (\u00b10.24 mm radial), and radial pin-in-hole float is (12.42 - 11.75)/2 = \u00b10.335 mm, yielding a total pin-axis shift of \u00b10.575 mm (equivalent to (RC - Pin_LMC)/2 = (12.90 - 11.75)/2 = 0.575 mm). Adding L2 tolerance (\u00b10.12 mm) gives total bilateral stackup of \u00b10.695 mm around nominal 19.00 mm (55.00 - 36.00): WC Min G = 18.305 mm (>= 18.20 mm, PASS) and WC Max G = 19.695 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"notes\": \"Hole MMC = 12.18 mm, LMC = 12.42 mm; pin MMC = 11.85 mm, LMC = 11.75 mm (minimum clearance 0.33 mm, no interference). Worst-case shift occurs at hole LMC (12.42 mm) and pin LMC (11.75 mm): hole position tolerance with MMC bonus is 0.24 + (12.42 - 12.18) = 0.48 mm (\u00b10.24 mm radial), and radial pin-in-hole float is (12.42 - 11.75)/2 = \u00b10.335 mm, yielding a total pin-axis shift of \u00b10.575 mm (equivalent to (RC - Pin_LMC)/2 = (12.90 - 11.75)/2 = 0.575 mm). Adding L2 tolerance (\u00b10.12 mm) gives total bilateral stackup of \u00b10.695 mm around nominal 19.00 mm (55.00 - 36.00): WC Min G = 18.305 mm (>= 18.20 mm, PASS) and WC Max G = 19.695 mm.\"\n}"
+  }
+}

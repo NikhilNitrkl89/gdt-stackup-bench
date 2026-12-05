@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 14.29,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.55,
+    "pred_max": 15.45,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.55,
+      "wc_max_gap": 15.45,
+      "passes_wc": false,
+      "notes": "Nominal G = L1 - L2 = 45.00 - 30.00 = 15.00, because the block's right face butts flush to the stop. Size-only worst case: min = (45.00 - 0.10) - (30.00 + 0.12) = 14.78 and max = (45.00 + 0.10) - (30.00 - 0.12) = 15.22. The block base clamps flat on the pad, so the pad's parallelism error to A (0.05 over W = 25.00) tilts the block by 0.05/25 = 0.002 rad. At H = 75.00 this moves the tip by 75 x 0.002 = 0.15 mm. The left face's perpendicularity to datum F (0.08) adds up to 0.08 mm of tip deviation at height. These are lever-arm effects that are not covered by the size tolerances. The worst-case range is therefore 14.78 - 0.15 - 0.08 = 14.55 to 15.22 + 0.15 + 0.08 = 15.45. The minimum of 14.55 is below the 14.65 requirement, so the drawing fails worst case."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.55,\n  \"wc_max_gap\": 15.45,\n  \"passes_wc\": false,\n  \"notes\": \"Nominal G = L1 - L2 = 45.00 - 30.00 = 15.00, because the block's right face butts flush to the stop. Size-only worst case: min = (45.00 - 0.10) - (30.00 + 0.12) = 14.78 and max = (45.00 + 0.10) - (30.00 - 0.12) = 15.22. The block base clamps flat on the pad, so the pad's parallelism error to A (0.05 over W = 25.00) tilts the block by 0.05/25 = 0.002 rad. At H = 75.00 this moves the tip by 75 x 0.002 = 0.15 mm. The left face's perpendicularity to datum F (0.08) adds up to 0.08 mm of tip deviation at height. These are lever-arm effects that are not covered by the size tolerances. The worst-case range is therefore 14.78 - 0.15 - 0.08 = 14.55 to 15.22 + 0.15 + 0.08 = 15.45. The minimum of 14.55 is below the 14.65 requirement, so the drawing fails worst case.\"\n}\n```"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 9.88,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The stop height and the orientation relationship needed to locate the block under the flush-contact requirement are not specified.",
+      "nominal_gap": 15.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "The nominal gap is 45.00 \u2212 30.00 mm. Pad parallelism limits the pad relative to A, and perpendicularity limits the block's left face relative to F. Neither control establishes the stop's orientation relative to the pad or the block's right-face orientation relative to F. Rule #1 imposes a perfect-form boundary at MMC for a regular feature of size, but does not orient that boundary to a datum. The permitted flush-contact configurations are therefore not defined well enough to calculate exact gap extrema at H = 75.00 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The stop height and the orientation relationship needed to locate the block under the flush-contact requirement are not specified.\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"The nominal gap is 45.00 \u2212 30.00 mm. Pad parallelism limits the pad relative to A, and perpendicularity limits the block's left face relative to F. Neither control establishes the stop's orientation relative to the pad or the block's right-face orientation relative to F. Rule #1 imposes a perfect-form boundary at MMC for a regular feature of size, but does not orient that boundary to a datum. The permitted flush-contact configurations are therefore not defined well enough to calculate exact gap extrema at H = 75.00 mm.\"\n}"
+  }
+}

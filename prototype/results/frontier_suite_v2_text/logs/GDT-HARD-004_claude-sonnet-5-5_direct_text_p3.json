@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 40.51,
+    "wall_s": 40.51,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Basic 66.00, Wall S1 inner face to bore/pin centre line (basic, no tolerance)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; the tolerance comes from the profile frame, not the dimension."
+        },
+        {
+          "link": "Wall S1 profile 0.36 \u24ca 0.08 to A|B(M)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.28,
+          "rule": "Y14.5-2018 unequal-disposed profile: 0.08 of the 0.36 zone lies outside the material (into the gap), 0.28 inside the wall. The face can move 0.08 toward the gap or 0.28 into the wall."
+        },
+        {
+          "link": "Datum B at MMB: bore axis shift relative to the datum simulator",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Bore MMC is 15.92. MMB virtual size is 15.92 \u2212 0.04 (perpendicularity at MMC) = 15.88. LMC bore is 16.08. Datum shift = (16.08 \u2212 15.88)/2 = \u00b10.10."
+        },
+        {
+          "link": "Pin \u00d815.80 \u00b10.04 in bore \u00d816.00 \u00b10.08: radial clearance",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case float = (16.08 \u2212 15.76)/2 = \u00b10.16 in the plane of the view, in either direction."
+        },
+        {
+          "link": "21.00 \u00b10.15: shoulder step face to pin centre line",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus tolerance, applied directly in the loop."
+        },
+        {
+          "link": "Part 3 width 32.00 \u00b10.14 (right face on shoulder to left face)",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "Size limits 31.86 to 32.14. The 0.08 perpendicularity to F on the left face lies inside the size limits at the top (Rule #1), so it adds nothing."
+        },
+        {
+          "link": "Pad parallelism 0.08 to C: Part 3 tilt over its 32 mm base, lever arm H = 96 to the top",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "Part 3 sits on the pad, so it follows the pad tilt. Tilt = 0.08/32 = 0.0025 rad. Horizontal shift at the top = 0.0025 \u00d7 96 \u2248 \u00b10.24 (0.2406 using the 96.20 maximum height)."
+        }
+      ],
+      "notes": "Gap G = 66.00 (basic) \u2212 21.00 \u2212 32.00 = 13.00. Part 3's right face bears on the shoulder step face, so the loop is wall \u2192 bore datum B \u2192 pin \u2192 step face \u2192 Part 3 width \u2192 left face at the top. Worst-case variation is \u22120.87 / +1.07, giving G = 12.13 to 14.07. The minimum of 12.13 is \u2265 12.10, so it passes with 0.03 mm margin. Not in the loop: PAD W 32 \u00b10.10 (left end of Part 2 is outside the chain), the 96 \u00b10.20 height (used only as the tilt lever arm), base thickness and overall length, shoulder height 0.50 (bearing contact only), and the bore perpendicularity (it enters only through the MMB virtual size). Surfaces with no form or orientation control are taken as perfect per note 6."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Basic 66.00, Wall S1 inner face to bore/pin centre line (basic, no tolerance)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; the tolerance comes from the profile frame, not the dimension.\"},\n    {\"link\": \"Wall S1 profile 0.36 \u24ca 0.08 to A|B(M)\", \"neg_mm\": -0.08, \"pos_mm\": 0.28, \"rule\": \"Y14.5-2018 unequal-disposed profile: 0.08 of the 0.36 zone lies outside the material (into the gap), 0.28 inside the wall. The face can move 0.08 toward the gap or 0.28 into the wall.\"},\n    {\"link\": \"Datum B at MMB: bore axis shift relative to the datum simulator\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Bore MMC is 15.92. MMB virtual size is 15.92 \u2212 0.04 (perpendicularity at MMC) = 15.88. LMC bore is 16.08. Datum shift = (16.08 \u2212 15.88)/2 = \u00b10.10.\"},\n    {\"link\": \"Pin \u00d815.80 \u00b10.04 in bore \u00d816.00 \u00b10.08: radial clearance\", \"neg_mm\": -0.16, \"pos_mm\": 0.16, \"rule\": \"Worst-case float = (16.08 \u2212 15.76)/2 = \u00b10.16 in the plane of the view, in either direction.\"},\n    {\"link\": \"21.00 \u00b10.15: shoulder step face to pin centre line\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus tolerance, applied directly in the loop.\"},\n    {\"link\": \"Part 3 width 32.00 \u00b10.14 (right face on shoulder to left face)\", \"neg_mm\": -0.14, \"pos_mm\": 0.14, \"rule\": \"Size limits 31.86 to 32.14. The 0.08 perpendicularity to F on the left face lies inside the size limits at the top (Rule #1), so it adds nothing.\"},\n    {\"link\": \"Pad parallelism 0.08 to C: Part 3 tilt over its 32 mm base, lever arm H = 96 to the top\", \"neg_mm\": -0.24, \"pos_mm\": 0.24, \"rule\": \"Part 3 sits on the pad, so it follows the pad tilt. Tilt = 0.08/32 = 0.0025 rad. Horizontal shift at the top = 0.0025 \u00d7 96 \u2248 \u00b10.24 (0.2406 using the 96.20 maximum height).\"}\n  ],\n  \"notes\": \"Gap G = 66.00 (basic) \u2212 21.00 \u2212 32.00 = 13.00. Part 3's right face bears on the shoulder step face, so the loop is wall \u2192 bore datum B \u2192 pin \u2192 step face \u2192 Part 3 width \u2192 left face at the top. Worst-case variation is \u22120.87 / +1.07, giving G = 12.13 to 14.07. The minimum of 12.13 is \u2265 12.10, so it passes with 0.03 mm margin. Not in the loop: PAD W 32 \u00b10.10 (left end of Part 2 is outside the chain), the 96 \u00b10.20 height (used only as the tilt lever arm), base thickness and overall length, shoulder height 0.50 (bearing contact only), and the bore perpendicularity (it enters only through the MMB virtual size). Surfaces with no form or orientation control are taken as perfect per note 6.\"\n}\n```"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-16",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 38.84,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.15,
+    "gt_max": 14.85,
+    "pred_min": 14.09,
+    "pred_max": 14.91,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 38.84
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-16. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.5,
+      "wc_min_gap": 14.09,
+      "wc_max_gap": 14.91,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1 = 46.50 \u00b10.08 (inner face of Part 1 wall to the stop face that Part 2's right face bears on)",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size tolerance, applied in full in the worst case (Rule #1 gives form control only)"
+        },
+        {
+          "link": "L2 = 32.00 \u00b10.15 (Part 2 width, subtracted from the loop)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance. At its maximum width Part 2 closes the gap, so L2 runs opposite to L1"
+        },
+        {
+          "link": "Perpendicularity 0.06 to F on Part 2 left face (the gap-side face)",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Orientation tolerance on a surface: the 0.06 zone allows the face to lean \u00b10.06 at the top, relative to datum F. The right face has no callout, so it is perfect in orientation per the drawing note"
+        },
+        {
+          "link": "Parallelism 0.06 to A on the pad under Part 2, tilting Part 2 (datum F) and the left wall's reference",
+          "neg_mm": -0.121,
+          "pos_mm": 0.121,
+          "rule": "Part 2 seats flat on the pad, so it tilts by up to 0.06 over its contact width. Using the smallest width (31.85) and the tallest height (64.20), the top shifts by 0.06 \u00d7 64.20 / 31.85 = 0.121. The Part 1 wall is perfectly perpendicular to A, so the tilt carries straight into the gap"
+        },
+        {
+          "link": "Stop height \u2264 0.50 above the pad",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The stop height acts vertically and does not change the horizontal loop. Part 2's height H = 64.00 \u00b10.20 enters only through the tilt term above"
+        }
+      ],
+      "notes": "The loop is closed in the plane of the view: G = L1 \u2212 L2, so the nominal is 46.50 \u2212 32.00 = 14.50, which matches the 14.50 REF. The worst-case size contribution is \u00b10.23, giving 14.27 to 14.73. Adding the 0.06 perpendicularity of the left face and the 0.121 tilt from the 0.06 pad parallelism widens the range to 14.09 minimum and 14.91 maximum. The sum is 0.23 + 0.06 + 0.121 = 0.411. The tilt term assumes the full 0.06 parallelism zone is spread across the 31.85 minimum contact width, which is conservative. Even with only the size and perpendicularity terms, the minimum is 14.21, which is still below the required 14.25. The requirement G \u2265 14.25 is therefore not met at worst case, so the design fails. The drawing itself is valid: the loop closes, the callouts are legal, and the parts do not interfere."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.50,\n  \"wc_min_gap\": 14.09,\n  \"wc_max_gap\": 14.91,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1 = 46.50 \u00b10.08 (inner face of Part 1 wall to the stop face that Part 2's right face bears on)\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Plus/minus size tolerance, applied in full in the worst case (Rule #1 gives form control only)\"\n    },\n    {\n      \"link\": \"L2 = 32.00 \u00b10.15 (Part 2 width, subtracted from the loop)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Plus/minus size tolerance. At its maximum width Part 2 closes the gap, so L2 runs opposite to L1\"\n    },\n    {\n      \"link\": \"Perpendicularity 0.06 to F on Part 2 left face (the gap-side face)\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Orientation tolerance on a surface: the 0.06 zone allows the face to lean \u00b10.06 at the top, relative to datum F. The right face has no callout, so it is perfect in orientation per the drawing note\"\n    },\n    {\n      \"link\": \"Parallelism 0.06 to A on the pad under Part 2, tilting Part 2 (datum F) and the left wall's reference\",\n      \"neg_mm\": -0.121,\n      \"pos_mm\": 0.121,\n      \"rule\": \"Part 2 seats flat on the pad, so it tilts by up to 0.06 over its contact width. Using the smallest width (31.85) and the tallest height (64.20), the top shifts by 0.06 \u00d7 64.20 / 31.85 = 0.121. The Part 1 wall is perfectly perpendicular to A, so the tilt carries straight into the gap\"\n    },\n    {\n      \"link\": \"Stop height \u2264 0.50 above the pad\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The stop height acts vertically and does not change the horizontal loop. Part 2's height H = 64.00 \u00b10.20 enters only through the tilt term above\"\n    }\n  ],\n  \"notes\": \"The loop is closed in the plane of the view: G = L1 \u2212 L2, so the nominal is 46.50 \u2212 32.00 = 14.50, which matches the 14.50 REF. The worst-case size contribution is \u00b10.23, giving 14.27 to 14.73. Adding the 0.06 perpendicularity of the left face and the 0.121 tilt from the 0.06 pad parallelism widens the range to 14.09 minimum and 14.91 maximum. The sum is 0.23 + 0.06 + 0.121 = 0.411. The tilt term assumes the full 0.06 parallelism zone is spread across the 31.85 minimum contact width, which is conservative. Even with only the size and perpendicularity terms, the minimum is 14.21, which is still below the required 14.25. The requirement G \u2265 14.25 is therefore not met at worst case, so the design fails. The drawing itself is valid: the loop closes, the callouts are legal, and the parts do not interfere.\"\n}\n```"
+  }
+}

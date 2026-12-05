@@ -1,0 +1,82 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 244.01,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.345,
+    "pred_max": 10.855,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 244.01
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.345,
+      "wc_max_gap": 10.855,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face profile (0.40 U 0.10 | A | B M)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "ASME Y14.5-2018 Sec. 11.3.1.2 unequally disposed profile: 0.10 mm outside material reduces Gap G; 0.30 mm inside material increases Gap G"
+        },
+        {
+          "link": "Part 1 Datum B shift (bore 12.00 +/-0.05, perp 0.04 M | A)",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "ASME Y14.5-2018 MMB = MMC - t_perp = 11.95 - 0.04 = 11.91 mm; max radial datum shift at bore LMC (12.05) = +/-(12.05 - 11.91)/2 = +/-0.070 mm"
+        },
+        {
+          "link": "Part 1 bore to Part 2 pin radial clearance (bore 12.00 +/-0.05, pin 11.85 +/-0.03)",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Worst-case radial float at LMC of bore (12.05) and LMC of pin (11.82) = +/-(12.05 - 11.82)/2 = +/-0.115 mm; stacks with Datum B shift in opposite directions inside the same LMC bore (total +/-0.185 mm); min clearance at pin MMC (11.88) vs bore MMB (11.91) is 0.03 mm (no interference)"
+        },
+        {
+          "link": "Part 2 pin CL to shoulder step face (15.00 +/-0.10)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear bilateral size/location tolerance"
+        },
+        {
+          "link": "Part 2 pad parallelism (0.06 | C) amplified over Part 3 height (H = 75.00, PAD W = 30.00)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "First-order angular tilt +/-0.06/30.00 = +/-0.002 rad projected to tower top H = 75.00 mm gives +/-0.150 mm horizontal tip displacement"
+        },
+        {
+          "link": "Part 3 tower width (30.00 +/-0.12)",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct linear bilateral size tolerance"
+        },
+        {
+          "link": "Part 3 left face perpendicularity (0.08 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "ASME Y14.5-2018 Rule #1 (Envelope Principle) and local size limits: with Datum G right face perfect per Note 6, left face is strictly bounded within 30.00 +/-0.12 mm at all heights; orientation refines within size limits and adds 0.00 mm"
+        }
+      ],
+      "notes": "Nominal Gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. Under ASME Y14.5-2018, Datum B has MMB = 11.91 mm (11.95 - 0.04), so at bore LMC (12.05 mm) the MMB gage simulator can shift +0.070 mm one way while the LMC pin (11.82 mm) shifts -0.115 mm the opposite way, yielding a combined +/-0.185 mm interface/datum contribution without double-counting. Wall S1 profile 0.40 U 0.10 contributes -0.10/+0.30 mm, pad parallelism 0.06 amplifies by 75/30 = 2.5 to +/-0.150 mm (first-order per Note 6), linear tolerances add +/-0.10 and +/-0.12 mm, and Part 3 left face perpendicularity (0.08 | F) is bounded within its 30.00 +/-0.12 size envelope per Rule #1. Total stack gives WC min = 9.345 mm and WC max = 10.855 mm; WC min fails the G >= 9.40 mm requirement by 0.055 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.345,\n  \"wc_max_gap\": 10.855,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 inner face profile (0.40 U 0.10 | A | B M)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"ASME Y14.5-2018 Sec. 11.3.1.2 unequally disposed profile: 0.10 mm outside material reduces Gap G; 0.30 mm inside material increases Gap G\"\n    },\n    {\n      \"link\": \"Part 1 Datum B shift (bore 12.00 +/-0.05, perp 0.04 M | A)\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"ASME Y14.5-2018 MMB = MMC - t_perp = 11.95 - 0.04 = 11.91 mm; max radial datum shift at bore LMC (12.05) = +/-(12.05 - 11.91)/2 = +/-0.070 mm\"\n    },\n    {\n      \"link\": \"Part 1 bore to Part 2 pin radial clearance (bore 12.00 +/-0.05, pin 11.85 +/-0.03)\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Worst-case radial float at LMC of bore (12.05) and LMC of pin (11.82) = +/-(12.05 - 11.82)/2 = +/-0.115 mm; stacks with Datum B shift in opposite directions inside the same LMC bore (total +/-0.185 mm); min clearance at pin MMC (11.88) vs bore MMB (11.91) is 0.03 mm (no interference)\"\n    },\n    {\n      \"link\": \"Part 2 pin CL to shoulder step face (15.00 +/-0.10)\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct linear bilateral size/location tolerance\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism (0.06 | C) amplified over Part 3 height (H = 75.00, PAD W = 30.00)\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"First-order angular tilt +/-0.06/30.00 = +/-0.002 rad projected to tower top H = 75.00 mm gives +/-0.150 mm horizontal tip displacement\"\n    },\n    {\n      \"link\": \"Part 3 tower width (30.00 +/-0.12)\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct linear bilateral size tolerance\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity (0.08 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"ASME Y14.5-2018 Rule #1 (Envelope Principle) and local size limits: with Datum G right face perfect per Note 6, left face is strictly bounded within 30.00 +/-0.12 mm at all heights; orientation refines within size limits and adds 0.00 mm\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 55.00 - 15.00 - 30.00 = 10.00 mm. Under ASME Y14.5-2018, Datum B has MMB = 11.91 mm (11.95 - 0.04), so at bore LMC (12.05 mm) the MMB gage simulator can shift +0.070 mm one way while the LMC pin (11.82 mm) shifts -0.115 mm the opposite way, yielding a combined +/-0.185 mm interface/datum contribution without double-counting. Wall S1 profile 0.40 U 0.10 contributes -0.10/+0.30 mm, pad parallelism 0.06 amplifies by 75/30 = 2.5 to +/-0.150 mm (first-order per Note 6), linear tolerances add +/-0.10 and +/-0.12 mm, and Part 3 left face perpendicularity (0.08 | F) is bounded within its 30.00 +/-0.12 size envelope per Rule #1. Total stack gives WC min = 9.345 mm and WC max = 10.855 mm; WC min fails the G >= 9.40 mm requirement by 0.055 mm.\"\n}"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "record": {
+    "problem_id": "CAT2-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 25.71,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.63,
+    "gt_max": 15.37,
+    "pred_min": 14.63,
+    "pred_max": 15.371,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "error": "",
+    "wall_s": 25.71
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.63,
+      "wc_max_gap": 15.371,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Gap increases directly with L1."
+        },
+        {
+          "link": "L2: Part 2 width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Subtract the local width at the tip. The size limits apply at that section."
+        },
+        {
+          "link": "Pad parallelism to A, projected to the tip",
+          "neg_mm": -0.1502,
+          "pos_mm": 0.151004,
+          "rule": "The 0.06 mm zone bounds the pad slope over the seated footprint. At H = 75.20 mm, use a minimum footprint of 30.04 mm for the minimum-gap case and 29.88 mm for the maximum-gap case."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 mm zone limits the difference between base and tip widths. It does not add an independent offset to the size-limited tip width."
+        }
+      ],
+      "notes": "The first-order tilt shift uses the height from right-face stop contact to the tip. The minimum-gap lean contacts at pad level; for the opposite lean, any positive contact height reduces the shift. Because the drawing gives only a maximum stop height, the upper gap bound uses the zero-height limit. The minimum gap is below the 14.65 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.63,\n  \"wc_max_gap\": 15.371,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Gap increases directly with L1.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Subtract the local width at the tip. The size limits apply at that section.\"\n    },\n    {\n      \"link\": \"Pad parallelism to A, projected to the tip\",\n      \"neg_mm\": -0.1502,\n      \"pos_mm\": 0.151004,\n      \"rule\": \"The 0.06 mm zone bounds the pad slope over the seated footprint. At H = 75.20 mm, use a minimum footprint of 30.04 mm for the minimum-gap case and 29.88 mm for the maximum-gap case.\"\n    },\n    {\n      \"link\": \"Left-face perpendicularity to F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"The 0.08 mm zone limits the difference between base and tip widths. It does not add an independent offset to the size-limited tip width.\"\n    }\n  ],\n  \"notes\": \"The first-order tilt shift uses the height from right-face stop contact to the tip. The minimum-gap lean contacts at pad level; for the opposite lean, any positive contact height reduces the shift. Because the drawing gives only a maximum stop height, the upper gap bound uses the zero-height limit. The minimum gap is below the 14.65 mm requirement.\"\n}"
+  }
+}

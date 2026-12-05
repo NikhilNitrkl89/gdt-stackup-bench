@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 28.22,
+    "wall_s": 28.22,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.13,
+    "pred_max": 13.67,
+    "err_min_mm": 0.015,
+    "err_max_mm": 0.015,
+    "max_err_mm": 0.015,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.015,
+    "err_max_mm": 0.015,
+    "max_err_mm": 0.015,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 13.67,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile to Datum B",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "Profile 0.44 U 0.32 allows 0.32 mm material addition (+x towards hole) and 0.12 mm material subtraction (-x away from hole)."
+        },
+        {
+          "link": "Part 1 Hole / Part 2 Pin Radial Clearance",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "Max hole (10.05) - Min pin (9.79) = 0.26 mm diametral clearance; max radial shift = 0.13 mm."
+        },
+        {
+          "link": "Part 2 Pin Center to Stop Shoulder Distance",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct dimension 16.00 \u00b1 0.08 mm."
+        },
+        {
+          "link": "Part 3 Base Width",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct dimension 24.00 \u00b1 0.10 mm."
+        },
+        {
+          "link": "Part 3 Left Face Perpendicularity to Datum F",
+          "neg_mm": -0.06,
+          "pos_mm": 0.06,
+          "rule": "Perpendicularity control of 0.06 mm at tip of Part 3."
+        },
+        {
+          "link": "Part 2 Pad Parallelism to Datum C (Tower Tilt Effect)",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Parallelism 0.06 mm over 24.00 mm pad width produces a tilt ratio of 72.00/24.00 = 3, yielding 3 \u00d7 0.06 mm = 0.18 mm tip shift."
+        }
+      ],
+      "notes": "Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Incorporating profile disposition, assembly clearance, size tolerances, tower perpendicularity, and the pad parallelism tilt effect (72/24 height-to-width ratio), the worst-case minimum gap is 12.13 mm, which fails the functional requirement of G \u2265 12.20 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 13.67,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile to Datum B\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Profile 0.44 U 0.32 allows 0.32 mm material addition (+x towards hole) and 0.12 mm material subtraction (-x away from hole).\"\n    },\n    {\n      \"link\": \"Part 1 Hole / Part 2 Pin Radial Clearance\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"Max hole (10.05) - Min pin (9.79) = 0.26 mm diametral clearance; max radial shift = 0.13 mm.\"\n    },\n    {\n      \"link\": \"Part 2 Pin Center to Stop Shoulder Distance\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct dimension 16.00 \u00b1 0.08 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Base Width\",\n      \"neg_mm\": -0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Direct dimension 24.00 \u00b1 0.10 mm.\"\n    },\n    {\n      \"link\": \"Part 3 Left Face Perpendicularity to Datum F\",\n      \"neg_mm\": -0.06,\n      \"pos_mm\": 0.06,\n      \"rule\": \"Perpendicularity control of 0.06 mm at tip of Part 3.\"\n    },\n    {\n      \"link\": \"Part 2 Pad Parallelism to Datum C (Tower Tilt Effect)\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Parallelism 0.06 mm over 24.00 mm pad width produces a tilt ratio of 72.00/24.00 = 3, yielding 3 \u00d7 0.06 mm = 0.18 mm tip shift.\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 53.00 - 16.00 - 24.00 = 13.00 mm. Incorporating profile disposition, assembly clearance, size tolerances, tower perpendicularity, and the pad parallelism tilt effect (72/24 height-to-width ratio), the worst-case minimum gap is 12.13 mm, which fails the functional requirement of G \u2265 12.20 mm.\"\n}"
+  }
+}

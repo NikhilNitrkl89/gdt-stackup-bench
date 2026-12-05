@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 13.89,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The base-to-adapter interface has no clocking feature or assembly requirement constraining adapter rotation about the round pin relative to wall S1.",
+      "nominal_gap": 10.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "At the orientation shown in section A-A, the nominal gap is 45.00 \u2212 15.00 \u2212 20.00 = 10.00 mm. Seating C on A and engaging the pin in hole B still permits rotation about the pin. The B datum reference at MMB does not remove that freedom, and the shoulder locates the tower only relative to the adapter. Thus the drawing does not determine exact worst-case horizontal tip gaps."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The base-to-adapter interface has no clocking feature or assembly requirement constraining adapter rotation about the round pin relative to wall S1.\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"At the orientation shown in section A-A, the nominal gap is 45.00 \u2212 15.00 \u2212 20.00 = 10.00 mm. Seating C on A and engaging the pin in hole B still permits rotation about the pin. The B datum reference at MMB does not remove that freedom, and the shoulder locates the tower only relative to the adapter. Thus the drawing does not determine exact worst-case horizontal tip gaps.\"\n}"
+  }
+}

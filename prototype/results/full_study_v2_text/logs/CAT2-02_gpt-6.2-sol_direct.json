@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "CAT2-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 33.49,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.55,
+    "gt_max": 17.45,
+    "pred_min": 16.55,
+    "pred_max": 17.45,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 33.49
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT2-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.55,
+      "wc_max_gap": 17.45,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "L1 enters the gap directly."
+        },
+        {
+          "link": "L2: block width at the top",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The local width at the top is subtracted from L1 and must remain within the stated size limits."
+        },
+        {
+          "link": "Pad parallelism to datum A",
+          "neg_mm": -0.18,
+          "pos_mm": 0.18,
+          "rule": "Full-width seating limits the first-order block tilt to 0.06/38.00 radians, giving a tip shift of 114.00 \u00d7 0.06/38.00."
+        },
+        {
+          "link": "Left-face perpendicularity to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "With the right face perfectly oriented to F, the left-face perpendicularity tolerance does not independently extend the permitted local width at the top."
+        }
+      ],
+      "notes": "The 0.50 mm maximum stop height does not fix the contact height: contact is at the bottom for tilt toward the wall and at the upper stop edge for tilt away from it. No positive minimum stop height is specified, so the upper worst-case bound uses the zero-height limit. Height and footprint size variations in the tilt term are higher order in the stated first-order stack. The minimum exceeds the requirement by 0.05 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.55,\n  \"wc_max_gap\": 17.45,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1: wall to stop\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"L1 enters the gap directly.\"\n    },\n    {\n      \"link\": \"L2: block width at the top\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The local width at the top is subtracted from L1 and must remain within the stated size limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism to datum A\",\n      \"neg_mm\": -0.18,\n      \"pos_mm\": 0.18,\n      \"rule\": \"Full-width seating limits the first-order block tilt to 0.06/38.00 radians, giving a tip shift of 114.00 \u00d7 0.06/38.00.\"\n    },\n    {\n      \"link\": \"Left-face perpendicularity to datum F\",\n      \"neg_mm\": 0.00,\n      \"pos_mm\": 0.00,\n      \"rule\": \"With the right face perfectly oriented to F, the left-face perpendicularity tolerance does not independently extend the permitted local width at the top.\"\n    }\n  ],\n  \"notes\": \"The 0.50 mm maximum stop height does not fix the contact height: contact is at the bottom for tilt toward the wall and at the upper stop edge for tilt away from it. No positive minimum stop height is specified, so the upper worst-case bound uses the zero-height limit. Height and footprint size variations in the tilt term are higher order in the stated first-order stack. The minimum exceeds the requirement by 0.05 mm.\"\n}"
+  }
+}

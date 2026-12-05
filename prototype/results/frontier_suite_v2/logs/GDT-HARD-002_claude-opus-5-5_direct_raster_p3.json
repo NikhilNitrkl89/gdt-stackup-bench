@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 68.18,
+    "wall_s": 68.18,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.18,
+    "pred_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.18,
+      "wc_max_gap": 13.02,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "P1 Wall S1 inner face: profile 0.50 U 0.15 |A|B(M)| about basic 55.00 from datum B",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Unequal profile (U modifier): 0.15 of the zone lies outside the material, toward the gap, which reduces G. The other 0.35 lies inside the wall material, which increases G."
+        },
+        {
+          "link": "P1 datum feature B shift: hole \u00d814.00\u00b10.06 with \u22a5 \u00d80.06(M) to A, giving MMB = 13.94-0.06 = \u00d813.88",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Datum B is referenced at MMB, so datum feature shift is allowed. Shift = (hole LMC 14.06 - MMB 13.88)/2 = \u00b10.09."
+        },
+        {
+          "link": "P2 pin \u00d813.80\u00b10.04 floating in P1 hole \u00d814.00\u00b10.06",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Assembly clearance float = (hole LMC 14.06 - pin LMC 13.76)/2 = \u00b10.15."
+        },
+        {
+          "link": "P2 pin axis to stop shoulder 18.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Directly toleranced linear dimension: \u00b10.12."
+        },
+        {
+          "link": "P3 tower width 25.00\u00b10.15 (right face G on shoulder, left face at gap)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Local size at the top section. Face G has no orientation control, so per Note 6 it is perfect. The \u22a50.10|F| on the left face is a refinement within the size limits, so it adds 0 at the top."
+        },
+        {
+          "link": "P2 pad parallelism 0.05 to C causes tower tilt, lever 80 mm",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Orientation tolerance acting as a tilt: 0.05/25 \u00d7 80 = \u00b10.16. First order; shoulder contact is at \u22640.50 height, so the lever is about 80."
+        }
+      ],
+      "notes": "Nominal gap: G = 55.00 (basic, wall to datum B) - 18.00 (pin to shoulder) - 25.00 (tower width) = 12.00. Worst-case limits: Min = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 11.18. Max = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 13.02. Result: 11.18 \u2265 11.10, so the requirement passes with 0.08 margin. Items excluded from the horizontal chain: pad W 25.00\u00b10.10, the thicknesses, overall L, and the 0.25 edge break. Interpretation assumptions: Rule #1 applies; Note 6 is used for perfect form and orientation of uncontrolled surfaces; the analysis is a first-order 2D rigid stack."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.18,\n  \"wc_max_gap\": 13.02,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"P1 Wall S1 inner face: profile 0.50 U 0.15 |A|B(M)| about basic 55.00 from datum B\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Unequal profile (U modifier): 0.15 of the zone lies outside the material, toward the gap, which reduces G. The other 0.35 lies inside the wall material, which increases G.\"},\n    {\"link\": \"P1 datum feature B shift: hole \u00d814.00\u00b10.06 with \u22a5 \u00d80.06(M) to A, giving MMB = 13.94-0.06 = \u00d813.88\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"Datum B is referenced at MMB, so datum feature shift is allowed. Shift = (hole LMC 14.06 - MMB 13.88)/2 = \u00b10.09.\"},\n    {\"link\": \"P2 pin \u00d813.80\u00b10.04 floating in P1 hole \u00d814.00\u00b10.06\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Assembly clearance float = (hole LMC 14.06 - pin LMC 13.76)/2 = \u00b10.15.\"},\n    {\"link\": \"P2 pin axis to stop shoulder 18.00\u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Directly toleranced linear dimension: \u00b10.12.\"},\n    {\"link\": \"P3 tower width 25.00\u00b10.15 (right face G on shoulder, left face at gap)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Local size at the top section. Face G has no orientation control, so per Note 6 it is perfect. The \u22a50.10|F| on the left face is a refinement within the size limits, so it adds 0 at the top.\"},\n    {\"link\": \"P2 pad parallelism 0.05 to C causes tower tilt, lever 80 mm\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Orientation tolerance acting as a tilt: 0.05/25 \u00d7 80 = \u00b10.16. First order; shoulder contact is at \u22640.50 height, so the lever is about 80.\"}\n  ],\n  \"notes\": \"Nominal gap: G = 55.00 (basic, wall to datum B) - 18.00 (pin to shoulder) - 25.00 (tower width) = 12.00. Worst-case limits: Min = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 11.18. Max = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16) = 13.02. Result: 11.18 \u2265 11.10, so the requirement passes with 0.08 margin. Items excluded from the horizontal chain: pad W 25.00\u00b10.10, the thicknesses, overall L, and the 0.25 edge break. Interpretation assumptions: Rule #1 applies; Note 6 is used for perfect form and orientation of uncontrolled surfaces; the analysis is a first-order 2D rigid stack.\"\n}\n```"
+  }
+}

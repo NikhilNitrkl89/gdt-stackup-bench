@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "elapsed_s": 10.04,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.305,
+    "pred_max": 19.695,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.305,
+      "wc_max_gap": 19.695,
+      "passes_wc": true,
+      "notes": "For the horizontal stack in the shown section, the \u00d812.42 mm hole gives 0.24 mm of diametral MMC bonus, making the maximum radial position offset (0.24 + 0.24)/2 = 0.240 mm. With the \u00d811.75 mm pin, maximum radial float is (12.42 \u2212 11.75)/2 = 0.335 mm. Adding the \u00b10.120 mm L2 tolerance gives 19.000 \u00b1 0.695 mm. The minimum exceeds 18.20 mm by 0.105 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.305,\n  \"wc_max_gap\": 19.695,\n  \"passes_wc\": true,\n  \"notes\": \"For the horizontal stack in the shown section, the \u00d812.42 mm hole gives 0.24 mm of diametral MMC bonus, making the maximum radial position offset (0.24 + 0.24)/2 = 0.240 mm. With the \u00d811.75 mm pin, maximum radial float is (12.42 \u2212 11.75)/2 = 0.335 mm. Adding the \u00b10.120 mm L2 tolerance gives 19.000 \u00b1 0.695 mm. The minimum exceeds 18.20 mm by 0.105 mm.\"\n}"
+  }
+}

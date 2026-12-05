@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-06",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 10.68,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.58,
+    "gt_max": 0.71,
+    "pred_min": 0.58,
+    "pred_max": 0.71,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.68,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 8635,
+      "output_tokens": 368,
+      "reasoning_tokens": 106,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "input_tokens": 8635,
+          "output_tokens": 368,
+          "reasoning_tokens": 106,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 3-page official NIST MBE PMI drawing (nist_ftc_06.pdf, units: INCHES). On View A (page 1), locate the 4X \u00d8.415 thru holes that have counterbores. For the counterbore, using its size tolerance and the geometric tolerance that applies to it on the drawing, and the ASME Y14.5 edition cited on the drawing, compute its worst-case inner boundary (wc_min_gap) and worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal counterbore diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.58,
+      "wc_max_gap": 0.71,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Counterbore diameter",
+          "neg_mm": -0.508,
+          "pos_mm": 0.508,
+          "rule": "Size tolerance: \u00b10.020 in."
+        },
+        {
+          "link": "Counterbore position relative to A|B|C",
+          "neg_mm": -0.635,
+          "pos_mm": 1.651,
+          "rule": "Diametral position tolerance: 0.025 in at MMC, increasing to 0.065 in at LMC with bonus tolerance."
+        }
+      ],
+      "notes": "Under ASME Y14.5M-1994, the inner boundary is the internal feature's virtual condition: 0.605 \u2212 0.025 = 0.580 in. The outer boundary is its worst-case resultant condition: 0.645 + [0.025 + (0.645 \u2212 0.605)] = 0.710 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.580,\n  \"wc_max_gap\": 0.710,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Counterbore diameter\", \"neg_mm\": -0.508, \"pos_mm\": 0.508, \"rule\": \"Size tolerance: \u00b10.020 in.\"},\n    {\"link\": \"Counterbore position relative to A|B|C\", \"neg_mm\": -0.635, \"pos_mm\": 1.651, \"rule\": \"Diametral position tolerance: 0.025 in at MMC, increasing to 0.065 in at LMC with bonus tolerance.\"}\n  ],\n  \"notes\": \"Under ASME Y14.5M-1994, the inner boundary is the internal feature's virtual condition: 0.605 \u2212 0.025 = 0.580 in. The outer boundary is its worst-case resultant condition: 0.645 + [0.025 + (0.645 \u2212 0.605)] = 0.710 in.\"\n}"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 185.93,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile (0.36 U 0.08 | A | B_M) from basic 58.00",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "ASME Y14.5-2018 unequally disposed profile (circle-U 0.08 adds material into gap; 0.28 removes material)"
+        },
+        {
+          "link": "Part 1 Datum B datum shift (B_M with bore 16.00 +/-0.08, perp 0.04 M | A)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "MMB = MMC (15.92) - perp (0.04) = 15.88 mm; radial shift at LMC (16.08) = (16.08 - 15.88)/2"
+        },
+        {
+          "link": "Part 1 Datum B bore (16.00 +/-0.08) to Part 2 dowel pin (15.80 +/-0.04) clearance",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Worst-case radial assembly float at bore LMC (16.08) and pin LMC (15.76) = (16.08 - 15.76)/2"
+        },
+        {
+          "link": "Part 2 pin centerline to stop shoulder (21.00 +/-0.15)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct bilateral linear size tolerance"
+        },
+        {
+          "link": "Part 2 top pad parallelism (// 0.08 | C) over W = 32.00 projected to H = 96.00",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Angular tilt amplification = +/- 0.08 * (96.00 / 32.00)"
+        },
+        {
+          "link": "Part 3 width (24.00 +/-0.14)",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Rule #1 envelope (MMC = 24.14, LMC = 23.86) between Datum G and left face"
+        },
+        {
+          "link": "Part 3 left face perpendicularity (perp 0.08 | F)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Rule #1 applies: Datum G butts flush on stop shoulder, so left face cannot exceed 24.14 MMC or 23.86 LMC envelope"
+        }
+      ],
+      "notes": "Nominal Gap G = 58.00 - 21.00 - 24.00 = 13.00 mm. Under ASME Y14.5-2018: (1) Wall S1 profile 0.36 U 0.08 shifts -0.08/+0.28 mm on Gap G; (2) Bore Datum B at MMB = 15.92 - 0.04 = 15.88 mm allows +/-0.10 mm datum shift at bore LMC (16.08 mm), simultaneously with +/-0.16 mm pin-to-bore radial clearance at pin LMC (15.76 mm); (3) Part 2 pad // 0.08 | C over W = 32.00 mm projects 3x to +/-0.24 mm at H = 96.00 mm; (4) Part 3 width 24.00 +/-0.14 is governed by Rule #1 with Datum G flush on the stop shoulder, so left-face perpendicularity 0.08 | F is a refinement within the 23.86-24.14 mm size envelope and adds 0.00 mm. Base L, Base T, and 13.00 REF are non-contributing distractors. Worst-case min gap = 12.13 mm >= 12.10 mm (passes)."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile (0.36 U 0.08 | A | B_M) from basic 58.00\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile (circle-U 0.08 adds material into gap; 0.28 removes material)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B datum shift (B_M with bore 16.00 +/-0.08, perp 0.04 M | A)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"MMB = MMC (15.92) - perp (0.04) = 15.88 mm; radial shift at LMC (16.08) = (16.08 - 15.88)/2\"\n    },\n    {\n      \"link\": \"Part 1 Datum B bore (16.00 +/-0.08) to Part 2 dowel pin (15.80 +/-0.04) clearance\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Worst-case radial assembly float at bore LMC (16.08) and pin LMC (15.76) = (16.08 - 15.76)/2\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to stop shoulder (21.00 +/-0.15)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct bilateral linear size tolerance\"\n    },\n    {\n      \"link\": \"Part 2 top pad parallelism (// 0.08 | C) over W = 32.00 projected to H = 96.00\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Angular tilt amplification = +/- 0.08 * (96.00 / 32.00)\"\n    },\n    {\n      \"link\": \"Part 3 width (24.00 +/-0.14)\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Rule #1 envelope (MMC = 24.14, LMC = 23.86) between Datum G and left face\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity (perp 0.08 | F)\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Rule #1 applies: Datum G butts flush on stop shoulder, so left face cannot exceed 24.14 MMC or 23.86 LMC envelope\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 58.00 - 21.00 - 24.00 = 13.00 mm. Under ASME Y14.5-2018: (1) Wall S1 profile 0.36 U 0.08 shifts -0.08/+0.28 mm on Gap G; (2) Bore Datum B at MMB = 15.92 - 0.04 = 15.88 mm allows +/-0.10 mm datum shift at bore LMC (16.08 mm), simultaneously with +/-0.16 mm pin-to-bore radial clearance at pin LMC (15.76 mm); (3) Part 2 pad // 0.08 | C over W = 32.00 mm projects 3x to +/-0.24 mm at H = 96.00 mm; (4) Part 3 width 24.00 +/-0.14 is governed by Rule #1 with Datum G flush on the stop shoulder, so left-face perpendicularity 0.08 | F is a refinement within the 23.86-24.14 mm size envelope and adds 0.00 mm. Base L, Base T, and 13.00 REF are non-contributing distractors. Worst-case min gap = 12.13 mm >= 12.10 mm (passes).\"\n}"
+  }
+}

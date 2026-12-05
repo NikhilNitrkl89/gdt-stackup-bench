@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 10.14,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.337,
+    "pred_max": 0.413,
+    "max_err_mm": 0.016,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.14
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.337,
+      "wc_max_gap": 0.413,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Slot width .375 \u00b1.008 (size tolerance)",
+          "neg_mm": 0.2032,
+          "pos_mm": 0.2032,
+          "rule": "Width limits are 0.367 (MMC) to 0.383 (LMC). Size tolerance of \u00b10.008 in = \u00b10.2032 mm."
+        },
+        {
+          "link": "Position \u2300-less .030 at MMC to A|B|C (BOUNDARY)",
+          "neg_mm": 0.762,
+          "pos_mm": 0.762,
+          "rule": "Inner boundary (virtual condition) = MMC width \u2212 position tolerance = 0.367 \u2212 0.030 = 0.337. Outer boundary (resultant condition) = LMC width + position tolerance = 0.383 + 0.030 = 0.413. Position tolerance of 0.030 in = 0.762 mm."
+        }
+      ],
+      "notes": "The slot is a width-type feature of size, with .375 \u00b1.008 and position .030 at MMC relative to A|B|C, under ASME Y14.5M-1994. Position at MMC on a width feature is legal, and no diameter symbol is needed for a slot. The inner worst-case boundary is the virtual condition, 0.367 \u2212 0.030 = 0.337 in. The outer worst-case boundary is the resultant condition at LMC, 0.383 + 0.030 = 0.413 in. The nominal width is 0.375 in. The 'BOUNDARY' note is not standard 1994 notation, but it is consistent with the position-at-MMC boundary interpretation and does not make the callout invalid. There is no functional requirement to check, so passes_wc is set to true."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.337,\n  \"wc_max_gap\": 0.413,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Slot width .375 \u00b1.008 (size tolerance)\",\n      \"neg_mm\": 0.2032,\n      \"pos_mm\": 0.2032,\n      \"rule\": \"Width limits are 0.367 (MMC) to 0.383 (LMC). Size tolerance of \u00b10.008 in = \u00b10.2032 mm.\"\n    },\n    {\n      \"link\": \"Position \u2300-less .030 at MMC to A|B|C (BOUNDARY)\",\n      \"neg_mm\": 0.762,\n      \"pos_mm\": 0.762,\n      \"rule\": \"Inner boundary (virtual condition) = MMC width \u2212 position tolerance = 0.367 \u2212 0.030 = 0.337. Outer boundary (resultant condition) = LMC width + position tolerance = 0.383 + 0.030 = 0.413. Position tolerance of 0.030 in = 0.762 mm.\"\n    }\n  ],\n  \"notes\": \"The slot is a width-type feature of size, with .375 \u00b1.008 and position .030 at MMC relative to A|B|C, under ASME Y14.5M-1994. Position at MMC on a width feature is legal, and no diameter symbol is needed for a slot. The inner worst-case boundary is the virtual condition, 0.367 \u2212 0.030 = 0.337 in. The outer worst-case boundary is the resultant condition at LMC, 0.383 + 0.030 = 0.413 in. The nominal width is 0.375 in. The 'BOUNDARY' note is not standard 1994 notation, but it is consistent with the position-at-MMC boundary interpretation and does not make the callout invalid. There is no functional requirement to check, so passes_wc is set to true.\"\n}\n```"
+  }
+}

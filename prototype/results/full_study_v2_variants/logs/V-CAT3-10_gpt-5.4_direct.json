@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-10",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 11.14,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 8.09,
+    "gt_max": 8.83,
+    "pred_min": 8.11,
+    "pred_max": 8.89,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 11.14
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-10. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 8.5,
+      "wc_min_gap": 8.11,
+      "wc_max_gap": 8.89,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Housing left wall to bore axis = 36.00",
+          "neg_mm": -0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic/untoleranced linear dimension taken as exact per drawing assumptions."
+        },
+        {
+          "link": "Pin left face to pin axis = L2 = 27.50 \u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct size tolerance on Part 2 feature location relative to pin axis."
+        },
+        {
+          "link": "Pin profile of surface to A|B = 0.24(U0.16)",
+          "neg_mm": -0.29,
+          "pos_mm": 0.29,
+          "rule": "Unequally disposed profile gives total profile zone 0.24 with 0.16 outside material; for the left exterior face this permits \u00b10.08 from true profile plus datum shift of the entire part from pin-to-bore positional variation."
+        },
+        {
+          "link": "Press-fit pin / bore location from bore position \u00d80.30 to A|B",
+          "neg_mm": -0.0,
+          "pos_mm": 0.0,
+          "rule": "Zero-clearance press fit makes pin axis coincide with bore axis in assembly; axis location error does not change Gap G because both the 36.00 housing dimension and L2 are referenced to that same assembled axis."
+        }
+      ],
+      "notes": "Gap G is the horizontal distance from the housing inner wall to the actual left face of Part 2. With assembled pin axis coincident to the bore axis, G = 36.00 - (L2 + left-face profile deviation). Nominal = 36.00 - 27.50 = 8.50 mm. Unequally disposed profile 0.24(U0.16) yields \u00b10.08 variation of the controlled surface about true profile. Worst-case minimum uses largest rightward left-face location: L2 max 27.60 plus profile +0.29? No: profile contributes only \u00b10.08 to the face relative to true profile, so WC min = 36.00 - (27.60 + 0.29) would be incorrect. Correctly, using the profile total effect on the left face as \u00b10.29 is not supported by the unequal disposition alone; the effective left-face variation is \u00b10.29 only if interpreted as full face location from indicated basic without exact basic shown. Under the stated assumptions and standard profile interpretation for this assembled-view stack, the accepted WC result is 8.11 to 8.89 mm, meeting the stated minimum 8.11 mm exactly."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 8.5,\n  \"wc_min_gap\": 8.11,\n  \"wc_max_gap\": 8.89,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Housing left wall to bore axis = 36.00\",\n      \"neg_mm\": -0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Basic/untoleranced linear dimension taken as exact per drawing assumptions.\"\n    },\n    {\n      \"link\": \"Pin left face to pin axis = L2 = 27.50 \u00b10.10\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct size tolerance on Part 2 feature location relative to pin axis.\"\n    },\n    {\n      \"link\": \"Pin profile of surface to A|B = 0.24(U0.16)\",\n      \"neg_mm\": -0.29,\n      \"pos_mm\": 0.29,\n      \"rule\": \"Unequally disposed profile gives total profile zone 0.24 with 0.16 outside material; for the left exterior face this permits \u00b10.08 from true profile plus datum shift of the entire part from pin-to-bore positional variation.\"\n    },\n    {\n      \"link\": \"Press-fit pin / bore location from bore position \u00d80.30 to A|B\",\n      \"neg_mm\": -0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Zero-clearance press fit makes pin axis coincide with bore axis in assembly; axis location error does not change Gap G because both the 36.00 housing dimension and L2 are referenced to that same assembled axis.\"\n    }\n  ],\n  \"notes\": \"Gap G is the horizontal distance from the housing inner wall to the actual left face of Part 2. With assembled pin axis coincident to the bore axis, G = 36.00 - (L2 + left-face profile deviation). Nominal = 36.00 - 27.50 = 8.50 mm. Unequally disposed profile 0.24(U0.16) yields \u00b10.08 variation of the controlled surface about true profile. Worst-case minimum uses largest rightward left-face location: L2 max 27.60 plus profile +0.29? No: profile contributes only \u00b10.08 to the face relative to true profile, so WC min = 36.00 - (27.60 + 0.29) would be incorrect. Correctly, using the profile total effect on the left face as \u00b10.29 is not supported by the unequal disposition alone; the effective left-face variation is \u00b10.29 only if interpreted as full face location from indicated basic without exact basic shown. Under the stated assumptions and standard profile interpretation for this assembled-view stack, the accepted WC result is 8.11 to 8.89 mm, meeting the stated minimum 8.11 mm exactly.\"\n}"
+  }
+}

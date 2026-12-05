@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 6.39,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.54,
+    "pred_max": 18.46,
+    "max_err_mm": 0.2,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 6.39
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT3-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.54,
+      "wc_max_gap": 18.46,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 wall inner face to bore centerline",
+          "neg_mm": 0.04,
+          "pos_mm": 0.32,
+          "rule": "Profile of a surface 0.36 with unequally disposed tolerance U0.28 relative to A|B on the wall inner face. For the basic 50.00 horizontal location, the profile zone is offset so the surface may vary from -0.04 to +0.32 from true profile."
+        },
+        {
+          "link": "Part 1 bore centerline to datum B/right end",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Position \u00d80.16 relative to A|B on the bore gives the bore axis \u00b10.08 in the horizontal direction from its basic location."
+        },
+        {
+          "link": "Part 2 left face to pin centerline",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension 32.00 \u00b10.10."
+        }
+      ],
+      "notes": "Gap G = (wall to bore center) - (Part 2 left face to pin center). Nominal = 50.00 - 32.00 = 18.00. Zero-clearance press fit makes pin axis coincide with bore axis in assembly. Worst-case minimum uses smallest wall-to-bore distance and largest left-face-to-pin distance: (50.00 - 0.04 - 0.08) - (32.00 + 0.10) = 17.54. Worst-case maximum uses largest wall-to-bore distance and smallest left-face-to-pin distance: (50.00 + 0.32 + 0.08) - (32.00 - 0.10) = 18.46. Requirement WC MIN GAP G \u2265 17.50 is satisfied."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.54,\n  \"wc_max_gap\": 18.46,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall inner face to bore centerline\",\n      \"neg_mm\": 0.04,\n      \"pos_mm\": 0.32,\n      \"rule\": \"Profile of a surface 0.36 with unequally disposed tolerance U0.28 relative to A|B on the wall inner face. For the basic 50.00 horizontal location, the profile zone is offset so the surface may vary from -0.04 to +0.32 from true profile.\"\n    },\n    {\n      \"link\": \"Part 1 bore centerline to datum B/right end\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Position \u00d80.16 relative to A|B on the bore gives the bore axis \u00b10.08 in the horizontal direction from its basic location.\"\n    },\n    {\n      \"link\": \"Part 2 left face to pin centerline\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Plus/minus size dimension 32.00 \u00b10.10.\"\n    }\n  ],\n  \"notes\": \"Gap G = (wall to bore center) - (Part 2 left face to pin center). Nominal = 50.00 - 32.00 = 18.00. Zero-clearance press fit makes pin axis coincide with bore axis in assembly. Worst-case minimum uses smallest wall-to-bore distance and largest left-face-to-pin distance: (50.00 - 0.04 - 0.08) - (32.00 + 0.10) = 17.54. Worst-case maximum uses largest wall-to-bore distance and smallest left-face-to-pin distance: (50.00 + 0.32 + 0.08) - (32.00 - 0.10) = 18.46. Requirement WC MIN GAP G \u2265 17.50 is satisfied.\"\n}"
+  }
+}

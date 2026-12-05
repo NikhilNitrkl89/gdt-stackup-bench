@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 42.68,
+    "wall_s": 42.68,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.115,
+    "pred_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.115,
+      "wc_max_gap": 13.685,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face: profile 0.44 U 0.32 |A|B(M)| (located from datum B simulator, BASIC 53.00)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequally disposed profile (Y14.5-2018 11.3.1.2): 0.32 toward material addition moves the face into the gap; 0.12 toward material removal opens the gap"
+        },
+        {
+          "link": "Datum B shift: bore \u00d810.00\u00b10.05 at LMC 10.05 vs MMB virtual condition 9.95-0.05=\u00d89.90",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum feature B referenced at MMB, so departure (10.05-9.90)/2 = \u00b10.075 is shift relative to the profile datum reference frame; bore perpendicularity bonus is already inside this boundary and is not added again"
+        },
+        {
+          "link": "Pin \u00d89.82\u00b10.03 float in bore (LMC bore 10.05 - LMC pin 9.79)",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Radial clearance float (10.05-9.79)/2 = \u00b10.13 in the plane; worst case is the pin pushed to either side"
+        },
+        {
+          "link": "Part 2 pin centre line to shoulder step face 16.00\u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced dimension in the loop"
+        },
+        {
+          "link": "Part 3 width 24.00\u00b10.10 (right face G on shoulder to left face)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Size limits apply at every height (Rule #1). Right face is perfect per Note 6, so the left-face perpendicularity 0.06|F is a refinement inside the size limits and adds nothing"
+        },
+        {
+          "link": "Part 2 pad parallelism 0.06|C tilting Part 3 (72 tall over 24 pad/base length)",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Orientation error amplified to the tip: 0.06/24 x 72 = 0.18 (first order). The 0.50 max shoulder pivot height and the H \u00b10.20 effect are second order"
+        }
+      ],
+      "notes": "Loop: Wall S1 inner face -> BASIC 53.00 to datum B bore axis -> pin float -> 16.00 to shoulder face -> Part 3 right face (datum G) bearing on shoulder -> 24.00 width -> left face at the tip. Nominal gap = 53-16-24 = 13.00, matching the reference (13.00). Pad W 24, base thickness, plate thickness, overall length and H do not lie in the horizontal loop (first order). Totals: -0.885 / +0.685, giving WC min 12.115 and WC max 13.685. Profile U modifier per Y14.5-2018: 0.32 lies in the add-material direction, toward the gap. Datum B is referenced at MMB, so datum shift of \u00b10.075 is allowed. Pad parallelism tilts the 72 mm tower, giving \u00b10.18 at the tip. WC min 12.115 < 12.20 required (Note 4), so the design FAILS."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.00,\n  \"wc_min_gap\": 12.115,\n  \"wc_max_gap\": 13.685,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face: profile 0.44 U 0.32 |A|B(M)| (located from datum B simulator, BASIC 53.00)\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequally disposed profile (Y14.5-2018 11.3.1.2): 0.32 toward material addition moves the face into the gap; 0.12 toward material removal opens the gap\"},\n    {\"link\": \"Datum B shift: bore \u00d810.00\u00b10.05 at LMC 10.05 vs MMB virtual condition 9.95-0.05=\u00d89.90\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"Datum feature B referenced at MMB, so departure (10.05-9.90)/2 = \u00b10.075 is shift relative to the profile datum reference frame; bore perpendicularity bonus is already inside this boundary and is not added again\"},\n    {\"link\": \"Pin \u00d89.82\u00b10.03 float in bore (LMC bore 10.05 - LMC pin 9.79)\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Radial clearance float (10.05-9.79)/2 = \u00b10.13 in the plane; worst case is the pin pushed to either side\"},\n    {\"link\": \"Part 2 pin centre line to shoulder step face 16.00\u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced dimension in the loop\"},\n    {\"link\": \"Part 3 width 24.00\u00b10.10 (right face G on shoulder to left face)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Size limits apply at every height (Rule #1). Right face is perfect per Note 6, so the left-face perpendicularity 0.06|F is a refinement inside the size limits and adds nothing\"},\n    {\"link\": \"Part 2 pad parallelism 0.06|C tilting Part 3 (72 tall over 24 pad/base length)\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Orientation error amplified to the tip: 0.06/24 x 72 = 0.18 (first order). The 0.50 max shoulder pivot height and the H \u00b10.20 effect are second order\"}\n  ],\n  \"notes\": \"Loop: Wall S1 inner face -> BASIC 53.00 to datum B bore axis -> pin float -> 16.00 to shoulder face -> Part 3 right face (datum G) bearing on shoulder -> 24.00 width -> left face at the tip. Nominal gap = 53-16-24 = 13.00, matching the reference (13.00). Pad W 24, base thickness, plate thickness, overall length and H do not lie in the horizontal loop (first order). Totals: -0.885 / +0.685, giving WC min 12.115 and WC max 13.685. Profile U modifier per Y14.5-2018: 0.32 lies in the add-material direction, toward the gap. Datum B is referenced at MMB, so datum shift of \u00b10.075 is allowed. Pad parallelism tilts the 72 mm tower, giving \u00b10.18 at the tip. WC min 12.115 < 12.20 required (Note 4), so the design FAILS.\"\n}\n```"
+  }
+}

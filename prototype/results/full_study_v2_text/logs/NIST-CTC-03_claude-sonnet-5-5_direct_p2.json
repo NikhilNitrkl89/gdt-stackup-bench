@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-03",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 2,
+    "elapsed_s": 9.49,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.57,
+    "gt_max": 0.69,
+    "pred_min": 0.57,
+    "pred_max": 0.69,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.49
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 1-page official NIST MBE PMI drawing (nist_ctc_03.pdf, units: INCHES; the sheet has no notes, so interpret it per ASME Y14.5M-1994, the edition NIST specifies for its test cases). Locate the 4X \u00d8.625 holes (SWITCH MOUNTING LOCATIONS). Using the size tolerance and the geometric tolerance applied to these holes on the drawing, compute the worst-case inner boundary of the hole (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal hole diameter and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.625,
+      "wc_min_gap": 0.57,
+      "wc_max_gap": 0.69,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Hole size \u00d8.625 \u00b1.005 (MMC \u00d8.620 to LMC \u00d8.630)",
+          "neg_mm": -0.005,
+          "pos_mm": 0.005,
+          "rule": "Limits of size. MMC of an internal feature is the smallest size (.620), and LMC is the largest (.630). Values are in inches despite the field name."
+        },
+        {
+          "link": "Position \u00d8.05 at MMC to D|B|C: stated tolerance",
+          "neg_mm": -0.05,
+          "pos_mm": 0.05,
+          "rule": "Inner boundary is the virtual condition: MMC \u2212 position tolerance = .620 \u2212 .050 = .570. The outer boundary adds the stated tolerance to LMC."
+        },
+        {
+          "link": "Position bonus tolerance at MMC",
+          "neg_mm": 0.0,
+          "pos_mm": 0.01,
+          "rule": "Bonus equals the departure from MMC. At LMC (\u00d8.630) the bonus is .010, so the total position tolerance is \u00d8.060."
+        }
+      ],
+      "notes": "Per ASME Y14.5M-1994 Rule #1 and the MMC modifier (\u24c2), the hole size limits are \u00d8.620 to \u00d8.630. The inner boundary is the virtual condition: .620 \u2212 .050 = \u00d8.570. This is a fixed boundary, and the hole surface cannot enter it. The outer boundary is the resolution condition at LMC with full bonus: .630 + (.050 + .010) = \u00d8.690. The datum references D|B|C are in a legal order and apply RMB by default in the 1994 edition. The callout is legal and complete. No mating part or functional requirement is given, so passes_wc is set to true as instructed."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.625,\n  \"wc_min_gap\": 0.570,\n  \"wc_max_gap\": 0.690,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Hole size \u00d8.625 \u00b1.005 (MMC \u00d8.620 to LMC \u00d8.630)\", \"neg_mm\": -0.005, \"pos_mm\": 0.005, \"rule\": \"Limits of size. MMC of an internal feature is the smallest size (.620), and LMC is the largest (.630). Values are in inches despite the field name.\"},\n    {\"link\": \"Position \u00d8.05 at MMC to D|B|C: stated tolerance\", \"neg_mm\": -0.050, \"pos_mm\": 0.050, \"rule\": \"Inner boundary is the virtual condition: MMC \u2212 position tolerance = .620 \u2212 .050 = .570. The outer boundary adds the stated tolerance to LMC.\"},\n    {\"link\": \"Position bonus tolerance at MMC\", \"neg_mm\": 0.0, \"pos_mm\": 0.010, \"rule\": \"Bonus equals the departure from MMC. At LMC (\u00d8.630) the bonus is .010, so the total position tolerance is \u00d8.060.\"}\n  ],\n  \"notes\": \"Per ASME Y14.5M-1994 Rule #1 and the MMC modifier (\u24c2), the hole size limits are \u00d8.620 to \u00d8.630. The inner boundary is the virtual condition: .620 \u2212 .050 = \u00d8.570. This is a fixed boundary, and the hole surface cannot enter it. The outer boundary is the resolution condition at LMC with full bonus: .630 + (.050 + .010) = \u00d8.690. The datum references D|B|C are in a legal order and apply RMB by default in the 1994 edition. The callout is legal and complete. No mating part or functional requirement is given, so passes_wc is set to true as instructed.\"\n}\n```"
+  }
+}

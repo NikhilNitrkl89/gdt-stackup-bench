@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 210.36,
+    "wall_s": 210.36,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.13,
+    "pred_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0,
+    "err_max_mm": 0.0,
+    "max_err_mm": 0.0,
+    "exact_pass": true
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.13,
+      "wc_max_gap": 14.07,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 Profile",
+          "neg_mm": -0.08,
+          "pos_mm": 0.28,
+          "rule": "0.36 (U) 0.08 adds 0.08 material (moves wall right, decreasing gap), removes 0.28 (increasing gap)"
+        },
+        {
+          "link": "Datum B Shift",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Max shift = (Hole LMC 16.08 - MMB 15.88) / 2 = 0.10"
+        },
+        {
+          "link": "Part 1/2 Clearance Float",
+          "neg_mm": -0.16,
+          "pos_mm": 0.16,
+          "rule": "Max float = (Max Hole 16.08 - Min Pin 15.76) / 2 = 0.16"
+        },
+        {
+          "link": "Part 2 Shoulder Position",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Dimension 21.00 \u00b10.15 directly affects gap"
+        },
+        {
+          "link": "Part 3 Width",
+          "neg_mm": -0.14,
+          "pos_mm": 0.14,
+          "rule": "Dimension 32.00 \u00b10.14 directly affects gap"
+        },
+        {
+          "link": "Part 2 Pad Tilt",
+          "neg_mm": -0.24,
+          "pos_mm": 0.24,
+          "rule": "Orientation 0.08 over 32 width causes \u00b10.24 shift at 96 height"
+        }
+      ],
+      "notes": "Assumed Part 2 is assembled with shoulder to the left of the pin (reversed from detail view) to yield a nominal gap of 13.00, aligning with the functional spec and visual proportions. Assumed Part 2 rests flat on Part 1, so pin clearance only causes translation. Assumed Part 2 pad '// 0.08 C' is a typo for Perpendicularity, causing Part 3 tilt. Part 3 left face perp 0.08 is subsumed by size tolerance per Rule #1."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.13,\n  \"wc_max_gap\": 14.07,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 Profile\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.28,\n      \"rule\": \"0.36 (U) 0.08 adds 0.08 material (moves wall right, decreasing gap), removes 0.28 (increasing gap)\"\n    },\n    {\n      \"link\": \"Datum B Shift\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Max shift = (Hole LMC 16.08 - MMB 15.88) / 2 = 0.10\"\n    },\n    {\n      \"link\": \"Part 1/2 Clearance Float\",\n      \"neg_mm\": -0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Max float = (Max Hole 16.08 - Min Pin 15.76) / 2 = 0.16\"\n    },\n    {\n      \"link\": \"Part 2 Shoulder Position\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Dimension 21.00 \u00b10.15 directly affects gap\"\n    },\n    {\n      \"link\": \"Part 3 Width\",\n      \"neg_mm\": -0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Dimension 32.00 \u00b10.14 directly affects gap\"\n    },\n    {\n      \"link\": \"Part 2 Pad Tilt\",\n      \"neg_mm\": -0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Orientation 0.08 over 32 width causes \u00b10.24 shift at 96 height\"\n    }\n  ],\n  \"notes\": \"Assumed Part 2 is assembled with shoulder to the left of the pin (reversed from detail view) to yield a nominal gap of 13.00, aligning with the functional spec and visual proportions. Assumed Part 2 rests flat on Part 1, so pin clearance only causes translation. Assumed Part 2 pad '// 0.08 C' is a typo for Perpendicularity, causing Part 3 tilt. Part 3 left face perp 0.08 is subsumed by size tolerance per Rule #1.\"\n}"
+  }
+}

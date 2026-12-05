@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-11",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 38.18,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 16.58,
+    "gt_max": 17.42,
+    "pred_min": 16.58,
+    "pred_max": 17.42,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 38.18
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-11. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 17.0,
+      "wc_min_gap": 16.58,
+      "wc_max_gap": 17.42,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: wall to stop",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "G increases with L1."
+        },
+        {
+          "link": "L2: block width at the tip",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "G decreases with L2. The width limits apply at the tip as well as at the base."
+        },
+        {
+          "link": "Pad parallelism to A",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Full-width seating converts pad slope into tip displacement: 0.05 \u00d7 75/25 = 0.15 mm to first order."
+        },
+        {
+          "link": "Left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "The 0.08 zone permits width variation with height, not an additional excursion beyond the L2 size limits. The opposite face is perfectly oriented to F by the drawing assumption."
+        }
+      ],
+      "notes": "G nominal = 42.00 \u2212 25.00. The low stop permits a worst-case lever arm approaching the full block height. Results are rounded to 0.01 mm; the minimum exceeds the 16.43 mm requirement by 0.15 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 17.00,\n  \"wc_min_gap\": 16.58,\n  \"wc_max_gap\": 17.42,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1: wall to stop\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"G increases with L1.\"},\n    {\"link\": \"L2: block width at the tip\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"G decreases with L2. The width limits apply at the tip as well as at the base.\"},\n    {\"link\": \"Pad parallelism to A\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Full-width seating converts pad slope into tip displacement: 0.05 \u00d7 75/25 = 0.15 mm to first order.\"},\n    {\"link\": \"Left-face perpendicularity to F\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"The 0.08 zone permits width variation with height, not an additional excursion beyond the L2 size limits. The opposite face is perfectly oriented to F by the drawing assumption.\"}\n  ],\n  \"notes\": \"G nominal = 42.00 \u2212 25.00. The low stop permits a worst-case lever arm approaching the full block height. Results are rounded to 0.01 mm; the minimum exceeds the 16.43 mm requirement by 0.15 mm.\"\n}"
+  }
+}

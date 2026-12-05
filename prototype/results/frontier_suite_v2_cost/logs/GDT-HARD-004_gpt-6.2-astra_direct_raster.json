@@ -1,0 +1,112 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 39.09,
+    "wall_s": 39.09,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.0487,
+    "pred_max": 14.1513,
+    "err_min_mm": 0.0813,
+    "err_max_mm": 0.0813,
+    "max_err_mm": 0.0813,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": "",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5173,
+      "output_tokens": 1667,
+      "reasoning_tokens": 1102,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "completed"
+      ],
+      "per_call": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "input_tokens": 5173,
+          "output_tokens": 1667,
+          "reasoning_tokens": 1102,
+          "cached_input_tokens": 0,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.0813,
+    "err_max_mm": 0.0813,
+    "max_err_mm": 0.0813,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.0487,
+      "wc_max_gap": 14.1513,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 profile",
+          "neg_mm": 0.08,
+          "pos_mm": 0.28,
+          "rule": "Of the 0.36 profile zone, the unequal-disposition callout places 0.08 outside the wall material, toward the tower. The remaining 0.28 increases clearance."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "The hole's MMB is 15.92 - 0.04 = 15.88. At the largest hole, radial datum mobility is (16.08 - 15.88)/2."
+        },
+        {
+          "link": "Adapter pin clearance in hole B",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "The largest hole and smallest pin permit radial assembly motion of (16.08 - 15.76)/2."
+        },
+        {
+          "link": "Pin axis to stop shoulder",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "The 21.00 \u00b10.15 shoulder offset enters the horizontal stack directly."
+        },
+        {
+          "link": "Tower width",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "With the right face against the stop, increasing the 32.00 width reduces the gap."
+        },
+        {
+          "link": "Pad tilt at tower tip",
+          "neg_mm": 0.2413,
+          "pos_mm": 0.2413,
+          "rule": "The first-order tip displacement uses the full parallelism zone, minimum pad span and maximum tower height: 96.20 \u00d7 0.08 / 31.90."
+        },
+        {
+          "link": "Tower left-face perpendicularity to F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "The full 0.08 perpendicularity zone bounds the lateral change from base to tip in either lean direction."
+        }
+      ],
+      "notes": "Nominal G = 66.00 - 21.00 - 32.00. Summing the adverse excursions in the drawing's first-order worst-case stack gives 12.0487 mm, below the 12.10 mm requirement by 0.0513 mm. Negative and positive contributor values are excursion magnitudes."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.0487,\n  \"wc_max_gap\": 14.1513,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 profile\", \"neg_mm\": 0.08, \"pos_mm\": 0.28, \"rule\": \"Of the 0.36 profile zone, the unequal-disposition callout places 0.08 outside the wall material, toward the tower. The remaining 0.28 increases clearance.\"},\n    {\"link\": \"Datum B mobility at MMB\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"The hole's MMB is 15.92 - 0.04 = 15.88. At the largest hole, radial datum mobility is (16.08 - 15.88)/2.\"},\n    {\"link\": \"Adapter pin clearance in hole B\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"The largest hole and smallest pin permit radial assembly motion of (16.08 - 15.76)/2.\"},\n    {\"link\": \"Pin axis to stop shoulder\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"The 21.00 \u00b10.15 shoulder offset enters the horizontal stack directly.\"},\n    {\"link\": \"Tower width\", \"neg_mm\": 0.14, \"pos_mm\": 0.14, \"rule\": \"With the right face against the stop, increasing the 32.00 width reduces the gap.\"},\n    {\"link\": \"Pad tilt at tower tip\", \"neg_mm\": 0.2413, \"pos_mm\": 0.2413, \"rule\": \"The first-order tip displacement uses the full parallelism zone, minimum pad span and maximum tower height: 96.20 \u00d7 0.08 / 31.90.\"},\n    {\"link\": \"Tower left-face perpendicularity to F\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"The full 0.08 perpendicularity zone bounds the lateral change from base to tip in either lean direction.\"}\n  ],\n  \"notes\": \"Nominal G = 66.00 - 21.00 - 32.00. Summing the adverse excursions in the drawing's first-order worst-case stack gives 12.0487 mm, below the 12.10 mm requirement by 0.0513 mm. Negative and positive contributor values are excursion magnitudes.\"\n}"
+  }
+}

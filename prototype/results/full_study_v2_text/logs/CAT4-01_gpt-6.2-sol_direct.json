@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 7.9,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 7.9
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Datum B to hole axis",
+          "neg_mm": -0.2,
+          "pos_mm": 0.2,
+          "rule": "The \u00d80.20 position tolerance at MMC gains \u00d80.20 bonus at the \u00d810.30 hole limit, allowing \u00b10.20 mm horizontal axis displacement from basic 45.00 mm."
+        },
+        {
+          "link": "Hole axis to pin axis",
+          "neg_mm": -0.295,
+          "pos_mm": 0.295,
+          "rule": "Maximum horizontal pin float is half the diametral clearance at the largest hole and smallest pin: (10.30 \u2212 9.71)/2."
+        },
+        {
+          "link": "Pin axis to Part 2 left edge",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "L2 is subtracted from the pin-axis location; its \u00b10.15 mm tolerance contributes \u00b10.15 mm to G."
+        }
+      ],
+      "notes": "With the pin centered at nominal geometry, G = 45.00 \u2212 30.00 = 15.00 mm. Maximum hole position bonus and maximum pin float occur at the same hole size and can act in the same direction. The hole virtual condition is \u00d89.90 mm, larger than the \u00d89.79 mm pin MMC, so the fit does not interfere. The worst-case minimum is 0.045 mm below the 14.40 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Datum B to hole axis\",\n      \"neg_mm\": -0.2,\n      \"pos_mm\": 0.2,\n      \"rule\": \"The \u00d80.20 position tolerance at MMC gains \u00d80.20 bonus at the \u00d810.30 hole limit, allowing \u00b10.20 mm horizontal axis displacement from basic 45.00 mm.\"\n    },\n    {\n      \"link\": \"Hole axis to pin axis\",\n      \"neg_mm\": -0.295,\n      \"pos_mm\": 0.295,\n      \"rule\": \"Maximum horizontal pin float is half the diametral clearance at the largest hole and smallest pin: (10.30 \u2212 9.71)/2.\"\n    },\n    {\n      \"link\": \"Pin axis to Part 2 left edge\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"L2 is subtracted from the pin-axis location; its \u00b10.15 mm tolerance contributes \u00b10.15 mm to G.\"\n    }\n  ],\n  \"notes\": \"With the pin centered at nominal geometry, G = 45.00 \u2212 30.00 = 15.00 mm. Maximum hole position bonus and maximum pin float occur at the same hole size and can act in the same direction. The hole virtual condition is \u00d89.90 mm, larger than the \u00d89.79 mm pin MMC, so the fit does not interfere. The worst-case minimum is 0.045 mm below the 14.40 mm requirement.\"\n}"
+  }
+}

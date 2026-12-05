@@ -1,0 +1,26 @@
+TEXT TRANSCRIPT OF THE DRAWING. It lists the geometry as drawn and every dimension, tolerance, feature control frame, datum feature symbol and note on the drawing, with the feature each one applies to. Feature control frames are written [symbol name | tolerance and modifiers | datums]; a dimension in a box (basic dimension) is written [BASIC 40.00].
+
+TITLE: ENGINEERING ASSEMBLY DRAWING — V-CAT1-04: 4-PART AXIAL GEARBOX HOUSING
+VIEW: ASSEMBLED SECTION VIEW — FIND AXIAL END-PLAY CLEARANCE GAP G (mm)
+
+GEOMETRY AS DRAWN:
+- Part 1 (labelled "PART 1: HOUSING CAVITY") is a U-shaped housing: a floor with a left wall and a right wall, open at the top.
+- Inside the cavity, standing on the floor from left to right: Part 2 ("PART 2: SPACER"), Part 3 ("PART 3: GEAR") and Part 4 ("PART 4"). Part 2 touches the inner face of the left wall, and each part touches the next one.
+- Gap G (red dimension "GAP G") is the horizontal distance from the right face of Part 4 to the inner face of the right housing wall.
+
+DIMENSIONS:
+- CAVITY A = 56.00 ±0.20: from the inner face of the left wall to the inner face of the right wall of Part 1.
+- OVERALL = 76.00 ±0.50: from the outer face of the left wall to the outer face of the right wall of Part 1.
+- B = 13.00 ±0.05: width of Part 2, left face to right face.
+- C = 20.00 ±0.15: width of Part 3, left face to right face.
+- D = 17.00 ±0.03: width of Part 4, left face to right face.
+
+GENERAL NOTES (VERBATIM):
+- 1. ASME Y14.5-2018. UNITS: mm.
+- 2. PARTS 2, 3, 4 STACK FLUSH AGAINST LEFT HOUSING WALL (ZERO GAP).
+- 3. SPEC: WC MIN GAP G ≥ 5.55 mm.
+- 4. NOMINAL GAP: (6.00 REF).
+- 5. HOUSING HEIGHT = 42.0 ±0.3 (REF).
+
+PRINTED BELOW THE VIEW: ANALYSIS BASIS: 2D, FIRST-ORDER WORST-CASE STACK IN THE PLANE OF THE VIEW; PARTS ARE RIGID. OUT-OF-PLANE MOTION AND ROTATION ABOUT PINS ARE PREVENTED BY FEATURES NOT SHOWN. SURFACES WITH NO FORM OR ORIENTATION CONTROL ARE PERFECT IN FORM AND ORIENTATION.
+TITLE BLOCK: DWG NO: V-CAT1-04  |  ASME Y14.5-2018  |  UNITS: mm

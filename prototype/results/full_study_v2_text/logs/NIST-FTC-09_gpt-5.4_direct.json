@@ -1,0 +1,52 @@
+{
+  "record": {
+    "problem_id": "NIST-FTC-09",
+    "track": "Real-World NIST (Text excerpt)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 5.66,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 0.337,
+    "gt_max": 0.429,
+    "pred_min": 0.337,
+    "pred_max": 0.413,
+    "max_err_mm": 0.016,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 5.66
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Inspect this 4-page official NIST MBE PMI drawing (nist_ftc_09.pdf, units: INCHES). On View B (page 2), locate the single rounded-end slot dimensioned .375 X 1.500. Using the size tolerance of the slot WIDTH and the positional tolerance applied to the slot on the drawing, and the ASME Y14.5 edition cited on the drawing, compute the worst-case inner boundary of the slot width (wc_min_gap) and its worst-case outer boundary (wc_max_gap) in INCHES. Set nominal_gap to the nominal slot width and passes_wc to true (there is no requirement to check).\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 0.375,
+      "wc_min_gap": 0.337,
+      "wc_max_gap": 0.413,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "slot width size tolerance",
+          "neg_mm": -0.008,
+          "pos_mm": 0.008,
+          "rule": "Width is 0.375 \u00b10.008 in, so actual local slot width limits are 0.367 to 0.383 in."
+        },
+        {
+          "link": "position tolerance at MMC on slot",
+          "neg_mm": -0.03,
+          "pos_mm": 0.03,
+          "rule": "Per ASME Y14.5M-1994, position of a slot at MMC with boundary note gives a virtual condition inner boundary for the internal feature equal to MMC minus positional tolerance: 0.367 - 0.030 = 0.337 in. The corresponding worst-case outer boundary from size plus full positional displacement is LMC plus positional tolerance: 0.383 + 0.030 = 0.413 in."
+        }
+      ],
+      "notes": "Using ASME Y14.5M-1994, the slot is an internal feature of size. Width MMC = 0.367 in and LMC = 0.383 in. With position 0.030 at MMC and BOUNDARY, the worst-case inner boundary (virtual condition) is MMC minus position = 0.337 in, and the worst-case outer boundary is LMC plus position = 0.413 in."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 0.375,\n  \"wc_min_gap\": 0.337,\n  \"wc_max_gap\": 0.413,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"slot width size tolerance\",\n      \"neg_mm\": -0.008,\n      \"pos_mm\": 0.008,\n      \"rule\": \"Width is 0.375 \u00b10.008 in, so actual local slot width limits are 0.367 to 0.383 in.\"\n    },\n    {\n      \"link\": \"position tolerance at MMC on slot\",\n      \"neg_mm\": -0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"Per ASME Y14.5M-1994, position of a slot at MMC with boundary note gives a virtual condition inner boundary for the internal feature equal to MMC minus positional tolerance: 0.367 - 0.030 = 0.337 in. The corresponding worst-case outer boundary from size plus full positional displacement is LMC plus positional tolerance: 0.383 + 0.030 = 0.413 in.\"\n    }\n  ],\n  \"notes\": \"Using ASME Y14.5M-1994, the slot is an internal feature of size. Width MMC = 0.367 in and LMC = 0.383 in. With position 0.030 at MMC and BOUNDARY, the worst-case inner boundary (virtual condition) is MMC minus position = 0.337 in, and the worst-case outer boundary is LMC plus position = 0.413 in.\"\n}"
+  }
+}

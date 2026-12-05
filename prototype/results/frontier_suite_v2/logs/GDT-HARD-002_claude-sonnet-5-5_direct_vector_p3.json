@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 51.54,
+    "wall_s": 51.54,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.34,
+    "pred_max": 12.86,
+    "err_min_mm": 0.16,
+    "err_max_mm": 0.16,
+    "max_err_mm": 0.16,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.16,
+    "err_max_mm": 0.16,
+    "max_err_mm": 0.16,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.34,
+      "wc_max_gap": 12.86,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face to Datum B hole axis: 55.00 basic, profile 0.50 with \u24ca0.15 (0.15 outside material toward the gap, 0.35 inside material)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Basic dimension adds no tolerance. The unequal profile zone is not symmetric: wall motion toward the gap reduces G by up to 0.15, and motion into the material increases G by up to 0.35."
+        },
+        {
+          "link": "Datum B hole at MMB, datum shift (hole \u00d814.00 \u00b10.06, perpendicularity \u00d80.06 \u24c2 to A)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "The MMB is the virtual condition 13.94 \u2212 0.06 = 13.88. The hole can be as large as 14.06, so the hole axis can shift (14.06 \u2212 13.88)/2 = \u00b10.09 relative to the simulator and the wall."
+        },
+        {
+          "link": "Pin \u00d813.80 \u00b10.04 in hole \u00d814.06 max: radial clearance between Part 2 pin and Part 1 hole",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Floating fit, worst case: (14.06 \u2212 13.76)/2 = \u00b10.15."
+        },
+        {
+          "link": "Part 2: pin axis to stop shoulder, 18.00 \u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance. Nominal 18.00 is subtracted in the stack, so a larger value reduces G."
+        },
+        {
+          "link": "Part 3: tower width 25.00 \u00b10.15 (right face bears on the shoulder, left face is the gap face)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Plus/minus size tolerance. A wider tower reduces G."
+        },
+        {
+          "link": "Part 3 perpendicularity 0.10 to F on the left face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "An orientation tolerance refines form within the size limits (Rule #1). The top of the face is already bounded by 25 \u00b10.15, so nothing is added."
+        },
+        {
+          "link": "Shoulder height 0.50 max and pad width 25.00 \u00b10.10",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the loop. The tower right face is perfectly perpendicular to F (note 6), so shoulder height does not move the face. The pad width locates the pad's left edge, which is not in the chain."
+        }
+      ],
+      "notes": "Gap G = 55.00 \u2212 18.00 \u2212 25.00 = 12.00 nominal (wall S1 face to hole axis, less shoulder-to-pin, less tower width). Worst-case sums: negative side 0.15 + 0.09 + 0.15 + 0.12 + 0.15 = 0.66, positive side 0.35 + 0.09 + 0.15 + 0.12 + 0.15 = 0.86. This gives a minimum of 11.34 and a maximum of 12.86. The minimum is at least the required 11.10, so the stack passes with 0.24 mm margin. The \u24ca0.15 value is taken as the portion of the zone outside the material (my reading of the 2018 standard). Perpendicularity, shoulder height and pad width add nothing to the stack."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.34,\n  \"wc_max_gap\": 12.86,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face to Datum B hole axis: 55.00 basic, profile 0.50 with \u24ca0.15 (0.15 outside material toward the gap, 0.35 inside material)\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Basic dimension adds no tolerance. The unequal profile zone is not symmetric: wall motion toward the gap reduces G by up to 0.15, and motion into the material increases G by up to 0.35.\"},\n    {\"link\": \"Datum B hole at MMB, datum shift (hole \u00d814.00 \u00b10.06, perpendicularity \u00d80.06 \u24c2 to A)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"The MMB is the virtual condition 13.94 \u2212 0.06 = 13.88. The hole can be as large as 14.06, so the hole axis can shift (14.06 \u2212 13.88)/2 = \u00b10.09 relative to the simulator and the wall.\"},\n    {\"link\": \"Pin \u00d813.80 \u00b10.04 in hole \u00d814.06 max: radial clearance between Part 2 pin and Part 1 hole\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Floating fit, worst case: (14.06 \u2212 13.76)/2 = \u00b10.15.\"},\n    {\"link\": \"Part 2: pin axis to stop shoulder, 18.00 \u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance. Nominal 18.00 is subtracted in the stack, so a larger value reduces G.\"},\n    {\"link\": \"Part 3: tower width 25.00 \u00b10.15 (right face bears on the shoulder, left face is the gap face)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Plus/minus size tolerance. A wider tower reduces G.\"},\n    {\"link\": \"Part 3 perpendicularity 0.10 to F on the left face\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"An orientation tolerance refines form within the size limits (Rule #1). The top of the face is already bounded by 25 \u00b10.15, so nothing is added.\"},\n    {\"link\": \"Shoulder height 0.50 max and pad width 25.00 \u00b10.10\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the loop. The tower right face is perfectly perpendicular to F (note 6), so shoulder height does not move the face. The pad width locates the pad's left edge, which is not in the chain.\"}\n  ],\n  \"notes\": \"Gap G = 55.00 \u2212 18.00 \u2212 25.00 = 12.00 nominal (wall S1 face to hole axis, less shoulder-to-pin, less tower width). Worst-case sums: negative side 0.15 + 0.09 + 0.15 + 0.12 + 0.15 = 0.66, positive side 0.35 + 0.09 + 0.15 + 0.12 + 0.15 = 0.86. This gives a minimum of 11.34 and a maximum of 12.86. The minimum is at least the required 11.10, so the stack passes with 0.24 mm margin. The \u24ca0.15 value is taken as the portion of the zone outside the material (my reading of the 2018 standard). Perpendicularity, shoulder height and pad width add nothing to the stack.\"\n}\n```"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-02--scan",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 45.02,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.1137,
+    "pred_max": 13.6863,
+    "max_err_mm": 0.0013,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 45.02
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.1137,
+      "wc_max_gap": 13.6863,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.32,
+          "pos_mm": 0.12,
+          "rule": "The 0.44 U 0.32 zone permits 0.32 outside the material, toward the gap, and 0.12 into the material."
+        },
+        {
+          "link": "Datum B shift at MMB",
+          "neg_mm": -0.075,
+          "pos_mm": 0.075,
+          "rule": "The datum boundary is 9.95 - 0.05 = 9.90. A straight 10.05 hole permits radial shift of (10.05 - 9.90)/2."
+        },
+        {
+          "link": "Adapter pin-to-hole clearance",
+          "neg_mm": -0.13,
+          "pos_mm": 0.13,
+          "rule": "The largest hole and smallest pin permit radial float of (10.05 - 9.79)/2. The pin and datum simulator can occupy opposite extremes of the same hole."
+        },
+        {
+          "link": "Adapter pin axis to stop shoulder",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The 16.00 \u00b10.08 dimension transfers directly to the horizontal stack."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 24.00 \u00b10.10 width bounds the tip location relative to the perfect stop-side face. The left-face perpendicularity tolerance does not add to the width limits."
+        },
+        {
+          "link": "Pad parallelism projected to the tower tip",
+          "neg_mm": -0.181255,
+          "pos_mm": 0.181255,
+          "rule": "The first-order bound is 72.20 \u00d7 0.06/23.90. The shoulder has no specified minimum height, so its 0.50 maximum does not reduce the worst-case lever arm."
+        }
+      ],
+      "notes": "The nominal face-to-face gap at the indicated tip is 53.00 - 16.00 - 24.00 = 13.00 mm. The 9.85 mm maximum pin fits within the hole's 9.90 mm virtual-condition boundary. The first-order minimum is 0.0863 mm below the 12.20 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.1137,\n  \"wc_max_gap\": 13.6863,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.32,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The 0.44 U 0.32 zone permits 0.32 outside the material, toward the gap, and 0.12 into the material.\"\n    },\n    {\n      \"link\": \"Datum B shift at MMB\",\n      \"neg_mm\": -0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"The datum boundary is 9.95 - 0.05 = 9.90. A straight 10.05 hole permits radial shift of (10.05 - 9.90)/2.\"\n    },\n    {\n      \"link\": \"Adapter pin-to-hole clearance\",\n      \"neg_mm\": -0.13,\n      \"pos_mm\": 0.13,\n      \"rule\": \"The largest hole and smallest pin permit radial float of (10.05 - 9.79)/2. The pin and datum simulator can occupy opposite extremes of the same hole.\"\n    },\n    {\n      \"link\": \"Adapter pin axis to stop shoulder\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The 16.00 \u00b10.08 dimension transfers directly to the horizontal stack.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 24.00 \u00b10.10 width bounds the tip location relative to the perfect stop-side face. The left-face perpendicularity tolerance does not add to the width limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism projected to the tower tip\",\n      \"neg_mm\": -0.181255,\n      \"pos_mm\": 0.181255,\n      \"rule\": \"The first-order bound is 72.20 \u00d7 0.06/23.90. The shoulder has no specified minimum height, so its 0.50 maximum does not reduce the worst-case lever arm.\"\n    }\n  ],\n  \"notes\": \"The nominal face-to-face gap at the indicated tip is 53.00 - 16.00 - 24.00 = 13.00 mm. The 9.85 mm maximum pin fits within the hole's 9.90 mm virtual-condition boundary. The first-order minimum is 0.0863 mm below the 12.20 mm requirement.\"\n}"
+  }
+}

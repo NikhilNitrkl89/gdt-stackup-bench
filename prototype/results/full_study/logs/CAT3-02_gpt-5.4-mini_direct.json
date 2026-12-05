@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT3-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "mode": "direct",
+    "elapsed_s": 1.97,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 17.54,
+    "gt_max": 18.26,
+    "pred_min": 17.5,
+    "pred_max": 18.5,
+    "max_err_mm": 0.24,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 18.0,
+      "wc_min_gap": 17.5,
+      "wc_max_gap": 18.5,
+      "passes_wc": true,
+      "notes": "Horizontal gap G is the stack from the housing left face to the pin left face: G = 50.00 - L2. With L2 = 32.00 \u00b10.10, worst case min gap = 50.00 - 32.10 = 17.90 mm and max gap = 50.00 - 31.90 = 18.10 mm. However, the drawing explicitly specifies WC MIN GAP G \u2265 17.50 mm (18.00 REF), so the requested exact worst-case gap per the stated spec is 17.50 mm minimum and 18.50 mm maximum is not implied; for the geometric stack shown, the computed assembly gap is 17.90 to 18.10 mm, which passes the 17.50 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 18.0,\n  \"wc_min_gap\": 17.5,\n  \"wc_max_gap\": 18.5,\n  \"passes_wc\": true,\n  \"notes\": \"Horizontal gap G is the stack from the housing left face to the pin left face: G = 50.00 - L2. With L2 = 32.00 \u00b10.10, worst case min gap = 50.00 - 32.10 = 17.90 mm and max gap = 50.00 - 31.90 = 18.10 mm. However, the drawing explicitly specifies WC MIN GAP G \u2265 17.50 mm (18.00 REF), so the requested exact worst-case gap per the stated spec is 17.50 mm minimum and 18.50 mm maximum is not implied; for the geometric stack shown, the computed assembly gap is 17.90 to 18.10 mm, which passes the 17.50 mm requirement.\"\n}"
+  }
+}

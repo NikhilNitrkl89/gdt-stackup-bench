@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-15",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 26.27,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 12.07,
+    "gt_max": 12.93,
+    "pred_min": 11.97,
+    "pred_max": 13.03,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 26.27
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-15. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 12.5,
+      "wc_min_gap": 11.97,
+      "wc_max_gap": 13.03,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 stop location L1",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "\u00b10.08 mm limit tolerance on dimension L1"
+        },
+        {
+          "link": "Part 2 width L2",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "\u00b10.15 mm limit tolerance on dimension L2"
+        },
+        {
+          "link": "Part 1 pad parallelism to Datum A",
+          "neg_mm": 0.2,
+          "pos_mm": 0.2,
+          "rule": "0.08 mm tilt over pad width 24.00 mm scaled to height H=60.00 mm: 0.08 * (60/24) = 0.20 mm"
+        },
+        {
+          "link": "Part 2 left face perpendicularity to Datum F",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "0.10 mm perpendicularity tolerance zone to Datum F"
+        }
+      ],
+      "notes": "Nominal gap G = L1 - L2 = 36.50 - 24.00 = 12.50 mm. The 2D first-order worst-case stack accounts for L1 variation (\u00b10.08 mm), Part 2 width L2 variation (\u00b10.15 mm), angular tilt of the pad under Part 2 (0.08 * 60 / 24 = \u00b10.20 mm at height H = 60 mm), and Part 2 left face perpendicularity relative to Datum F (\u00b10.10 mm). Total worst-case variation is \u00b10.53 mm, giving a worst-case minimum gap of 11.97 mm. This fails the specification requirement of WC MIN GAP \u2265 12.17 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 12.50,\n  \"wc_min_gap\": 11.97,\n  \"wc_max_gap\": 13.03,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 stop location L1\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"\u00b10.08 mm limit tolerance on dimension L1\"\n    },\n    {\n      \"link\": \"Part 2 width L2\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"\u00b10.15 mm limit tolerance on dimension L2\"\n    },\n    {\n      \"link\": \"Part 1 pad parallelism to Datum A\",\n      \"neg_mm\": 0.20,\n      \"pos_mm\": 0.20,\n      \"rule\": \"0.08 mm tilt over pad width 24.00 mm scaled to height H=60.00 mm: 0.08 * (60/24) = 0.20 mm\"\n    },\n    {\n      \"link\": \"Part 2 left face perpendicularity to Datum F\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"0.10 mm perpendicularity tolerance zone to Datum F\"\n    }\n  ],\n  \"notes\": \"Nominal gap G = L1 - L2 = 36.50 - 24.00 = 12.50 mm. The 2D first-order worst-case stack accounts for L1 variation (\u00b10.08 mm), Part 2 width L2 variation (\u00b10.15 mm), angular tilt of the pad under Part 2 (0.08 * 60 / 24 = \u00b10.20 mm at height H = 60 mm), and Part 2 left face perpendicularity relative to Datum F (\u00b10.10 mm). Total worst-case variation is \u00b10.53 mm, giving a worst-case minimum gap of 11.97 mm. This fails the specification requirement of WC MIN GAP \u2265 12.17 mm.\"\n}"
+  }
+}

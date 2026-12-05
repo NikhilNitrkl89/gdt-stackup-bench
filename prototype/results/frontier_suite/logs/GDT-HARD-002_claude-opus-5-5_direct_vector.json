@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 47.92,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.08,
+    "pred_max": 13.12,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false,
+    "verdict_match": false,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.1,
+    "err_max_mm": 0.1,
+    "max_err_mm": 0.1,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.08,
+      "wc_max_gap": 13.12,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 inner face: profile 0.50 U 0.15 |A|B(M)|",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Unequally disposed profile (\u24ca). The 0.15 is toward added material, which moves the wall into the gap (-0.15). The remaining 0.35 is toward removed material (+0.35)."
+        },
+        {
+          "link": "Datum B shift (bore \u00d814.00\u00b10.06, \u22a5 \u00d80.06\u24c2 |A|, referenced at MMB)",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "MMB = 13.94 - 0.06 = 13.88. LMC = 14.06. Shift = (14.06 - 13.88)/2 = \u00b10.09."
+        },
+        {
+          "link": "Part 2 dowel pin \u00d813.80\u00b10.04 float in Datum B bore",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Radial clearance float = (bore LMC 14.06 - pin LMC 13.76)/2 = \u00b10.15."
+        },
+        {
+          "link": "Basic 52.00 Wall S1 to Datum B axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension. Its variation is carried by the profile tolerance."
+        },
+        {
+          "link": "Part 2 pin axis to stop shoulder 18.00\u00b10.12",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Directly toleranced linear dimension."
+        },
+        {
+          "link": "Part 3 tower width 22.00\u00b10.15 (Datum G to left face)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Size tolerance, Rule #1."
+        },
+        {
+          "link": "Part 2 top pad parallelism 0.05 |C| over W=25, projected to H=80",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Datum F clamps on the pad, so pad tilt rotates the tower. 0.05 \u00d7 80/25 = \u00b10.16 at the tip."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.10 |F| over H=80",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Orientation zone relative to Datum F. Allows \u00b10.10 lean at the tip."
+        }
+      ],
+      "notes": "Loop: Wall S1 to Datum B (basic 52.00), then to the stop shoulder (-18.00), then to the tower left face (-22.00). Nominal gap = 52.00 - 18.00 - 22.00 = 12.00 (matches 12.00 REF). Worst-case min = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10) = 11.08. Worst-case max = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10) = 13.12. Since 11.08 < 11.10, the requirement is not met (short by 0.02 mm). Base L = 110.0, base T = 22.0 and Part 2 thickness = 14.0 are outside the horizontal loop and are excluded as distractors. The pin and stop-face perpendicularity note gives no tolerance value, so those features are treated as basic. Interpretation choices: (1) Datum F (base clamp) is treated as the primary mating feature, so pad tilt is amplified to the tip. (2) The 0.10 perpendicularity is added in full at the tip. Under a strict Rule #1 reading, the 22\u00b10.15 size limits could instead bound the left face's tip position, which would reduce this term."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 12.00,\n  \"wc_min_gap\": 11.08,\n  \"wc_max_gap\": 13.12,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Part 1 Wall S1 inner face: profile 0.50 U 0.15 |A|B(M)|\", \"neg_mm\": 0.15, \"pos_mm\": 0.35, \"rule\": \"Unequally disposed profile (\u24ca). The 0.15 is toward added material, which moves the wall into the gap (-0.15). The remaining 0.35 is toward removed material (+0.35).\"},\n    {\"link\": \"Datum B shift (bore \u00d814.00\u00b10.06, \u22a5 \u00d80.06\u24c2 |A|, referenced at MMB)\", \"neg_mm\": 0.09, \"pos_mm\": 0.09, \"rule\": \"MMB = 13.94 - 0.06 = 13.88. LMC = 14.06. Shift = (14.06 - 13.88)/2 = \u00b10.09.\"},\n    {\"link\": \"Part 2 dowel pin \u00d813.80\u00b10.04 float in Datum B bore\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Radial clearance float = (bore LMC 14.06 - pin LMC 13.76)/2 = \u00b10.15.\"},\n    {\"link\": \"Basic 52.00 Wall S1 to Datum B axis\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension. Its variation is carried by the profile tolerance.\"},\n    {\"link\": \"Part 2 pin axis to stop shoulder 18.00\u00b10.12\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Directly toleranced linear dimension.\"},\n    {\"link\": \"Part 3 tower width 22.00\u00b10.15 (Datum G to left face)\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Size tolerance, Rule #1.\"},\n    {\"link\": \"Part 2 top pad parallelism 0.05 |C| over W=25, projected to H=80\", \"neg_mm\": 0.16, \"pos_mm\": 0.16, \"rule\": \"Datum F clamps on the pad, so pad tilt rotates the tower. 0.05 \u00d7 80/25 = \u00b10.16 at the tip.\"},\n    {\"link\": \"Part 3 left face perpendicularity 0.10 |F| over H=80\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Orientation zone relative to Datum F. Allows \u00b10.10 lean at the tip.\"}\n  ],\n  \"notes\": \"Loop: Wall S1 to Datum B (basic 52.00), then to the stop shoulder (-18.00), then to the tower left face (-22.00). Nominal gap = 52.00 - 18.00 - 22.00 = 12.00 (matches 12.00 REF). Worst-case min = 12.00 - (0.15 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10) = 11.08. Worst-case max = 12.00 + (0.35 + 0.09 + 0.15 + 0.12 + 0.15 + 0.16 + 0.10) = 13.12. Since 11.08 < 11.10, the requirement is not met (short by 0.02 mm). Base L = 110.0, base T = 22.0 and Part 2 thickness = 14.0 are outside the horizontal loop and are excluded as distractors. The pin and stop-face perpendicularity note gives no tolerance value, so those features are treated as basic. Interpretation choices: (1) Datum F (base clamp) is treated as the primary mating feature, so pad tilt is amplified to the tip. (2) The 0.10 perpendicularity is added in full at the tip. Under a strict Rule #1 reading, the 22\u00b10.15 size limits could instead bound the left face's tip position, which would reduce this term.\"\n}\n```"
+  }
+}

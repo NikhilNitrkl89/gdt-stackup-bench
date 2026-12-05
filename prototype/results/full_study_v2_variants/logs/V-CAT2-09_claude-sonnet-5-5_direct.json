@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-09",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 44.8,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.96,
+    "gt_max": 11.04,
+    "pred_min": 9.96,
+    "pred_max": 11.04,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 44.8
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-09. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.96,
+      "wc_max_gap": 11.04,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1 pad length, left wall to stop (40.50 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Wall-to-stop distance is a positive link in the loop. Gap = L1 \u2212 L2. Worst case adds the full \u00b10.15."
+        },
+        {
+          "link": "L2 Part 2 width (30.00 \u00b10.15)",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Part 2 width is a negative link. Rule #1 limits the width at every cross-section to 29.85\u201330.15, so this also covers the top of the block."
+        },
+        {
+          "link": "Perpendicularity 0.05 to F on Part 2 left face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "This is a refinement within the size limits, which already allow \u00b10.15 at any height. The Rule #1 limit therefore already covers it, and no extra stack contribution is added."
+        },
+        {
+          "link": "Parallelism 0.08 to A on pad under Part 2 (tilt of Part 2 over lever to the top)",
+          "neg_mm": -0.2404,
+          "pos_mm": 0.2404,
+          "rule": "Part 2 sits flat on the pad and follows its tilt. Worst-case angle is 0.08/29.85 rad, acting over a lever of about 89.7 mm (H max 90.2 minus up to 0.50 stop contact height). The top shifts \u00b10.240 mm. The left wall is perpendicular to A and perfect."
+        },
+        {
+          "link": "H 90.00 \u00b10.20",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "H is not a direct link in the horizontal loop. It only sets the lever arm for the tilt, and the maximum H is used there."
+        }
+      ],
+      "notes": "Loop: G = L1 \u2212 L2, with the left wall perpendicular to datum A and the right face of Part 2 bearing on the stop. Nominal G = 40.50 \u2212 30.00 = 10.50 mm, which matches the 10.50 REF. The size-only worst case is 10.20 to 10.80 mm. The pad parallelism of 0.08 to A tilts Part 2 and shifts the top of the block by about \u00b10.24 mm. This is a conservative estimate that takes the tilt angle over the Part 2 width. The 0.05 perpendicularity is already bounded by the Rule #1 size limits, so it adds nothing. Worst-case result: Gap G is 9.96 mm minimum and 11.04 mm maximum. The requirement is G \u2265 9.86 mm, so the minimum of 9.96 mm meets it with about 0.10 mm margin. The loop is fully dimensioned, the GD&T callouts are legal, and the parts do not interfere at worst case."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.5,\n  \"wc_min_gap\": 9.96,\n  \"wc_max_gap\": 11.04,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"L1 pad length, left wall to stop (40.50 \u00b10.15)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Wall-to-stop distance is a positive link in the loop. Gap = L1 \u2212 L2. Worst case adds the full \u00b10.15.\"},\n    {\"link\": \"L2 Part 2 width (30.00 \u00b10.15)\", \"neg_mm\": -0.15, \"pos_mm\": 0.15, \"rule\": \"Part 2 width is a negative link. Rule #1 limits the width at every cross-section to 29.85\u201330.15, so this also covers the top of the block.\"},\n    {\"link\": \"Perpendicularity 0.05 to F on Part 2 left face\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"This is a refinement within the size limits, which already allow \u00b10.15 at any height. The Rule #1 limit therefore already covers it, and no extra stack contribution is added.\"},\n    {\"link\": \"Parallelism 0.08 to A on pad under Part 2 (tilt of Part 2 over lever to the top)\", \"neg_mm\": -0.2404, \"pos_mm\": 0.2404, \"rule\": \"Part 2 sits flat on the pad and follows its tilt. Worst-case angle is 0.08/29.85 rad, acting over a lever of about 89.7 mm (H max 90.2 minus up to 0.50 stop contact height). The top shifts \u00b10.240 mm. The left wall is perpendicular to A and perfect.\"},\n    {\"link\": \"H 90.00 \u00b10.20\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"H is not a direct link in the horizontal loop. It only sets the lever arm for the tilt, and the maximum H is used there.\"}\n  ],\n  \"notes\": \"Loop: G = L1 \u2212 L2, with the left wall perpendicular to datum A and the right face of Part 2 bearing on the stop. Nominal G = 40.50 \u2212 30.00 = 10.50 mm, which matches the 10.50 REF. The size-only worst case is 10.20 to 10.80 mm. The pad parallelism of 0.08 to A tilts Part 2 and shifts the top of the block by about \u00b10.24 mm. This is a conservative estimate that takes the tilt angle over the Part 2 width. The 0.05 perpendicularity is already bounded by the Rule #1 size limits, so it adds nothing. Worst-case result: Gap G is 9.96 mm minimum and 11.04 mm maximum. The requirement is G \u2265 9.86 mm, so the minimum of 9.96 mm meets it with about 0.10 mm margin. The loop is fully dimensioned, the GD&T callouts are legal, and the parts do not interfere at worst case.\"\n}\n```"
+  }
+}

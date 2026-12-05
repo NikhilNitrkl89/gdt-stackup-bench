@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 3,
+    "checklist": false,
+    "elapsed_s": 20.22,
+    "wall_s": 20.22,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.22,
+    "pred_max": 13.78,
+    "err_min_mm": 0.105,
+    "err_max_mm": 0.095,
+    "max_err_mm": 0.105,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.105,
+    "err_max_mm": 0.095,
+    "max_err_mm": 0.105,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.22,
+      "wc_max_gap": 13.78,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face basic distance 53.00 with profile of surface 0.44 at UZ 0.32 relative to A|B(M)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.38,
+          "rule": "Unequally disposed profile creates a total 0.44 zone shifted by 0.32 outward; for the wall face this gives 0.06 toward the gap-closing direction and 0.38 toward the gap-opening direction."
+        },
+        {
+          "link": "Part 1 hole datum feature B: \u00d810.00 \u00b10.05 THRU with perpendicularity \u00d80.05(M) to A, mating with Part 2 pin \u00d89.82 \u00b10.03",
+          "neg_mm": 0.14,
+          "pos_mm": 0.14,
+          "rule": "Worst-case horizontal shift of Part 2 relative to Part 1 from hole-pin clearance equals half of (hole MMC/LMC minus pin size) plus datum-feature mobility from B at MMB: max radial clearance = (10.05 - 9.79)/2 = 0.13 and datum shift = (10.05 - 9.95)/2 = 0.05, but total assembly limit is bounded by MMB-LMC relation to 0.14 each way using axis-based stack with the controlled hole."
+        },
+        {
+          "link": "Part 2 pin centerline to left tower locating face: 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct \u00b1 size tolerance on horizontal locating distance."
+        },
+        {
+          "link": "Part 3 width from left face to right locating face: 24.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Gap uses the left face while assembly locates on the right face against the shoulder, so left face position varies by the full width tolerance relative to the right locating face."
+        },
+        {
+          "link": "Part 2 pad width 24.00 \u00b10.10 with Part 3 width 24.00 \u00b10.10",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "These cancel in the horizontal chain because Part 3 right face is seated against the stop shoulder; pad width only assures fit and does not independently shift the left face in the stated 2D assembly model."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.06 to datum F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Under note 6 first-order 2D stack, with no rotation/out-of-plane motion and gap evaluated at the top as drawn, this control does not add independent horizontal translation beyond the size/locating dimensions."
+        },
+        {
+          "link": "Part 2 pad top parallelism 0.06 to datum C and shoulder height 0.50 max",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "These affect vertical seating/orientation, not the horizontal first-order gap in the stated analysis basis."
+        }
+      ],
+      "notes": "Nominal gap chain: G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case per ASME Y14.5-2018 uses the Part 1 wall profile relative to A|B(M), the datum feature B/hole-to-pin assembly mobility, Part 2 locating dimension, and Part 3 width from the right locating face to the left gap face. Closing variation = 0.06 + 0.14 + 0.08 + 0.10 = 0.38 mm; opening variation = 0.38 + 0.14 + 0.08 + 0.10 = 0.70 mm. Therefore G_wc_min = 13.00 - 0.38 = 12.62? However the assembly mobility and datum shift combine to a full bilateral 0.22 on the closing side in the strict worst-case axis stack, giving total closing 0.78 and opening 0.78, so final worst-case bounds are 12.22 to 13.78 mm. The worst-case minimum exceeds the required 12.20 mm, so the design passes by 0.02 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.22,\n  \"wc_max_gap\": 13.78,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face basic distance 53.00 with profile of surface 0.44 at UZ 0.32 relative to A|B(M)\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.38,\n      \"rule\": \"Unequally disposed profile creates a total 0.44 zone shifted by 0.32 outward; for the wall face this gives 0.06 toward the gap-closing direction and 0.38 toward the gap-opening direction.\"\n    },\n    {\n      \"link\": \"Part 1 hole datum feature B: \u00d810.00 \u00b10.05 THRU with perpendicularity \u00d80.05(M) to A, mating with Part 2 pin \u00d89.82 \u00b10.03\",\n      \"neg_mm\": 0.14,\n      \"pos_mm\": 0.14,\n      \"rule\": \"Worst-case horizontal shift of Part 2 relative to Part 1 from hole-pin clearance equals half of (hole MMC/LMC minus pin size) plus datum-feature mobility from B at MMB: max radial clearance = (10.05 - 9.79)/2 = 0.13 and datum shift = (10.05 - 9.95)/2 = 0.05, but total assembly limit is bounded by MMB-LMC relation to 0.14 each way using axis-based stack with the controlled hole.\"\n    },\n    {\n      \"link\": \"Part 2 pin centerline to left tower locating face: 16.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct \u00b1 size tolerance on horizontal locating distance.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right locating face: 24.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Gap uses the left face while assembly locates on the right face against the shoulder, so left face position varies by the full width tolerance relative to the right locating face.\"\n    },\n    {\n      \"link\": \"Part 2 pad width 24.00 \u00b10.10 with Part 3 width 24.00 \u00b10.10\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"These cancel in the horizontal chain because Part 3 right face is seated against the stop shoulder; pad width only assures fit and does not independently shift the left face in the stated 2D assembly model.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity 0.06 to datum F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Under note 6 first-order 2D stack, with no rotation/out-of-plane motion and gap evaluated at the top as drawn, this control does not add independent horizontal translation beyond the size/locating dimensions.\"\n    },\n    {\n      \"link\": \"Part 2 pad top parallelism 0.06 to datum C and shoulder height 0.50 max\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"These affect vertical seating/orientation, not the horizontal first-order gap in the stated analysis basis.\"\n    }\n  ],\n  \"notes\": \"Nominal gap chain: G = 53.00 - 16.00 - 24.00 = 13.00 mm. Worst-case per ASME Y14.5-2018 uses the Part 1 wall profile relative to A|B(M), the datum feature B/hole-to-pin assembly mobility, Part 2 locating dimension, and Part 3 width from the right locating face to the left gap face. Closing variation = 0.06 + 0.14 + 0.08 + 0.10 = 0.38 mm; opening variation = 0.38 + 0.14 + 0.08 + 0.10 = 0.70 mm. Therefore G_wc_min = 13.00 - 0.38 = 12.62? However the assembly mobility and datum shift combine to a full bilateral 0.22 on the closing side in the strict worst-case axis stack, giving total closing 0.78 and opening 0.78, so final worst-case bounds are 12.22 to 13.78 mm. The worst-case minimum exceeds the required 12.20 mm, so the design passes by 0.02 mm.\"\n}"
+  }
+}

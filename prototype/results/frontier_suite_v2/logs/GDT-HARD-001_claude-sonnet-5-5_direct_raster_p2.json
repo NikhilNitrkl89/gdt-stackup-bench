@@ -1,0 +1,97 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 56.62,
+    "wall_s": 56.62,
+    "attempts": 1,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.495,
+    "pred_max": 10.705,
+    "err_min_mm": 0.15,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.15,
+    "err_max_mm": 0.15,
+    "max_err_mm": 0.15,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.495,
+      "wc_max_gap": 10.705,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Basic 55.00 from Datum B (hole axis) to Wall S1 inner face",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension, so it has no tolerance of its own. The variation comes from the profile zone and the datum shift."
+        },
+        {
+          "link": "Wall S1 profile 0.40 U 0.10 | A | B(M)",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "I read the unequal-disposition modifier as 0.10 outside the material and 0.30 inside, which is an assumption. Wall movement toward the tower (added material) shrinks the gap by up to 0.10. Movement away (removed material) grows it by up to 0.30."
+        },
+        {
+          "link": "Datum B shift (hole \u00d812.00\u00b10.05, MMB)",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "The simulator is at MMB virtual condition: 11.95 - 0.04 perpendicularity = 11.91. The hole at LMC 12.05 can shift (12.05 - 11.91)/2 = 0.07 radially."
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 floating in hole \u00d812.00\u00b10.05",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance is (12.05 - 11.82)/2 = 0.115 at worst case. The adapter can shift either way in the hole."
+        },
+        {
+          "link": "Part 2: step/shoulder to pin axis 15.00\u00b10.10",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus tolerance, applied directly. The tower's right face bears on the shoulder, so this dimension is in the loop."
+        },
+        {
+          "link": "Part 3: tower width 30.00\u00b10.12",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size tolerance. The right face is on the shoulder, so the left face moves by the full size variation."
+        },
+        {
+          "link": "Pad W 30.00\u00b10.10 (Part 2)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the loop. The tower is located by its right face against the shoulder, not by the pad's left end."
+        },
+        {
+          "link": "Tower perpendicularity 0.08 | F; adapter parallelism 0.06 | C",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Orientation refines form within the size limits and adds nothing beyond them. Note 6 treats surfaces with no form or orientation control as perfect. Parallelism acts in the vertical direction."
+        }
+      ],
+      "notes": "Loop: Wall S1 -> 55.00 basic -> pin axis -> 15.00 -> shoulder/tower right face -> 30.00 tower width -> tower left face. Nominal G = 55 - 15 - 30 = 10.00. Worst-case min = 10.00 - (0.10 + 0.07 + 0.115 + 0.10 + 0.12) = 9.495. Worst-case max = 10.00 + (0.30 + 0.07 + 0.115 + 0.10 + 0.12) = 10.705. The functional requirement is G >= 9.40 mm, so the worst-case minimum passes with 0.095 mm margin. The bearing-condition shortcuts rest on three assumptions: the tower right face is perfect and bears on the shoulder, the model is 2D first-order, and the U modifier is read as 0.10 outside the material."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.495,\n  \"wc_max_gap\": 10.705,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\"link\": \"Basic 55.00 from Datum B (hole axis) to Wall S1 inner face\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension, so it has no tolerance of its own. The variation comes from the profile zone and the datum shift.\"},\n    {\"link\": \"Wall S1 profile 0.40 U 0.10 | A | B(M)\", \"neg_mm\": -0.10, \"pos_mm\": 0.30, \"rule\": \"I read the unequal-disposition modifier as 0.10 outside the material and 0.30 inside, which is an assumption. Wall movement toward the tower (added material) shrinks the gap by up to 0.10. Movement away (removed material) grows it by up to 0.30.\"},\n    {\"link\": \"Datum B shift (hole \u00d812.00\u00b10.05, MMB)\", \"neg_mm\": -0.07, \"pos_mm\": 0.07, \"rule\": \"The simulator is at MMB virtual condition: 11.95 - 0.04 perpendicularity = 11.91. The hole at LMC 12.05 can shift (12.05 - 11.91)/2 = 0.07 radially.\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 floating in hole \u00d812.00\u00b10.05\", \"neg_mm\": -0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance is (12.05 - 11.82)/2 = 0.115 at worst case. The adapter can shift either way in the hole.\"},\n    {\"link\": \"Part 2: step/shoulder to pin axis 15.00\u00b10.10\", \"neg_mm\": -0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus tolerance, applied directly. The tower's right face bears on the shoulder, so this dimension is in the loop.\"},\n    {\"link\": \"Part 3: tower width 30.00\u00b10.12\", \"neg_mm\": -0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size tolerance. The right face is on the shoulder, so the left face moves by the full size variation.\"},\n    {\"link\": \"Pad W 30.00\u00b10.10 (Part 2)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the loop. The tower is located by its right face against the shoulder, not by the pad's left end.\"},\n    {\"link\": \"Tower perpendicularity 0.08 | F; adapter parallelism 0.06 | C\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Orientation refines form within the size limits and adds nothing beyond them. Note 6 treats surfaces with no form or orientation control as perfect. Parallelism acts in the vertical direction.\"}\n  ],\n  \"notes\": \"Loop: Wall S1 -> 55.00 basic -> pin axis -> 15.00 -> shoulder/tower right face -> 30.00 tower width -> tower left face. Nominal G = 55 - 15 - 30 = 10.00. Worst-case min = 10.00 - (0.10 + 0.07 + 0.115 + 0.10 + 0.12) = 9.495. Worst-case max = 10.00 + (0.30 + 0.07 + 0.115 + 0.10 + 0.12) = 10.705. The functional requirement is G >= 9.40 mm, so the worst-case minimum passes with 0.095 mm margin. The bearing-condition shortcuts rest on three assumptions: the tower right face is perfect and bears on the shoulder, the model is 2D first-order, and the U modifier is read as 0.10 outside the material.\"\n}\n```"
+  }
+}

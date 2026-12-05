@@ -1,0 +1,39 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 8.63,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 8.63
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Two defects. (1) Illegal GD&T: the flatness callout carries an MMC modifier (\u24c2) but is applied to a planar surface (bottom face, datum A). Under ASME Y14.5-2018, material condition modifiers apply only to features of size, so \u24c2 is not permitted on surface flatness. (2) Fit interference: the integral pin (\u00d810.10 \u00b10.05, MMC \u00d810.15) is larger than the hole (\u00d810.05 \u00b10.10, MMC \u00d89.95). Worst-case interference is 0.20 mm before position tolerance, and even nominal sizes interfere by 0.05 mm. This violates Note 2 (clearance fit required).",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "The intended loop would be basic 40.00 (datum B to hole centre) minus L2 = 25.00 (pin axis to Part 2 left edge), giving 15.00 REF, plus contributions from hole position, pin-to-hole radial clearance and L2 tolerance. That stack is not meaningful here for two reasons. First, the parts cannot assemble at worst case: hole MMC \u00d89.95 < pin MMC \u00d810.15, and hole virtual condition \u00d89.75 (9.95 \u2212 0.20 position) is far smaller than the pin. Second, the flatness feature control frame with \u24c2 on a planar surface is illegal per Y14.5-2018 (only the derived median plane of a feature of size may take a modifier). Secondary issue: L2 = 25.00 \u00b10.10 is given as a text note with no dimension line, so its origin and terminus are not explicitly defined. The drawing must be corrected (e.g., reduce the pin diameter or enlarge the hole so pin virtual condition < hole virtual condition, and remove \u24c2 from the flatness callout) before Gap G can be evaluated against WC MIN \u2265 14.00 mm."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Two defects. (1) Illegal GD&T: the flatness callout carries an MMC modifier (\u24c2) but is applied to a planar surface (bottom face, datum A). Under ASME Y14.5-2018, material condition modifiers apply only to features of size, so \u24c2 is not permitted on surface flatness. (2) Fit interference: the integral pin (\u00d810.10 \u00b10.05, MMC \u00d810.15) is larger than the hole (\u00d810.05 \u00b10.10, MMC \u00d89.95). Worst-case interference is 0.20 mm before position tolerance, and even nominal sizes interfere by 0.05 mm. This violates Note 2 (clearance fit required).\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"The intended loop would be basic 40.00 (datum B to hole centre) minus L2 = 25.00 (pin axis to Part 2 left edge), giving 15.00 REF, plus contributions from hole position, pin-to-hole radial clearance and L2 tolerance. That stack is not meaningful here for two reasons. First, the parts cannot assemble at worst case: hole MMC \u00d89.95 < pin MMC \u00d810.15, and hole virtual condition \u00d89.75 (9.95 \u2212 0.20 position) is far smaller than the pin. Second, the flatness feature control frame with \u24c2 on a planar surface is illegal per Y14.5-2018 (only the derived median plane of a feature of size may take a modifier). Secondary issue: L2 = 25.00 \u00b10.10 is given as a text note with no dimension line, so its origin and terminus are not explicitly defined. The drawing must be corrected (e.g., reduce the pin diameter or enlarge the hole so pin virtual condition < hole virtual condition, and remove \u24c2 from the flatness callout) before Gap G can be evaluated against WC MIN \u2265 14.00 mm.\"\n}\n```"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "elapsed_s": 601.15,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.265,
+    "pred_max": 10.935,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.265,
+      "wc_max_gap": 10.935,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile [\u2312 | 0.40 (U) 0.10 | A | B(M)]",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "ASME Y14.5-2018 unequally disposed profile (U): 0.10 mm adds material (reduces Gap G), 0.40 - 0.10 = 0.30 mm removes material (increases Gap G)"
+        },
+        {
+          "link": "Part 1 Datum B (M) shift (Hole \u00d812.00 \u00b10.05, [\u22a5 | \u00d80.04 (M) | A])",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "Secondary datum MMB (VC) = MMC - perp = 11.95 - 0.04 = 11.91 mm; max radial datum shift at LMC (12.05 mm) = (12.05 - 11.91) / 2 = \u00b10.070 mm"
+        },
+        {
+          "link": "Part 1 Hole / Part 2 Pin radial clearance (Hole LMC 12.05 vs Pin \u00d811.85 \u00b10.03 LMC 11.82)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Max assembly float at Hole LMC (12.05 mm) and Pin LMC (11.82 mm) = (12.05 - 11.82) / 2 = \u00b10.115 mm; simultaneously additive with Datum B shift at Hole LMC"
+        },
+        {
+          "link": "Part 2 Pin axis to stop shoulder (15.00 \u00b10.10)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Direct linear plus/minus tolerance on adapter stop face location relative to pin axis"
+        },
+        {
+          "link": "Part 2 Pad parallelism [// | 0.06 | C] over PAD W = 30.00 amplified by Tower H = 75.00",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Angular tilt amplification of cantilevered tower: \u00b1(0.06 / 30.00) * 75.00 = \u00b10.150 mm at tip"
+        },
+        {
+          "link": "Part 3 Sensor Tower width (20.00 \u00b10.12)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct linear size tolerance (MMC 20.12 reduces gap by 0.12 mm; LMC 19.88 increases gap by 0.12 mm)"
+        },
+        {
+          "link": "Part 3 Left vertical face perpendicularity [\u22a5 | 0.08 | F]",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Full 0.08 mm orientation zone over tower height relative to Datum F; not absorbed by Rule #1 because Rule #1 does not control perpendicularity to external Datum F and Datum G has no perpendicularity control to F"
+        }
+      ],
+      "notes": "Nominal Gap G = 45.00 - 15.00 - 20.00 = 10.00 mm. Total worst-case negative stack-up is 0.735 mm (yielding WC Min Gap = 9.265 mm) and total positive stack-up is 0.935 mm (yielding WC Max Gap = 10.935 mm). Key ASME Y14.5-2018 drivers are the asymmetric (U) profile (-0.10/+0.30 mm), simultaneous Datum B MMB shift (\u00b10.070 mm) and pin-in-hole radial float (\u00b10.115 mm) both maximized at Hole LMC (12.05 mm), 2.5x cantilever amplification of Part 2 pad parallelism (\u00b10.150 mm), and Part 3 perpendicularity to Datum F (\u00b10.080 mm). WC Min Gap of 9.265 mm fails the \u2265 9.40 mm functional requirement by 0.135 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.265,\n  \"wc_max_gap\": 10.935,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile [\u2312 | 0.40 (U) 0.10 | A | B(M)]\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"ASME Y14.5-2018 unequally disposed profile (U): 0.10 mm adds material (reduces Gap G), 0.40 - 0.10 = 0.30 mm removes material (increases Gap G)\"\n    },\n    {\n      \"link\": \"Part 1 Datum B (M) shift (Hole \u00d812.00 \u00b10.05, [\u22a5 | \u00d80.04 (M) | A])\",\n      \"neg_mm\": 0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"Secondary datum MMB (VC) = MMC - perp = 11.95 - 0.04 = 11.91 mm; max radial datum shift at LMC (12.05 mm) = (12.05 - 11.91) / 2 = \u00b10.070 mm\"\n    },\n    {\n      \"link\": \"Part 1 Hole / Part 2 Pin radial clearance (Hole LMC 12.05 vs Pin \u00d811.85 \u00b10.03 LMC 11.82)\",\n      \"neg_mm\": 0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Max assembly float at Hole LMC (12.05 mm) and Pin LMC (11.82 mm) = (12.05 - 11.82) / 2 = \u00b10.115 mm; simultaneously additive with Datum B shift at Hole LMC\"\n    },\n    {\n      \"link\": \"Part 2 Pin axis to stop shoulder (15.00 \u00b10.10)\",\n      \"neg_mm\": 0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"Direct linear plus/minus tolerance on adapter stop face location relative to pin axis\"\n    },\n    {\n      \"link\": \"Part 2 Pad parallelism [// | 0.06 | C] over PAD W = 30.00 amplified by Tower H = 75.00\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Angular tilt amplification of cantilevered tower: \u00b1(0.06 / 30.00) * 75.00 = \u00b10.150 mm at tip\"\n    },\n    {\n      \"link\": \"Part 3 Sensor Tower width (20.00 \u00b10.12)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct linear size tolerance (MMC 20.12 reduces gap by 0.12 mm; LMC 19.88 increases gap by 0.12 mm)\"\n    },\n    {\n      \"link\": \"Part 3 Left vertical face perpendicularity [\u22a5 | 0.08 | F]\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Full 0.08 mm orientation zone over tower height relative to Datum F; not absorbed by Rule #1 because Rule #1 does not control perpendicularity to external Datum F and Datum G has no perpendicularity control to F\"\n    }\n  ],\n  \"notes\": \"Nominal Gap G = 45.00 - 15.00 - 20.00 = 10.00 mm. Total worst-case negative stack-up is 0.735 mm (yielding WC Min Gap = 9.265 mm) and total positive stack-up is 0.935 mm (yielding WC Max Gap = 10.935 mm). Key ASME Y14.5-2018 drivers are the asymmetric (U) profile (-0.10/+0.30 mm), simultaneous Datum B MMB shift (\u00b10.070 mm) and pin-in-hole radial float (\u00b10.115 mm) both maximized at Hole LMC (12.05 mm), 2.5x cantilever amplification of Part 2 pad parallelism (\u00b10.150 mm), and Part 3 perpendicularity to Datum F (\u00b10.080 mm). WC Min Gap of 9.265 mm fails the \u2265 9.40 mm functional requirement by 0.135 mm.\"\n}"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-03",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 20.08,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.75,
+    "gt_max": 11.25,
+    "pred_min": 10.7497,
+    "pred_max": 11.2507,
+    "max_err_mm": 0.0007,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 20.08
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-03. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 11.0,
+      "wc_min_gap": 10.7497,
+      "wc_max_gap": 11.2507,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "The wall-to-stop distance contributes directly to Gap G."
+        },
+        {
+          "link": "L2: Part 2 width at the tip",
+          "neg_mm": -0.08,
+          "pos_mm": 0.08,
+          "rule": "Subtract the local tip width, which must remain within 19.92 to 20.08 mm. The left-face perpendicularity tolerance does not add an independent tip offset beyond those size limits."
+        },
+        {
+          "link": "Pad parallelism to A: seated Part 2 tilt",
+          "neg_mm": -0.0903,
+          "pos_mm": 0.09066,
+          "rule": "Use the 0.03 mm parallelism zone across the seated width and the 60.20 mm maximum height. At minimum gap, a 20.08 mm tip width requires at least a 20.00 mm seated width under the 0.08 mm perpendicularity control. At maximum gap, both widths can be 19.92 mm."
+        }
+      ],
+      "notes": "When the block leans toward the wall, it contacts the stop at the base. When it leans away, it contacts the top of the stop, shortening the tilt lever arm. Because the stop height has no specified positive minimum, the upper bound uses the zero-height limit. The minimum gap exceeds the 10.65 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 11.00,\n  \"wc_min_gap\": 10.7497,\n  \"wc_max_gap\": 11.2507,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"The wall-to-stop distance contributes directly to Gap G.\"\n    },\n    {\n      \"link\": \"L2: Part 2 width at the tip\",\n      \"neg_mm\": -0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Subtract the local tip width, which must remain within 19.92 to 20.08 mm. The left-face perpendicularity tolerance does not add an independent tip offset beyond those size limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism to A: seated Part 2 tilt\",\n      \"neg_mm\": -0.09030,\n      \"pos_mm\": 0.09066,\n      \"rule\": \"Use the 0.03 mm parallelism zone across the seated width and the 60.20 mm maximum height. At minimum gap, a 20.08 mm tip width requires at least a 20.00 mm seated width under the 0.08 mm perpendicularity control. At maximum gap, both widths can be 19.92 mm.\"\n    }\n  ],\n  \"notes\": \"When the block leans toward the wall, it contacts the stop at the base. When it leans away, it contacts the top of the stop, shortening the tilt lever arm. Because the stop height has no specified positive minimum, the upper bound uses the zero-height limit. The minimum gap exceeds the 10.65 mm requirement.\"\n}"
+  }
+}

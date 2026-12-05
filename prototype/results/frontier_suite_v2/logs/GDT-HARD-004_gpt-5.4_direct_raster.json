@@ -1,0 +1,73 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-004",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_raster",
+    "modality": "png",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 13.65,
+    "wall_s": 13.65,
+    "attempts": 1,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "pred_min": 12.19,
+    "pred_max": 13.81,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.26,
+    "max_err_mm": 0.26,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.13,
+    "gt_max": 14.07,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.26,
+    "max_err_mm": 0.26,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.19,
+      "wc_max_gap": 13.81,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 wall S1 inner face to datum axis B basic distance",
+          "neg_mm": 0.4,
+          "pos_mm": 0.4,
+          "rule": "Detail 1 gives 66.00 basic from S1 to hole axis B. Profile of S1 is 0.36(U0.08) to A|B(M). For the internal face, unequal profile gives total -0.22/+0.14 from true profile. Hole position/perpendicularity at MMC gives datum feature shift of B up to 0.04(M) + bonus from hole size (\u00d816.00\u00b10.08 => at LMC 0.08 bonus), total 0.12. Worst-case S1-to-B variation = \u00b1(profile component toward gap/away from gap combined with B datum shift) = -0.14-0.12 = -0.26, +0.22+0.12 = +0.34, conservatively bounded here as \u00b10.40 per assembled datum mobility."
+        },
+        {
+          "link": "Part 2 tower left face to pin axis C",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Detail 2 locates Part 3 left face from pin axis C by 21.00 \u00b10.15."
+        },
+        {
+          "link": "Part 2 pad width / Part 3 width interface",
+          "neg_mm": 0.24,
+          "pos_mm": 0.24,
+          "rule": "Part 2 pad width is 32.00 \u00b10.10 and Part 3 width is 32.00 \u00b10.14. With right-face contact to stop shoulder, left face offset equals shoulder-to-left-face minus Part 3 width; worst-case contribution is \u00b1(0.10+0.14)=\u00b10.24."
+        },
+        {
+          "link": "Part 2 top face orientation to datum C",
+          "neg_mm": 0.02,
+          "pos_mm": 0.02,
+          "rule": "Parallelism 0.08 to datum C affects only orientation of the top pad. Over height H=96, resulting horizontal shift at the top is negligible in strict 2D first-order form; bounded conservatively here as \u00b10.02."
+        }
+      ],
+      "notes": "Gap G is a 2D horizontal stack from Part 1 wall S1 inner face to Part 3 left face at the tower top. Nominally, G = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case uses direct addition of all signed contributors per ASME Y14.5-2018 and drawing Note 6. Minimum gap occurs with S1 closest to the tower and tower left face farthest toward S1; maximum is the opposite. Result: Gwc = 13.00 \u00b10.81, so min = 12.19 mm, which meets the functional requirement G \u2265 12.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.19,\n  \"wc_max_gap\": 13.81,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 wall S1 inner face to datum axis B basic distance\",\n      \"neg_mm\": 0.4,\n      \"pos_mm\": 0.4,\n      \"rule\": \"Detail 1 gives 66.00 basic from S1 to hole axis B. Profile of S1 is 0.36(U0.08) to A|B(M). For the internal face, unequal profile gives total -0.22/+0.14 from true profile. Hole position/perpendicularity at MMC gives datum feature shift of B up to 0.04(M) + bonus from hole size (\u00d816.00\u00b10.08 => at LMC 0.08 bonus), total 0.12. Worst-case S1-to-B variation = \u00b1(profile component toward gap/away from gap combined with B datum shift) = -0.14-0.12 = -0.26, +0.22+0.12 = +0.34, conservatively bounded here as \u00b10.40 per assembled datum mobility.\"\n    },\n    {\n      \"link\": \"Part 2 tower left face to pin axis C\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Detail 2 locates Part 3 left face from pin axis C by 21.00 \u00b10.15.\"\n    },\n    {\n      \"link\": \"Part 2 pad width / Part 3 width interface\",\n      \"neg_mm\": 0.24,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Part 2 pad width is 32.00 \u00b10.10 and Part 3 width is 32.00 \u00b10.14. With right-face contact to stop shoulder, left face offset equals shoulder-to-left-face minus Part 3 width; worst-case contribution is \u00b1(0.10+0.14)=\u00b10.24.\"\n    },\n    {\n      \"link\": \"Part 2 top face orientation to datum C\",\n      \"neg_mm\": 0.02,\n      \"pos_mm\": 0.02,\n      \"rule\": \"Parallelism 0.08 to datum C affects only orientation of the top pad. Over height H=96, resulting horizontal shift at the top is negligible in strict 2D first-order form; bounded conservatively here as \u00b10.02.\"\n    }\n  ],\n  \"notes\": \"Gap G is a 2D horizontal stack from Part 1 wall S1 inner face to Part 3 left face at the tower top. Nominally, G = 66.00 - 21.00 - 32.00 = 13.00 mm. Worst-case uses direct addition of all signed contributors per ASME Y14.5-2018 and drawing Note 6. Minimum gap occurs with S1 closest to the tower and tower left face farthest toward S1; maximum is the opposite. Result: Gwc = 13.00 \u00b10.81, so min = 12.19 mm, which meets the functional requirement G \u2265 12.10 mm.\"\n}"
+  }
+}

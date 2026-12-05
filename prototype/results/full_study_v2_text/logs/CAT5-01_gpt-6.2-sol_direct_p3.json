@@ -1,0 +1,76 @@
+{
+  "record": {
+    "problem_id": "CAT5-01",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 5: Multi-Part Coupled (5 Traps)",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 37.38,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.344,
+    "pred_max": 10.856,
+    "max_err_mm": 0.001,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 37.38
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT5-01. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.344,
+      "wc_max_gap": 10.856,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 surface profile",
+          "neg_mm": -0.1,
+          "pos_mm": 0.3,
+          "rule": "The 0.10 mm outside-material portion moves the wall into the gap; the remaining 0.30 mm permits retreat into the wall."
+        },
+        {
+          "link": "Datum B mobility at MMB",
+          "neg_mm": -0.07,
+          "pos_mm": 0.07,
+          "rule": "The bore MMB is 11.95 - 0.04 = 11.91 mm. A perfect 12.05 mm bore permits (12.05 - 11.91)/2 radial datum mobility."
+        },
+        {
+          "link": "Adapter pin clearance in the bore",
+          "neg_mm": -0.115,
+          "pos_mm": 0.115,
+          "rule": "Maximum radial play is (12.05 - 11.82)/2. The pin and the datum simulator can occupy opposite extremes in the same bore."
+        },
+        {
+          "link": "Pin centerline to shoulder",
+          "neg_mm": -0.1,
+          "pos_mm": 0.1,
+          "rule": "The 15.00 \u00b10.10 mm dimension shifts the stop one-for-one."
+        },
+        {
+          "link": "Tower width at the tip",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "The tip width is bounded by the width size limits. Left-face perpendicularity does not add an independent allowance beyond those limits."
+        },
+        {
+          "link": "Pad parallelism projected to the tower tip",
+          "neg_mm": -0.151,
+          "pos_mm": 0.151,
+          "rule": "Project the 0.06 mm parallelism variation over the approximately 30 mm seating span to the 75.20 mm maximum tower height. The shoulder height is only a maximum, so it does not guarantee a shorter lever arm."
+        }
+      ],
+      "notes": "The nominal loop is 55.00 - 15.00 - 30.00 = 10.00 mm. The 11.88 mm maximum pin fits the bore's 11.91 mm virtual-condition boundary. The minimum face-to-face tip gap falls about 0.056 mm short of the 9.40 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.344,\n  \"wc_max_gap\": 10.856,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"Wall S1 surface profile\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.3,\n      \"rule\": \"The 0.10 mm outside-material portion moves the wall into the gap; the remaining 0.30 mm permits retreat into the wall.\"\n    },\n    {\n      \"link\": \"Datum B mobility at MMB\",\n      \"neg_mm\": -0.07,\n      \"pos_mm\": 0.07,\n      \"rule\": \"The bore MMB is 11.95 - 0.04 = 11.91 mm. A perfect 12.05 mm bore permits (12.05 - 11.91)/2 radial datum mobility.\"\n    },\n    {\n      \"link\": \"Adapter pin clearance in the bore\",\n      \"neg_mm\": -0.115,\n      \"pos_mm\": 0.115,\n      \"rule\": \"Maximum radial play is (12.05 - 11.82)/2. The pin and the datum simulator can occupy opposite extremes in the same bore.\"\n    },\n    {\n      \"link\": \"Pin centerline to shoulder\",\n      \"neg_mm\": -0.1,\n      \"pos_mm\": 0.1,\n      \"rule\": \"The 15.00 \u00b10.10 mm dimension shifts the stop one-for-one.\"\n    },\n    {\n      \"link\": \"Tower width at the tip\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"The tip width is bounded by the width size limits. Left-face perpendicularity does not add an independent allowance beyond those limits.\"\n    },\n    {\n      \"link\": \"Pad parallelism projected to the tower tip\",\n      \"neg_mm\": -0.151,\n      \"pos_mm\": 0.151,\n      \"rule\": \"Project the 0.06 mm parallelism variation over the approximately 30 mm seating span to the 75.20 mm maximum tower height. The shoulder height is only a maximum, so it does not guarantee a shorter lever arm.\"\n    }\n  ],\n  \"notes\": \"The nominal loop is 55.00 - 15.00 - 30.00 = 10.00 mm. The 11.88 mm maximum pin fits the bore's 11.91 mm virtual-condition boundary. The minimum face-to-face tip gap falls about 0.056 mm short of the 9.40 mm requirement.\"\n}"
+  }
+}

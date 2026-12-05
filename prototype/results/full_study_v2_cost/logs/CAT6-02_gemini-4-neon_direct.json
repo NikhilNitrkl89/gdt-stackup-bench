@@ -1,0 +1,60 @@
+{
+  "record": {
+    "problem_id": "CAT6-02",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 6: Adversarial / Invalid",
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 25.76,
+    "attempts": 1,
+    "is_valid_gt": false,
+    "is_valid_pred": false,
+    "gt_min": null,
+    "gt_max": null,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 25.76,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 1503,
+      "output_tokens": 2827,
+      "reasoning_tokens": 2443,
+      "cached_input_tokens": 0,
+      "stop_reasons": [
+        "STOP"
+      ],
+      "per_call": [
+        {
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "input_tokens": 1503,
+          "output_tokens": 2827,
+          "reasoning_tokens": 2443,
+          "cached_input_tokens": 0,
+          "stop_reason": "STOP"
+        }
+      ]
+    }
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT6-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "Two invalidating defects: (1) Illegal GD&T callout under ASME Y14.5-2018 \u2014 flatness 0.05 (M) applies an MMC modifier to planar bottom face Datum A, which is not a feature of size; (2) Worst-case interference between mating parts \u2014 the integral pin (\u00d810.10 \u00b1 0.05, MMC \u00d810.15) is larger than the hole (\u00d810.05 \u00b1 0.10, MMC \u00d89.95, VC \u00d89.75), violating the required clearance fit.",
+      "nominal_gap": null,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "contributors": [],
+      "notes": "Per ASME Y14.5-2018, material condition modifiers such as MMC (M) cannot be applied to a flatness control on a planar surface (non-feature of size); flatness (M) is only permissible when controlling a derived median plane of a feature of size. Additionally, the mating pin and hole cannot be guaranteed to assemble with a clearance fit: even at nominal size the pin (\u00d810.10 mm) exceeds the hole (\u00d810.05 mm), and at worst case the pin MMC (\u00d810.15 mm) interferes with the hole MMC (\u00d89.95 mm) by 0.20 mm (and with the hole position virtual condition of \u00d89.75 mm by 0.40 mm). Consequently, a valid worst-case clearance stack-up for Gap G cannot be performed."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"Two invalidating defects: (1) Illegal GD&T callout under ASME Y14.5-2018 \u2014 flatness 0.05 (M) applies an MMC modifier to planar bottom face Datum A, which is not a feature of size; (2) Worst-case interference between mating parts \u2014 the integral pin (\u00d810.10 \u00b1 0.05, MMC \u00d810.15) is larger than the hole (\u00d810.05 \u00b1 0.10, MMC \u00d89.95, VC \u00d89.75), violating the required clearance fit.\",\n  \"nominal_gap\": null,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"contributors\": [],\n  \"notes\": \"Per ASME Y14.5-2018, material condition modifiers such as MMC (M) cannot be applied to a flatness control on a planar surface (non-feature of size); flatness (M) is only permissible when controlling a derived median plane of a feature of size. Additionally, the mating pin and hole cannot be guaranteed to assemble with a clearance fit: even at nominal size the pin (\u00d810.10 mm) exceeds the hole (\u00d810.05 mm), and at worst case the pin MMC (\u00d810.15 mm) interferes with the hole MMC (\u00d89.95 mm) by 0.20 mm (and with the hole position virtual condition of \u00d89.75 mm by 0.40 mm). Consequently, a valid worst-case clearance stack-up for Gap G cannot be performed.\"\n}"
+  }
+}

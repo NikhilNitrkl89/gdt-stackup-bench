@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 66.9,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.055,
+    "pred_max": 13.745,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.06,
+    "err_max_mm": 0.06,
+    "max_err_mm": 0.06,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.055,
+      "wc_max_gap": 13.745,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 to Datum B axis: basic 48.00 (boxed), no tolerance of its own",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimension; the location tolerance comes from the profile control"
+        },
+        {
+          "link": "Wall S1 surface profile 0.44 U 0.32 |A|B(M)",
+          "neg_mm": 0.32,
+          "pos_mm": 0.12,
+          "rule": "Unequal-disposed profile (U): 0.32 outside material, 0.12 inside material. The wall is material on the left, so outside material moves the face toward the tower and reduces G, and inside material increases G."
+        },
+        {
+          "link": "Datum B shift at MMC (bore \u00d810.00\u00b10.05, perpendicularity \u00d80.05 M, virtual condition 9.90)",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum feature shift = (10.05 \u2212 9.90)/2 radial, at the largest bore"
+        },
+        {
+          "link": "Pin \u00d89.82\u00b10.03 in bore \u00d810.00\u00b10.05 (radial float of Part 2 on Part 1)",
+          "neg_mm": 0.13,
+          "pos_mm": 0.13,
+          "rule": "Worst-case radial clearance = (10.05 \u2212 9.79)/2"
+        },
+        {
+          "link": "Pin axis to stop shoulder 16.00 \u00b10.08 (Part 2)",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Plus/minus size tolerance, direct worst case; the shoulder is 16 mm left of the pin axis, so G = 48 \u2212 16 \u2212 19"
+        },
+        {
+          "link": "Tower width 19.00 \u00b10.10 (Part 3)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size tolerance, direct worst case; Rule #1 envelope applies"
+        },
+        {
+          "link": "Pad parallelism 0.06 |C over W = 24.00, tower tilt at H = 72.00",
+          "neg_mm": 0.18,
+          "pos_mm": 0.18,
+          "rule": "Tilt of 0.06/24 rad gives 72 \u00d7 0.06/24 = 0.18 mm lateral shift at the tip"
+        },
+        {
+          "link": "Tower left face perpendicularity 0.06 |F, at tip",
+          "neg_mm": 0.06,
+          "pos_mm": 0.06,
+          "rule": "The full 0.06 zone width is taken at the tip, either direction"
+        }
+      ],
+      "notes": "G = 48.00 \u2212 16.00 \u2212 19.00 = 13.00 mm nominal. Worst-case negative sum = 0.32 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 + 0.06 = 0.945, so min G = 12.055 mm. Worst-case positive sum = 0.12 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 + 0.06 = 0.745, so max G = 13.745 mm. Min G of 12.055 is below the 12.20 requirement (short by 0.145 mm), so the stack fails worst case. Base L = 110.0 \u00b10.5, base T = 22.0 \u00b10.2, the 13.00 REF and the part 2 thickness are not in the horizontal loop and are excluded. The stop-face perpendicularity to C has no stated value and is not included. Assumptions: the datum shift and pin-to-bore float are taken as additive, and the 0.18 tilt and 0.06 perpendicularity are taken as fully adverse at the tip."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.055,\n  \"wc_max_gap\": 13.745,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 to Datum B axis: basic 48.00 (boxed), no tolerance of its own\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimension; the location tolerance comes from the profile control\"},\n    {\"link\": \"Wall S1 surface profile 0.44 U 0.32 |A|B(M)\", \"neg_mm\": 0.32, \"pos_mm\": 0.12, \"rule\": \"Unequal-disposed profile (U): 0.32 outside material, 0.12 inside material. The wall is material on the left, so outside material moves the face toward the tower and reduces G, and inside material increases G.\"},\n    {\"link\": \"Datum B shift at MMC (bore \u00d810.00\u00b10.05, perpendicularity \u00d80.05 M, virtual condition 9.90)\", \"neg_mm\": 0.075, \"pos_mm\": 0.075, \"rule\": \"Datum feature shift = (10.05 \u2212 9.90)/2 radial, at the largest bore\"},\n    {\"link\": \"Pin \u00d89.82\u00b10.03 in bore \u00d810.00\u00b10.05 (radial float of Part 2 on Part 1)\", \"neg_mm\": 0.13, \"pos_mm\": 0.13, \"rule\": \"Worst-case radial clearance = (10.05 \u2212 9.79)/2\"},\n    {\"link\": \"Pin axis to stop shoulder 16.00 \u00b10.08 (Part 2)\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Plus/minus size tolerance, direct worst case; the shoulder is 16 mm left of the pin axis, so G = 48 \u2212 16 \u2212 19\"},\n    {\"link\": \"Tower width 19.00 \u00b10.10 (Part 3)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size tolerance, direct worst case; Rule #1 envelope applies\"},\n    {\"link\": \"Pad parallelism 0.06 |C over W = 24.00, tower tilt at H = 72.00\", \"neg_mm\": 0.18, \"pos_mm\": 0.18, \"rule\": \"Tilt of 0.06/24 rad gives 72 \u00d7 0.06/24 = 0.18 mm lateral shift at the tip\"},\n    {\"link\": \"Tower left face perpendicularity 0.06 |F, at tip\", \"neg_mm\": 0.06, \"pos_mm\": 0.06, \"rule\": \"The full 0.06 zone width is taken at the tip, either direction\"}\n  ],\n  \"notes\": \"G = 48.00 \u2212 16.00 \u2212 19.00 = 13.00 mm nominal. Worst-case negative sum = 0.32 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 + 0.06 = 0.945, so min G = 12.055 mm. Worst-case positive sum = 0.12 + 0.075 + 0.13 + 0.08 + 0.10 + 0.18 + 0.06 = 0.745, so max G = 13.745 mm. Min G of 12.055 is below the 12.20 requirement (short by 0.145 mm), so the stack fails worst case. Base L = 110.0 \u00b10.5, base T = 22.0 \u00b10.2, the 13.00 REF and the part 2 thickness are not in the horizontal loop and are excluded. The stop-face perpendicularity to C has no stated value and is not included. Assumptions: the datum shift and pin-to-bore float are taken as additive, and the 0.18 tilt and 0.06 perpendicularity are taken as fully adverse at the tip.\"\n}\n```"
+  }
+}

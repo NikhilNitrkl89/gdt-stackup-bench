@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT1-11",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 1: 1D Linear Coordinate",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 9.47,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 6.63,
+    "gt_max": 7.37,
+    "pred_min": 6.63,
+    "pred_max": 7.37,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 9.47
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT1-11. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 7.0,
+      "wc_min_gap": 6.63,
+      "wc_max_gap": 7.37,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "CAVITY A",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Equal bilateral tolerance \u00b10.10 mm on Cavity A length"
+        },
+        {
+          "link": "PART 2: SPACER (B)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Equal bilateral tolerance \u00b10.10 mm on Part 2 length B"
+        },
+        {
+          "link": "PART 3: GEAR (C)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Equal bilateral tolerance \u00b10.12 mm on Part 3 length C"
+        },
+        {
+          "link": "PART 4 (D)",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Equal bilateral tolerance \u00b10.05 mm on Part 4 length D"
+        }
+      ],
+      "notes": "Gap G = Cavity A - B - C - D = 63.50 - (22.50 + 25.50 + 8.50) = 7.00 mm nominal. Total stack tolerance = \u00b1(0.10 + 0.10 + 0.12 + 0.05) = \u00b10.37 mm. Worst-case range is [6.63 mm, 7.37 mm]. The minimum gap of 6.63 mm fails the specification requirement of \u2265 6.65 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 7.00,\n  \"wc_min_gap\": 6.63,\n  \"wc_max_gap\": 7.37,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"CAVITY A\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Equal bilateral tolerance \u00b10.10 mm on Cavity A length\"\n    },\n    {\n      \"link\": \"PART 2: SPACER (B)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Equal bilateral tolerance \u00b10.10 mm on Part 2 length B\"\n    },\n    {\n      \"link\": \"PART 3: GEAR (C)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Equal bilateral tolerance \u00b10.12 mm on Part 3 length C\"\n    },\n    {\n      \"link\": \"PART 4 (D)\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Equal bilateral tolerance \u00b10.05 mm on Part 4 length D\"\n    }\n  ],\n  \"notes\": \"Gap G = Cavity A - B - C - D = 63.50 - (22.50 + 25.50 + 8.50) = 7.00 mm nominal. Total stack tolerance = \u00b1(0.10 + 0.10 + 0.12 + 0.05) = \u00b10.37 mm. Worst-case range is [6.63 mm, 7.37 mm]. The minimum gap of 6.63 mm fails the specification requirement of \u2265 6.65 mm.\"\n}"
+  }
+}

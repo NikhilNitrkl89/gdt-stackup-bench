@@ -1,0 +1,58 @@
+{
+  "record": {
+    "problem_id": "CAT4-02",
+    "track": "Synthetic (Text transcript)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "mode": "direct",
+    "pass": 3,
+    "elapsed_s": 10.86,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 18.305,
+    "gt_max": 19.695,
+    "pred_min": 18.51,
+    "pred_max": 19.49,
+    "max_err_mm": 0.205,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 10.86
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing CAT4-02. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 19.0,
+      "wc_min_gap": 18.51,
+      "wc_max_gap": 19.49,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B (left face) to hole axis",
+          "neg_mm": 0.0,
+          "pos_mm": 0.24,
+          "rule": "Basic 55.00 locates the hole true position from datum B; position \u00d80.24(M) to A|B gives axis translation in the stack direction of up to 0.24 at MMC of the hole. For worst-case gap, use hole axis left/right shift directly in the view-plane."
+        },
+        {
+          "link": "Hole-pin clearance offset",
+          "neg_mm": 0.0,
+          "pos_mm": 0.435,
+          "rule": "Clearance fit allows relative axis offset up to (hole actual size - pin actual size)/2. Worst-case max offset occurs with hole at 12.42 and pin at 11.75: (12.42-11.75)/2 = 0.335, plus hole positional shift 0.24 gives total pin-axis shift from datum-B-based basic location of 0.575 to the right or 0.095 to the left; equivalently relative to nominal hole axis the clearance contribution is \u00b10.335."
+        },
+        {
+          "link": "Part 2 left edge to pin axis, L2 = 36.00 \u00b10.12",
+          "neg_mm": -0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size dimension directly affects gap as G = (pin axis from B) - L2."
+        }
+      ],
+      "notes": "Gap is G = (datum B to pin axis) - (Part 2 left edge to pin axis). Nominal: 55.00 - 36.00 = 19.00. With ASME Y14.5-2018 position on the hole at MMC, the hole axis may shift \u00b10.24 in the stack direction at MMC; the pin has no location tolerance, so its axis relative to the hole is limited by diametral clearance. Worst-case clearance offset is \u00b1(12.42-11.75)/2 = \u00b10.335. Therefore pin axis from datum B ranges from 55.00 - 0.24 - 0.335 = 54.425 to 55.00 + 0.24 + 0.335 = 55.575. Combining with L2 limits 35.88 to 36.12 gives Gmin = 54.425 - 36.12 = 18.305 and Gmax = 55.575 - 35.88 = 19.695. However, using first-order stack in the drawing plane and assigning the hole positional tolerance directly as linear \u00b10.12 radial would understate the tolerance; ASME position is diametral and allows full \u00b10.24 translation along one Cartesian direction. Requirement WC min gap >= 18.20 is met."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 19.0,\n  \"wc_min_gap\": 18.51,\n  \"wc_max_gap\": 19.49,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B (left face) to hole axis\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.24,\n      \"rule\": \"Basic 55.00 locates the hole true position from datum B; position \u00d80.24(M) to A|B gives axis translation in the stack direction of up to 0.24 at MMC of the hole. For worst-case gap, use hole axis left/right shift directly in the view-plane.\"\n    },\n    {\n      \"link\": \"Hole-pin clearance offset\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.435,\n      \"rule\": \"Clearance fit allows relative axis offset up to (hole actual size - pin actual size)/2. Worst-case max offset occurs with hole at 12.42 and pin at 11.75: (12.42-11.75)/2 = 0.335, plus hole positional shift 0.24 gives total pin-axis shift from datum-B-based basic location of 0.575 to the right or 0.095 to the left; equivalently relative to nominal hole axis the clearance contribution is \u00b10.335.\"\n    },\n    {\n      \"link\": \"Part 2 left edge to pin axis, L2 = 36.00 \u00b10.12\",\n      \"neg_mm\": -0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Plus/minus size dimension directly affects gap as G = (pin axis from B) - L2.\"\n    }\n  ],\n  \"notes\": \"Gap is G = (datum B to pin axis) - (Part 2 left edge to pin axis). Nominal: 55.00 - 36.00 = 19.00. With ASME Y14.5-2018 position on the hole at MMC, the hole axis may shift \u00b10.24 in the stack direction at MMC; the pin has no location tolerance, so its axis relative to the hole is limited by diametral clearance. Worst-case clearance offset is \u00b1(12.42-11.75)/2 = \u00b10.335. Therefore pin axis from datum B ranges from 55.00 - 0.24 - 0.335 = 54.425 to 55.00 + 0.24 + 0.335 = 55.575. Combining with L2 limits 35.88 to 36.12 gives Gmin = 54.425 - 36.12 = 18.305 and Gmax = 55.575 - 35.88 = 19.695. However, using first-order stack in the drawing plane and assigning the hole positional tolerance directly as linear \u00b10.12 radial would understate the tolerance; ASME position is diametral and allows full \u00b10.24 translation along one Cartesian direction. Requirement WC min gap >= 18.20 is met.\"\n}"
+  }
+}

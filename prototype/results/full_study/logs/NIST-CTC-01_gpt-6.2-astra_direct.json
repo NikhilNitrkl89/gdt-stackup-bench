@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "NIST-CTC-01",
+    "track": "Real-World NIST (PDF)",
+    "category": "NIST Real-World (MBE PMI)",
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "mode": "direct",
+    "elapsed_s": 10.76,
+    "is_valid_gt": true,
+    "is_valid_pred": false,
+    "gt_min": 34.05,
+    "gt_max": 35.95,
+    "pred_min": null,
+    "pred_max": null,
+    "max_err_mm": null,
+    "exact_pass": false,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": false,
+      "defect_reason": "The 0.75 position frame controls a notch width, not the \u00d834.8\u201335.2 mounting bore.",
+      "nominal_gap": 35.0,
+      "wc_min_gap": null,
+      "wc_max_gap": null,
+      "passes_wc": null,
+      "notes": "Under ASME Y14.5-2018, the frame on the notch width controls its derived median plane at RFS. It does not locate the bore axis, so the bore\u2019s positioned boundaries and pass status cannot be determined."
+    },
+    "raw": "{\n  \"is_valid_drawing\": false,\n  \"defect_reason\": \"The 0.75 position frame controls a notch width, not the \u00d834.8\u201335.2 mounting bore.\",\n  \"nominal_gap\": 35.0,\n  \"wc_min_gap\": null,\n  \"wc_max_gap\": null,\n  \"passes_wc\": null,\n  \"notes\": \"Under ASME Y14.5-2018, the frame on the notch width controls its derived median plane at RFS. It does not locate the bore axis, so the bore\u2019s positioned boundaries and pass status cannot be determined.\"\n}"
+  }
+}

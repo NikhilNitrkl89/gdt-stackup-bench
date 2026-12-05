@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-09",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 20.39,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 9.96,
+    "gt_max": 11.04,
+    "pred_min": 9.96027,
+    "pred_max": 11.04174,
+    "max_err_mm": 0.0017,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 20.39
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-09. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 9.96027,
+      "wc_max_gap": 11.04174,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "L1: left wall to stop",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "The stop spacing enters the gap directly."
+        },
+        {
+          "link": "L2: local width of Part 2 at the top",
+          "neg_mm": -0.15,
+          "pos_mm": 0.15,
+          "rule": "Subtract the local top width, which is bounded by the 29.85 to 30.15 mm size limits."
+        },
+        {
+          "link": "Part 2 left-face perpendicularity to F",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Do not add 0.05 mm to the top-width limits. The perpendicularity zone permits up to 0.05 mm difference between the top and base widths and thus affects the pad-tilt calculation."
+        },
+        {
+          "link": "Pad parallelism to A transferred through seated datum F",
+          "neg_mm": -0.23973,
+          "pos_mm": 0.24174,
+          "rule": "Use the first-order tip shift 0.08 times 90.20 divided by the seated base width. At maximum top width the base can be as narrow as 30.10 mm; at minimum top width it can be 29.85 mm."
+        }
+      ],
+      "notes": "The closing tilt bears at the bottom of the stop. For the opening tilt, a raised contact reduces the lever arm; the upper gap bound uses the zero-height limit because the stop height has only a maximum. The minimum gap exceeds the 9.86 mm requirement by about 0.10 mm."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 9.96027,\n  \"wc_max_gap\": 11.04174,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"L1: left wall to stop\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"The stop spacing enters the gap directly.\"\n    },\n    {\n      \"link\": \"L2: local width of Part 2 at the top\",\n      \"neg_mm\": -0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Subtract the local top width, which is bounded by the 29.85 to 30.15 mm size limits.\"\n    },\n    {\n      \"link\": \"Part 2 left-face perpendicularity to F\",\n      \"neg_mm\": 0.0,\n      \"pos_mm\": 0.0,\n      \"rule\": \"Do not add 0.05 mm to the top-width limits. The perpendicularity zone permits up to 0.05 mm difference between the top and base widths and thus affects the pad-tilt calculation.\"\n    },\n    {\n      \"link\": \"Pad parallelism to A transferred through seated datum F\",\n      \"neg_mm\": -0.23973,\n      \"pos_mm\": 0.24174,\n      \"rule\": \"Use the first-order tip shift 0.08 times 90.20 divided by the seated base width. At maximum top width the base can be as narrow as 30.10 mm; at minimum top width it can be 29.85 mm.\"\n    }\n  ],\n  \"notes\": \"The closing tilt bears at the bottom of the stop. For the opening tilt, a raised contact reduces the lever arm; the upper gap bound uses the zero-height limit because the stop height has only a maximum. The minimum gap exceeds the 9.86 mm requirement by about 0.10 mm.\"\n}"
+  }
+}

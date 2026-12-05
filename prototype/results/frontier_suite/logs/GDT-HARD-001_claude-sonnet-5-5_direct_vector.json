@@ -1,0 +1,91 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-001",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "elapsed_s": 55.16,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "pred_min": 9.265,
+    "pred_max": 10.935,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false,
+    "verdict_match": true,
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 9.345,
+    "gt_max": 10.855,
+    "err_min_mm": 0.08,
+    "err_max_mm": 0.08,
+    "max_err_mm": 0.08,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "nominal_gap": 10.0,
+      "wc_min_gap": 9.265,
+      "wc_max_gap": 10.935,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall S1 inner face: profile 0.40 with \u24ca 0.10 to A|B(M), basic 45.00 to bore axis. Zone is 0.10 outside material (toward the gap) and 0.30 inside material.",
+          "neg_mm": 0.1,
+          "pos_mm": 0.3,
+          "rule": "Unequal-disposition profile (U modifier, ASME Y14.5-2018 \u00a78.2.1.3). The basic 45.00 carries no tolerance of its own."
+        },
+        {
+          "link": "Datum B shift: bore \u00d812.00\u00b10.05 at LMC 12.05 against virtual condition 11.91 (MMC 11.95 minus perpendicularity 0.04)",
+          "neg_mm": 0.07,
+          "pos_mm": 0.07,
+          "rule": "Datum feature B referenced at MMC. Shift = (12.05 \u2212 11.91)/2 = \u00b10.07 (\u00a77.11.3, datum feature at MMC with a \u24c2-modified orientation control)."
+        },
+        {
+          "link": "Pin \u00d811.85\u00b10.03 floating in bore \u00d812.05 (LMC to LMC)",
+          "neg_mm": 0.115,
+          "pos_mm": 0.115,
+          "rule": "Radial clearance (12.05 \u2212 11.82)/2 = \u00b10.115 (worst-case fit)."
+        },
+        {
+          "link": "Pin axis to stop shoulder 15.00\u00b10.10 (shoulder is on the wall side of the pin axis)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Plus/minus size dimension, worst-case limits. A larger value brings the shoulder closer to the wall."
+        },
+        {
+          "link": "Tower width 20.00\u00b10.12 (right face G butts the stop shoulder)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Plus/minus size dimension, worst-case limits. A wider tower brings the left face closer to the wall."
+        },
+        {
+          "link": "Pad top parallelism 0.06 to C, over pad W = 30.00, giving tower lean at H = 75",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Tilt = 0.06/30 \u00d7 75 = 0.15 at the tip. Orientation tolerance expressed as angular amplification (worst-case tilt either way)."
+        },
+        {
+          "link": "Tower left face perpendicularity 0.08 to F",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Full width of the 0.08 orientation zone taken at the tip, in either direction."
+        },
+        {
+          "link": "Distractors: Base L 110.0\u00b10.5, Base T 22.0\u00b10.2, 10.00 REF, Part 2 thickness 14.0\u00b10.15, pad W = 30.00 (used only for the tilt)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Not in the horizontal loop. Reference dimensions carry no tolerance, and vertical sizes do not move G. Datums A and C are in flush contact."
+        }
+      ],
+      "notes": "Horizontal loop: wall S1 to bore axis (basic 45.00), minus the pin-to-stop dimension (15.00), minus the tower width (20.00), gives a nominal gap of 10.00. Worst-case, all contributors add arithmetically. The gap shrinks by 0.735 (0.10 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15 + 0.08), so the minimum is 9.265. The gap grows by 0.935 (0.30 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15 + 0.08), so the maximum is 10.935. The requirement is G \u2265 9.40, and the minimum misses it by 0.135 mm, so the stack fails worst-case. Modeling assumptions: the stop face squareness to C has no numeric tolerance, so it contributes 0. Part 2 is held flat on Datum A, so pin tilt in the bore is not added."
+    },
+    "raw": "```json\n{\n  \"nominal_gap\": 10.0,\n  \"wc_min_gap\": 9.265,\n  \"wc_max_gap\": 10.935,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall S1 inner face: profile 0.40 with \u24ca 0.10 to A|B(M), basic 45.00 to bore axis. Zone is 0.10 outside material (toward the gap) and 0.30 inside material.\", \"neg_mm\": 0.10, \"pos_mm\": 0.30, \"rule\": \"Unequal-disposition profile (U modifier, ASME Y14.5-2018 \u00a78.2.1.3). The basic 45.00 carries no tolerance of its own.\"},\n    {\"link\": \"Datum B shift: bore \u00d812.00\u00b10.05 at LMC 12.05 against virtual condition 11.91 (MMC 11.95 minus perpendicularity 0.04)\", \"neg_mm\": 0.07, \"pos_mm\": 0.07, \"rule\": \"Datum feature B referenced at MMC. Shift = (12.05 \u2212 11.91)/2 = \u00b10.07 (\u00a77.11.3, datum feature at MMC with a \u24c2-modified orientation control).\"},\n    {\"link\": \"Pin \u00d811.85\u00b10.03 floating in bore \u00d812.05 (LMC to LMC)\", \"neg_mm\": 0.115, \"pos_mm\": 0.115, \"rule\": \"Radial clearance (12.05 \u2212 11.82)/2 = \u00b10.115 (worst-case fit).\"},\n    {\"link\": \"Pin axis to stop shoulder 15.00\u00b10.10 (shoulder is on the wall side of the pin axis)\", \"neg_mm\": 0.10, \"pos_mm\": 0.10, \"rule\": \"Plus/minus size dimension, worst-case limits. A larger value brings the shoulder closer to the wall.\"},\n    {\"link\": \"Tower width 20.00\u00b10.12 (right face G butts the stop shoulder)\", \"neg_mm\": 0.12, \"pos_mm\": 0.12, \"rule\": \"Plus/minus size dimension, worst-case limits. A wider tower brings the left face closer to the wall.\"},\n    {\"link\": \"Pad top parallelism 0.06 to C, over pad W = 30.00, giving tower lean at H = 75\", \"neg_mm\": 0.15, \"pos_mm\": 0.15, \"rule\": \"Tilt = 0.06/30 \u00d7 75 = 0.15 at the tip. Orientation tolerance expressed as angular amplification (worst-case tilt either way).\"},\n    {\"link\": \"Tower left face perpendicularity 0.08 to F\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Full width of the 0.08 orientation zone taken at the tip, in either direction.\"},\n    {\"link\": \"Distractors: Base L 110.0\u00b10.5, Base T 22.0\u00b10.2, 10.00 REF, Part 2 thickness 14.0\u00b10.15, pad W = 30.00 (used only for the tilt)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Not in the horizontal loop. Reference dimensions carry no tolerance, and vertical sizes do not move G. Datums A and C are in flush contact.\"}\n  ],\n  \"notes\": \"Horizontal loop: wall S1 to bore axis (basic 45.00), minus the pin-to-stop dimension (15.00), minus the tower width (20.00), gives a nominal gap of 10.00. Worst-case, all contributors add arithmetically. The gap shrinks by 0.735 (0.10 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15 + 0.08), so the minimum is 9.265. The gap grows by 0.935 (0.30 + 0.07 + 0.115 + 0.10 + 0.12 + 0.15 + 0.08), so the maximum is 10.935. The requirement is G \u2265 9.40, and the minimum misses it by 0.135 mm, so the stack fails worst-case. Modeling assumptions: the stop face squareness to C has no numeric tolerance, so it contributes 0. Part 2 is held flat on Datum A, so pin tilt in the bore is not added.\"\n}\n```"
+  }
+}

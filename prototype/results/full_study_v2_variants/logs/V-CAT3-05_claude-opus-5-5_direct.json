@@ -1,0 +1,70 @@
+{
+  "record": {
+    "problem_id": "V-CAT3-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 3: Position & Profile (RFS)",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 16.31,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 13.455,
+    "gt_max": 14.265,
+    "pred_min": 13.455,
+    "pred_max": 14.265,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 16.31
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT3-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 14.0,
+      "wc_min_gap": 13.455,
+      "wc_max_gap": 14.265,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "Wall face to bore axis, 46.50 BASIC (boxed)",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Basic dimensions carry no tolerance; variation comes from the geometric controls"
+        },
+        {
+          "link": "Wall face profile of a surface 0.40 (U) 0.34 |A|B|",
+          "neg_mm": 0.34,
+          "pos_mm": 0.06,
+          "rule": "Unequally disposed profile: 0.34 lies on the material-adding side. That side moves the wall face toward the pin and closes the gap. The remaining 0.06 lies inside the material and opens the gap."
+        },
+        {
+          "link": "Bore position \u00d80.25 |A|B| (RFS)",
+          "neg_mm": 0.125,
+          "pos_mm": 0.125,
+          "rule": "Diametral position zone at RFS (no modifier, so no bonus tolerance) gives \u00b10.125 axis shift along the stack direction"
+        },
+        {
+          "link": "Bore size \u00d810.00 \u00b10.05",
+          "neg_mm": 0.0,
+          "pos_mm": 0.0,
+          "rule": "Zero-clearance press fit centers the pin on the bore axis, so bore size does not shift the pin and adds no float"
+        },
+        {
+          "link": "Pin L2: pin axis to pin left face, 32.50 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Directly toleranced linear dimension"
+        }
+      ],
+      "notes": "Loop: G = 46.50 (wall face to bore axis, basic) - 32.50 (pin axis to pin face) = 14.00 nominal, which matches the 14.00 REF. The bore is located 13.00 basic from datum B, and the wall profile is related to A|B, so the loop closes legally. Per Y14.5-2018, the profile value following the (U) symbol is the portion of the zone toward the material-adding side. Here that is 0.34, which closes the gap, and 0.06 opens it. The bore position is RFS, giving \u00b10.125. The press fit makes the pin axis coincide with the bore axis, so bore size adds nothing. L2 contributes \u00b10.08. WC min = 14.00 - 0.34 - 0.125 - 0.08 = 13.455 mm. WC max = 14.00 + 0.06 + 0.125 + 0.08 = 14.265 mm. The worst-case minimum of 13.455 is below the required 13.51, so the design fails the requirement. The drawing itself is complete and legal, and the parts cannot interfere."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 14.00,\n  \"wc_min_gap\": 13.455,\n  \"wc_max_gap\": 14.265,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\"link\": \"Wall face to bore axis, 46.50 BASIC (boxed)\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Basic dimensions carry no tolerance; variation comes from the geometric controls\"},\n    {\"link\": \"Wall face profile of a surface 0.40 (U) 0.34 |A|B|\", \"neg_mm\": 0.34, \"pos_mm\": 0.06, \"rule\": \"Unequally disposed profile: 0.34 lies on the material-adding side. That side moves the wall face toward the pin and closes the gap. The remaining 0.06 lies inside the material and opens the gap.\"},\n    {\"link\": \"Bore position \u00d80.25 |A|B| (RFS)\", \"neg_mm\": 0.125, \"pos_mm\": 0.125, \"rule\": \"Diametral position zone at RFS (no modifier, so no bonus tolerance) gives \u00b10.125 axis shift along the stack direction\"},\n    {\"link\": \"Bore size \u00d810.00 \u00b10.05\", \"neg_mm\": 0.0, \"pos_mm\": 0.0, \"rule\": \"Zero-clearance press fit centers the pin on the bore axis, so bore size does not shift the pin and adds no float\"},\n    {\"link\": \"Pin L2: pin axis to pin left face, 32.50 \u00b10.08\", \"neg_mm\": 0.08, \"pos_mm\": 0.08, \"rule\": \"Directly toleranced linear dimension\"}\n  ],\n  \"notes\": \"Loop: G = 46.50 (wall face to bore axis, basic) - 32.50 (pin axis to pin face) = 14.00 nominal, which matches the 14.00 REF. The bore is located 13.00 basic from datum B, and the wall profile is related to A|B, so the loop closes legally. Per Y14.5-2018, the profile value following the (U) symbol is the portion of the zone toward the material-adding side. Here that is 0.34, which closes the gap, and 0.06 opens it. The bore position is RFS, giving \u00b10.125. The press fit makes the pin axis coincide with the bore axis, so bore size adds nothing. L2 contributes \u00b10.08. WC min = 14.00 - 0.34 - 0.125 - 0.08 = 13.455 mm. WC max = 14.00 + 0.06 + 0.125 + 0.08 = 14.265 mm. The worst-case minimum of 13.455 is below the required 13.51, so the design fails the requirement. The drawing itself is complete and legal, and the parts cannot interfere.\"\n}"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "retrieved": "2026-12-05",
+  "notes": [
+    "OpenAI and Anthropic: creation dates returned by each provider's Models API (GET /v1/models/{id}); OpenAI 'created' is the API model object's creation time and can precede the public announcement by a day or two.",
+    "Google: dates of the announcing entries in the Gemini API changelog (https://aistudio.google.com/docs/changelog). Gemma 4: the changelog says 2026-04-02 (available on AI Studio); the Gemma releases page (https://gemma.ai/models/releases/) says 2026-03-31 for the model release.",
+    "gemini-2.5-pro is listed for context only: the API returns 404 'no longer available to new users' (changelog: deprecated 2026-11-02, routed to gemini-3.8-flash 2026-12-01), so it is not in the study."
+  ],
+  "models": {
+    "gemini-2.5-pro":         {"date": "2025-06-17", "source": "Gemini API changelog (stable release)", "in_study": false},
+    "gemini-3.1-pro-preview": {"date": "2026-02-19", "source": "Gemini API changelog"},
+    "gpt-5.4":                {"date": "2026-03-05", "source": "OpenAI Models API created"},
+    "gemma-4-31b-it":         {"date": "2026-04-02", "source": "Gemini API changelog (Gemma releases page: 2026-03-31)"},
+    "gemini-3.5-flash":       {"date": "2026-05-19", "source": "Gemini API changelog (GA)"},
+    "claude-opus-5-5":        {"date": "2026-09-21", "source": "Anthropic Models API created_at"},
+    "claude-sonnet-5-5":      {"date": "2026-09-28", "source": "Anthropic Models API created_at"},
+    "gpt-6.2-astra":          {"date": "2026-10-31", "source": "OpenAI Models API created"},
+    "gpt-6.2-sol":            {"date": "2026-11-02", "source": "OpenAI Models API created"},
+    "gemini-4-hydrogen":      {"date": "2026-11-12", "source": "Gemini API changelog (GA)"},
+    "gemini-4-neon":          {"date": "2026-11-18", "source": "Gemini API changelog (GA)"}
+  }
+}

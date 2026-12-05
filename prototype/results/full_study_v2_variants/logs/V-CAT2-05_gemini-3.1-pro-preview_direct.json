@@ -1,0 +1,64 @@
+{
+  "record": {
+    "problem_id": "V-CAT2-05",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 2: Form & Orientation",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "mode": "direct",
+    "pass": 1,
+    "elapsed_s": 125.0,
+    "attempts": 1,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 10.17,
+    "gt_max": 10.83,
+    "pred_min": 10.12,
+    "pred_max": 10.88,
+    "max_err_mm": 0.05,
+    "exact_pass": false,
+    "failure_type": "",
+    "error": "",
+    "wall_s": 125.0
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up for Gap G on drawing V-CAT2-05. Report the nominal gap, the worst-case minimum and maximum of Gap G (mm), and whether the worst-case minimum meets the requirement stated on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"is_valid_drawing\": <bool: true if the drawing gives enough information to compute Gap G; false only if a dimension needed to close the loop is missing, a GD&T callout is illegal under ASME Y14.5, or the mating parts can interfere at worst case. A gap that fails the functional requirement does NOT make the drawing invalid; report that with passes_wc>,\n  \"defect_reason\": \"<empty string if valid, else a concise description of the defect>\",\n  \"nominal_gap\": <float or null>,\n  \"wc_min_gap\": <float or null>,\n  \"wc_max_gap\": <float or null>,\n  \"passes_wc\": <bool or null>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 10.5,
+      "wc_min_gap": 10.12,
+      "wc_max_gap": 10.88,
+      "passes_wc": false,
+      "contributors": [
+        {
+          "link": "L1",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance of Part 1 stepped base"
+        },
+        {
+          "link": "L2",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Size tolerance of Part 2 tall block"
+        },
+        {
+          "link": "Pad Parallelism",
+          "neg_mm": 0.09,
+          "pos_mm": 0.09,
+          "rule": "Tilt effect: H * (tolerance / contact_width) = 114 * (0.03 / 38.00)"
+        },
+        {
+          "link": "Part 2 Perpendicularity",
+          "neg_mm": 0.05,
+          "pos_mm": 0.05,
+          "rule": "Orientation tolerance allows additional horizontal shift of the left face"
+        }
+      ],
+      "notes": "The worst-case minimum gap is calculated by taking the minimum L1, maximum L2, and adding the maximum inward tilt and form variations. The pad parallelism allows Part 2 to tilt, causing a horizontal shift at the top of 114 * (0.03 / 38) = 0.09 mm. The perpendicularity of Part 2's left face allows an additional 0.05 mm shift. The resulting WC min gap of 10.12 mm fails to meet the 10.27 mm requirement."
+    },
+    "raw": "{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 10.50,\n  \"wc_min_gap\": 10.12,\n  \"wc_max_gap\": 10.88,\n  \"passes_wc\": false,\n  \"contributors\": [\n    {\n      \"link\": \"L1\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size tolerance of Part 1 stepped base\"\n    },\n    {\n      \"link\": \"L2\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Size tolerance of Part 2 tall block\"\n    },\n    {\n      \"link\": \"Pad Parallelism\",\n      \"neg_mm\": 0.09,\n      \"pos_mm\": 0.09,\n      \"rule\": \"Tilt effect: H * (tolerance / contact_width) = 114 * (0.03 / 38.00)\"\n    },\n    {\n      \"link\": \"Part 2 Perpendicularity\",\n      \"neg_mm\": 0.05,\n      \"pos_mm\": 0.05,\n      \"rule\": \"Orientation tolerance allows additional horizontal shift of the left face\"\n    }\n  ],\n  \"notes\": \"The worst-case minimum gap is calculated by taking the minimum L1, maximum L2, and adding the maximum inward tilt and form variations. The pad parallelism allows Part 2 to tilt, causing a horizontal shift at the top of 114 * (0.03 / 38) = 0.09 mm. The perpendicularity of Part 2's left face allows an additional 0.05 mm shift. The resulting WC min gap of 10.12 mm fails to meet the 10.27 mm requirement.\"\n}"
+  }
+}

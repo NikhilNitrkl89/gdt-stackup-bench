@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-002",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "methodology": "direct_text",
+    "modality": "txt",
+    "mode": "direct",
+    "pass": 1,
+    "checklist": false,
+    "elapsed_s": 60.29,
+    "wall_s": 60.29,
+    "attempts": 1,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "pred_min": 11.17,
+    "pred_max": 13.03,
+    "err_min_mm": 0.01,
+    "err_max_mm": 0.01,
+    "max_err_mm": 0.01,
+    "exact_pass": false,
+    "verdict_match": true,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 11.18,
+    "gt_max": 13.02,
+    "err_min_mm": 0.01,
+    "err_max_mm": 0.01,
+    "max_err_mm": 0.01,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 12.0,
+      "wc_min_gap": 11.17,
+      "wc_max_gap": 13.03,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 Wall S1 profile relative to bore center line (basic 55.00 mm)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.35,
+          "rule": "Profile 0.50 U 0.15: 0.15 mm adds material (towards gap), 0.35 mm removes material"
+        },
+        {
+          "link": "Part 1 bore to Part 2 pin radial clearance / shift",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Max radial clearance = (Max Bore 14.06 - Min Pin 13.76) / 2 = 0.15 mm"
+        },
+        {
+          "link": "Part 2 shoulder step face to pin center line (18.00 \u00b10.12 mm)",
+          "neg_mm": 0.12,
+          "pos_mm": 0.12,
+          "rule": "Direct dimensional tolerance \u00b10.12 mm"
+        },
+        {
+          "link": "Part 2 pad parallelism (0.05 mm) tilt amplified by Part 3 height (80.00 mm / 25.00 mm)",
+          "neg_mm": 0.16,
+          "pos_mm": 0.16,
+          "rule": "Angular tilt effect at top = 0.05 * (80.00 / 25.00) = 0.16 mm"
+        },
+        {
+          "link": "Part 3 width (25.00 \u00b10.15 mm)",
+          "neg_mm": 0.15,
+          "pos_mm": 0.15,
+          "rule": "Direct dimensional tolerance \u00b10.15 mm"
+        },
+        {
+          "link": "Part 3 left face perpendicularity to Datum F (0.10 mm)",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Orientation tolerance zone width = 0.10 mm"
+        }
+      ],
+      "notes": "1D worst-case stack along the horizontal axis at the top of Part 3. Nominal gap G = 55.00 - 18.00 - 25.00 = 12.00 mm. Profile 0.50 U 0.15 shifts the S1 wall +0.35/-0.15 mm relative to nominal. Pin-bore assembly play allows \u00b10.15 mm radial shift. Pad parallelism creates an angular tilt of Part 3 amplified by its 80 mm height over the 25 mm pad width (0.05 * 80/25 = 0.16 mm). Total worst-case minimum gap is 11.17 mm, which satisfies the functional specification requirement of G >= 11.10 mm."
+    },
+    "raw": "{\n  \"nominal_gap\": 12.0,\n  \"wc_min_gap\": 11.17,\n  \"wc_max_gap\": 13.03,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 Wall S1 profile relative to bore center line (basic 55.00 mm)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.35,\n      \"rule\": \"Profile 0.50 U 0.15: 0.15 mm adds material (towards gap), 0.35 mm removes material\"\n    },\n    {\n      \"link\": \"Part 1 bore to Part 2 pin radial clearance / shift\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Max radial clearance = (Max Bore 14.06 - Min Pin 13.76) / 2 = 0.15 mm\"\n    },\n    {\n      \"link\": \"Part 2 shoulder step face to pin center line (18.00 \u00b10.12 mm)\",\n      \"neg_mm\": 0.12,\n      \"pos_mm\": 0.12,\n      \"rule\": \"Direct dimensional tolerance \u00b10.12 mm\"\n    },\n    {\n      \"link\": \"Part 2 pad parallelism (0.05 mm) tilt amplified by Part 3 height (80.00 mm / 25.00 mm)\",\n      \"neg_mm\": 0.16,\n      \"pos_mm\": 0.16,\n      \"rule\": \"Angular tilt effect at top = 0.05 * (80.00 / 25.00) = 0.16 mm\"\n    },\n    {\n      \"link\": \"Part 3 width (25.00 \u00b10.15 mm)\",\n      \"neg_mm\": 0.15,\n      \"pos_mm\": 0.15,\n      \"rule\": \"Direct dimensional tolerance \u00b10.15 mm\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity to Datum F (0.10 mm)\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Orientation tolerance zone width = 0.10 mm\"\n    }\n  ],\n  \"notes\": \"1D worst-case stack along the horizontal axis at the top of Part 3. Nominal gap G = 55.00 - 18.00 - 25.00 = 12.00 mm. Profile 0.50 U 0.15 shifts the S1 wall +0.35/-0.15 mm relative to nominal. Pin-bore assembly play allows \u00b10.15 mm radial shift. Pad parallelism creates an angular tilt of Part 3 amplified by its 80 mm height over the 25 mm pad width (0.05 * 80/25 = 0.16 mm). Total worst-case minimum gap is 11.17 mm, which satisfies the functional specification requirement of G >= 11.10 mm.\"\n}"
+  }
+}

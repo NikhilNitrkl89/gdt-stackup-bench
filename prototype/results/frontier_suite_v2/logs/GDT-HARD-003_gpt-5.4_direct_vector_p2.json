@@ -1,0 +1,85 @@
+{
+  "record": {
+    "problem_id": "GDT-HARD-003",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "methodology": "direct_vector",
+    "modality": "svg",
+    "mode": "direct",
+    "pass": 2,
+    "checklist": false,
+    "elapsed_s": 17.11,
+    "wall_s": 17.11,
+    "attempts": 1,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "pred_min": 12.22,
+    "pred_max": 13.78,
+    "err_min_mm": 0.105,
+    "err_max_mm": 0.095,
+    "max_err_mm": 0.105,
+    "exact_pass": false,
+    "verdict_match": false,
+    "failure_type": "",
+    "error": ""
+  },
+  "grade": {
+    "graded": true,
+    "gt_min": 12.115,
+    "gt_max": 13.685,
+    "err_min_mm": 0.105,
+    "err_max_mm": 0.095,
+    "max_err_mm": 0.105,
+    "exact_pass": false
+  },
+  "result": {
+    "mode": "direct",
+    "prompt": "Perform an ASME Y14.5-2018 worst-case tolerance stack-up on this engineering drawing to find the horizontal tip clearance Gap G at the top of the Sensor Tower (between Part 1 Wall S1 and the Part 3 left vertical face). Report the nominal gap, the worst-case minimum and maximum gap, and whether the worst-case minimum meets the functional specification on the drawing.\n\nReturn ONLY a valid JSON object with this exact schema:\n{\n  \"nominal_gap\": <float>,\n  \"wc_min_gap\": <float>,\n  \"wc_max_gap\": <float>,\n  \"passes_wc\": <bool>,\n  \"contributors\": [\n    {\"link\": \"<str>\", \"neg_mm\": <float>, \"pos_mm\": <float>, \"rule\": \"<str>\"}\n  ],\n  \"notes\": \"<concise ASME Y14.5 explanation>\"\n}",
+    "parsed": {
+      "nominal_gap": 13.0,
+      "wc_min_gap": 12.22,
+      "wc_max_gap": 13.78,
+      "passes_wc": true,
+      "contributors": [
+        {
+          "link": "Part 1 datum B axis to Wall S1 inner face basic offset = 53.00 with profile of surface 0.44(U0.32) to A|B(M)",
+          "neg_mm": 0.06,
+          "pos_mm": 0.38,
+          "rule": "Unequally disposed profile zone: total 0.44 with U0.32 gives wall location variation relative to basic of -0.06/+0.38. For minimum gap use wall farthest right (+0.06 gap reduction); for maximum gap use wall farthest left (+0.38 gap increase)."
+        },
+        {
+          "link": "Part 1 hole datum feature B from hole size \u00d810.00 \u00b10.05 THRU with perpendicularity \u00d80.05(M) to A",
+          "neg_mm": 0.075,
+          "pos_mm": 0.075,
+          "rule": "Datum B established from hole at MMB. Feature axis location/orientation shift relative to mating pin centerline contributes datum shift up to hole virtual condition spread: position-equivalent radial effect = ((10.05-9.95)/2 + 0.05/2) = 0.075 each direction."
+        },
+        {
+          "link": "Part 2 pin/hole feature centerline to left pad face = 16.00 \u00b10.08",
+          "neg_mm": 0.08,
+          "pos_mm": 0.08,
+          "rule": "Direct size/location tolerance contributes linearly in horizontal stack."
+        },
+        {
+          "link": "Part 3 width from left face to right locating face = 24.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Right face bears on stop shoulder, so left face position equals right-face location minus part width; width variation contributes directly to gap."
+        },
+        {
+          "link": "Part 2 locating pad width from left face to stop shoulder = 24.00 \u00b10.10",
+          "neg_mm": 0.1,
+          "pos_mm": 0.1,
+          "rule": "Stop shoulder location relative to pin centerline derives from pad width; contributes directly to right-face location of Part 3."
+        },
+        {
+          "link": "Part 3 left face perpendicularity 0.06 to datum F",
+          "neg_mm": 0.03,
+          "pos_mm": 0.03,
+          "rule": "At the controlled surface, orientation tolerance creates possible in-plane horizontal displacement of the top edge by half the perpendicularity zone width under the stated 2D first-order assumption."
+        }
+      ],
+      "notes": "2D first-order worst-case stack. Nominal gap = 53.00 - 16.00 - 24.00 = 13.00 mm. Gap is reduced by Part 1 wall moving right and by Part 3 left face moving left relative to the Part 2/B interface. ASME Y14.5 modifiers applied as: unequal profile on S1 gives -0.06/+0.38 relative to basic; datum feature B at MMB with hole size and perpendicularity allows 0.075 mm datum shift; direct \u00b1 tolerances on 16, 24 (Part 2 shoulder), and 24 (Part 3 width) stack linearly; perpendicularity 0.06 on Part 3 left face contributes \u00b10.03 in the 2D model. Thus WC min = 13.00 - (0.06 + 0.075 + 0.08 + 0.10 + 0.10 + 0.03) = 12.22 mm and WC max = 13.00 + (0.38 + 0.075 + 0.08 + 0.10 + 0.10 + 0.03) = 13.78 mm, so the 12.20 mm minimum functional requirement is met."
+    },
+    "raw": "{\n  \"nominal_gap\": 13.0,\n  \"wc_min_gap\": 12.22,\n  \"wc_max_gap\": 13.78,\n  \"passes_wc\": true,\n  \"contributors\": [\n    {\n      \"link\": \"Part 1 datum B axis to Wall S1 inner face basic offset = 53.00 with profile of surface 0.44(U0.32) to A|B(M)\",\n      \"neg_mm\": 0.06,\n      \"pos_mm\": 0.38,\n      \"rule\": \"Unequally disposed profile zone: total 0.44 with U0.32 gives wall location variation relative to basic of -0.06/+0.38. For minimum gap use wall farthest right (+0.06 gap reduction); for maximum gap use wall farthest left (+0.38 gap increase).\"\n    },\n    {\n      \"link\": \"Part 1 hole datum feature B from hole size \u00d810.00 \u00b10.05 THRU with perpendicularity \u00d80.05(M) to A\",\n      \"neg_mm\": 0.075,\n      \"pos_mm\": 0.075,\n      \"rule\": \"Datum B established from hole at MMB. Feature axis location/orientation shift relative to mating pin centerline contributes datum shift up to hole virtual condition spread: position-equivalent radial effect = ((10.05-9.95)/2 + 0.05/2) = 0.075 each direction.\"\n    },\n    {\n      \"link\": \"Part 2 pin/hole feature centerline to left pad face = 16.00 \u00b10.08\",\n      \"neg_mm\": 0.08,\n      \"pos_mm\": 0.08,\n      \"rule\": \"Direct size/location tolerance contributes linearly in horizontal stack.\"\n    },\n    {\n      \"link\": \"Part 3 width from left face to right locating face = 24.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Right face bears on stop shoulder, so left face position equals right-face location minus part width; width variation contributes directly to gap.\"\n    },\n    {\n      \"link\": \"Part 2 locating pad width from left face to stop shoulder = 24.00 \u00b10.10\",\n      \"neg_mm\": 0.10,\n      \"pos_mm\": 0.10,\n      \"rule\": \"Stop shoulder location relative to pin centerline derives from pad width; contributes directly to right-face location of Part 3.\"\n    },\n    {\n      \"link\": \"Part 3 left face perpendicularity 0.06 to datum F\",\n      \"neg_mm\": 0.03,\n      \"pos_mm\": 0.03,\n      \"rule\": \"At the controlled surface, orientation tolerance creates possible in-plane horizontal displacement of the top edge by half the perpendicularity zone width under the stated 2D first-order assumption.\"\n    }\n  ],\n  \"notes\": \"2D first-order worst-case stack. Nominal gap = 53.00 - 16.00 - 24.00 = 13.00 mm. Gap is reduced by Part 1 wall moving right and by Part 3 left face moving left relative to the Part 2/B interface. ASME Y14.5 modifiers applied as: unequal profile on S1 gives -0.06/+0.38 relative to basic; datum feature B at MMB with hole size and perpendicularity allows 0.075 mm datum shift; direct \u00b1 tolerances on 16, 24 (Part 2 shoulder), and 24 (Part 3 width) stack linearly; perpendicularity 0.06 on Part 3 left face contributes \u00b10.03 in the 2D model. Thus WC min = 13.00 - (0.06 + 0.075 + 0.08 + 0.10 + 0.10 + 0.03) = 12.22 mm and WC max = 13.00 + (0.38 + 0.075 + 0.08 + 0.10 + 0.10 + 0.03) = 13.78 mm, so the 12.20 mm minimum functional requirement is met.\"\n}"
+  }
+}

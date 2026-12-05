@@ -1,0 +1,33 @@
+{
+  "record": {
+    "problem_id": "CAT4-01",
+    "track": "Synthetic (Raster PNG)",
+    "category": "Cat 4: Modifiers (MMC + Float)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "mode": "direct",
+    "elapsed_s": 11.04,
+    "is_valid_gt": true,
+    "is_valid_pred": true,
+    "gt_min": 14.355,
+    "gt_max": 15.645,
+    "pred_min": 14.355,
+    "pred_max": 15.645,
+    "max_err_mm": 0.0,
+    "exact_pass": true,
+    "error": ""
+  },
+  "result": {
+    "mode": "direct",
+    "parsed": {
+      "is_valid_drawing": true,
+      "defect_reason": "",
+      "nominal_gap": 15.0,
+      "wc_min_gap": 14.355,
+      "wc_max_gap": 15.645,
+      "passes_wc": false,
+      "notes": "Reading: the hole is located by basic 45.00 from datum B, with position \u00d80.20 at MMC to A|B. L2 = 30.00 \u00b10.15 runs from the Part 2 left edge to the pin axis, so nominal G = 45 \u2212 30 = 15.00. Hole MMC = 10.20 \u2212 0.10 = 10.10, and hole LMC = 10.30. Pin MMC = 9.79 and pin LMC = 9.71. There is no interference, since 10.10 > 9.79. Bonus tolerance = hole size \u2212 10.10, with a maximum of 0.20 at LMC. The maximum position zone is therefore \u00d80.40, which gives a radial hole-axis shift of 0.20. Pin-in-hole float is (hole \u2212 pin)/2, with a maximum of (10.30 \u2212 9.71)/2 = 0.295 radial. The worst case occurs with the hole at LMC and the pin at LMC, giving a total pin-axis shift from basic of \u00b10.495 (the MMC/MMC case is only \u00b10.255). WC min G = 45 \u2212 0.495 \u2212 30.15 = 14.355. WC max G = 45 + 0.495 \u2212 29.85 = 15.645. Because 14.355 < 14.40, the worst-case requirement is not met (fail by 0.045 mm)."
+    },
+    "raw": "```json\n{\n  \"is_valid_drawing\": true,\n  \"defect_reason\": \"\",\n  \"nominal_gap\": 15.0,\n  \"wc_min_gap\": 14.355,\n  \"wc_max_gap\": 15.645,\n  \"passes_wc\": false,\n  \"notes\": \"Reading: the hole is located by basic 45.00 from datum B, with position \u00d80.20 at MMC to A|B. L2 = 30.00 \u00b10.15 runs from the Part 2 left edge to the pin axis, so nominal G = 45 \u2212 30 = 15.00. Hole MMC = 10.20 \u2212 0.10 = 10.10, and hole LMC = 10.30. Pin MMC = 9.79 and pin LMC = 9.71. There is no interference, since 10.10 > 9.79. Bonus tolerance = hole size \u2212 10.10, with a maximum of 0.20 at LMC. The maximum position zone is therefore \u00d80.40, which gives a radial hole-axis shift of 0.20. Pin-in-hole float is (hole \u2212 pin)/2, with a maximum of (10.30 \u2212 9.71)/2 = 0.295 radial. The worst case occurs with the hole at LMC and the pin at LMC, giving a total pin-axis shift from basic of \u00b10.495 (the MMC/MMC case is only \u00b10.255). WC min G = 45 \u2212 0.495 \u2212 30.15 = 14.355. WC max G = 45 + 0.495 \u2212 29.85 = 15.645. Because 14.355 < 14.40, the worst-case requirement is not met (fail by 0.045 mm).\"\n}\n```"
+  }
+}
