@@ -14,6 +14,10 @@ prototype/archive/
 prototype/output/
 prototype/generate_hard_problem.py
 prototype/generate_stackup_problem.py
+# manuscript drafts and writing inputs (not part of the benchmark release)
+paper/
+*.docx
+.licenses/
 # NIST definition packages: download from NIST (see README)
 datasets/nist_mbe/definitions/
 

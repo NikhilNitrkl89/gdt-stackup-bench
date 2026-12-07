@@ -2,7 +2,7 @@
 
 A benchmark of multimodal AI models on ASME Y14.5 worst-case tolerance stack-ups from engineering drawings, with independently verified answer keys, text transcripts, degraded images, and the raw response and token usage of every run.
 
-Companion data and code for the paper *AI on GD&T Tolerance Stack-Ups* (in preparation; target: Advanced Engineering Informatics).
+Companion data and code for the paper *From unsolved to solved in one model generation: benchmarking multimodal AI on GD&T tolerance stack-ups* (target: *Advanced Engineering Informatics*).
 
 ## What is in the benchmark
 

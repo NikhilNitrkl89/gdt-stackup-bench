@@ -5,9 +5,15 @@ type: dataset
 authors:
   - family-names: Kumar
     given-names: Nikhil
+    affiliation: "Independent Researcher, Sunnyvale, CA, USA"
+    email: "nikhil.shahi58@gmail.com"
   - family-names: Kumar
     given-names: Nilesh
-date-released: 2026-12-05
+    affiliation: "Independent Researcher, San Jose, CA, USA"
+  - family-names: Wadhwa
+    given-names: Ankur
+    affiliation: "Independent Researcher, Santa Clara, CA, USA"
+date-released: 2026-12-06
 license: MIT
 repository-code: "https://github.com/NikhilNitrkl89/gdt-stackup-bench"
 keywords:
