@@ -14,6 +14,8 @@ authors:
     given-names: Ankur
     affiliation: "Independent Researcher, Santa Clara, CA, USA"
 date-released: 2026-12-06
+version: "1.0.0"
+doi: "10.5281/zenodo.24912715"
 license: MIT
 repository-code: "https://github.com/NikhilNitrkl89/gdt-stackup-bench"
 keywords:

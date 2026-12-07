@@ -62,4 +62,7 @@ Code: MIT (`LICENSE`). Drawings, answer keys, transcripts and results: CC BY 4.0
 
 ## Citation
 
-See `CITATION.cff`. A DOI will be added when the archive is published on Zenodo.
+See `CITATION.cff`.
+
+- Archival Zenodo release (`v1.0.0`): https://doi.org/10.5281/zenodo.24912715
+- Concept DOI (all versions): https://doi.org/10.5281/zenodo.24912714
